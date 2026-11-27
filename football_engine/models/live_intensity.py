@@ -15,6 +15,7 @@ def calculate_live_conditional_intensity(
     away_red_cards: int = 0,
     match_duration_minutes: int = 90,
     stoppage_minutes: Optional[int] = None,
+    max_stoppage_minutes: int = 15,
 ) -> Tuple[float, float]:
     """
     Computes remaining expected goals lambda_rem for Home and Away in the remaining match duration.
@@ -23,27 +24,44 @@ def calculate_live_conditional_intensity(
     1. Time remaining in match, including stoppage / added time (>90 min).
     2. Score-state urgency (trailing teams push harder, leading teams protect).
     3. Manpower handicap (each red card reduces attacking output by ~25% and boosts opponent output by ~20%).
-    4. Continuous decay to 0.0 without artificial static floors.
+    4. Continuous monotonic decay to 0.0 with bounded finite duration (no runaway floor).
     """
     if match_duration_minutes <= 0:
         raise ValueError("match_duration_minutes must be positive")
 
     eff_minute = max(0, current_minute)
 
-    # Determine effective stoppage time
+    # Determine remaining match duration
     if stoppage_minutes is not None:
         eff_stoppage = max(0, stoppage_minutes)
+        total_duration = match_duration_minutes + eff_stoppage
+        if eff_minute >= total_duration:
+            return (0.0, 0.0)
+        remaining_minutes = float(total_duration - eff_minute)
     else:
-        # If in stoppage time (> regulation) without explicit stoppage duration, estimate dynamically
-        eff_stoppage = max(5, eff_minute - match_duration_minutes + 1) if eff_minute > match_duration_minutes else 0
-
-    total_duration = match_duration_minutes + eff_stoppage
-
-    if eff_minute >= total_duration:
-        return (0.0, 0.0)
+        # Stoppage time not explicitly specified
+        if eff_minute == match_duration_minutes:
+            return (0.0, 0.0)
+        elif eff_minute < match_duration_minutes:
+            remaining_minutes = float(match_duration_minutes - eff_minute)
+        else:
+            # Match is in-play past regulation duration (unannounced stoppage time)
+            def_stoppage = 5
+            max_stoppage = max(def_stoppage, max_stoppage_minutes)
+            if eff_minute >= match_duration_minutes + max_stoppage:
+                return (0.0, 0.0)
+            elif eff_minute <= match_duration_minutes + def_stoppage - 1:
+                remaining_minutes = float(match_duration_minutes + def_stoppage - eff_minute)
+            else:
+                # Monotonic decay beyond default stoppage duration to 0.0 at max_stoppage
+                extra_elapsed = eff_minute - (match_duration_minutes + def_stoppage)
+                decay_steps = max_stoppage - def_stoppage
+                if extra_elapsed < decay_steps:
+                    remaining_minutes = round(0.5 ** (extra_elapsed + 1), 4)
+                else:
+                    return (0.0, 0.0)
 
     # Remaining time ratio relative to standard regulation pace
-    remaining_minutes = max(0.0, float(total_duration - eff_minute))
     remaining_time_ratio = remaining_minutes / float(match_duration_minutes)
 
     # Base linear scaling

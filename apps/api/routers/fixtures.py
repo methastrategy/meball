@@ -80,26 +80,41 @@ async def stream_live_fixtures(
         queue = await live_stream_manager.register_subscriber()
         sent_events = 0
         last_heartbeat_time = time.monotonic()
+        last_sent_event_id: Optional[int] = None
         try:
-            # 1. Replay past events if reconnecting with Last-Event-ID
-            if parsed_last_id is not None:
-                replayed_events = live_stream_manager.get_events_since(parsed_last_id)
-                for evt in replayed_events:
-                    payload = json.dumps(evt.data)
-                    yield f"id: {evt.id}\nevent: {evt.event}\ndata: {payload}\n\n"
-                    sent_events += 1
-                    if max_events is not None and sent_events >= max_events:
-                        return
-            else:
-                # 2. First connection: emit snapshot of current live matches
+            # 1. Determine whether reconnect is valid or if snapshot is needed
+            needs_snapshot = False
+            if parsed_last_id is None:
+                needs_snapshot = True
+            elif parsed_last_id > live_stream_manager.current_event_id:
+                # Client ID is from a previous server lifecycle (server restarted)
+                needs_snapshot = True
+            elif (
+                live_stream_manager.oldest_event_id is not None
+                and parsed_last_id < live_stream_manager.oldest_event_id - 1
+            ):
+                # Replay buffer truncated past events -> resynchronize with snapshot
+                needs_snapshot = True
+
+            if needs_snapshot:
                 live_matches = await provider.get_live_matches()
                 serialized = [m.model_dump(mode="json") for m in live_matches]
                 yield f"id: 0\nevent: snapshot\ndata: {json.dumps(serialized)}\n\n"
                 sent_events += 1
                 if max_events is not None and sent_events >= max_events:
                     return
+            else:
+                # Replay past events since parsed_last_id
+                replayed_events = live_stream_manager.get_events_since(parsed_last_id)
+                for evt in replayed_events:
+                    payload = json.dumps(evt.data)
+                    yield f"id: {evt.id}\nevent: {evt.event}\ndata: {payload}\n\n"
+                    last_sent_event_id = evt.id
+                    sent_events += 1
+                    if max_events is not None and sent_events >= max_events:
+                        return
 
-            # 3. Stream ongoing events with heartbeat ping & prompt disconnect detection
+            # 2. Stream ongoing events with heartbeat ping & prompt disconnect detection
             check_interval = min(heartbeat_seconds, 0.2)
             while True:
                 if max_events is not None and sent_events >= max_events:
@@ -109,8 +124,11 @@ async def stream_live_fixtures(
 
                 try:
                     evt = await asyncio.wait_for(queue.get(), timeout=check_interval)
+                    if last_sent_event_id is not None and evt.id <= last_sent_event_id:
+                        continue
                     payload = json.dumps(evt.data)
                     yield f"id: {evt.id}\nevent: {evt.event}\ndata: {payload}\n\n"
+                    last_sent_event_id = evt.id
                     sent_events += 1
                     last_heartbeat_time = time.monotonic()
                 except asyncio.TimeoutError:

@@ -37,9 +37,14 @@ class LiveStreamManager:
     def subscriber_count(self) -> int:
         return len(self._subscribers)
 
+    @property
+    def oldest_event_id(self) -> Optional[int]:
+        """Returns id of oldest event currently in replay buffer."""
+        return self._replay_buffer[0].id if self._replay_buffer else None
+
     def get_events_since(self, last_event_id: int) -> List[LiveStreamEvent]:
         """Returns all cached events with id > last_event_id."""
-        return [evt for evt in self._replay_buffer if evt.id > last_event_id]
+        return [evt for evt in list(self._replay_buffer) if evt.id > last_event_id]
 
     async def broadcast(self, event_type: str, data: Dict[str, Any]) -> LiveStreamEvent:
         """Broadcasts an event to all active subscriber queues and stores in replay buffer."""

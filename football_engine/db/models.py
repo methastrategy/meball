@@ -200,12 +200,12 @@ class Prediction(Base):
     data_cutoff_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     effective_from: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
-    home_win_prob: Mapped[float] = mapped_column(Float, nullable=False)
-    draw_prob: Mapped[float] = mapped_column(Float, nullable=False)
-    away_win_prob: Mapped[float] = mapped_column(Float, nullable=False)
-    expected_home_goals: Mapped[float] = mapped_column(Float, nullable=False)
-    expected_away_goals: Mapped[float] = mapped_column(Float, nullable=False)
-    score_matrix: Mapped[Dict[str, Any]] = mapped_column(JSON, nullable=False)
+    home_win_prob: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    draw_prob: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    away_win_prob: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    expected_home_goals: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    expected_away_goals: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    score_matrix: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
     data_quality_score: Mapped[float] = mapped_column(Float, nullable=False)
     is_abstain: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     abstain_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
@@ -216,16 +216,19 @@ class Prediction(Base):
     evaluations: Mapped[List[PredictionEvaluation]] = relationship("PredictionEvaluation", back_populates="prediction")
 
     __table_args__ = (
-        CheckConstraint("home_win_prob >= 0.0 AND home_win_prob <= 1.0", name="chk_pred_home_prob_range"),
-        CheckConstraint("draw_prob >= 0.0 AND draw_prob <= 1.0", name="chk_pred_draw_prob_range"),
-        CheckConstraint("away_win_prob >= 0.0 AND away_win_prob <= 1.0", name="chk_pred_away_prob_range"),
         CheckConstraint(
-            "abs(home_win_prob + draw_prob + away_win_prob - 1.0) < 0.0001",
-            name="chk_pred_prob_sum_one",
+            "(is_abstain = TRUE AND abstain_reason IS NOT NULL) OR ("
+            "is_abstain = FALSE AND "
+            "home_win_prob IS NOT NULL AND home_win_prob >= 0.0 AND home_win_prob <= 1.0 AND "
+            "draw_prob IS NOT NULL AND draw_prob >= 0.0 AND draw_prob <= 1.0 AND "
+            "away_win_prob IS NOT NULL AND away_win_prob >= 0.0 AND away_win_prob <= 1.0 AND "
+            "abs(home_win_prob + draw_prob + away_win_prob - 1.0) < 0.0001 AND "
+            "expected_home_goals IS NOT NULL AND expected_home_goals >= 0.0 AND "
+            "expected_away_goals IS NOT NULL AND expected_away_goals >= 0.0 AND "
+            "score_matrix IS NOT NULL)",
+            name="chk_pred_abstain_or_valid_probabilities",
         ),
         CheckConstraint("data_cutoff_at <= predicted_at", name="chk_pred_cutoff_le_predicted"),
-        CheckConstraint("expected_home_goals >= 0.0", name="chk_pred_xg_home_nonneg"),
-        CheckConstraint("expected_away_goals >= 0.0", name="chk_pred_xg_away_nonneg"),
         CheckConstraint(
             "data_quality_score >= 0.0 AND data_quality_score <= 1.0",
             name="chk_pred_data_quality_range",

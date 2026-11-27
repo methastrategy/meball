@@ -107,3 +107,38 @@ async def test_sse_post_broadcast_endpoint():
         data = res.json()
         assert data["status"] == "broadcasted"
         assert "event_id" in data
+
+
+@pytest.mark.asyncio
+async def test_sse_reconnect_stale_event_id_emits_snapshot():
+    # If client sends a Last-Event-ID higher than current server event ID (server restart simulation)
+    # The server must emit a fresh snapshot rather than leaving client stranded
+    stale_id = live_stream_manager.current_event_id + 9999
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        headers = {"Last-Event-ID": str(stale_id)}
+        response = await client.get("/api/v1/fixtures/live/stream?max_events=1", headers=headers)
+        assert response.status_code == 200
+        content = response.text
+        assert "event: snapshot" in content
+        assert "fix-ucl-001" in content
+
+
+@pytest.mark.asyncio
+async def test_sse_deduplication_during_connection():
+    # Verify events broadcast during stream connection setup are not duplicated
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async def broadcast_soon():
+            await asyncio.sleep(0.01)
+            await live_stream_manager.broadcast("test_event", {"val": 42})
+
+        task = asyncio.create_task(broadcast_soon())
+        response = await client.get("/api/v1/fixtures/live/stream?max_events=2")
+        await task
+
+        assert response.status_code == 200
+        # Count occurrences of the broadcasted event
+        lines = response.text.split("\n")
+        event_lines = [l for l in lines if l == "event: test_event"]
+        assert len(event_lines) == 1

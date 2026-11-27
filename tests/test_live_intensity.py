@@ -165,6 +165,33 @@ def test_live_intensity_stoppage_time_extended():
     assert rem_h_dyn > 0.0
     assert rem_a_dyn > 0.0
 
+    # Test monotonic decay and finite termination without runaway floor
+    intensities = [
+        calculate_live_conditional_intensity(
+            pre_match_lambda_home=1.80,
+            pre_match_lambda_away=0.90,
+            current_minute=m,
+            current_home_goals=0,
+            current_away_goals=0,
+        )[0]
+        for m in [91, 92, 93, 94, 95, 96]
+    ]
+    # Each minute must be strictly decreasing (monotonic decay)
+    for i in range(len(intensities) - 1):
+        assert intensities[i] > intensities[i + 1]
+
+    # Beyond maximum stoppage ceiling (e.g. minute 105), intensity strictly terminates to 0.0
+    rem_h_105, rem_a_105 = calculate_live_conditional_intensity(
+        pre_match_lambda_home=1.80,
+        pre_match_lambda_away=0.90,
+        current_minute=105,
+        current_home_goals=0,
+        current_away_goals=0,
+        max_stoppage_minutes=15,
+    )
+    assert rem_h_105 == 0.0
+    assert rem_a_105 == 0.0
+
 
 def test_live_intensity_no_artificial_floor():
     # With 0 baseline lambda, remaining lambda must be exactly 0.0 (no static 0.01 clamp)

@@ -301,6 +301,71 @@ def test_prediction_mathematical_constraints(db_session: Session):
         db_session.commit()
     db_session.rollback()
 
+    # Valid: Abstained Prediction with NULL probabilities and valid reason
+    abstain_pred = Prediction(
+        fixture_id=fixture.id,
+        feature_snapshot_id=snapshot.id,
+        model_version="dixon_coles_v1",
+        predicted_at=now,
+        data_cutoff_at=now,
+        home_win_prob=None,
+        draw_prob=None,
+        away_win_prob=None,
+        expected_home_goals=None,
+        expected_away_goals=None,
+        score_matrix=None,
+        data_quality_score=0.25,
+        is_abstain=True,
+        abstain_reason="Data coverage score (0.25) below threshold",
+    )
+    db_session.add(abstain_pred)
+    db_session.commit()
+    assert abstain_pred.id is not None
+    assert abstain_pred.is_abstain is True
+
+    # Invalid: Abstained Prediction missing abstain_reason
+    bad_abstain = Prediction(
+        fixture_id=fixture.id,
+        feature_snapshot_id=snapshot.id,
+        model_version="dixon_coles_v1",
+        predicted_at=now,
+        data_cutoff_at=now,
+        home_win_prob=None,
+        draw_prob=None,
+        away_win_prob=None,
+        expected_home_goals=None,
+        expected_away_goals=None,
+        score_matrix=None,
+        data_quality_score=0.25,
+        is_abstain=True,
+        abstain_reason=None,  # Missing reason!
+    )
+    db_session.add(bad_abstain)
+    with pytest.raises(IntegrityError):
+        db_session.commit()
+    db_session.rollback()
+
+    # Invalid: Active Prediction (is_abstain=False) with NULL probabilities
+    active_null_pred = Prediction(
+        fixture_id=fixture.id,
+        feature_snapshot_id=snapshot.id,
+        model_version="dixon_coles_v1",
+        predicted_at=now,
+        data_cutoff_at=now,
+        home_win_prob=None,  # Null on active prediction!
+        draw_prob=None,
+        away_win_prob=None,
+        expected_home_goals=1.5,
+        expected_away_goals=1.0,
+        score_matrix={"1-0": 0.1},
+        data_quality_score=0.90,
+        is_abstain=False,
+    )
+    db_session.add(active_null_pred)
+    with pytest.raises(IntegrityError):
+        db_session.commit()
+    db_session.rollback()
+
 
 def test_provider_entity_map_unique_constraint(db_session: Session):
     canon_id = uuid.uuid4()

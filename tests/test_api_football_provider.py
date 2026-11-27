@@ -96,6 +96,10 @@ async def test_token_bucket_rate_limiter():
     await limiter.acquire(1.0)
     assert limiter.tokens < 1.0
 
+    # Acquiring more than bucket capacity raises ValueError
+    with pytest.raises(ValueError, match="exceeds bucket capacity"):
+        await limiter.acquire(5.0)
+
     # Invalid params raise
     with pytest.raises(ValueError):
         TokenBucketRateLimiter(rate_per_sec=-1.0)
@@ -256,3 +260,89 @@ async def test_error_in_response_payload():
         provider = APIFootballProvider(api_key="bad_key", client=client)
         with pytest.raises(ProviderAPIError, match="The apiKey is invalid"):
             await provider.get_fixtures(target_date=date(2026, 11, 28))
+
+
+@pytest.mark.asyncio
+async def test_error_dict_token_unauthorized():
+    payload_with_dict_error = {
+        "get": "fixtures",
+        "parameters": {},
+        "errors": {"token": "Invalid API key or token missing"},
+        "results": 0,
+        "response": [],
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=payload_with_dict_error)
+
+    transport = httpx.MockTransport(handler)
+    async with httpx.AsyncClient(transport=transport) as client:
+        provider = APIFootballProvider(api_key="bad_key", client=client)
+        with pytest.raises(ProviderAPIError, match="Invalid API key or token missing"):
+            await provider.get_fixtures(target_date=date(2026, 11, 28))
+
+
+@pytest.mark.asyncio
+async def test_error_dict_requests_daily_quota():
+    payload_with_quota_error = {
+        "get": "fixtures",
+        "parameters": {},
+        "errors": {"requests": "You have reached the request limit for the day"},
+        "results": 0,
+        "response": [],
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=payload_with_quota_error)
+
+    transport = httpx.MockTransport(handler)
+    async with httpx.AsyncClient(transport=transport) as client:
+        provider = APIFootballProvider(api_key="key", client=client)
+        with pytest.raises(ProviderRateLimitError, match="daily quota"):
+            await provider.get_fixtures(target_date=date(2026, 11, 28))
+
+
+@pytest.mark.asyncio
+async def test_fixture_with_null_halftime_and_venue():
+    payload_null_fields = {
+        "get": "fixtures",
+        "parameters": {},
+        "errors": [],
+        "results": 1,
+        "response": [
+            {
+                "fixture": {
+                    "id": 9999,
+                    "date": "2026-11-28T19:00:00+00:00",
+                    "venue": None,
+                    "status": {"short": "FT", "elapsed": 90},
+                },
+                "league": {"id": 10, "name": "Cup", "country": "Spain", "season": 2026},
+                "teams": {
+                    "home": {"id": 1, "name": "Team A", "logo": None},
+                    "away": {"id": 2, "name": "Team B", "logo": None},
+                },
+                "goals": {"home": 1, "away": 0},
+                "score": {
+                    "halftime": None,
+                    "fulltime": {"home": 1, "away": 0},
+                },
+            }
+        ],
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=payload_null_fields)
+
+    transport = httpx.MockTransport(handler)
+    async with httpx.AsyncClient(transport=transport) as client:
+        provider = APIFootballProvider(api_key="key", client=client)
+        fixtures = await provider.get_fixtures(target_date=date(2026, 11, 28))
+
+    assert len(fixtures) == 1
+    fix = fixtures[0]
+    assert fix.id == "apifootball-9999"
+    assert fix.venue is None
+    assert fix.result is not None
+    assert fix.result.home_goals == 1
+    assert fix.result.half_time_home is None

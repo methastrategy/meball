@@ -145,23 +145,29 @@ def upgrade() -> None:
         sa.Column("predicted_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("data_cutoff_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("effective_from", sa.DateTime(timezone=True), nullable=False),
-        sa.Column("home_win_prob", sa.Float(), nullable=False),
-        sa.Column("draw_prob", sa.Float(), nullable=False),
-        sa.Column("away_win_prob", sa.Float(), nullable=False),
-        sa.Column("expected_home_goals", sa.Float(), nullable=False),
-        sa.Column("expected_away_goals", sa.Float(), nullable=False),
-        sa.Column("score_matrix", sa.JSON(), nullable=False),
+        sa.Column("home_win_prob", sa.Float(), nullable=True),
+        sa.Column("draw_prob", sa.Float(), nullable=True),
+        sa.Column("away_win_prob", sa.Float(), nullable=True),
+        sa.Column("expected_home_goals", sa.Float(), nullable=True),
+        sa.Column("expected_away_goals", sa.Float(), nullable=True),
+        sa.Column("score_matrix", sa.JSON(), nullable=True),
         sa.Column("data_quality_score", sa.Float(), nullable=False),
         sa.Column("is_abstain", sa.Boolean(), nullable=False, server_default=sa.false()),
         sa.Column("abstain_reason", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
-        sa.CheckConstraint("home_win_prob >= 0.0 AND home_win_prob <= 1.0", name="chk_pred_home_prob_range"),
-        sa.CheckConstraint("draw_prob >= 0.0 AND draw_prob <= 1.0", name="chk_pred_draw_prob_range"),
-        sa.CheckConstraint("away_win_prob >= 0.0 AND away_win_prob <= 1.0", name="chk_pred_away_prob_range"),
-        sa.CheckConstraint("abs(home_win_prob + draw_prob + away_win_prob - 1.0) < 0.0001", name="chk_pred_prob_sum_one"),
+        sa.CheckConstraint(
+            "(is_abstain = TRUE AND abstain_reason IS NOT NULL) OR ("
+            "is_abstain = FALSE AND "
+            "home_win_prob IS NOT NULL AND home_win_prob >= 0.0 AND home_win_prob <= 1.0 AND "
+            "draw_prob IS NOT NULL AND draw_prob >= 0.0 AND draw_prob <= 1.0 AND "
+            "away_win_prob IS NOT NULL AND away_win_prob >= 0.0 AND away_win_prob <= 1.0 AND "
+            "abs(home_win_prob + draw_prob + away_win_prob - 1.0) < 0.0001 AND "
+            "expected_home_goals IS NOT NULL AND expected_home_goals >= 0.0 AND "
+            "expected_away_goals IS NOT NULL AND expected_away_goals >= 0.0 AND "
+            "score_matrix IS NOT NULL)",
+            name="chk_pred_abstain_or_valid_probabilities",
+        ),
         sa.CheckConstraint("data_cutoff_at <= predicted_at", name="chk_pred_cutoff_le_predicted"),
-        sa.CheckConstraint("expected_home_goals >= 0.0", name="chk_pred_xg_home_nonneg"),
-        sa.CheckConstraint("expected_away_goals >= 0.0", name="chk_pred_xg_away_nonneg"),
         sa.CheckConstraint("data_quality_score >= 0.0 AND data_quality_score <= 1.0", name="chk_pred_data_quality_range"),
         sa.ForeignKeyConstraint(["feature_snapshot_id"], ["feature_snapshots.id"]),
         sa.ForeignKeyConstraint(["fixture_id"], ["fixtures.id"]),

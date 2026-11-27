@@ -52,6 +52,8 @@ class TokenBucketRateLimiter:
         return self._lock
 
     async def acquire(self, tokens: float = 1.0) -> None:
+        if tokens > self.capacity:
+            raise ValueError(f"Requested tokens ({tokens}) exceeds bucket capacity ({self.capacity})")
         async with self._get_lock():
             now = time.monotonic()
             elapsed = now - self.last_update
@@ -61,8 +63,10 @@ class TokenBucketRateLimiter:
             if self.tokens < tokens:
                 wait_time = (tokens - self.tokens) / self.rate
                 await asyncio.sleep(wait_time)
-                self.last_update = time.monotonic()
-                self.tokens = 0.0
+                now_after = time.monotonic()
+                elapsed_after = now_after - self.last_update
+                self.last_update = now_after
+                self.tokens = min(self.capacity, self.tokens + elapsed_after * self.rate) - tokens
             else:
                 self.tokens -= tokens
 
@@ -165,13 +169,20 @@ class APIFootballProvider(FootballDataProvider):
                 # API-Football returns errors inside 200 payload sometimes
                 errors = data.get("errors")
                 if errors:
-                    if isinstance(errors, dict) and errors.get("rateLimit"):
-                        if attempt >= self.max_retries:
-                            raise ProviderRateLimitError(f"API-Football quota error: {errors}")
-                        await asyncio.sleep((self.backoff_base_delay * (2 ** attempt)) + 0.1)
-                        continue
-                    if isinstance(errors, list) and len(errors) > 0:
+                    if isinstance(errors, dict):
+                        if "rateLimit" in errors:
+                            if attempt >= self.max_retries:
+                                raise ProviderRateLimitError(f"API-Football quota error: {errors['rateLimit']}")
+                            await asyncio.sleep((self.backoff_base_delay * (2 ** attempt)) + 0.1)
+                            continue
+                        elif "requests" in errors:
+                            raise ProviderRateLimitError(f"API-Football daily quota error: {errors['requests']}")
+                        elif len(errors) > 0:
+                            raise ProviderAPIError(f"API-Football returned errors: {errors}")
+                    elif isinstance(errors, list) and len(errors) > 0:
                         raise ProviderAPIError(f"API-Football returned errors: {errors}")
+                    elif isinstance(errors, str) and errors:
+                        raise ProviderAPIError(f"API-Football returned error: {errors}")
 
                 return data
 
@@ -185,13 +196,14 @@ class APIFootballProvider(FootballDataProvider):
 
     def _parse_fixture_item(self, item: Dict[str, Any]) -> Fixture:
         """Parses API-Football fixture payload into canonical Fixture domain model."""
-        fix = item["fixture"]
-        league_info = item["league"]
-        teams_info = item["teams"]
-        goals_info = item.get("goals", {})
-        score_info = item.get("score", {})
+        fix = item.get("fixture") or {}
+        league_info = item.get("league") or {}
+        teams_info = item.get("teams") or {}
+        goals_info = item.get("goals") or {}
+        score_info = item.get("score") or {}
 
-        status_short = fix.get("status", {}).get("short", "NS")
+        status_info = fix.get("status") or {}
+        status_short = status_info.get("short", "NS")
         status = self.STATUS_MAP.get(status_short, FixtureStatus.SCHEDULED)
 
         # Datetime parsing with UTC guarantee
@@ -204,24 +216,27 @@ class APIFootballProvider(FootballDataProvider):
         venue_info = fix.get("venue") or {}
         venue_name = venue_info.get("name")
 
+        home_info = teams_info.get("home") or {}
+        away_info = teams_info.get("away") or {}
+
         home_team = Team(
-            id=str(teams_info["home"]["id"]),
-            name=teams_info["home"]["name"],
-            short_name=teams_info["home"].get("code") or teams_info["home"]["name"][:3].upper(),
+            id=str(home_info.get("id", "0")),
+            name=home_info.get("name", "Unknown Home"),
+            short_name=home_info.get("code") or (home_info.get("name") or "HOM")[:3].upper(),
             country=league_info.get("country", ""),
-            logo_url=teams_info["home"].get("logo"),
+            logo_url=home_info.get("logo"),
         )
         away_team = Team(
-            id=str(teams_info["away"]["id"]),
-            name=teams_info["away"]["name"],
-            short_name=teams_info["away"].get("code") or teams_info["away"]["name"][:3].upper(),
+            id=str(away_info.get("id", "0")),
+            name=away_info.get("name", "Unknown Away"),
+            short_name=away_info.get("code") or (away_info.get("name") or "AWY")[:3].upper(),
             country=league_info.get("country", ""),
-            logo_url=teams_info["away"].get("logo"),
+            logo_url=away_info.get("logo"),
         )
 
         league = League(
-            id=str(league_info["id"]),
-            name=league_info["name"],
+            id=str(league_info.get("id", "0")),
+            name=league_info.get("name", "Unknown League"),
             country=league_info.get("country", ""),
             season=int(league_info.get("season", 2026)),
             tier=1,
@@ -233,8 +248,9 @@ class APIFootballProvider(FootballDataProvider):
         current_away_goals = goals_info.get("away")
 
         if current_home_goals is not None and current_away_goals is not None:
-            ht_home = score_info.get("halftime", {}).get("home")
-            ht_away = score_info.get("halftime", {}).get("away")
+            halftime_info = score_info.get("halftime") or {}
+            ht_home = halftime_info.get("home")
+            ht_away = halftime_info.get("away")
             result = FixtureResult(
                 home_goals=int(current_home_goals),
                 away_goals=int(current_away_goals),
@@ -243,7 +259,7 @@ class APIFootballProvider(FootballDataProvider):
             )
 
         return Fixture(
-            id=f"apifootball-{fix['id']}",
+            id=f"apifootball-{fix.get('id', 'unknown')}",
             league=league,
             home_team=home_team,
             away_team=away_team,
@@ -251,7 +267,7 @@ class APIFootballProvider(FootballDataProvider):
             status=status,
             venue=venue_name,
             result=result,
-            live_minute=fix.get("status", {}).get("elapsed"),
+            live_minute=status_info.get("elapsed"),
             current_home_goals=current_home_goals,
             current_away_goals=current_away_goals,
         )
@@ -290,13 +306,13 @@ class APIFootballProvider(FootballDataProvider):
             return None
 
         item = response_list[0]
-        team_data = item.get("team", {})
-        venue_data = item.get("venue", {})
+        team_data = item.get("team") or {}
+        venue_data = item.get("venue") or {}
 
         return Team(
             id=str(team_data.get("id", clean_id)),
             name=team_data.get("name", "Unknown"),
-            short_name=team_data.get("code") or team_data.get("name", "UNK")[:3].upper(),
+            short_name=team_data.get("code") or (team_data.get("name") or "UNK")[:3].upper(),
             country=team_data.get("country", ""),
             founded_year=team_data.get("founded"),
             venue_name=venue_data.get("name"),
