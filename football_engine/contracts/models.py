@@ -89,6 +89,7 @@ class Probabilities1X2(BaseModel):
 class ExpectedGoals(BaseModel):
     home: float = Field(ge=0.0)
     away: float = Field(ge=0.0)
+    goal_difference: float = Field(default=0.0)
 
 
 class ScoreProbability(BaseModel):
@@ -124,19 +125,26 @@ class PredictionResult(BaseModel):
     model_version: str
     predicted_at: datetime
     data_cutoff_at: datetime
-    probabilities: Probabilities1X2
-    expected_goals: ExpectedGoals
-    top_scores: List[ScoreProbability]
-    derivative_markets: DerivativeMarkets
+    probabilities: Optional[Probabilities1X2] = None
+    expected_goals: Optional[ExpectedGoals] = None
+    top_scores: List[ScoreProbability] = Field(default_factory=list)
+    derivative_markets: Optional[DerivativeMarkets] = None
     quality: QualityMetrics
     warnings: List[str] = Field(default_factory=list)
     is_abstain: bool = False
     abstain_reason: Optional[str] = None
 
     @model_validator(mode="after")
-    def validate_cutoff(self) -> PredictionResult:
+    def validate_prediction_state(self) -> PredictionResult:
         if self.data_cutoff_at > self.predicted_at:
             raise ValueError("data_cutoff_at cannot be later than predicted_at")
+        if not self.is_abstain:
+            if self.probabilities is None:
+                raise ValueError("Active prediction must have probabilities")
+            if self.expected_goals is None:
+                raise ValueError("Active prediction must have expected_goals")
+            if self.derivative_markets is None:
+                raise ValueError("Active prediction must have derivative_markets")
         return self
 
 

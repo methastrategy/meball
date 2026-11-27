@@ -10,7 +10,77 @@ interface Props {
 }
 
 export function PredictionCard({ fixture, prediction }: Props) {
-  const { probabilities, expected_goals, top_scores, derivative_markets, quality } = prediction;
+  const { quality, warnings, is_abstain, abstain_reason } = prediction;
+
+  // Handle explicit ABSTAIN / INSUFFICIENT DATA state
+  if (is_abstain) {
+    return (
+      <div className="bg-pitch-card border border-amber-500/30 rounded-xl p-5 shadow-lg space-y-4">
+        {/* Header & Status */}
+        <div className="flex items-center justify-between border-b border-pitch-border/60 pb-3">
+          <div className="flex items-center space-x-2">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-pitch-elevated text-slate-300">
+              {fixture.league.name}
+            </span>
+            <span className="text-xs text-slate-500">•</span>
+            <span className="text-xs text-slate-400 font-mono">
+              {new Date(fixture.kickoff_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+            </span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <span className="text-[11px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 font-semibold font-mono flex items-center gap-1">
+              <AlertTriangle className="w-3 h-3" />
+              ABSTAIN
+            </span>
+          </div>
+        </div>
+
+        {/* Matchup */}
+        <div className="grid grid-cols-3 items-center text-center py-2">
+          <div className="text-left">
+            <h4 className="font-bold text-slate-200 text-base">{fixture.home_team.name}</h4>
+          </div>
+          <div className="text-center">
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">VS</span>
+          </div>
+          <div className="text-right">
+            <h4 className="font-bold text-slate-200 text-base">{fixture.away_team.name}</h4>
+          </div>
+        </div>
+
+        {/* Abstention Explanation Box */}
+        <div className="bg-amber-500/5 border border-amber-500/20 rounded-lg p-3 text-xs space-y-2">
+          <div className="flex items-center space-x-2 text-amber-400 font-semibold">
+            <Shield className="w-4 h-4" />
+            <span>Statistical Invariant: Low Data Coverage Gate</span>
+          </div>
+          <p className="text-slate-300">
+            {abstain_reason || "Data coverage is below minimum threshold to produce an evidence-driven forecast."}
+          </p>
+          {warnings && warnings.length > 0 && (
+            <ul className="text-slate-400 list-disc list-inside text-[11px] space-y-0.5">
+              {warnings.map((w, i) => (
+                <li key={i}>{w}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* Quality Bar */}
+        <div className="flex items-center justify-between pt-2 border-t border-pitch-border/50 text-xs">
+          <span className="text-slate-400">Data Coverage Score</span>
+          <span className="font-mono font-bold text-amber-400">
+            {(quality.data_coverage_score * 100).toFixed(0)}/100 (Threshold: 50/100)
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // Active Prediction View
+  const probabilities = prediction.probabilities!;
+  const expected_goals = prediction.expected_goals!;
+  const derivative_markets = prediction.derivative_markets!;
 
   const homePct = (probabilities.home_win * 100).toFixed(1);
   const drawPct = (probabilities.draw * 100).toFixed(1);

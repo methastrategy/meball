@@ -16,6 +16,7 @@ async def get_fixture_prediction(
     lineup_status: LineupStatus = Query(default=LineupStatus.PREDICTED),
     home_elo: float = Query(default=1550.0, ge=1000.0, le=2500.0),
     away_elo: float = Query(default=1500.0, ge=1000.0, le=2500.0),
+    data_coverage_score: float = Query(default=0.92, ge=0.0, le=1.0),
 ):
     """Generate or retrieve point-in-time quantitative prediction for a fixture."""
     fixture = await provider.get_fixture_details(fixture_id)
@@ -27,6 +28,6 @@ async def get_fixture_prediction(
         home_elo=home_elo,
         away_elo=away_elo,
         lineup_status=lineup_status,
-        data_coverage_score=0.92,
+        data_coverage_score=data_coverage_score,
     )
     return result

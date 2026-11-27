@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Generator, List, Tuple, TypeVar
 
 T = TypeVar("T")
@@ -24,7 +24,17 @@ def chronological_walk_forward_split(
     (train_set, test_set) where max(timestamp in train) <= min(timestamp in test).
     Prevents temporal data leakage.
     """
-    sorted_records = sorted(records, key=lambda r: r.timestamp)
+    if min_train_size <= 0:
+        raise ValueError(f"min_train_size must be positive, got {min_train_size}")
+    if test_step_size <= 0:
+        raise ValueError(f"test_step_size must be positive, got {test_step_size}")
+
+    def _normalize_ts(dt: datetime) -> datetime:
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+
+    sorted_records = sorted(records, key=lambda r: _normalize_ts(r.timestamp))
     total_len = len(sorted_records)
 
     if total_len < (min_train_size + test_step_size):

@@ -67,13 +67,14 @@ export interface PredictionResult {
   model_version: string;
   predicted_at: string;
   data_cutoff_at: string;
-  probabilities: Probabilities1X2;
-  expected_goals: {
+  probabilities?: Probabilities1X2;
+  expected_goals?: {
     home: number;
     away: number;
+    goal_difference?: number;
   };
   top_scores: ScoreProbability[];
-  derivative_markets: DerivativeMarkets;
+  derivative_markets?: DerivativeMarkets;
   quality: QualityMetrics;
   warnings: string[];
   is_abstain: boolean;

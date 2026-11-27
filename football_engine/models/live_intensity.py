@@ -22,10 +22,14 @@ def calculate_live_conditional_intensity(
     2. Score-state urgency (trailing teams push harder, leading teams protect)
     3. Manpower handicap (each red card reduces attacking output by ~25% and increases opponent output by ~20%)
     """
-    if current_minute >= match_duration_minutes:
+    if match_duration_minutes <= 0:
+        raise ValueError("match_duration_minutes must be positive")
+
+    eff_minute = max(0, current_minute)
+    if eff_minute >= match_duration_minutes:
         return (0.0, 0.0)
 
-    remaining_time_ratio = max(0.0, (match_duration_minutes - current_minute) / float(match_duration_minutes))
+    remaining_time_ratio = (match_duration_minutes - eff_minute) / float(match_duration_minutes)
 
     # Base linear scaling
     rem_h = pre_match_lambda_home * remaining_time_ratio
@@ -43,13 +47,15 @@ def calculate_live_conditional_intensity(
         rem_a *= 0.90
 
     # Red card manpower adjustment
-    # Each red card reduces that team's attack by 25% and boosts opponent attack by 20%
-    if home_red_cards > 0:
-        rem_h *= math.pow(0.75, home_red_cards)
-        rem_a *= math.pow(1.20, home_red_cards)
+    h_reds = max(0, home_red_cards)
+    a_reds = max(0, away_red_cards)
 
-    if away_red_cards > 0:
-        rem_a *= math.pow(0.75, away_red_cards)
-        rem_h *= math.pow(1.20, away_red_cards)
+    if h_reds > 0:
+        rem_h *= math.pow(0.75, h_reds)
+        rem_a *= math.pow(1.20, h_reds)
+
+    if a_reds > 0:
+        rem_a *= math.pow(0.75, a_reds)
+        rem_h *= math.pow(1.20, a_reds)
 
     return (round(max(0.01, rem_h), 3), round(max(0.01, rem_a), 3))

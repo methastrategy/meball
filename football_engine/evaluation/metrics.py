@@ -22,6 +22,10 @@ def calculate_multiclass_brier_score(
     total_squared_error = 0.0
 
     for probs, actual in zip(predictions, actual_outcomes):
+        if actual not in (0, 1, 2):
+            raise ValueError(f"Actual outcome must be 0 (Home), 1 (Draw), or 2 (Away), got {actual}")
+        if len(probs) != 3:
+            raise ValueError(f"Prediction tuple must have length 3, got {len(probs)}")
         y_vec = [1.0 if actual == c else 0.0 for c in range(3)]
         for c in range(3):
             diff = probs[c] - y_vec[c]
@@ -47,6 +51,10 @@ def calculate_ranked_probability_score(
     total_rps = 0.0
 
     for probs, actual in zip(predictions, actual_outcomes):
+        if actual not in (0, 1, 2):
+            raise ValueError(f"Actual outcome must be 0 (Home), 1 (Draw), or 2 (Away), got {actual}")
+        if len(probs) != 3:
+            raise ValueError(f"Prediction tuple must have length 3, got {len(probs)}")
         y_vec = [1.0 if actual == c else 0.0 for c in range(3)]
         p1, p2, _ = probs
         y1, y2, _ = y_vec
@@ -74,6 +82,10 @@ def calculate_log_loss(
     total_ll = 0.0
 
     for probs, actual in zip(predictions, actual_outcomes):
+        if actual not in (0, 1, 2):
+            raise ValueError(f"Actual outcome must be 0 (Home), 1 (Draw), or 2 (Away), got {actual}")
+        if len(probs) != 3:
+            raise ValueError(f"Prediction tuple must have length 3, got {len(probs)}")
         prob = np.clip(probs[actual], epsilon, 1.0 - epsilon)
         total_ll += -math.log(prob)
 
@@ -91,8 +103,17 @@ def calculate_expected_calibration_error(
     """
     if not predicted_probs or len(predicted_probs) != len(actual_binary):
         raise ValueError("Probabilities and outcomes must have identical non-empty length")
+    if num_bins <= 0:
+        raise ValueError(f"num_bins must be positive, got {num_bins}")
 
     n = len(predicted_probs)
+    for p in predicted_probs:
+        if not (0.0 <= p <= 1.0):
+            raise ValueError(f"Predicted probability must be between 0 and 1, got {p}")
+    for y in actual_binary:
+        if y not in (0, 1):
+            raise ValueError(f"Actual binary outcome must be 0 or 1, got {y}")
+
     bins = np.linspace(0.0, 1.0, num_bins + 1)
     ece = 0.0
 

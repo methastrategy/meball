@@ -53,9 +53,11 @@ def test_opponent_adjusted_form():
 def test_coach_change_discount():
     now = datetime(2026, 11, 27, 12, 0, tzinfo=timezone.utc)
     
+    # Match 1: 10 days ago under old coach (lost badly, residual = -0.50)
+    # Match 2: 10 days ago under new coach (won well, residual = +0.50)
     history = [
         MatchHistoryEntry(
-            match_date=now - timedelta(days=20),
+            match_date=now - timedelta(days=10),
             actual_score_points=0.0,
             expected_score_points=0.50,
             goals_for=0,
@@ -63,15 +65,28 @@ def test_coach_change_discount():
             is_home=False,
             coach_id="old_coach",
         ),
+        MatchHistoryEntry(
+            match_date=now - timedelta(days=10),
+            actual_score_points=1.0,
+            expected_score_points=0.50,
+            goals_for=2,
+            goals_against=0,
+            is_home=True,
+            coach_id="new_coach",
+        ),
     ]
 
-    # Form under new coach should downweight old coach's negative performance
-    form_discounted = calculate_opponent_adjusted_form(
+    # When current_coach_id is new_coach, old_coach's negative residual is discounted by 50%
+    # weight_new = w, weight_old = 0.5 * w
+    # Form = (w * 0.5 + 0.5*w * -0.5) / (w + 0.5*w) = (0.5 - 0.25) / 1.5 = 0.25 / 1.5 = +0.1667
+    form_new_coach = calculate_opponent_adjusted_form(
         history, as_of_date=now, current_coach_id="new_coach"
     )
-    form_undiscounted = calculate_opponent_adjusted_form(
-        history, as_of_date=now, current_coach_id="old_coach"
-    )
+    assert math.isclose(form_new_coach, 0.25 / 1.5, abs_tol=1e-3)
+    assert form_new_coach > 0.0
 
-    # Both are negative (-0.50), but weight adjustment mechanics work correctly
-    assert math.isclose(form_discounted, -0.50)
+    # When undiscounted (no coach specified), weights are equal so residual is 0.0
+    form_undiscounted = calculate_opponent_adjusted_form(
+        history, as_of_date=now, current_coach_id=None
+    )
+    assert math.isclose(form_undiscounted, 0.0, abs_tol=1e-3)

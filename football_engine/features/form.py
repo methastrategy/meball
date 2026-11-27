@@ -48,22 +48,28 @@ def calculate_opponent_adjusted_form(
     if as_of_date.tzinfo is None:
         as_of_date = as_of_date.replace(tzinfo=timezone.utc)
 
-    # Sort most recent first
+    # Point-in-time filter: strictly eliminate future records BEFORE taking max_matches
+    valid_history = []
+    for m in history:
+        m_date = m.match_date if m.match_date.tzinfo else m.match_date.replace(tzinfo=timezone.utc)
+        if m_date <= as_of_date:
+            valid_history.append((m, m_date))
+
+    if not valid_history:
+        return 0.0
+
+    # Sort most recent first and take up to max_matches
     sorted_history = sorted(
-        history,
-        key=lambda m: m.match_date if m.match_date.tzinfo else m.match_date.replace(tzinfo=timezone.utc),
+        valid_history,
+        key=lambda pair: pair[1],
         reverse=True,
     )[:max_matches]
 
     weighted_residual_sum = 0.0
     total_weight = 0.0
 
-    for m in sorted_history:
-        m_date = m.match_date if m.match_date.tzinfo else m.match_date.replace(tzinfo=timezone.utc)
+    for m, m_date in sorted_history:
         days = (as_of_date - m_date).total_seconds() / 86400.0
-        if days < 0:
-            continue
-
         weight = calculate_time_weight(days, half_life_days=half_life_days)
 
         # Downweight prior coach if current coach is known and differs

@@ -83,34 +83,25 @@ class FootballPredictionEngine:
 
         # Check abstention rule
         if data_coverage_score < 0.50:
-            from football_engine.contracts.models import (
-                DerivativeMarkets,
-                ExpectedGoals,
-                Probabilities1X2,
-            )
             return PredictionResult(
                 fixture_id=fixture.id,
                 prediction_type="FOOTBALL_ONLY",
                 model_version=self.model_version,
                 predicted_at=now,
                 data_cutoff_at=now,
-                probabilities=Probabilities1X2(home_win=0.3334, draw=0.3333, away_win=0.3333),
-                expected_goals=ExpectedGoals(home=0.0, away=0.0),
+                probabilities=None,
+                expected_goals=None,
                 top_scores=[],
-                derivative_markets=DerivativeMarkets(
-                    over_1_5=0.5, under_1_5=0.5, over_2_5=0.5, under_2_5=0.5,
-                    over_3_5=0.5, under_3_5=0.5, btts_yes=0.5, btts_no=0.5,
-                    home_clean_sheet=0.5, away_clean_sheet=0.5
-                ),
+                derivative_markets=None,
                 quality=QualityMetrics(
                     data_coverage_score=data_coverage_score,
                     lineup_status=lineup_status,
                     calibration_status="UNVALIDATED",
                     uncertainty_index=1.0,
                 ),
-                warnings=["Insufficient data coverage for reliable prediction"],
+                warnings=["Insufficient data coverage for reliable quantitative prediction"],
                 is_abstain=True,
-                abstain_reason="Data coverage score below 0.50 threshold",
+                abstain_reason=f"Data coverage score ({data_coverage_score:.2f}) below 0.50 threshold",
             )
 
         lambda_h, lambda_a = self.calculate_match_intensities(

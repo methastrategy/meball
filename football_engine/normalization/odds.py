@@ -19,6 +19,9 @@ def convert_to_decimal_odds(odds_value: float, odds_format: OddsFormat) -> float
         if o > 0: O = 1 + o
         if o < 0: O = 1 + (1 / abs(o))
     """
+    if math.isnan(odds_value) or math.isinf(odds_value):
+        raise ValueError(f"Odds value must be a finite number, got {odds_value}")
+
     if odds_format == OddsFormat.DECIMAL:
         if odds_value <= 1.0:
             raise ValueError(f"Decimal odds must be strictly greater than 1.0, got {odds_value}")
