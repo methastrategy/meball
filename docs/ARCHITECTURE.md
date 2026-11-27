@@ -75,8 +75,13 @@ flowchart TD
 - **Decision**: Every prediction record must reference a unique `feature_snapshot_id` and specify `data_cutoff_at <= predicted_at`. Predictions are write-once and immutable.
 - **Rationale**: Complete auditability, prevention of data leakage in backtesting, and full post-match evaluation transparency.
 
+### ADR-005: Decoupled SofaScore-Grade Live Score & Match Centre Engine
+- **Decision**: Architect a dedicated Live Match Centre subsystem that processes real-time match events (goals, cards, substitutions, VAR reviews), comparative in-play statistics, attack momentum, 2D tactical pitch lineups with live player ratings, and virtual live standings — completely decoupled from prediction inference.
+- **Rationale**: Fans and quants demand real-time situational awareness (like SofaScore/FotMob). By keeping live descriptive match facts strictly separated from predictive distributions, users get instant live score tracking with zero latency, while quant models consume validated event deltas to adjust in-play goal intensities without circular feedback.
+
 ## 4. Ingestion & Realtime Engine
 
 1. **Scheduled Polling**: Pre-match predictions are regenerated at $T-24h$, $T-6h$, $T-1h$, and upon receipt of confirmed starting lineups ($T-45m$).
 2. **Realtime Feed**: During active fixtures, match event deltas (goals, red cards, substitutions, VAR reversals) are ingested every 15-30s.
 3. **Failover & Circuit Breakers**: Automatic provider fallback with exponential backoff and jitter. If live feeds fail, the UI displays explicit `STALE` status with the last verified timestamp.
+4. **SofaScore-Grade In-Play Fanout**: Server-Sent Events (SSE) and WebSocket streams fan out live scores, clock ticks, event timelines, comparative stat bars, momentum points, and live standings to thousands of concurrent users with sub-second latency.

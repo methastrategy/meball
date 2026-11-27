@@ -14,6 +14,16 @@ from football_engine.contracts.models import (
     DerivativeMarkets,
     QualityMetrics,
     MarketDeVigResult,
+    MatchEventType,
+    MatchEvent,
+    InPlayMatchStatistics,
+    PlayerPitchPosition,
+    TeamLineupPitch,
+    MatchLineupsResponse,
+    AttackMomentumPoint,
+    LiveStandingsRow,
+    MatchScoreState,
+    MatchCenterResponse,
 )
 from football_engine.contracts.provider import FootballDataProvider
 
@@ -31,5 +41,15 @@ __all__ = [
     "DerivativeMarkets",
     "QualityMetrics",
     "MarketDeVigResult",
+    "MatchEventType",
+    "MatchEvent",
+    "InPlayMatchStatistics",
+    "PlayerPitchPosition",
+    "TeamLineupPitch",
+    "MatchLineupsResponse",
+    "AttackMomentumPoint",
+    "LiveStandingsRow",
+    "MatchScoreState",
+    "MatchCenterResponse",
     "FootballDataProvider",
 ]

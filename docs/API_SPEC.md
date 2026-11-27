@@ -139,3 +139,119 @@ Response:
   "shin_z_factor": 0.0182
 }
 ```
+
+## 5. SofaScore-Grade Match Centre Endpoints
+
+### `GET /api/v1/fixtures/{id}/match-center`
+Consolidated endpoint delivering everything needed for a rich live match center: live score, clock, timeline events, in-play comparative statistics, 2D pitch lineups with ratings, attack momentum, and live standings.
+
+- **Response `200 OK`**:
+```json
+{
+  "fixture_id": "fix-ucl-001",
+  "status": "LIVE",
+  "minute": 67,
+  "stoppage_minute": 0,
+  "period": "2H",
+  "score": {"home": 2, "away": 1, "halftime_home": 1, "halftime_away": 0},
+  "aggregate_score": {"home": 3, "away": 2},
+  "penalty_score": null,
+  "events": [
+    {
+      "id": "evt-1",
+      "minute": 23,
+      "extra_minute": null,
+      "team": "home",
+      "event_type": "GOAL",
+      "player_name": "Bukayo Saka",
+      "assist_player_name": "Martin Odegaard",
+      "detail": "Normal Goal",
+      "var_reversed": false
+    },
+    {
+      "id": "evt-2",
+      "minute": 54,
+      "extra_minute": null,
+      "team": "away",
+      "event_type": "GOAL",
+      "player_name": "Cole Palmer",
+      "assist_player_name": "Enzo Fernandez",
+      "detail": "Penalty Goal",
+      "var_reversed": false
+    },
+    {
+      "id": "evt-3",
+      "minute": 62,
+      "extra_minute": null,
+      "team": "home",
+      "event_type": "GOAL",
+      "player_name": "Kai Havertz",
+      "assist_player_name": "Declan Rice",
+      "detail": "Header",
+      "var_reversed": false
+    }
+  ],
+  "statistics": {
+    "possession_home": 58,
+    "possession_away": 42,
+    "shots_home": 14,
+    "shots_away": 8,
+    "shots_on_target_home": 6,
+    "shots_on_target_away": 3,
+    "expected_goals_home": 1.84,
+    "expected_goals_away": 0.95,
+    "big_chances_home": 3,
+    "big_chances_away": 1,
+    "corners_home": 7,
+    "corners_away": 3,
+    "fouls_home": 8,
+    "fouls_away": 11,
+    "yellow_cards_home": 1,
+    "yellow_cards_away": 2,
+    "red_cards_home": 0,
+    "red_cards_away": 0,
+    "goalkeeper_saves_home": 2,
+    "goalkeeper_saves_away": 4,
+    "passes_home": 482,
+    "passes_away": 349,
+    "pass_accuracy_home": 87.5,
+    "pass_accuracy_away": 81.2
+  },
+  "lineups": {
+    "formation_home": "4-3-3",
+    "formation_away": "4-2-3-1",
+    "coach_home": "Mikel Arteta",
+    "coach_away": "Enzo Maresca",
+    "starters_home": [
+      {"id": "p-1", "name": "David Raya", "number": 22, "position": "GK", "grid_x": 50, "grid_y": 10, "rating": 7.1, "is_captain": false},
+      {"id": "p-2", "name": "Bukayo Saka", "number": 7, "position": "RW", "grid_x": 85, "grid_y": 75, "rating": 8.4, "is_captain": false}
+    ],
+    "starters_away": [
+      {"id": "p-11", "name": "Robert Sanchez", "number": 1, "position": "GK", "grid_x": 50, "grid_y": 90, "rating": 6.3, "is_captain": false}
+    ]
+  },
+  "momentum": [
+    {"minute": 15, "value": 45.0},
+    {"minute": 30, "value": 68.0},
+    {"minute": 45, "value": 15.0},
+    {"minute": 60, "value": -35.0},
+    {"minute": 67, "value": 52.0}
+  ],
+  "live_standings": [
+    {"rank": 1, "team_id": "ARS", "team_name": "Arsenal", "played": 12, "won": 9, "draw": 2, "lost": 1, "goals_for": 28, "goals_against": 10, "goal_diff": 18, "points": 29, "live_rank_delta": 0},
+    {"rank": 2, "team_id": "MCI", "team_name": "Manchester City", "played": 12, "won": 8, "draw": 3, "lost": 1, "goals_for": 26, "goals_against": 11, "goal_diff": 15, "points": 27, "live_rank_delta": 0}
+  ]
+}
+```
+
+### `GET /api/v1/fixtures/{id}/events`
+Chronological event stream for match event timeline.
+
+### `GET /api/v1/fixtures/{id}/statistics`
+In-play comparative statistical metrics across attacking, passing, defending, and disciplinary areas.
+
+### `GET /api/v1/fixtures/{id}/lineups`
+Detailed 2D pitch lineups, player ratings, substitutes bench, coach names, and injured/suspended lists.
+
+### `GET /api/v1/fixtures/{id}/momentum`
+Minute-by-minute attack momentum flow ($M(t) \in [-100, 100]$).

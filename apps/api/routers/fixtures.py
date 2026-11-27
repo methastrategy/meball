@@ -9,7 +9,14 @@ from fastapi import APIRouter, Header, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-from football_engine.contracts.models import Fixture
+from football_engine.contracts.models import (
+    AttackMomentumPoint,
+    Fixture,
+    InPlayMatchStatistics,
+    MatchCenterResponse,
+    MatchEvent,
+    MatchLineupsResponse,
+)
 from football_engine.providers.sandbox import SandboxFootballProvider
 from apps.api.services.live_stream import live_stream_manager
 
@@ -175,3 +182,48 @@ async def get_fixture(fixture_id: str):
     if not fixture:
         raise HTTPException(status_code=404, detail=f"Fixture {fixture_id} not found")
     return fixture
+
+
+@router.get("/{fixture_id}/match-center", response_model=MatchCenterResponse)
+async def get_fixture_match_center(fixture_id: str):
+    """Retrieve complete SofaScore-grade live match center bundle."""
+    match_center = await provider.get_match_center(fixture_id)
+    if not match_center:
+        raise HTTPException(status_code=404, detail=f"Match center for fixture {fixture_id} not found")
+    return match_center
+
+
+@router.get("/{fixture_id}/events", response_model=List[MatchEvent])
+async def get_fixture_events(fixture_id: str):
+    """Retrieve chronological match event timeline."""
+    fixture = await provider.get_fixture_details(fixture_id)
+    if not fixture:
+        raise HTTPException(status_code=404, detail=f"Fixture {fixture_id} not found")
+    return await provider.get_match_events(fixture_id)
+
+
+@router.get("/{fixture_id}/statistics", response_model=InPlayMatchStatistics)
+async def get_fixture_statistics(fixture_id: str):
+    """Retrieve in-play comparative statistics."""
+    fixture = await provider.get_fixture_details(fixture_id)
+    if not fixture:
+        raise HTTPException(status_code=404, detail=f"Fixture {fixture_id} not found")
+    return await provider.get_match_statistics(fixture_id)
+
+
+@router.get("/{fixture_id}/lineups", response_model=MatchLineupsResponse)
+async def get_fixture_lineups(fixture_id: str):
+    """Retrieve 2D tactical pitch lineups with player ratings."""
+    fixture = await provider.get_fixture_details(fixture_id)
+    if not fixture:
+        raise HTTPException(status_code=404, detail=f"Fixture {fixture_id} not found")
+    return await provider.get_match_lineups(fixture_id)
+
+
+@router.get("/{fixture_id}/momentum", response_model=List[AttackMomentumPoint])
+async def get_fixture_momentum(fixture_id: str):
+    """Retrieve minute-by-minute attack momentum flow."""
+    fixture = await provider.get_fixture_details(fixture_id)
+    if not fixture:
+        raise HTTPException(status_code=404, detail=f"Fixture {fixture_id} not found")
+    return await provider.get_match_momentum(fixture_id)

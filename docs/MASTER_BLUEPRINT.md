@@ -1,21 +1,23 @@
 # meBall
-## Master Technical Blueprint v1.1
+## Master Technical Blueprint v1.2
 
 > Project root (Windows): `D:\METHA\Projects\meWebapps\meball`
 > Blueprint location: `D:\METHA\Projects\meWebapps\meball\docs\MASTER_BLUEPRINT.md`
-> สถานะ: Proposed architecture — ยังไม่ได้ implement, train, backtest หรือสมัคร API จริง
+> สถานะ: Active Architecture & Implementation Specification (v1.2: SofaScore-Grade Live Match Centre + Quant Intelligence)
 > เป้าหมาย: เอกสารหลักสำหรับ Codex / Antigravity และทีมพัฒนา
 > ภาษา UI: ไทย / อังกฤษ | Timezone: Asia/Bangkok (เก็บข้อมูล UTC)
 
 ## 1. Product vision
 
-สร้าง Football Quant Intelligence Platform สำหรับโปรแกรมการแข่งขัน ผลสด การพยากรณ์ก่อนแข่งและระหว่างแข่ง การวิเคราะห์ทีม ผู้เล่น ลีก ข่าว และการตรวจสอบความแม่นยำย้อนหลัง โดยแยกการคำนวณทางสถิติออกจากคำอธิบายของ LLM อย่างเคร่งครัด ไม่สร้างเปอร์เซ็นต์จากความรู้สึก และไม่รับประกันผลการแข่งขันหรือผลตอบแทน
+สร้าง Football Quant Intelligence & Live Match Centre Platform ครบวงจรที่ผสานความแม่นยำทางสถิติเข้ากับประสบการณ์ตรวจผลบอลสดระดับเดียวกับ SofaScore, FotMob, และ FlashScore:
+- **Live Match Centre**: ผลบอลสดแบบ Real-Time, เวลาแข่งขันและทดเวลาบาดเจ็บ, ไทม์ไลน์เหตุการณ์การแข่งขัน (ประตู, แอสซิสต์, ใบเหลือง-แดง, การเปลี่ยนตัว, คำตัดสิน VAR), สถิติเปรียบเทียบในเกม (Possession, xG, Shots on Target, Big Chances), กราฟแรงกดดันการบุก (Attack Momentum), แผนผังผู้เล่นบนสนาม 2D พร้อมคะแนนความสามารถสด (Live Player Ratings), สถิติ Head-to-Head และตารางคะแนนสดเสมือน (Live Standings)
+- **Quant Intelligence Engine**: การพยากรณ์ก่อนแข่งและระหว่างแข่ง (Dixon-Coles Bivariate Poisson, Dynamic Elo, Form Decay, Player Impact), ประวัติความน่าจะเป็นสด (Live Probability Timeline), และ Remaining Goal Intensity โดยแยกข้อมูลเหตุการณ์สดเชิงประจักษ์ออกจากโมเดลพยากรณ์อย่างเคร่งครัด ปราศจากการเสกตัวเลขหรือความเห็นมโน
 
 | Module | Scope |
 |---|---|
-| Live Football | Fixtures, score, clock, events, VAR corrections |
+| Live Score & Match Centre | Fixtures, live clock, aggregate scores, interactive event timeline, VAR reviews, in-play statistics, attack momentum, 2D pitch lineups & player ratings, H2H, live table |
 | Pre-match Prediction | 1X2, score distribution, expected goals, goal difference, totals |
-| Live Prediction | Conditional goal intensity and probability history |
+| Live Prediction | In-play probability timeline, conditional goal intensity decay, score state update |
 | Team / Player Intelligence | Current form, squad, injuries, replacement impact, tactics |
 | League Intelligence | Cross-league strength, opponent-adjusted form |
 | News Intelligence | Verified, time-stamped facts and source citations |
@@ -218,6 +220,95 @@ $$\lambda_{remaining}=\int_t^T r(u\mid X_u)du$$
 
 Estimate remaining goal intensity conditional on score state, time, manpower and live evidence. Do not simply scale pre-match xG by remaining time. Fit separate live models using historical event timelines. Predict regulation-time result separately from extra time/penalties. Save immutable probability snapshots per minute and significant event. On VAR reversal reconcile event state and recompute. Show last update and stale status. Realtime SSE/WebSocket with reconnect and full-state resync; server polls provider once and fans out to users.
 
+### 7.1 SofaScore-Grade Live Score & Match Centre Subsystem
+
+meBall ยกระดับประสบการณ์ตรวจสอบผลบอลสด ให้ทัดเทียมกับแอปพลิเคชันชั้นนำระดับโลกอย่าง SofaScore, FotMob, และ FlashScore โดยรวมศูนย์ข้อมูลสดเชิงประจักษ์ (Empirical In-Play Facts) ไว้ในที่เดียว:
+
+```mermaid
+flowchart LR
+    subgraph Live Providers
+        P_LIVE[API-Football / Sportmonks Live SSE / Polling]
+    end
+
+    subgraph Live Ingestion Engine
+        IN_PARSE[Event & Timestamp Parser]
+        VAR_H[VAR Reconciler & Sequence Tracker]
+        MOM_C[Momentum Calculator]
+    end
+
+    subgraph Live Data Store
+        MEM_PUB[In-Memory SSE Stream & Replay Buffer]
+        DB_EVENT[(fixture_events & match_team_stats)]
+    end
+
+    subgraph SofaScore-Grade Match Centre
+        SCORE[Live Scoreboard & Stoppage Clock]
+        FEED[Interactive Event Timeline]
+        BARS[Comparative In-Play Stats]
+        MOM_G[Attack Momentum Wave Graph]
+        PITCH[2D Tactical Lineup & Player Ratings]
+        H2H_M[Head-to-Head & Form Residuals]
+        STAND[Virtual In-Play Live Standings]
+    end
+
+    P_LIVE --> IN_PARSE --> VAR_H --> MEM_PUB & DB_EVENT
+    IN_PARSE --> MOM_C --> MEM_PUB
+    MEM_PUB --> SCORE & FEED & BARS & MOM_G & PITCH & H2H_M & STAND
+```
+
+#### 1. Live Match Status & Scoreboard Engine
+- **Period Codes**: `SCHEDULED` (นับถอยหลัง), `1H` (ครึ่งแรก), `HT` (พักครึ่ง), `2H` (ครึ่งหลัง), `ET` (ต่อเวลาพิเศษ), `BT` (พักครึ่งต่อเวลา), `P` (ดวลจุดโทษ), `FT` (จบเกม), `AET` (จบหลังต่อเวลา), `AP` (จบหลังดวลจุดโทษ), `PST` (เลื่อนแข่ง), `ABD` (ยกเลิก), `SUSP` (ระงับชั่วคราว)
+- **Clock & Stoppage Time**: นาฬิกาเดินสดวินาทีต่อวินาที พร้อมแสดงเวลาทดเจ็บชัดเจน (เช่น `45+2'`, `90+5'`)
+- **Aggregate & Shootout Scores**: สกอร์รวมสองนัด (เช่น `Agg: 3-2`) สำหรับฟุตบอลถ้วยเหย้า-เยือน และสกอร์จุดโทษตัดสิน
+
+#### 2. Interactive Match Event Timeline (Chronological Feed)
+- **เหตุการณ์การแข่งขัน**:
+  - `GOAL`: นาที, ผู้ทำประตู, ผู้แอสซิสต์, ประเภท (ประตูธรรมดา, ลูกจุดโทษ `(P)`, ทำเข้าประตูตัวเอง `(OG)`)
+  - `PENALTY_MISSED`: จุดโทษพลาด (ยิงข้ามคาน / โดนเซฟ)
+  - `CARD`: ใบเหลือง, ใบเหลืองที่สองกลายเป็นแดง, ใบแดงโดยตรง
+  - `SUBSTITUTION`: ผู้เล่นเข้า, ผู้เล่นออก, นาทีที่เปลี่ยนตัว
+  - `VAR_DECISION`: คำตัดสิน VAR (เช่น ริบประตูเนื่องจากล้ำหน้า / ให้จุดโทษหลังดูจอ / ยกเลิกใบแดง)
+- **Visual Event Chips**: แยกสีและไอคอนตามมาตรฐาน UI กีฬาสากล พร้อมแอนิเมชันกระพริบเมื่อมีเหตุการณ์เกิดใหม่ภายใน 60 วินาที
+
+#### 3. Live In-Play Statistics Comparison (Comparative Stats Bar)
+เปรียบเทียบสถิติสองทีมแบบ Dual-Bar (แถบซ้าย-ขวา) ครอบคลุม:
+- **การครองบอล (Ball Possession %)**: ผลรวม 100%
+- **โอกาสทำประตู**: Total Shots, Shots on Target, Shots off Target, Blocked Shots
+- **คุณภาพโอกาส (xG & Big Chances)**: Expected Goals (xG) สด, โอกาสทองที่สร้างได้ (Big Chances Created), โอกาสทองที่พลาด (Big Chances Missed)
+- **การกระจายเกม**: ลูกเตะมุม (Corners), การล้ำหน้า (Offsides), การฟาวล์ (Fouls)
+- **เกมรับและผู้รักษาประตู**: เซฟประตู (Goalkeeper Saves), แย่งบอลสำเร็จ (Tackles Won %), ชนะลูกกลางอากาศ (Aerial Duels Won %)
+- **การผ่านบอล**: การผ่านบอลทั้งหมดและ % ความแม่นยำ (Passes & Pass Accuracy %)
+
+#### 4. Attack Momentum Flow (กราฟแรงกดดันการบุก)
+- กราฟคลื่นโมเมนตัมแบบนาทีต่อนาที $M(t) \in [-100, +100]$:
+  - ค่าบวก ($+1$ ถึง $+100$): ทีมเหย้าครองเกมบุกและสร้างโอกาสอันตราย (Dangerous Attacks)
+  - ค่าลบ ($-1$ ถึง $-100$): ทีมเยือนครองเกมบุก
+- ช่วยให้ผู้ใช้เห็นภาพจังหวะเกมพลิก (Turning Points) ได้ทันทีโดยไม่ต้องดูถ่ายทอดสด
+
+#### 5. 2D Tactical Pitch Lineup Visualizer & Live Player Ratings
+- **สนามฟุตบอล 2 มิติ (Tactical Pitch)**:
+  - วาดผังตัวจริง 11 คนตามฟอร์เมชันจริง (เช่น 4-3-3, 4-2-3-1, 3-5-2) ด้วยพิกัด $(x, y)$ บนสนาม
+  - โหนดผู้เล่น: เบอร์เสื้อ, ชื่อสั้น, ปลอกแขนกัปตัน `(C)`, สัญลักษณ์ประตู/ใบเหลือง-แดง
+  - **Live Player Rating**: คะแนนผลงานสดของผู้เล่นแต่ละคน (มาตราส่วน 1.0 - 10.0 เช่นเดียวกับ SofaScore) อิงจากการเข้าปะทะ, คีย์พาส, เซฟ, และความผิดพลาด
+- **Substitutes & Team Staff**:
+  - รายชื่อตัวสำรองบนม้านั่ง (Substitutes Bench) พร้อมคะแนนเมื่อถูกเปลี่ยนลงสนาม
+  - หัวหน้าผู้ฝึกสอน (Manager / Coach)
+  - รายชื่อผู้เล่นที่หมดสิทธิ์ลงสนาม (Injuries & Suspensions) พร้อมเหตุผลและกำหนดการคืนสนาม
+
+#### 6. Head-to-Head (H2H) & Virtual In-Play Live Standings
+- **Head-to-Head**: บันทึกสถิติเจอกัน 5-10 นัดหลังสุด สกอร์ ประตูรวม และสถิติชนะ/เสมอ/แพ้
+- **Virtual In-Play Standings (ตารางคะแนนสด)**:
+  - อัปเดตอันดับ, แต้ม, และผลต่างประตูได้เสียแบบ Real-Time ตามสกอร์ที่กำลังแข่งขันในขณะนั้น
+  - แฟล็กแสดงการเลื่อน/ตกอันดับชั่วคราว (Live Rank Shift $\uparrow / \downarrow$)
+
+#### 7. The Quant Synergy Advantage
+ความแตกต่างที่ meBall เหนือกว่า SofaScore/FotMob:
+- SofaScore รายงานเฉพาะ *สิ่งที่เกิดขึ้นแล้ว* (Descriptive)
+- meBall รวมทั้ง **สิ่งที่เกิดขึ้นแล้ว (SofaScore-Grade Facts)** และ **ความน่าจะเป็นทางคณิตศาสตร์ข้างหน้า (Predictive Intelligence)**:
+  - กราฟเส้นแนวโน้มความน่าจะเป็นสด 1X2 ตลอด 90 นาที
+  - Remaining Goal Intensity Decay $\lambda_{remaining}(t)$
+  - การกระจายความน่าจะเป็นสกอร์สุดท้ายที่ปรับตัวตามเกมจริง โดยไม่มโนเปอร์เซ็นต์
+
 ## 8. Website and UI/UX
 
 Professional sports analytics dashboard, responsive desktop/mobile, Thai/English, accessible charts and tables. Distinguish verified live data, delayed data, demo and unavailable data. Provide loading, empty, error, stale and insufficient-data states.
@@ -225,13 +316,13 @@ Professional sports analytics dashboard, responsive desktop/mobile, Thai/English
 | Route | Contents |
 |---|---|
 | `/dashboard` | Today's matches, live count, upcoming games, model summary, news, provider health |
-| `/live` | Live score, match clock, filters, events, probability timeline |
-| `/fixtures` | Date, league, timezone, results and favorites |
-| `/matches/[matchId]` | Overview, predictions, score matrix, lineups, form, players, statistics, tactics, news, relevant H2H, probability history, post-match review |
+| `/live` | Live score feed, match clock, league filters, active match momentum cards |
+| `/fixtures` | Date picker, league groupings, timezone selector, results and favorites |
+| `/matches/[matchId]` | **SofaScore-Grade Unified Match Centre**: Live Score Header, Clock/Stoppage Ticker, 7 Sub-tabs: (1) Match Centre (Live Events & Key Stats), (2) Lineups (2D Tactical Pitch & Ratings), (3) In-Play Stats, (4) Attack Momentum, (5) H2H & Form, (6) Live Standings Table, (7) Quant Prediction Lab |
 | `/predictions` | Filter by date, competition, model version, coverage and uncertainty |
 | `/teams/[teamId]` | Elo, attack/defense, coach, squad, availability, consistency, history |
-| `/players/[playerId]` | Position, minutes, per-90 metrics, role and availability |
-| `/leagues` | Standings, league strength, competition coverage |
+| `/players/[playerId]` | Position, minutes, per-90 metrics, role, ratings history and availability |
+| `/leagues` | Standings, live virtual standings, league strength, competition coverage |
 | `/news` | Source-linked news and verification status |
 | `/comparison` | Side-by-side team/match comparison |
 | `/market` | Market and external benchmark snapshots |
@@ -288,7 +379,18 @@ This is illustrative DDL; define referenced tables, indexes, constraints and abs
 
 Version `/api/v1`; OpenAPI-generated frontend types; pagination, stable sorting, validated filters, UTC ISO timestamps and consistent errors.
 
-Public GET endpoints: `/fixtures`, `/fixtures/live`, `/fixtures/{id}`, `/fixtures/{id}/statistics`, `/events`, `/lineups`, `/predictions`, `/probability-history`, `/analysis` (match subroutes); `/teams/{id}`, `/teams/{id}/ratings`, `/teams/{id}/form`, `/players/{id}`, `/competitions`, `/competitions/{id}/standings`, `/news`, `/models/performance`, `/search?q=...`.
+Public GET endpoints:
+- Fixtures & Live Scoreboard: `/fixtures`, `/fixtures/live`, `/fixtures/live/stream` (SSE), `/fixtures/{id}`
+- SofaScore-Grade Match Centre:
+  - `/fixtures/{id}/match-center`: Complete consolidated live package (score, clock, events, stats, lineups, momentum, standings)
+  - `/fixtures/{id}/events`: Chronological events timeline with VAR review outcomes
+  - `/fixtures/{id}/statistics`: Comparative in-play stats (possession, shots on target, xG, corners, big chances, pass %)
+  - `/fixtures/{id}/lineups`: 2D Tactical pitch formations, player nodes, live ratings, substitutes & missing players
+  - `/fixtures/{id}/momentum`: Attack momentum wave series ($M(t) \in [-100, +100]$)
+  - `/fixtures/{id}/h2h`: Historical head-to-head records and form comparison
+  - `/competitions/{id}/standings/live`: Virtual in-play live league table
+- Quant Intelligence: `/predictions/{id}`, `/features/analysis/{id}`, `/features/snapshots/generate`, `/features/snapshots/latest/{id}`, `/market/devig`
+- Teams & Players: `/teams/{id}`, `/teams/{id}/ratings`, `/teams/{id}/form`, `/players/{id}`, `/competitions`, `/competitions/{id}/standings`, `/news`, `/models/performance`, `/search?q=...`.
 
 Authenticated/admin: POST `/admin/sync`, `/admin/predictions/run`, `/admin/models/train`, `/admin/backtests`; GET `/admin/backtests/{id}`, `/admin/providers/health`, `/admin/jobs`, `/admin/data-quality`; PUT `/users/preferences`; POST `/users/favorites`; DELETE `/users/favorites/{id}`. Long-running work returns job ID (202); enforce authorization and idempotency.
 
