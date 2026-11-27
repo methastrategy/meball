@@ -10,6 +10,7 @@ from apps.api.routers import (
     predictions_router,
     market_router,
     teams_router,
+    features_router,
 )
 
 app = FastAPI(
@@ -63,6 +64,7 @@ app.include_router(fixtures_router, prefix="/api/v1")
 app.include_router(predictions_router, prefix="/api/v1")
 app.include_router(market_router, prefix="/api/v1")
 app.include_router(teams_router, prefix="/api/v1")
+app.include_router(features_router, prefix="/api/v1")
 
 
 if __name__ == "__main__":

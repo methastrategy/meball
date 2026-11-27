@@ -174,6 +174,13 @@ class FeatureSnapshot(Base):
     fixture: Mapped[Fixture] = relationship("Fixture", back_populates="feature_snapshots")
     predictions: Mapped[List[Prediction]] = relationship("Prediction", back_populates="feature_snapshot")
 
+    @property
+    def data_coverage_score(self) -> float:
+        """Dynamic accessor for data_coverage_score stored in features_payload."""
+        if isinstance(self.features_payload, dict):
+            return float(self.features_payload.get("data_coverage_score", 1.0))
+        return 1.0
+
     __table_args__ = (
         CheckConstraint("data_cutoff_at <= effective_from", name="chk_snapshots_cutoff_le_effective"),
         Index("idx_snapshots_fixture_cutoff", "fixture_id", "data_cutoff_at"),
