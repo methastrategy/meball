@@ -113,3 +113,80 @@ def test_live_intensity_boundary_and_guards():
             current_away_goals=0,
             match_duration_minutes=0,
         )
+
+
+def test_live_intensity_stoppage_time_extended():
+    # Stoppage time explicit: 90 mins regulation + 6 mins added time
+    # At minute 90 with 6 mins added, remaining is 6 mins
+    rem_h_90, rem_a_90 = calculate_live_conditional_intensity(
+        pre_match_lambda_home=1.80,
+        pre_match_lambda_away=0.90,
+        current_minute=90,
+        current_home_goals=1,
+        current_away_goals=1,
+        stoppage_minutes=6,
+    )
+    # 6 minutes remaining: 1.80 * (6/90) = 0.12, 0.90 * (6/90) = 0.06
+    assert math.isclose(rem_h_90, 0.12, abs_tol=1e-2)
+    assert math.isclose(rem_a_90, 0.06, abs_tol=1e-2)
+
+    # At minute 93 with 6 mins added, remaining is 3 mins
+    rem_h_93, rem_a_93 = calculate_live_conditional_intensity(
+        pre_match_lambda_home=1.80,
+        pre_match_lambda_away=0.90,
+        current_minute=93,
+        current_home_goals=1,
+        current_away_goals=1,
+        stoppage_minutes=6,
+    )
+    assert math.isclose(rem_h_93, 0.06, abs_tol=1e-2)
+    assert math.isclose(rem_a_93, 0.03, abs_tol=1e-2)
+
+    # At minute 96 with 6 mins added, match is over
+    rem_h_end, rem_a_end = calculate_live_conditional_intensity(
+        pre_match_lambda_home=1.80,
+        pre_match_lambda_away=0.90,
+        current_minute=96,
+        current_home_goals=1,
+        current_away_goals=1,
+        stoppage_minutes=6,
+    )
+    assert rem_h_end == 0.0
+    assert rem_a_end == 0.0
+
+    # In-play >90 min without explicit stoppage minutes: dynamically estimates
+    rem_h_dyn, rem_a_dyn = calculate_live_conditional_intensity(
+        pre_match_lambda_home=1.80,
+        pre_match_lambda_away=0.90,
+        current_minute=92,
+        current_home_goals=0,
+        current_away_goals=0,
+    )
+    assert rem_h_dyn > 0.0
+    assert rem_a_dyn > 0.0
+
+
+def test_live_intensity_no_artificial_floor():
+    # With 0 baseline lambda, remaining lambda must be exactly 0.0 (no static 0.01 clamp)
+    rem_h, rem_a = calculate_live_conditional_intensity(
+        pre_match_lambda_home=0.0,
+        pre_match_lambda_away=1.0,
+        current_minute=10,
+        current_home_goals=0,
+        current_away_goals=0,
+    )
+    assert rem_h == 0.0
+    assert rem_a > 0.0
+
+    # Tiny remaining time produces tiny intensity without clamping to 0.01
+    rem_h_tiny, rem_a_tiny = calculate_live_conditional_intensity(
+        pre_match_lambda_home=0.10,
+        pre_match_lambda_away=0.10,
+        current_minute=89,
+        current_home_goals=1,
+        current_away_goals=0,
+    )
+    # 0.10 * (1/90) * 0.90 = 0.001
+    assert rem_h_tiny < 0.01
+    assert rem_h_tiny > 0.0
+

@@ -1,11 +1,17 @@
-"""Fixtures router."""
+"""Fixtures router with real-time SSE stream."""
 
+import asyncio
 from datetime import date, datetime, timezone
-from typing import List, Optional
-from fastapi import APIRouter, HTTPException, Query
+import json
+import time
+from typing import Any, AsyncGenerator, Dict, List, Optional
+from fastapi import APIRouter, Header, HTTPException, Query, Request
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+
 from football_engine.contracts.models import Fixture
 from football_engine.providers.sandbox import SandboxFootballProvider
+from apps.api.services.live_stream import live_stream_manager
 
 router = APIRouter(prefix="/fixtures", tags=["fixtures"])
 provider = SandboxFootballProvider()
@@ -15,6 +21,11 @@ class FixturesResponse(BaseModel):
     query_date: str
     total: int
     fixtures: List[Fixture]
+
+
+class BroadcastPayload(BaseModel):
+    event_type: str = "score_update"
+    data: Dict[str, Any]
 
 
 @router.get("", response_model=FixturesResponse)
@@ -43,6 +54,91 @@ async def list_fixtures(
 async def list_live_matches():
     """Retrieve currently in-play live fixtures."""
     return await provider.get_live_matches()
+
+
+@router.get("/live/stream")
+async def stream_live_fixtures(
+    request: Request,
+    last_event_id: Optional[str] = Header(default=None, alias="Last-Event-ID"),
+    last_event_id_query: Optional[str] = Query(default=None, alias="last_event_id"),
+    heartbeat_seconds: float = Query(default=15.0, ge=0.05, le=60.0),
+    max_events: Optional[int] = Query(default=None, ge=1, description="Optional limit of events before closing stream"),
+):
+    """
+    Server-Sent Events (SSE) endpoint broadcasting real-time match events.
+    Supports heartbeat, client reconnect via Last-Event-ID, and bounded event replay.
+    """
+    effective_last_id_str = last_event_id or last_event_id_query
+    parsed_last_id: Optional[int] = None
+    if effective_last_id_str:
+        try:
+            parsed_last_id = int(effective_last_id_str)
+        except ValueError:
+            pass
+
+    async def event_generator() -> AsyncGenerator[str, None]:
+        queue = await live_stream_manager.register_subscriber()
+        sent_events = 0
+        last_heartbeat_time = time.monotonic()
+        try:
+            # 1. Replay past events if reconnecting with Last-Event-ID
+            if parsed_last_id is not None:
+                replayed_events = live_stream_manager.get_events_since(parsed_last_id)
+                for evt in replayed_events:
+                    payload = json.dumps(evt.data)
+                    yield f"id: {evt.id}\nevent: {evt.event}\ndata: {payload}\n\n"
+                    sent_events += 1
+                    if max_events is not None and sent_events >= max_events:
+                        return
+            else:
+                # 2. First connection: emit snapshot of current live matches
+                live_matches = await provider.get_live_matches()
+                serialized = [m.model_dump(mode="json") for m in live_matches]
+                yield f"id: 0\nevent: snapshot\ndata: {json.dumps(serialized)}\n\n"
+                sent_events += 1
+                if max_events is not None and sent_events >= max_events:
+                    return
+
+            # 3. Stream ongoing events with heartbeat ping & prompt disconnect detection
+            check_interval = min(heartbeat_seconds, 0.2)
+            while True:
+                if max_events is not None and sent_events >= max_events:
+                    break
+                if await request.is_disconnected():
+                    break
+
+                try:
+                    evt = await asyncio.wait_for(queue.get(), timeout=check_interval)
+                    payload = json.dumps(evt.data)
+                    yield f"id: {evt.id}\nevent: {evt.event}\ndata: {payload}\n\n"
+                    sent_events += 1
+                    last_heartbeat_time = time.monotonic()
+                except asyncio.TimeoutError:
+                    now = time.monotonic()
+                    if now - last_heartbeat_time >= heartbeat_seconds:
+                        ping_data = json.dumps({"timestamp": datetime.now(timezone.utc).isoformat()})
+                        yield f"event: ping\ndata: {ping_data}\n\n"
+                        sent_events += 1
+                        last_heartbeat_time = now
+        finally:
+            await live_stream_manager.unregister_subscriber(queue)
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+@router.post("/live/broadcast", tags=["fixtures"])
+async def broadcast_live_event(payload: BroadcastPayload):
+    """Internal / worker endpoint to broadcast a live match event."""
+    evt = await live_stream_manager.broadcast(payload.event_type, payload.data)
+    return {"status": "broadcasted", "event_id": evt.id}
 
 
 @router.get("/{fixture_id}", response_model=Fixture)
