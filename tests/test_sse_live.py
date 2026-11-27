@@ -110,6 +110,36 @@ async def test_sse_post_broadcast_endpoint():
 
 
 @pytest.mark.asyncio
+async def test_sse_broadcast_auth_protection(monkeypatch):
+    monkeypatch.setenv("INTERNAL_API_SECRET", "super-secret-token-123")
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        # 1. Unauthorized request without header should return 401
+        res_unauth = await client.post(
+            "/api/v1/fixtures/live/broadcast",
+            json={"event_type": "goal_scored", "data": {"team": "Hacker"}},
+        )
+        assert res_unauth.status_code == 401
+
+        # 2. Unauthorized request with wrong header should return 401
+        res_wrong = await client.post(
+            "/api/v1/fixtures/live/broadcast",
+            headers={"X-Internal-Secret": "wrong-token"},
+            json={"event_type": "goal_scored", "data": {"team": "Hacker"}},
+        )
+        assert res_wrong.status_code == 401
+
+        # 3. Authorized request with correct header should succeed
+        res_auth = await client.post(
+            "/api/v1/fixtures/live/broadcast",
+            headers={"X-Internal-Secret": "super-secret-token-123"},
+            json={"event_type": "goal_scored", "data": {"team": "Arsenal"}},
+        )
+        assert res_auth.status_code == 200
+        assert res_auth.json()["status"] == "broadcasted"
+
+
+@pytest.mark.asyncio
 async def test_sse_reconnect_stale_event_id_emits_snapshot():
     # If client sends a Last-Event-ID higher than current server event ID (server restart simulation)
     # The server must emit a fresh snapshot rather than leaving client stranded

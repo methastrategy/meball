@@ -152,9 +152,18 @@ async def stream_live_fixtures(
     )
 
 
+import os
+
 @router.post("/live/broadcast", tags=["fixtures"])
-async def broadcast_live_event(payload: BroadcastPayload):
+async def broadcast_live_event(
+    payload: BroadcastPayload,
+    x_internal_secret: Optional[str] = Header(default=None, alias="X-Internal-Secret"),
+):
     """Internal / worker endpoint to broadcast a live match event."""
+    expected_secret = os.getenv("INTERNAL_API_SECRET")
+    if expected_secret:
+        if not x_internal_secret or x_internal_secret != expected_secret:
+            raise HTTPException(status_code=401, detail="Unauthorized internal broadcast")
     evt = await live_stream_manager.broadcast(payload.event_type, payload.data)
     return {"status": "broadcasted", "event_id": evt.id}
 
