@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import type { LiveMatchItem, LiveScheduleResponse } from "@/lib/live/schedule";
+import { DateRollerStrip } from "./DateRollerStrip";
 
 interface LiveMatchesAppProps {
   initialData: LiveScheduleResponse;
@@ -55,14 +56,6 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
     }, 60_000);
     return () => clearInterval(timer);
   }, [selectedDate, initialDates.today, data.counts.live, data.counts.upcoming, fetchDate]);
-
-  const dateTabs = [
-    { key: initialDates.yesterday, labelTh: "เมื่อวาน", labelEn: "Yesterday" },
-    { key: initialDates.today, labelTh: "วันนี้", labelEn: "Today" },
-    { key: initialDates.tomorrow, labelTh: "พรุ่งนี้", labelEn: "Tomorrow" },
-    { key: initialDates.plus2, labelTh: initialDates.plus2.slice(5), labelEn: initialDates.plus2.slice(5) },
-    { key: initialDates.plus3, labelTh: initialDates.plus3.slice(5), labelEn: initialDates.plus3.slice(5) },
-  ];
 
   const availableLeagues = useMemo(() => {
     const map = new Map<string, { code: string; nameTh: string; nameEn: string }>();
@@ -140,40 +133,15 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
       </header>
 
       <div className="mx-auto max-w-4xl space-y-4 px-4 py-5">
-        {/* Date Tabs (Yesterday / Today / Tomorrow / +2 / +3 / Picker) */}
-        <section className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#0d1320] p-2.5">
-          <div className="flex flex-wrap gap-1.5">
-            {dateTabs.map((tab) => {
-              const active = selectedDate === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => void fetchDate(tab.key)}
-                  className={`touch-target rounded-lg px-3.5 text-xs font-semibold transition-colors ${
-                    active
-                      ? "bg-emerald-500 text-slate-950"
-                      : "bg-[#070b12] text-slate-300 hover:bg-[#141d30] hover:text-white"
-                  }`}
-                >
-                  {t(tab.labelTh, tab.labelEn)}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <input
-              type="date"
-              aria-label={t("เลือกวันที่", "Pick date")}
-              value={selectedDate}
-              onChange={(e) => {
-                if (e.target.value) void fetchDate(e.target.value);
-              }}
-              className="touch-target rounded-lg border border-slate-700 bg-[#070b12] px-2.5 font-mono text-xs text-slate-200"
-            />
-          </div>
-        </section>
+        {/* Interactive Date Roller Strip (Drag + Left/Right Arrows + Calendar) */}
+        <DateRollerStrip
+          selectedDate={selectedDate}
+          todayDate={initialDates.today}
+          yesterdayDate={initialDates.yesterday}
+          tomorrowDate={initialDates.tomorrow}
+          lang={lang}
+          onSelectDate={(nextDate) => void fetchDate(nextDate)}
+        />
 
         {/* Status Filter Pills */}
         <section className="flex flex-wrap gap-1.5" role="group" aria-label="Status filter">

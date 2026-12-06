@@ -43,13 +43,15 @@ test("/api/v1/live/matches validates date parameter and returns structured sched
   expect(Array.isArray(body.matches)).toBe(true);
 });
 
-test("clicking Yesterday tab fetches yesterday schedule without errors", async ({ page }) => {
+test("clicking Yesterday tab and roller arrow buttons fetches adjacent days without errors", async ({ page }) => {
   const runtimeErrors: string[] = [];
   page.on("pageerror", (error) => runtimeErrors.push(error.message));
 
   await page.goto("/");
-  await page.getByRole("button", { name: "เมื่อวาน", exact: true }).click();
-  await expect(page.getByRole("button", { name: /ทั้งหมด/ })).toBeVisible();
+  await page.getByRole("button", { name: "ย้อนกลับ 1 วัน", exact: true }).click();
+  await expect(page.getByRole("button", { name: "เมื่อวาน", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "ถัดไป 1 วัน", exact: true }).click();
+  await expect(page.getByRole("button", { name: "วันนี้", exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(runtimeErrors).toEqual([]);
 });
 

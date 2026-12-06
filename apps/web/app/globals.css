@@ -31,3 +31,12 @@ body {
   align-items: center;
   justify-content: center;
 }
+
+/* Hide scrollbars cleanly for horizontal roller strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
