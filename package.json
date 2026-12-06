@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "npm --prefix apps/web run dev",
     "build": "npm --prefix apps/web run build",
-    "test": "npm --prefix apps/web run test",
-    "lint": "npm --prefix apps/web run lint"
+    "test": "npm run test --workspace @meball/web --",
+    "lint": "npm --prefix apps/web run lint",
+    "typecheck": "npm --prefix apps/web run typecheck"
   },
   "workspaces": [
     "apps/web",
