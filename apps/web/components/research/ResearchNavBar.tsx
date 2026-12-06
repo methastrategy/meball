@@ -18,6 +18,10 @@ export function ResearchNavBar() {
   const pathname = usePathname();
   const { lang, setLang, timezone, t } = useResearchLocale();
 
+  if (pathname === "/today") {
+    return null;
+  }
+
   return (
     <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b12]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
