@@ -39,7 +39,7 @@ test("/api/v1/live/matches validates date parameter and returns structured sched
   expect(ok.status()).toBe(200);
   const body = await ok.json();
   expect(body.date).toBe("2026-12-06");
-  expect(typeof body.counts.total).toBe("number");
+  expect(body.counts.total).toBeGreaterThan(0);
   expect(Array.isArray(body.matches)).toBe(true);
 });
 

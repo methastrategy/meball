@@ -226,11 +226,14 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
       ? targetDateBkk
       : getBangkokDateString(0);
 
-  // Query [date-1, date] in ESPN Eastern time so every Bangkok UTC+7 match is captured
-  const rangeParam = `${shiftYmdCompact(validDate, -1)}-${shiftYmdCompact(validDate, 0)}`;
-  const settled = await Promise.allSettled(
-    LIVE_LEAGUES.map((lg) => fetchLeagueEvents(lg, rangeParam))
-  );
+  // Query [date-1] and [date] as separate single-day requests (ESPN rejects range queries with 400)
+  const prevCompact = shiftYmdCompact(validDate, -1);
+  const curCompact = shiftYmdCompact(validDate, 0);
+  const queries = LIVE_LEAGUES.flatMap((lg) => [
+    fetchLeagueEvents(lg, curCompact),
+    fetchLeagueEvents(lg, prevCompact),
+  ]);
+  const settled = await Promise.allSettled(queries);
 
   const seen = new Set<string>();
   const matches: LiveMatchItem[] = [];
