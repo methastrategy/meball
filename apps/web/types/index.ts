@@ -189,3 +189,8 @@ export interface MatchCenterResponse {
   momentum: AttackMomentumPoint[];
   live_standings: LiveStandingsRow[];
 }
+
+export interface ResearchPage {
+  title: string;
+  description: string;
+}
