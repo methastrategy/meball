@@ -1,0 +1,332 @@
+import type { LiveMatchStatus } from "./schedule";
+
+export interface RawProviderMatch {
+  id: string;
+  provider: "ESPN" | "Football-Data.org" | "API-Football";
+  leagueCode: string;
+  leagueNameEn: string;
+  leagueNameTh: string;
+  homeName: string;
+  homeShort: string;
+  homeLogo: string | null;
+  awayName: string;
+  awayShort: string;
+  awayLogo: string | null;
+  kickoffUtc: string;
+  dateBkk: string;
+  timeBkk: string;
+  status: LiveMatchStatus;
+  minuteDisplay: string;
+  homeScore: number | null;
+  awayScore: number | null;
+  venue: string | null;
+  homeOdds: number | null;
+  drawOdds: number | null;
+  awayOdds: number | null;
+  spreadLine: number | null;
+}
+
+export interface OddsEnrichment {
+  homeOdds: number | null;
+  drawOdds: number | null;
+  awayOdds: number | null;
+  spreadLine: number | null;
+}
+
+export function normMatchTeam(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\bfc\b|\bcf\b|\bsc\b|\bac\b|\bas\b|\baf\b/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function toBkkParts(isoUtc: string): { dateBkk: string; timeBkk: string } {
+  const dt = new Date(isoUtc);
+  if (Number.isNaN(dt.getTime())) return { dateBkk: "", timeBkk: "--:--" };
+  const dateBkk = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Bangkok",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(dt);
+  const timeBkk = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Bangkok",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(dt);
+  return { dateBkk, timeBkk };
+}
+
+const FD_COMP_MAP: Record<string, { code: string; en: string; th: string }> = {
+  PL: { code: "EPL", en: "Premier League", th: "พรีเมียร์ลีก" },
+  PD: { code: "LA_LIGA", en: "La Liga", th: "ลาลีกา" },
+  SA: { code: "SERIE_A", en: "Serie A", th: "เซเรีย อา" },
+  BL1: { code: "BUNDESLIGA", en: "Bundesliga", th: "บุนเดสลีกา" },
+  FL1: { code: "LIGUE_1", en: "Ligue 1", th: "ลีกเอิง" },
+  CL: { code: "UCL", en: "Champions League", th: "แชมเปียนส์ลีก" },
+};
+
+export async function fetchFootballDataOrgMatches(
+  dateFrom: string,
+  dateTo: string
+): Promise<RawProviderMatch[]> {
+  const apiKey = process.env.FOOTBALL_DATA_API_KEY?.trim();
+  if (!apiKey) return [];
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const url = `https://api.football-data.org/v4/matches?dateFrom=${dateFrom}&dateTo=${dateTo}`;
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { "X-Auth-Token": apiKey, Accept: "application/json" },
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { matches?: Array<Record<string, unknown>> };
+    const out: RawProviderMatch[] = [];
+
+    for (const m of data.matches ?? []) {
+      const comp = (m.competition ?? {}) as Record<string, unknown>;
+      const mapped = FD_COMP_MAP[String(comp.code ?? "")];
+      if (!mapped) continue;
+
+      const isoUtc = String(m.utcDate ?? "");
+      const { dateBkk, timeBkk } = toBkkParts(isoUtc);
+      const home = (m.homeTeam ?? {}) as Record<string, unknown>;
+      const away = (m.awayTeam ?? {}) as Record<string, unknown>;
+      const score = (m.score ?? {}) as Record<string, Record<string, unknown>>;
+      const ft = score.fullTime ?? {};
+      const stRaw = String(m.status ?? "SCHEDULED");
+
+      let status: LiveMatchStatus = "UPCOMING";
+      let minuteDisplay = timeBkk;
+      if (stRaw === "IN_PLAY" || stRaw === "LIVE") {
+        status = "LIVE";
+        minuteDisplay = m.minute ? `${m.minute}'` : "LIVE";
+      } else if (stRaw === "PAUSED") {
+        status = "HALFTIME";
+        minuteDisplay = "HT";
+      } else if (stRaw === "FINISHED") {
+        status = "FINISHED";
+        minuteDisplay = "FT";
+      } else if (stRaw === "POSTPONED" || stRaw === "CANCELLED") {
+        status = "POSTPONED";
+        minuteDisplay = "PPD";
+      }
+
+      const showScore = status === "LIVE" || status === "HALFTIME" || status === "FINISHED";
+      out.push({
+        id: `fd_${m.id}`,
+        provider: "Football-Data.org",
+        leagueCode: mapped.code,
+        leagueNameEn: mapped.en,
+        leagueNameTh: mapped.th,
+        homeName: String(home.name ?? "Home"),
+        homeShort: String(home.shortName ?? home.name ?? "Home"),
+        homeLogo: typeof home.crest === "string" ? home.crest : null,
+        awayName: String(away.name ?? "Away"),
+        awayShort: String(away.shortName ?? away.name ?? "Away"),
+        awayLogo: typeof away.crest === "string" ? away.crest : null,
+        kickoffUtc: isoUtc,
+        dateBkk,
+        timeBkk,
+        status,
+        minuteDisplay,
+        homeScore: showScore && typeof ft.home === "number" ? ft.home : null,
+        awayScore: showScore && typeof ft.away === "number" ? ft.away : null,
+        venue: null,
+        homeOdds: null,
+        drawOdds: null,
+        awayOdds: null,
+        spreadLine: null,
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const API_FOOTBALL_LEAGUE_MAP: Record<number, { code: string; en: string; th: string }> = {
+  39: { code: "EPL", en: "Premier League", th: "พรีเมียร์ลีก" },
+  140: { code: "LA_LIGA", en: "La Liga", th: "ลาลีกา" },
+  135: { code: "SERIE_A", en: "Serie A", th: "เซเรีย อา" },
+  78: { code: "BUNDESLIGA", en: "Bundesliga", th: "บุนเดสลีกา" },
+  61: { code: "LIGUE_1", en: "Ligue 1", th: "ลีกเอิง" },
+  2: { code: "UCL", en: "Champions League", th: "แชมเปียนส์ลีก" },
+  3: { code: "UEL", en: "Europa League", th: "ยูโรปาลีก" },
+};
+
+export async function fetchApiFootballMatches(targetDateBkk: string): Promise<RawProviderMatch[]> {
+  const apiKey = process.env.API_FOOTBALL_KEY?.trim();
+  if (!apiKey) return [];
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const url = `https://v3.football.api-sports.io/fixtures?date=${targetDateBkk}&timezone=Asia/Bangkok`;
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { "x-apisports-key": apiKey, Accept: "application/json" },
+      next: { revalidate: 300 }, // 5m cache to protect 100 req/day free quota
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { response?: Array<Record<string, unknown>> };
+    const out: RawProviderMatch[] = [];
+
+    for (const item of data.response ?? []) {
+      const lg = (item.league ?? {}) as Record<string, unknown>;
+      const mapped = API_FOOTBALL_LEAGUE_MAP[Number(lg.id)];
+      if (!mapped) continue;
+
+      const fx = (item.fixture ?? {}) as Record<string, unknown>;
+      const teams = (item.teams ?? {}) as Record<string, Record<string, unknown>>;
+      const goals = (item.goals ?? {}) as Record<string, unknown>;
+      const st = (fx.status ?? {}) as Record<string, unknown>;
+      const shortCode = String(st.short ?? "NS");
+      const isoUtc = String(fx.date ?? "");
+      const { dateBkk, timeBkk } = toBkkParts(isoUtc);
+
+      let status: LiveMatchStatus = "UPCOMING";
+      let minuteDisplay = timeBkk;
+      if (["1H", "2H", "ET", "BT", "P", "LIVE"].includes(shortCode)) {
+        status = "LIVE";
+        minuteDisplay = st.elapsed ? `${st.elapsed}'` : "LIVE";
+      } else if (shortCode === "HT") {
+        status = "HALFTIME";
+        minuteDisplay = "HT";
+      } else if (["FT", "AET", "PEN"].includes(shortCode)) {
+        status = "FINISHED";
+        minuteDisplay = "FT";
+      } else if (["PST", "CANC", "ABD", "AWD", "WO"].includes(shortCode)) {
+        status = "POSTPONED";
+        minuteDisplay = "PPD";
+      }
+
+      const showScore = status === "LIVE" || status === "HALFTIME" || status === "FINISHED";
+      const venue = (fx.venue ?? {}) as Record<string, unknown>;
+      out.push({
+        id: `af_${fx.id}`,
+        provider: "API-Football",
+        leagueCode: mapped.code,
+        leagueNameEn: mapped.en,
+        leagueNameTh: mapped.th,
+        homeName: String(teams.home?.name ?? "Home"),
+        homeShort: String(teams.home?.name ?? "Home"),
+        homeLogo: typeof teams.home?.logo === "string" ? teams.home.logo : null,
+        awayName: String(teams.away?.name ?? "Away"),
+        awayShort: String(teams.away?.name ?? "Away"),
+        awayLogo: typeof teams.away?.logo === "string" ? teams.away.logo : null,
+        kickoffUtc: isoUtc,
+        dateBkk,
+        timeBkk,
+        status,
+        minuteDisplay,
+        homeScore: showScore && typeof goals.home === "number" ? goals.home : null,
+        awayScore: showScore && typeof goals.away === "number" ? goals.away : null,
+        venue: typeof venue.name === "string" ? venue.name : null,
+        homeOdds: null,
+        drawOdds: null,
+        awayOdds: null,
+        spreadLine: null,
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const ODDS_API_SPORT_MAP: Record<string, string> = {
+  EPL: "soccer_epl",
+  LA_LIGA: "soccer_spain_la_liga",
+  SERIE_A: "soccer_italy_serie_a",
+  BUNDESLIGA: "soccer_germany_bundesliga",
+  LIGUE_1: "soccer_france_ligue_one",
+  UCL: "soccer_uefa_champs_league",
+  UEL: "soccer_uefa_europa_league",
+};
+
+export async function fetchTheOddsApiMap(
+  activeLeagueCodes: string[]
+): Promise<Map<string, OddsEnrichment>> {
+  const out = new Map<string, OddsEnrichment>();
+  const apiKey = process.env.ODDS_API_KEY?.trim();
+  if (!apiKey || activeLeagueCodes.length === 0) return out;
+
+  const sports = activeLeagueCodes
+    .map((c) => ODDS_API_SPORT_MAP[c])
+    .filter((s): s is string => Boolean(s));
+
+  await Promise.allSettled(
+    sports.map(async (sport) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const url = `https://api.the-odds-api.com/v4/sports/${sport}/odds?apiKey=${encodeURIComponent(
+          apiKey
+        )}&regions=eu&markets=h2h,spreads&oddsFormat=decimal`;
+        const res = await fetch(url, {
+          signal: controller.signal,
+          next: { revalidate: 1800 }, // 30m cache to protect 500 req/month quota
+        });
+        if (!res.ok) return;
+        const events = (await res.json()) as Array<Record<string, unknown>>;
+        for (const ev of events) {
+          const home = String(ev.home_team ?? "");
+          const away = String(ev.away_team ?? "");
+          if (!home || !away) continue;
+          const bms = (ev.bookmakers as Array<Record<string, unknown>> | undefined) ?? [];
+          const bm = bms.find((b) => b.key === "pinnacle") ?? bms[0];
+          if (!bm) continue;
+
+          let homeOdds: number | null = null;
+          let drawOdds: number | null = null;
+          let awayOdds: number | null = null;
+          let spreadLine: number | null = null;
+
+          const mkts = (bm.markets as Array<Record<string, unknown>> | undefined) ?? [];
+          for (const mk of mkts) {
+            const outcomes = (mk.outcomes as Array<Record<string, unknown>> | undefined) ?? [];
+            if (mk.key === "h2h") {
+              for (const oc of outcomes) {
+                const nm = String(oc.name ?? "");
+                const pr = Number(oc.price);
+                if (!Number.isFinite(pr) || pr <= 1.0) continue;
+                if (nm === home) homeOdds = pr;
+                else if (nm === away) awayOdds = pr;
+                else if (nm.toLowerCase() === "draw") drawOdds = pr;
+              }
+            } else if (mk.key === "spreads") {
+              const hOut = outcomes.find((oc) => String(oc.name ?? "") === home);
+              if (hOut && typeof hOut.point === "number") {
+                spreadLine = hOut.point;
+              }
+            }
+          }
+
+          if (homeOdds || spreadLine !== null) {
+            out.set(`${normMatchTeam(home)}::${normMatchTeam(away)}`, {
+              homeOdds,
+              drawOdds,
+              awayOdds,
+              spreadLine,
+            });
+          }
+        }
+      } catch {
+        // Silent fallback to ESPN odds
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+
+  return out;
+}

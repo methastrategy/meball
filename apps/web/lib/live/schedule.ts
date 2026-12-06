@@ -1,3 +1,10 @@
+import {
+  fetchApiFootballMatches,
+  fetchFootballDataOrgMatches,
+  fetchTheOddsApiMap,
+  normMatchTeam,
+  type RawProviderMatch,
+} from "./providers";
 import { computeSilentVerdict, type MatchVerdict } from "./verdict";
 
 export type LiveMatchStatus = "LIVE" | "HALFTIME" | "UPCOMING" | "FINISHED" | "POSTPONED";
@@ -88,10 +95,14 @@ function toBangkokDateAndTime(isoUtc: string): { dateBkk: string; timeBkk: strin
   return { dateBkk, timeBkk };
 }
 
-function shiftYmdCompact(ymd: string, offsetDays: number): string {
+function shiftYmdIso(ymd: string, offsetDays: number): string {
   const [y, m, d] = ymd.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d) + offsetDays * 86_400_000);
-  return dt.toISOString().slice(0, 10).replace(/-/g, "");
+  return dt.toISOString().slice(0, 10);
+}
+
+function shiftYmdCompact(ymd: string, offsetDays: number): string {
+  return shiftYmdIso(ymd, offsetDays).replace(/-/g, "");
 }
 
 function americanToDecimal(raw?: string | number | null): number | null {
@@ -127,8 +138,11 @@ function mapEspnStatus(statusObj: Record<string, unknown> | undefined): {
   return { status: "UPCOMING", minuteDisplay: "" };
 }
 
-async function fetchLeagueEvents(league: LiveLeagueConfig, dateRangeParam: string): Promise<LiveMatchItem[]> {
-  const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.slug}/scoreboard?dates=${dateRangeParam}`;
+async function fetchEspnLeagueEvents(
+  league: LiveLeagueConfig,
+  dateCompact: string
+): Promise<RawProviderMatch[]> {
+  const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.slug}/scoreboard?dates=${dateCompact}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
@@ -139,7 +153,7 @@ async function fetchLeagueEvents(league: LiveLeagueConfig, dateRangeParam: strin
     });
     if (!res.ok) return [];
     const data = (await res.json()) as { events?: Array<Record<string, unknown>> };
-    const items: LiveMatchItem[] = [];
+    const items: RawProviderMatch[] = [];
 
     for (const ev of data.events ?? []) {
       const id = String(ev.id ?? "");
@@ -166,7 +180,6 @@ async function fetchLeagueEvents(league: LiveLeagueConfig, dateRangeParam: strin
       const homeScore = showScore && home.score !== undefined ? Number(home.score) : null;
       const awayScore = showScore && away.score !== undefined ? Number(away.score) : null;
 
-      // Optional pre-match odds from ESPN feed (never shown raw to user; used silently for verdict)
       const oddsArr = (comp.odds as Array<Record<string, unknown>> | undefined) ?? [];
       const o0 = oddsArr[0] as Record<string, unknown> | undefined;
       const ml = (o0?.moneyline ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
@@ -178,20 +191,10 @@ async function fetchLeagueEvents(league: LiveLeagueConfig, dateRangeParam: strin
       const rawSpread = (ps.home?.open?.line ?? ps.home?.close?.line) as string | undefined;
       const spreadLine = rawSpread && Number.isFinite(Number(rawSpread)) ? Number(rawSpread) : null;
 
-      const verdict = computeSilentVerdict({
-        homeName,
-        homeShort,
-        awayName,
-        awayShort,
-        homeOdds,
-        drawOdds,
-        awayOdds,
-        spreadLine,
-      });
-
       const venueObj = (comp.venue ?? {}) as Record<string, unknown>;
       items.push({
         id,
+        provider: "ESPN",
         leagueCode: league.code,
         leagueNameEn: league.nameEn,
         leagueNameTh: league.nameTh,
@@ -202,14 +205,17 @@ async function fetchLeagueEvents(league: LiveLeagueConfig, dateRangeParam: strin
         awayShort,
         awayLogo: typeof awayTeam.logo === "string" ? awayTeam.logo : null,
         kickoffUtc: isoUtc,
-        kickoffTimeBkk: timeBkk,
         dateBkk,
+        timeBkk,
         status,
         minuteDisplay: minuteDisplay || timeBkk,
         homeScore: Number.isFinite(homeScore) ? homeScore : null,
         awayScore: Number.isFinite(awayScore) ? awayScore : null,
         venue: typeof venueObj.fullName === "string" ? venueObj.fullName : null,
-        verdict,
+        homeOdds,
+        drawOdds,
+        awayOdds,
+        spreadLine,
       });
     }
     return items;
@@ -226,26 +232,95 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
       ? targetDateBkk
       : getBangkokDateString(0);
 
-  // Query [date-1] and [date] as separate single-day requests (ESPN rejects range queries with 400)
   const prevCompact = shiftYmdCompact(validDate, -1);
   const curCompact = shiftYmdCompact(validDate, 0);
-  const queries = LIVE_LEAGUES.flatMap((lg) => [
-    fetchLeagueEvents(lg, curCompact),
-    fetchLeagueEvents(lg, prevCompact),
-  ]);
-  const settled = await Promise.allSettled(queries);
+  const prevIso = shiftYmdIso(validDate, -1);
 
-  const seen = new Set<string>();
-  const matches: LiveMatchItem[] = [];
-  for (const res of settled) {
-    if (res.status !== "fulfilled") continue;
-    for (const m of res.value) {
+  // Fetch ESPN (always free) + optional Football-Data.org & API-Football in parallel
+  const espnQueries = LIVE_LEAGUES.flatMap((lg) => [
+    fetchEspnLeagueEvents(lg, curCompact),
+    fetchEspnLeagueEvents(lg, prevCompact),
+  ]);
+
+  const [espnSettled, fdMatches, afMatches] = await Promise.all([
+    Promise.allSettled(espnQueries),
+    fetchFootballDataOrgMatches(prevIso, validDate),
+    fetchApiFootballMatches(validDate),
+  ]);
+
+  const mergedByKey = new Map<string, RawProviderMatch>();
+  const ingestRaw = (rawList: RawProviderMatch[]) => {
+    for (const m of rawList) {
       if (m.dateBkk !== validDate) continue;
-      if (seen.has(m.id)) continue;
-      seen.add(m.id);
-      matches.push(m);
+      const key = `${m.dateBkk}::${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`;
+      const existing = mergedByKey.get(key);
+      if (!existing) {
+        mergedByKey.set(key, m);
+      } else {
+        // Enrich missing fields from secondary provider without overwriting live ESPN odds/status
+        if (!existing.homeLogo && m.homeLogo) existing.homeLogo = m.homeLogo;
+        if (!existing.awayLogo && m.awayLogo) existing.awayLogo = m.awayLogo;
+        if (!existing.venue && m.venue) existing.venue = m.venue;
+        if (existing.homeScore === null && m.homeScore !== null) existing.homeScore = m.homeScore;
+        if (existing.awayScore === null && m.awayScore !== null) existing.awayScore = m.awayScore;
+        if (existing.homeOdds === null && m.homeOdds !== null) existing.homeOdds = m.homeOdds;
+        if (existing.drawOdds === null && m.drawOdds !== null) existing.drawOdds = m.drawOdds;
+        if (existing.awayOdds === null && m.awayOdds !== null) existing.awayOdds = m.awayOdds;
+        if (existing.spreadLine === null && m.spreadLine !== null) existing.spreadLine = m.spreadLine;
+      }
     }
+  };
+
+  for (const res of espnSettled) {
+    if (res.status === "fulfilled") ingestRaw(res.value);
   }
+  ingestRaw(fdMatches);
+  ingestRaw(afMatches);
+
+  const rawMatches = Array.from(mergedByKey.values());
+  const activeLeagues = Array.from(new Set(rawMatches.map((m) => m.leagueCode)));
+  const oddsApiMap = await fetchTheOddsApiMap(activeLeagues);
+
+  const matches: LiveMatchItem[] = rawMatches.map((m) => {
+    const oddsMatch = oddsApiMap.get(`${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`);
+    const homeOdds = oddsMatch?.homeOdds ?? m.homeOdds;
+    const drawOdds = oddsMatch?.drawOdds ?? m.drawOdds;
+    const awayOdds = oddsMatch?.awayOdds ?? m.awayOdds;
+    const spreadLine = oddsMatch?.spreadLine ?? m.spreadLine;
+
+    const verdict = computeSilentVerdict({
+      homeName: m.homeName,
+      homeShort: m.homeShort,
+      awayName: m.awayName,
+      awayShort: m.awayShort,
+      homeOdds,
+      drawOdds,
+      awayOdds,
+      spreadLine,
+    });
+
+    return {
+      id: m.id,
+      leagueCode: m.leagueCode,
+      leagueNameEn: m.leagueNameEn,
+      leagueNameTh: m.leagueNameTh,
+      homeName: m.homeName,
+      homeShort: m.homeShort,
+      homeLogo: m.homeLogo,
+      awayName: m.awayName,
+      awayShort: m.awayShort,
+      awayLogo: m.awayLogo,
+      kickoffUtc: m.kickoffUtc,
+      kickoffTimeBkk: m.timeBkk,
+      dateBkk: m.dateBkk,
+      status: m.status,
+      minuteDisplay: m.minuteDisplay,
+      homeScore: m.homeScore,
+      awayScore: m.awayScore,
+      venue: m.venue,
+      verdict,
+    };
+  });
 
   matches.sort((a, b) => {
     const rank = (s: LiveMatchStatus) =>
