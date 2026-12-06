@@ -131,6 +131,8 @@ def publish_release(
     latest_results = {
         r.fixture_id: r for r in store.as_of_results(datetime(2099, 1, 1, tzinfo=timezone.utc), mode=mode)
     }
+    all_frev_hist = store.list_all_fixture_revisions_grouped()
+    all_rrev_hist = store.list_all_result_revisions_grouped()
 
     entries: List[ReleaseFileEntry] = []
 
@@ -196,8 +198,8 @@ def publish_release(
         team_fixtures[fx.away_team_id].append(summary_card)
 
         # 2. Per-fixture full detail
-        frev_hist = [r.model_dump(mode="json") for r in store.get_fixture_revisions_history(fx.fixture_id)]
-        rrev_hist = [r.model_dump(mode="json") for r in store.get_result_revisions_history(fx.fixture_id)]
+        frev_hist = [r.model_dump(mode="json") for r in all_frev_hist.get(fx.fixture_id, [])]
+        rrev_hist = [r.model_dump(mode="json") for r in all_rrev_hist.get(fx.fixture_id, [])]
         fx_detail = {
             "fixture": fx.model_dump(mode="json"),
             "latest_schedule": frev.model_dump(mode="json"),

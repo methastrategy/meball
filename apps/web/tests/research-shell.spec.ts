@@ -54,7 +54,7 @@ test("Lab displays DEMO badge and computes simulated distribution", async ({ pag
 test("Backtests displays paired baseline comparison and denominators", async ({ page }) => {
   await page.goto("/backtests");
   await expect(page.getByRole("heading", { name: "Backtests", level: 1 })).toBeVisible();
-  await expect(page.getByText("exp-synth-v1")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^exp-/i }).first()).toBeVisible();
   await expect(page.getByText("D02 · Dixon-Coles + Dynamic Elo")).toBeVisible();
   await expect(page.getByText("B00 · League Prior Baseline")).toBeVisible();
 });

@@ -342,3 +342,54 @@ class ResearchStore:
             )
             for r in rows
         ]
+
+    def list_all_fixture_revisions_grouped(self) -> Dict[str, List[FixtureRevision]]:
+        """Batch-load all fixture revisions grouped by fixture_id in a single DuckDB query."""
+        with self._connect() as con:
+            rows = con.execute(
+                "SELECT revision_id, fixture_id, kickoff_utc, status, venue, is_neutral_venue, "
+                "observed_at, effective_from, revision_seq, reason "
+                "FROM read_parquet(?) ORDER BY fixture_id ASC, revision_seq ASC",
+                [str(self.fixture_revisions_path)],
+            ).fetchall()
+        grouped: Dict[str, List[FixtureRevision]] = {}
+        for r in rows:
+            rev = FixtureRevision(
+                revision_id=r[0],
+                fixture_id=r[1],
+                kickoff_utc=_to_utc(r[2]),
+                status=r[3],
+                venue=r[4],
+                is_neutral_venue=bool(r[5]),
+                observed_at=_to_utc(r[6]),
+                effective_from=_to_utc(r[7]),
+                revision_seq=int(r[8]),
+                reason=r[9],
+            )
+            grouped.setdefault(rev.fixture_id, []).append(rev)
+        return grouped
+
+    def list_all_result_revisions_grouped(self) -> Dict[str, List[ResultRevision]]:
+        """Batch-load all result revisions grouped by fixture_id in a single DuckDB query."""
+        with self._connect() as con:
+            rows = con.execute(
+                "SELECT revision_id, fixture_id, home_goals, away_goals, observed_at, "
+                "effective_from, revision_seq, is_regulation_time, reason "
+                "FROM read_parquet(?) ORDER BY fixture_id ASC, revision_seq ASC",
+                [str(self.result_revisions_path)],
+            ).fetchall()
+        grouped: Dict[str, List[ResultRevision]] = {}
+        for r in rows:
+            rev = ResultRevision(
+                revision_id=r[0],
+                fixture_id=r[1],
+                home_goals=int(r[2]),
+                away_goals=int(r[3]),
+                observed_at=_to_utc(r[4]),
+                effective_from=_to_utc(r[5]),
+                revision_seq=int(r[6]),
+                is_regulation_time=bool(r[7]),
+                reason=r[8],
+            )
+            grouped.setdefault(rev.fixture_id, []).append(rev)
+        return grouped
