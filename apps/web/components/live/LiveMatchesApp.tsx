@@ -1,9 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import { ChevronDown, RefreshCw, Search, Star, X } from "lucide-react";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import type { LiveMatchItem, LiveScheduleResponse } from "@/lib/live/schedule";
+import { useAppPreferences } from "./AppPreferencesProvider";
+import { AppShell } from "./AppShell";
 import { DateRollerStrip } from "./DateRollerStrip";
+import { MatchRow } from "./MatchRow";
 
 interface LiveMatchesAppProps {
   initialData: LiveScheduleResponse;
@@ -16,18 +19,32 @@ interface LiveMatchesAppProps {
   };
 }
 
-type StatusFilter = "ALL" | "LIVE" | "UPCOMING" | "FINISHED" | "PICKS";
+type StatusFilter = "ALL" | "LIVE" | "UPCOMING" | "FINISHED";
+
+function formatBangkokTime(isoStr: string): string {
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Bangkok",
+    }).format(new Date(isoStr));
+  } catch {
+    return "--:--";
+  }
+}
 
 export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProps) {
-  const [lang, setLang] = useState<"th" | "en">("th");
+  const { lang, t, isPinned, togglePin, clearPinned } = useAppPreferences();
   const [data, setData] = useState<LiveScheduleResponse>(initialData);
   const [selectedDate, setSelectedDate] = useState<string>(initialData.date);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
   const [leagueFilter, setLeagueFilter] = useState<string>("ALL");
+  const [picksOnly, setPicksOnly] = useState<boolean>(false);
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [collapsedLeagues, setCollapsedLeagues] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const t = useCallback((th: string, en: string) => (lang === "th" ? th : en), [lang]);
 
   const fetchDate = useCallback(async (targetDate: string) => {
     setSelectedDate(targetDate);
@@ -69,89 +86,64 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
   }, [data.matches]);
 
   const filteredMatches = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return data.matches.filter((m) => {
       if (leagueFilter !== "ALL" && m.leagueCode !== leagueFilter) return false;
-      if (statusFilter === "LIVE") return m.status === "LIVE" || m.status === "HALFTIME";
-      if (statusFilter === "UPCOMING") return m.status === "UPCOMING";
-      if (statusFilter === "FINISHED") return m.status === "FINISHED";
-      if (statusFilter === "PICKS") return m.verdict.isRecommended;
+      if (statusFilter === "LIVE" && m.status !== "LIVE" && m.status !== "HALFTIME") return false;
+      if (statusFilter === "UPCOMING" && m.status !== "UPCOMING") return false;
+      if (statusFilter === "FINISHED" && m.status !== "FINISHED") return false;
+      if (picksOnly && !m.verdict.isRecommended) return false;
+      if (q) {
+        const hay = `${m.homeName} ${m.homeShort} ${m.awayName} ${m.awayShort} ${m.leagueNameTh} ${m.leagueNameEn}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
-  }, [data.matches, leagueFilter, statusFilter]);
+  }, [data.matches, leagueFilter, statusFilter, picksOnly, searchQuery]);
+
+  const pinnedMatches = useMemo(
+    () => filteredMatches.filter((m) => isPinned(m.id)),
+    [filteredMatches, isPinned]
+  );
 
   const groupedByLeague = useMemo(() => {
-    const groups = new Map<string, { leagueName: string; items: LiveMatchItem[] }>();
+    const groups = new Map<string, { leagueName: string; picksCount: number; items: LiveMatchItem[] }>();
     for (const m of filteredMatches) {
       const existing = groups.get(m.leagueCode);
       const lname = lang === "th" ? m.leagueNameTh : m.leagueNameEn;
+      const pickInc = m.verdict.isRecommended ? 1 : 0;
       if (existing) {
         existing.items.push(m);
+        existing.picksCount += pickInc;
       } else {
-        groups.set(m.leagueCode, { leagueName: lname, items: [m] });
+        groups.set(m.leagueCode, { leagueName: lname, picksCount: pickInc, items: [m] });
       }
     }
     return Array.from(groups.entries());
   }, [filteredMatches, lang]);
 
+  const hasActiveFilters =
+    statusFilter !== "ALL" || leagueFilter !== "ALL" || picksOnly || searchQuery.trim().length > 0;
+
+  const resetFilters = useCallback(() => {
+    setStatusFilter("ALL");
+    setLeagueFilter("ALL");
+    setPicksOnly(false);
+    setSearchQuery("");
+  }, []);
+
+  const toggleLeague = useCallback((code: string) => {
+    setCollapsedLeagues((prev) => ({ ...prev, [code]: !prev[code] }));
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#070b12] text-slate-100">
-      {/* Clean Sticky Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b12]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <Link href="/" className="touch-target flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 font-mono text-xs font-extrabold text-emerald-400">
-                mB
-              </span>
-              <div>
-                <p className="text-base font-bold leading-tight tracking-tight text-slate-100">meBall</p>
-                <p className="text-[11px] text-slate-400">
-                  {t("ตารางบอลสด & ผลคัดกรอง", "Live Football & Match Picks")}
-                </p>
-              </div>
-            </Link>
-          </div>
+    <AppShell activeTab="matches" liveCount={data.counts.live} onLiveClick={() => setStatusFilter("LIVE")}>
+      <div className="space-y-3.5">
+        <h1 className="sr-only">
+          {t("ตารางบอลสดและผลคัดกรองคู่บอล", "Live Football Schedule and Match Picks")}
+        </h1>
 
-          <nav aria-label="Main" className="order-3 flex w-full gap-1.5 border-t border-slate-800/60 pt-2 sm:order-2 sm:w-auto sm:border-t-0 sm:pt-0">
-            <Link
-              href="/"
-              className="touch-target rounded-lg border border-emerald-500/40 bg-[#121a2a] px-3 text-xs font-semibold text-emerald-300"
-            >
-              {t("ตารางบอล", "Matches")}
-            </Link>
-            <Link
-              href="/picks"
-              className="touch-target rounded-lg px-3 text-xs font-semibold text-slate-300 hover:bg-[#101726] hover:text-white"
-            >
-              {t("สรุปทรรศนะ", "Picks")}
-            </Link>
-          </nav>
-
-          <div className="order-2 flex items-center gap-2 sm:order-3">
-            {data.counts.live > 0 ? (
-              <button
-                type="button"
-                onClick={() => setStatusFilter("LIVE")}
-                className="touch-target flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-950/40 px-3 text-xs font-semibold text-rose-300"
-              >
-                <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
-                LIVE {data.counts.live}
-              </button>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={() => setLang((prev) => (prev === "th" ? "en" : "th"))}
-              className="touch-target rounded-lg border border-slate-700/80 bg-[#101726] px-3 text-xs font-semibold text-slate-200 hover:border-emerald-500/40"
-            >
-              {lang === "th" ? "EN" : "TH"}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-4xl space-y-4 px-4 py-5">
-        {/* Interactive Date Roller Strip (Drag + Left/Right Arrows + Calendar) */}
+        {/* Interactive Date Roller Strip */}
         <DateRollerStrip
           selectedDate={selectedDate}
           todayDate={initialDates.today}
@@ -161,212 +153,297 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
           onSelectDate={(nextDate) => void fetchDate(nextDate)}
         />
 
-        {/* Status Filter Pills */}
-        <section className="flex flex-wrap gap-1.5" role="group" aria-label="Status filter">
-          {[
-            { id: "ALL" as const, th: `ทั้งหมด (${data.counts.total})`, en: `All (${data.counts.total})` },
-            { id: "LIVE" as const, th: `กำลังเตะ (${data.counts.live})`, en: `Live (${data.counts.live})` },
-            { id: "UPCOMING" as const, th: `ยังไม่เตะ (${data.counts.upcoming})`, en: `Upcoming (${data.counts.upcoming})` },
-            { id: "FINISHED" as const, th: `จบแล้ว (${data.counts.finished})`, en: `Finished (${data.counts.finished})` },
-            { id: "PICKS" as const, th: `คู่น่าเชียร์ (${data.counts.picks})`, en: `Picks (${data.counts.picks})` },
-          ].map((pill) => {
-            const active = statusFilter === pill.id;
-            return (
-              <button
-                key={pill.id}
-                type="button"
-                onClick={() => setStatusFilter(pill.id)}
-                className={`touch-target rounded-full px-3.5 text-xs font-medium transition-colors ${
-                  active
-                    ? "border border-emerald-500/50 bg-emerald-950/50 text-emerald-300"
-                    : "border border-slate-800 bg-[#0d1320] text-slate-400 hover:text-slate-100"
-                }`}
-              >
-                {t(pill.th, pill.en)}
-              </button>
-            );
-          })}
-        </section>
+        {/* Compact 2-Row Control Toolbar */}
+        <section
+          aria-label={t("แถบค้นหาและตัวกรอง", "Search and filters")}
+          className="space-y-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5"
+        >
+          {/* Row 1: Search + Picks-Only Switch + Refresh */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative min-w-[180px] flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label={t("ค้นหาทีมหรือลีก", "Search team or league")}
+                placeholder={t("ค้นหาทีม หรือ ลีก...", "Search team or league...")}
+                className="h-11 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pl-9 pr-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-pick)] focus:outline-none"
+              />
+              {searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label={t("ล้างคำค้นหา", "Clear search")}
+                  className="touch-target absolute right-0 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] active:opacity-80"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              ) : null}
+            </div>
 
-        {/* League Filter Pills (only when multiple leagues exist) */}
-        {availableLeagues.length > 1 ? (
-          <section className="flex flex-wrap gap-1.5" role="group" aria-label="League filter">
+            {/* 1-Click Picks-Only Toggle Switch */}
             <button
               type="button"
-              onClick={() => setLeagueFilter("ALL")}
-              className={`touch-target rounded-lg px-3 text-xs font-medium transition-colors ${
-                leagueFilter === "ALL"
-                  ? "border border-slate-600 bg-[#151e31] text-slate-100"
-                  : "border border-slate-800/80 bg-[#0a0f1a] text-slate-400 hover:text-slate-200"
+              role="switch"
+              aria-checked={picksOnly}
+              onClick={() => setPicksOnly((prev) => !prev)}
+              className={`touch-target gap-2 rounded-lg border px-3 text-xs font-semibold transition-[background-color,border-color,color,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-95 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                picksOnly
+                  ? "border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
-              {t("ทุกลีก", "All Leagues")}
-            </button>
-            {availableLeagues.map((lg) => (
-              <button
-                key={lg.code}
-                type="button"
-                onClick={() => setLeagueFilter(lg.code)}
-                className={`touch-target rounded-lg px-3 text-xs font-medium transition-colors ${
-                  leagueFilter === lg.code
-                    ? "border border-slate-600 bg-[#151e31] text-slate-100"
-                    : "border border-slate-800/80 bg-[#0a0f1a] text-slate-400 hover:text-slate-200"
+              <span>{t("เฉพาะคู่น่าเชียร์", "Picks only")}</span>
+              <span
+                className={`font-mono-num rounded px-1.5 py-0.5 text-[11px] font-bold ${
+                  picksOnly
+                    ? "bg-[var(--accent-pick)] text-white"
+                    : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
                 }`}
               >
-                {lang === "th" ? lg.nameTh : lg.nameEn}
+                {data.counts.picks}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-150 ${
+                  picksOnly ? "bg-[var(--accent-pick)]" : "bg-[var(--border-strong)]"
+                }`}
+              >
+                <span
+                  className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform duration-150 ${
+                    picksOnly ? "translate-x-4" : "translate-x-1"
+                  }`}
+                />
+              </span>
+            </button>
+
+            {/* Manual Refresh + Last Updated */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => void fetchDate(selectedDate)}
+                disabled={loading}
+                aria-label={t("รีเฟรชข้อมูล", "Refresh matches")}
+                className="touch-target rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[border-color,color,transform] duration-150 hover:border-[var(--accent-pick-border)] hover:text-[var(--accent-pick)] active:scale-[0.98] disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+              >
+                <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
               </button>
-            ))}
+              <span
+                className="font-mono-num hidden text-[11px] text-[var(--ink-muted)] sm:inline"
+                title={t("อัปเดตล่าสุด", "Last updated")}
+              >
+                {formatBangkokTime(data.updatedAt)}
+              </span>
+            </div>
+          </div>
+
+          {/* Row 2: Single Horizontal Scrollable Status + League Chips */}
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <div className="flex shrink-0 items-center gap-1" role="group" aria-label="Status filter">
+              {[
+                { id: "ALL" as const, th: `ทั้งหมด (${data.counts.total})`, en: `All (${data.counts.total})` },
+                { id: "LIVE" as const, th: `กำลังเตะ (${data.counts.live})`, en: `Live (${data.counts.live})` },
+                {
+                  id: "UPCOMING" as const,
+                  th: `ยังไม่เตะ (${data.counts.upcoming})`,
+                  en: `Upcoming (${data.counts.upcoming})`,
+                },
+                {
+                  id: "FINISHED" as const,
+                  th: `จบแล้ว (${data.counts.finished})`,
+                  en: `Finished (${data.counts.finished})`,
+                },
+              ].map((pill) => {
+                const active = statusFilter === pill.id;
+                return (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setStatusFilter(pill.id)}
+                    className={`touch-target shrink-0 rounded-full px-3.5 text-xs font-semibold transition-[background-color,border-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                      active
+                        ? "bg-[var(--ink-primary)] text-[var(--bg-canvas)] hover:opacity-95"
+                        : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {t(pill.th, pill.en)}
+                  </button>
+                );
+              })}
+            </div>
+
+            {availableLeagues.length > 1 ? (
+              <>
+                <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-[var(--border-hairline)]" />
+                <div className="flex shrink-0 items-center gap-1" role="group" aria-label="League filter">
+                  <button
+                    type="button"
+                    aria-pressed={leagueFilter === "ALL"}
+                    onClick={() => setLeagueFilter("ALL")}
+                    className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                      leagueFilter === "ALL"
+                        ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:opacity-95"
+                        : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {t("ทุกลีก", "All Leagues")}
+                  </button>
+                  {availableLeagues.map((lg) => {
+                    const active = leagueFilter === lg.code;
+                    return (
+                      <button
+                        key={lg.code}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setLeagueFilter(lg.code)}
+                        className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                          active
+                            ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:opacity-95"
+                            : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                        }`}
+                      >
+                        {lang === "th" ? lg.nameTh : lg.nameEn}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : null}
+          </div>
+        </section>
+
+        {/* Pinned Watchlist Section */}
+        {!loading && !errorMsg && pinnedMatches.length > 0 ? (
+          <section
+            aria-label={t("คู่ที่ติดตาม", "Pinned matches")}
+            className="overflow-hidden rounded-xl border border-[var(--accent-hdp-border)] bg-[var(--bg-surface)]"
+          >
+            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--accent-hdp-bg)] px-4 py-2">
+              <div className="flex items-center gap-2">
+                <Star className="h-3.5 w-3.5 fill-current text-[var(--accent-hdp)]" />
+                <h2 className="text-xs font-bold text-[var(--ink-primary)]">
+                  {t(`คู่ที่ติดตาม (${pinnedMatches.length})`, `Pinned (${pinnedMatches.length})`)}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={clearPinned}
+                className="touch-target rounded px-2 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+              >
+                {t("ล้างหมุด", "Clear")}
+              </button>
+            </div>
+            <div className="divide-y divide-[var(--border-hairline)]">
+              {pinnedMatches.map((m) => (
+                <MatchRow
+                  key={`pinned-${m.id}`}
+                  match={m}
+                  lang={lang}
+                  pinned={true}
+                  onTogglePin={togglePin}
+                />
+              ))}
+            </div>
           </section>
         ) : null}
 
-        {/* Match List */}
+        {/* Match List / States */}
         {loading ? (
-          <div className="space-y-3">
+          <div className="space-y-3" aria-busy="true">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-24 animate-pulse rounded-xl border border-slate-800 bg-[#0d1320]" />
+              <div
+                key={i}
+                className="h-24 animate-pulse rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+              />
             ))}
           </div>
         ) : errorMsg ? (
-          <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-6 text-center">
-            <p className="text-sm font-medium text-rose-200">{errorMsg}</p>
+          <div className="rounded-xl border border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] p-6 text-center">
+            <p className="text-sm font-medium text-[var(--accent-live)]">{errorMsg}</p>
             <button
               type="button"
               onClick={() => void fetchDate(selectedDate)}
-              className="touch-target mt-3 rounded-lg bg-rose-500/20 px-4 text-xs font-semibold text-rose-200 hover:bg-rose-500/30"
+              className="touch-target mt-3 rounded-lg border border-[var(--accent-live-border)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)] active:opacity-90"
             >
               {t("ลองใหม่", "Retry")}
             </button>
           </div>
         ) : groupedByLeague.length === 0 ? (
-          <div className="rounded-xl border border-slate-800 bg-[#0d1320] p-8 text-center">
-            <p className="text-sm font-medium text-slate-300">
-              {t("ไม่มีคู่แข่งขันในตัวกรองที่เลือก", "No matches found for this date or filter.")}
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
+            <p className="text-sm font-medium text-[var(--ink-secondary)]">
+              {hasActiveFilters
+                ? t("ไม่พบคู่บอลที่ตรงกับตัวกรองหรือคำค้นหา", "No matches match your current filters.")
+                : t("ไม่มีคู่แข่งขันในวันที่เลือก", "No matches scheduled for this date.")}
             </p>
+            {hasActiveFilters ? (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="touch-target mt-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 text-xs font-semibold text-[var(--ink-primary)] hover:opacity-90 active:opacity-80"
+              >
+                {t("ล้างตัวกรองทั้งหมด", "Reset all filters")}
+              </button>
+            ) : null}
           </div>
         ) : (
-          <div className="space-y-5">
-            {groupedByLeague.map(([code, group]) => (
-              <section key={code} className="overflow-hidden rounded-xl border border-slate-800 bg-[#0d1320]">
-                <div className="flex items-center justify-between border-b border-slate-800 bg-[#111827] px-4 py-2.5">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                    {group.leagueName}
-                  </h2>
-                  <span className="font-mono text-[11px] text-slate-500">
-                    {group.items.length} {t("คู่", "matches")}
-                  </span>
-                </div>
+          <div className="space-y-3.5">
+            {groupedByLeague.map(([code, group]) => {
+              const isCollapsed = Boolean(collapsedLeagues[code]);
+              return (
+                <section
+                  key={code}
+                  className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={!isCollapsed}
+                    onClick={() => toggleLeague(code)}
+                    className="flex min-h-[44px] w-full items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-4 py-2 text-left transition-colors duration-150 hover:bg-[var(--bg-elevated)] active:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+                  >
+                    <div className="flex min-w-0 items-center gap-2">
+                      <h2 className="truncate text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+                        {group.leagueName}
+                      </h2>
+                      {group.picksCount > 0 ? (
+                        <span className="font-mono-num shrink-0 rounded bg-[var(--accent-pick-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-pick)]">
+                          {group.picksCount} {t("น่าเชียร์", "picks")}
+                        </span>
+                      ) : null}
+                    </div>
 
-                <div className="divide-y divide-slate-800/80">
-                  {group.items.map((m) => {
-                    const isLive = m.status === "LIVE" || m.status === "HALFTIME";
-                    const isFin = m.status === "FINISHED";
-                    const v1x2 = m.verdict.verdict1x2;
-                    const vHdp = m.verdict.verdictHandicap;
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="font-mono-num text-[11px] text-[var(--ink-muted)]">
+                        {group.items.length} {t("คู่", "matches")}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isCollapsed ? "-rotate-90" : "rotate-0"
+                        }`}
+                      />
+                    </div>
+                  </button>
 
-                    return (
-                      <div
-                        key={m.id}
-                        className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
-                      >
-                        {/* Left: Time/Status + Teams + Score */}
-                        <div className="flex min-w-0 flex-1 items-center gap-3.5">
-                          <div className="w-14 shrink-0 text-center font-mono text-xs tabular-nums">
-                            {isLive ? (
-                              <span className="inline-flex items-center gap-1 rounded bg-rose-500/20 px-2 py-1 font-bold text-rose-300">
-                                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-400" />
-                                {m.minuteDisplay}
-                              </span>
-                            ) : isFin ? (
-                              <span className="rounded bg-slate-800 px-2 py-1 font-semibold text-slate-300">
-                                FT
-                              </span>
-                            ) : m.status === "POSTPONED" ? (
-                              <span className="rounded bg-amber-950/60 px-2 py-1 text-amber-300">PPD</span>
-                            ) : (
-                              <span className="font-semibold text-slate-300">{m.kickoffTimeBkk}</span>
-                            )}
-                          </div>
-
-                          <div className="min-w-0 flex-1 space-y-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="flex min-w-0 items-center gap-2">
-                                {m.homeLogo ? (
-                                  // eslint-disable-next-line @next/next/no-img-element
-                                  <img src={m.homeLogo} alt="" className="h-4 w-4 shrink-0 object-contain" />
-                                ) : null}
-                                <span className="truncate text-sm font-semibold text-slate-100">
-                                  {m.homeName}
-                                </span>
-                              </div>
-                              {m.homeScore !== null ? (
-                                <span
-                                  className={`font-mono text-sm font-bold tabular-nums ${
-                                    isLive ? "text-rose-300" : "text-slate-100"
-                                  }`}
-                                >
-                                  {m.homeScore}
-                                </span>
-                              ) : null}
-                            </div>
-
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="flex min-w-0 items-center gap-2">
-                                {m.awayLogo ? (
-                                  // eslint-disable-next-line @next/next/no-img-element
-                                  <img src={m.awayLogo} alt="" className="h-4 w-4 shrink-0 object-contain" />
-                                ) : null}
-                                <span className="truncate text-sm font-semibold text-slate-100">
-                                  {m.awayName}
-                                </span>
-                              </div>
-                              {m.awayScore !== null ? (
-                                <span
-                                  className={`font-mono text-sm font-bold tabular-nums ${
-                                    isLive ? "text-rose-300" : "text-slate-100"
-                                  }`}
-                                >
-                                  {m.awayScore}
-                                </span>
-                              ) : null}
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Right: Simple 1X2 & Handicap Verdicts ONLY */}
-                        <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
-                          <div
-                            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
-                              v1x2.status === "PICK"
-                                ? "border-emerald-500/40 bg-emerald-950/50 text-emerald-300"
-                                : "border-slate-800 bg-[#070b12] text-slate-500"
-                            }`}
-                          >
-                            <span className="mr-1.5 text-[10px] uppercase text-slate-400">1X2</span>
-                            {lang === "th" ? v1x2.labelTh : v1x2.labelEn}
-                          </div>
-
-                          <div
-                            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
-                              vHdp.status === "PICK"
-                                ? "border-amber-500/40 bg-amber-950/40 text-amber-200"
-                                : "border-slate-800 bg-[#070b12] text-slate-500"
-                            }`}
-                          >
-                            <span className="mr-1.5 text-[10px] uppercase text-slate-400">
-                              {t("ต่อ/รอง", "HDP")}
-                            </span>
-                            {lang === "th" ? vHdp.labelTh : vHdp.labelEn}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            ))}
+                  {!isCollapsed ? (
+                    <div className="divide-y divide-[var(--border-hairline)]">
+                      {group.items.map((m) => (
+                        <MatchRow
+                          key={m.id}
+                          match={m}
+                          lang={lang}
+                          pinned={isPinned(m.id)}
+                          onTogglePin={togglePin}
+                        />
+                      ))}
+                    </div>
+                  ) : null}
+                </section>
+              );
+            })}
           </div>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }

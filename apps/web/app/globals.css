@@ -2,25 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-primary: #0a0e17;
-  --bg-surface: #121826;
-  --bg-surface-elevated: #1a2236;
-  --border-subtle: #243048;
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #090b0e;
+  --bg-surface: #111419;
+  --bg-elevated: #181d24;
+  --bg-muted: #131820;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink-primary: #f3f5f8;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #8e98a8;
+  --accent-pick: #10b981;
+  --accent-pick-bg: rgba(16, 185, 129, 0.14);
+  --accent-pick-border: rgba(16, 185, 129, 0.36);
+  --accent-hdp: #f59e0b;
+  --accent-hdp-bg: rgba(245, 158, 11, 0.14);
+  --accent-hdp-border: rgba(245, 158, 11, 0.36);
+  --accent-live: #f43f5e;
+  --accent-live-bg: rgba(244, 63, 94, 0.14);
+  --accent-live-border: rgba(244, 63, 94, 0.36);
+  --accent-win: #10b981;
+  --accent-loss: #f43f5e;
+  --font-display: "Space Grotesk", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efece6;
+  --bg-muted: #f2efe9;
+  --border-hairline: rgba(17, 19, 24, 0.1);
+  --border-strong: rgba(17, 19, 24, 0.2);
+  --ink-primary: #111318;
+  --ink-secondary: #334155;
+  --ink-muted: #5a6270;
+  --accent-pick: #047857;
+  --accent-pick-bg: rgba(4, 120, 87, 0.1);
+  --accent-pick-border: rgba(4, 120, 87, 0.28);
+  --accent-hdp: #b45309;
+  --accent-hdp-bg: rgba(180, 83, 9, 0.1);
+  --accent-hdp-border: rgba(180, 83, 9, 0.28);
+  --accent-live: #dc2626;
+  --accent-live-bg: rgba(220, 38, 38, 0.1);
+  --accent-live-border: rgba(220, 38, 38, 0.28);
+  --accent-win: #047857;
+  --accent-loss: #dc2626;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: #f8fafc;
-  font-family: "Inter", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Bilingual Thai typography rules per Rule 3 */
-[lang="th"], .font-thai {
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bilingual Thai typography rules */
+[lang="th"],
+.font-thai {
   letter-spacing: 0 !important;
-  line-height: 1.75 !important;
-  font-size: 106%;
+  line-height: 1.72 !important;
 }
 
 /* Interactive 44px minimum touch target guarantee */
@@ -32,6 +84,11 @@ body {
   justify-content: center;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-pick);
+  outline-offset: 2px;
+}
+
 /* Hide scrollbars cleanly for horizontal roller strip */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -39,4 +96,15 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

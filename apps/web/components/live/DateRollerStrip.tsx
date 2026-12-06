@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 interface DateRollerStripProps {
@@ -107,11 +107,12 @@ export function DateRollerStrip({
   }
 
   const selectedIndex = dates.indexOf(selectedDate);
+  const isNotToday = selectedDate !== todayDate;
 
   return (
     <section
       aria-label={lang === "th" ? "แถบเลือกวันแบบเลื่อน" : "Date roller"}
-      className="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-[#0d1320] p-2.5 sm:flex-row sm:items-center"
+      className="flex flex-col gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 sm:flex-row sm:items-center"
     >
       <div className="flex min-w-0 flex-1 items-center gap-1.5">
         {/* Left Arrow Button */}
@@ -119,15 +120,15 @@ export function DateRollerStrip({
           type="button"
           aria-label={lang === "th" ? "ย้อนกลับ 1 วัน" : "Previous day"}
           onClick={() => onSelectDate(shiftYmd(selectedDate, -1))}
-          className="touch-target shrink-0 rounded-lg border border-slate-800 bg-[#070b12] text-slate-300 transition-transform duration-150 hover:border-emerald-500/40 hover:text-emerald-300 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+          className="touch-target shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--accent-pick-border)] hover:text-[var(--accent-pick)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
 
         {/* Roller Wheel Track with Edge Fade */}
         <div className="relative min-w-0 flex-1 overflow-hidden">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[#0d1320] to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[#0d1320] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[var(--bg-surface)] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[var(--bg-surface)] to-transparent" />
 
           <div
             ref={trackRef}
@@ -162,16 +163,16 @@ export function DateRollerStrip({
                     if (dragState.current.moved) return;
                     onSelectDate(ymd);
                   }}
-                  className={`touch-target shrink-0 snap-center flex-col rounded-lg px-3.5 py-1.5 transition-all duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 ${wheelScale} ${
+                  className={`touch-target shrink-0 snap-center flex-col rounded-lg px-3.5 py-1.5 transition-[transform,opacity,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${wheelScale} ${
                     active
-                      ? "bg-emerald-500 text-slate-950 shadow-sm"
-                      : "border border-slate-800/80 bg-[#070b12] text-slate-300 hover:border-slate-700 hover:text-white"
+                      ? "bg-[var(--accent-pick)] text-white hover:opacity-95"
+                      : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                   }`}
                 >
                   <span className="text-xs font-bold leading-tight">{top}</span>
                   <span
-                    className={`font-mono text-[10px] leading-tight tabular-nums ${
-                      active ? "text-slate-900" : "text-slate-400"
+                    className={`font-mono-num text-[10px] leading-tight ${
+                      active ? "text-white/90" : "text-[var(--ink-muted)]"
                     }`}
                   >
                     {bottom}
@@ -187,14 +188,25 @@ export function DateRollerStrip({
           type="button"
           aria-label={lang === "th" ? "ถัดไป 1 วัน" : "Next day"}
           onClick={() => onSelectDate(shiftYmd(selectedDate, 1))}
-          className="touch-target shrink-0 rounded-lg border border-slate-800 bg-[#070b12] text-slate-300 transition-transform duration-150 hover:border-emerald-500/40 hover:text-emerald-300 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+          className="touch-target shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--accent-pick-border)] hover:text-[var(--accent-pick)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Native Calendar Picker */}
-      <div className="flex shrink-0 items-center justify-end">
+      {/* Contextual Jump-to-Today + Native Calendar Picker */}
+      <div className="flex shrink-0 items-center justify-end gap-1.5">
+        {isNotToday ? (
+          <button
+            type="button"
+            onClick={() => onSelectDate(todayDate)}
+            className="touch-target gap-1.5 rounded-lg border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-3 text-xs font-semibold text-[var(--accent-pick)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>{lang === "th" ? "กลับวันนี้" : "Today"}</span>
+          </button>
+        ) : null}
+
         <input
           type="date"
           aria-label={lang === "th" ? "เลือกวันที่" : "Pick date"}
@@ -202,7 +214,7 @@ export function DateRollerStrip({
           onChange={(e) => {
             if (e.target.value) onSelectDate(e.target.value);
           }}
-          className="touch-target rounded-lg border border-slate-700 bg-[#070b12] px-2.5 font-mono text-xs text-slate-200"
+          className="touch-target font-mono-num rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
         />
       </div>
     </section>

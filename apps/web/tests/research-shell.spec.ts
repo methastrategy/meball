@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("root path / renders clean live football schedule and simple verdicts", async ({ page }) => {
+test("root path / renders redesigned live football schedule, switches, and bilingual toggle", async ({ page }) => {
   const runtimeErrors: string[] = [];
   page.on("pageerror", (error) => runtimeErrors.push(error.message));
 
@@ -13,13 +13,21 @@ test("root path / renders clean live football schedule and simple verdicts", asy
   await expect(page.getByRole("button", { name: "พรุ่งนี้" })).toBeVisible();
   await expect(page.getByRole("button", { name: /ทั้งหมด/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /กำลังเตะ/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: /คู่น่าเชียร์/ })).toBeVisible();
+  await expect(page.getByRole("switch", { name: /เฉพาะคู่น่าเชียร์/ })).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "ค้นหาทีมหรือลีก" })).toBeVisible();
+
+  // Toggle Picks-Only switch
+  const picksSwitch = page.getByRole("switch", { name: /เฉพาะคู่น่าเชียร์/ });
+  await picksSwitch.click();
+  await expect(picksSwitch).toHaveAttribute("aria-checked", "true");
+  await picksSwitch.click();
+  await expect(picksSwitch).toHaveAttribute("aria-checked", "false");
 
   // Toggle TH -> EN and back
-  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await page.getByRole("button", { name: "Switch to English", exact: true }).click();
   await expect(page.getByRole("button", { name: "Today", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Yesterday", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "TH", exact: true }).click();
+  await page.getByRole("button", { name: "เปลี่ยนเป็นภาษาไทย", exact: true }).click();
   await expect(page.getByRole("button", { name: "วันนี้", exact: true })).toBeVisible();
 
   expect(runtimeErrors).toEqual([]);
@@ -43,19 +51,65 @@ test("/api/v1/live/matches validates date parameter and returns structured sched
   expect(Array.isArray(body.matches)).toBe(true);
 });
 
-test("clicking Yesterday tab and roller arrow buttons fetches adjacent days without errors", async ({ page }) => {
+test("roller arrows, Jump-to-Today, quick search, pin watchlist, and league collapse work", async ({ page }) => {
   const runtimeErrors: string[] = [];
   page.on("pageerror", (error) => runtimeErrors.push(error.message));
 
   await page.goto("/");
+
+  // Navigate to yesterday -> Jump-to-Today button appears -> click it to snap back
   await page.getByRole("button", { name: "ย้อนกลับ 1 วัน", exact: true }).click();
   await expect(page.getByRole("button", { name: "เมื่อวาน", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "ถัดไป 1 วัน", exact: true }).click();
+  const jumpTodayBtn = page.getByRole("button", { name: "กลับวันนี้", exact: true });
+  await expect(jumpTodayBtn).toBeVisible();
+  await jumpTodayBtn.click();
   await expect(page.getByRole("button", { name: "วันนี้", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  // Pin first match if available on today's schedule
+  const pinButtons = page.locator('button[aria-label^="ติดตาม "]');
+  if ((await pinButtons.count()) > 0) {
+    await pinButtons.first().click();
+    await expect(page.getByRole("region", { name: "คู่ที่ติดตาม" })).toBeVisible();
+    await page.getByRole("button", { name: "ล้างหมุด", exact: true }).click();
+    await expect(page.getByRole("region", { name: "คู่ที่ติดตาม" })).toBeHidden();
+  }
+
+  // Collapse and expand first league section if present
+  const leagueToggles = page.locator('button[aria-expanded="true"]');
+  if ((await leagueToggles.count()) > 0) {
+    const firstLeague = leagueToggles.first();
+    await firstLeague.click();
+    await expect(firstLeague).toHaveAttribute("aria-expanded", "false");
+    await firstLeague.click();
+    await expect(firstLeague).toHaveAttribute("aria-expanded", "true");
+  }
+
+  // Quick search empty state + reset filters button
+  const searchBox = page.getByRole("searchbox", { name: "ค้นหาทีมหรือลีก" });
+  await searchBox.fill("zzz_no_such_team_xyz");
+  await expect(page.getByText("ไม่พบคู่บอลที่ตรงกับตัวกรองหรือคำค้นหา")).toBeVisible();
+  await page.getByRole("button", { name: "ล้างตัวกรองทั้งหมด", exact: true }).click();
+  await expect(searchBox).toHaveValue("");
+
   expect(runtimeErrors).toEqual([]);
 });
 
-test("mobile 390px and tablet 768px layouts have touch targets >= 44px and zero horizontal overflow", async ({ page }) => {
+test("dual theme toggle persists across navigation to /picks", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await page.getByRole("button", { name: "สลับเป็นโหมดสว่าง", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+  // Navigate to /picks via desktop Main nav and verify theme persists
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "สรุปทรรศนะ", exact: true }).click();
+  await expect(page).toHaveURL("/picks");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("mobile 390px and tablet 768px layouts have touch targets >= 44px, bottom nav, and zero overflow", async ({
+  page,
+}) => {
   for (const width of [390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
@@ -63,6 +117,10 @@ test("mobile 390px and tablet 768px layouts have touch targets >= 44px and zero 
     const todayBtn = page.getByRole("button", { name: "วันนี้", exact: true });
     await expect(todayBtn).toBeVisible();
     expect((await todayBtn.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+
+    if (width === 390) {
+      await expect(page.getByRole("navigation", { name: "Mobile Navigation" })).toBeVisible();
+    }
 
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(scrollWidth).toBeLessThanOrEqual(width);
@@ -82,7 +140,7 @@ test("/picks displays track record summary, filters out SKIP matches, and naviga
   }
 
   await page.goto("/");
-  await page.getByRole("link", { name: "สรุปทรรศนะ", exact: true }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "สรุปทรรศนะ", exact: true }).click();
   await expect(page).toHaveURL("/picks");
   await expect(page.getByRole("heading", { name: /สรุปผลงาน/ })).toBeVisible();
   await expect(page.getByText("ผลงาน 1X2 ย้อนหลัง")).toBeVisible();
