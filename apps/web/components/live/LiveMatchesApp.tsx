@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import type { LiveMatchItem, LiveScheduleResponse } from "@/lib/live/schedule";
 import { DateRollerStrip } from "./DateRollerStrip";
@@ -96,20 +97,37 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
     <div className="min-h-screen bg-[#070b12] text-slate-100">
       {/* Clean Sticky Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b12]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 font-mono text-xs font-extrabold text-emerald-400">
-              mB
-            </span>
-            <div>
-              <p className="text-base font-bold leading-tight tracking-tight text-slate-100">meBall</p>
-              <p className="text-[11px] text-slate-400">
-                {t("ตารางบอลสด & ผลคัดกรอง", "Live Football & Match Picks")}
-              </p>
-            </div>
+            <Link href="/" className="touch-target flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 font-mono text-xs font-extrabold text-emerald-400">
+                mB
+              </span>
+              <div>
+                <p className="text-base font-bold leading-tight tracking-tight text-slate-100">meBall</p>
+                <p className="text-[11px] text-slate-400">
+                  {t("ตารางบอลสด & ผลคัดกรอง", "Live Football & Match Picks")}
+                </p>
+              </div>
+            </Link>
           </div>
 
-          <div className="flex items-center gap-2">
+          <nav aria-label="Main" className="order-3 flex w-full gap-1.5 border-t border-slate-800/60 pt-2 sm:order-2 sm:w-auto sm:border-t-0 sm:pt-0">
+            <Link
+              href="/"
+              className="touch-target rounded-lg border border-emerald-500/40 bg-[#121a2a] px-3 text-xs font-semibold text-emerald-300"
+            >
+              {t("ตารางบอล", "Matches")}
+            </Link>
+            <Link
+              href="/picks"
+              className="touch-target rounded-lg px-3 text-xs font-semibold text-slate-300 hover:bg-[#101726] hover:text-white"
+            >
+              {t("สรุปทรรศนะ", "Picks")}
+            </Link>
+          </nav>
+
+          <div className="order-2 flex items-center gap-2 sm:order-3">
             {data.counts.live > 0 ? (
               <button
                 type="button"

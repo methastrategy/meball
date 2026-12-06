@@ -68,3 +68,27 @@ test("mobile 390px and tablet 768px layouts have touch targets >= 44px and zero 
     expect(scrollWidth).toBeLessThanOrEqual(width);
   }
 });
+
+test("/picks displays track record summary, filters out SKIP matches, and navigates cleanly", async ({
+  page,
+  request,
+}) => {
+  const apiRes = await request.get("/api/v1/live/picks");
+  expect(apiRes.status()).toBe(200);
+  const apiJson = await apiRes.json();
+  expect(Array.isArray(apiJson.picks)).toBe(true);
+  for (const p of apiJson.picks) {
+    expect(p.verdict.isRecommended).toBe(true);
+  }
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "สรุปทรรศนะ", exact: true }).click();
+  await expect(page).toHaveURL("/picks");
+  await expect(page.getByRole("heading", { name: /สรุปผลงาน/ })).toBeVisible();
+  await expect(page.getByText("ผลงาน 1X2 ย้อนหลัง")).toBeVisible();
+  await expect(page.getByText("ผลงาน ต่อ/รอง ย้อนหลัง")).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(scrollWidth).toBeLessThanOrEqual(390);
+});
