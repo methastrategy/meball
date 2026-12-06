@@ -10,7 +10,8 @@ from typing import Optional, Sequence
 from football_engine.research.admission import generate_synthetic_dataset, ingest_source_directory
 from football_engine.research.backtest import run_walk_forward_backtest
 from football_engine.research.contracts import IssuanceMode
-from football_engine.research.forecast import PointInTimeForecaster
+from football_engine.research.football_data_uk import fetch_and_prepare_fd_uk
+from football_engine.research.forecast import ModelId, PointInTimeForecaster
 from football_engine.research.publisher import publish_release, restore_release
 from football_engine.research.store import ResearchStore
 
@@ -25,6 +26,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_seed = sub.add_parser("seed-synthetic", help="Generate deterministic synthetic dataset (2023/24-2024/25)")
     p_seed.add_argument("--out", default="data/raw/synthetic", help="Output directory for synthetic CSVs")
 
+    p_fduk = sub.add_parser("fetch-fd-uk", help="Download public historical CSVs from football-data.co.uk (2019/20-2024/25)")
+    p_fduk.add_argument("--out", default="data/raw/football_data_uk", help="Output directory for CSVs")
+
     p_ingest = sub.add_parser("ingest", help="Admit and ingest source directory into Parquet/DuckDB store")
     p_ingest.add_argument("--source", required=True, help="Source directory containing manifest.json & CSVs")
     p_ingest.add_argument("--dataset-version", required=True, help="Target dataset version name")
@@ -38,7 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="historical_replay",
         help="Issuance mode",
     )
-    p_fc.add_argument("--model-id", choices=["D02", "E02", "B00"], default="D02")
+    p_fc.add_argument("--model-id", choices=["D03", "S02", "D02", "E02", "B00"], default="D03")
     p_fc.add_argument("--research-root", default="data/research")
 
     p_bt = sub.add_parser("backtest", help="Run leak-free Same-Day Group Split walk-forward backtest")
@@ -49,6 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["issued", "historical_replay"],
         default="historical_replay",
     )
+    p_bt.add_argument("--models", default="D03,S02,D02,E02,B00", help="Comma-separated model IDs")
     p_bt.add_argument("--research-root", default="data/research")
 
     p_pub = sub.add_parser("publish", help="Build, hash-verify, and atomically publish immutable JSON release")
@@ -79,6 +84,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(json.dumps(res, indent=2))
         return 0
 
+    if args.command == "fetch-fd-uk":
+        res = fetch_and_prepare_fd_uk(args.out)
+        print(json.dumps(res, indent=2))
+        return 0
+
     if args.command == "ingest":
         manifest = ingest_source_directory(
             source_dir=args.source,
@@ -99,10 +109,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     if args.command == "backtest":
         store = ResearchStore(dataset_version=args.dataset_version, research_root=args.research_root)
+        selected_models = [m.strip() for m in args.models.split(",") if m.strip()]
         summary, _ = run_walk_forward_backtest(
             store=store,
             experiment_id=args.experiment_id,
             mode=_norm_mode(args.mode),
+            models=selected_models,  # type: ignore[arg-type]
         )
         print(summary.model_dump_json(indent=2))
         return 0

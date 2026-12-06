@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Dict, List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -77,11 +77,32 @@ class ResultRevision(BaseModel):
     fixture_id: str
     home_goals: int = Field(ge=0)
     away_goals: int = Field(ge=0)
+    home_shots: Optional[int] = Field(default=None, ge=0)
+    away_shots: Optional[int] = Field(default=None, ge=0)
+    home_sot: Optional[int] = Field(default=None, ge=0)
+    away_sot: Optional[int] = Field(default=None, ge=0)
     observed_at: datetime
     effective_from: datetime
     revision_seq: int = Field(ge=1)
     is_regulation_time: bool = True
     reason: Optional[str] = None
+
+
+class PreMatchOddsSnapshot(BaseModel):
+    fixture_id: str
+    source_book: str = "Pinnacle"
+    odds_home: Optional[float] = Field(default=None, gt=1.0)
+    odds_draw: Optional[float] = Field(default=None, gt=1.0)
+    odds_away: Optional[float] = Field(default=None, gt=1.0)
+    ah_line: Optional[float] = None
+    ah_home_odds: Optional[float] = Field(default=None, gt=1.0)
+    ah_away_odds: Optional[float] = Field(default=None, gt=1.0)
+    over_2_5_odds: Optional[float] = Field(default=None, gt=1.0)
+    under_2_5_odds: Optional[float] = Field(default=None, gt=1.0)
+    # Isolated closing odds strictly for post-hoc evaluation (never passed to forecast inputs)
+    closing_home: Optional[float] = Field(default=None, gt=1.0)
+    closing_draw: Optional[float] = Field(default=None, gt=1.0)
+    closing_away: Optional[float] = Field(default=None, gt=1.0)
 
 
 class QuarantineRecord(BaseModel):
@@ -106,6 +127,9 @@ class AHISettlementRow(BaseModel):
     expected_return: float
     win_prob: float = Field(ge=0.0, le=1.0)
     lose_prob: float = Field(ge=0.0, le=1.0)
+    fair_decimal_odds: Optional[float] = Field(default=None, gt=1.0)
+    market_decimal_odds: Optional[float] = Field(default=None, gt=1.0)
+    value_edge_pct: Optional[float] = None
 
     @model_validator(mode="after")
     def validate_settlement_sum(self) -> "AHISettlementRow":
@@ -128,12 +152,20 @@ class ScoreDistributionPayload(BaseModel):
     prob_home: float = Field(ge=0.0, le=1.0)
     prob_draw: float = Field(ge=0.0, le=1.0)
     prob_away: float = Field(ge=0.0, le=1.0)
+    prob_over_1_5: float = Field(default=0.0, ge=0.0, le=1.0)
+    prob_under_1_5: float = Field(default=1.0, ge=0.0, le=1.0)
     prob_over_2_5: float = Field(ge=0.0, le=1.0)
     prob_under_2_5: float = Field(ge=0.0, le=1.0)
+    prob_over_3_5: float = Field(default=0.0, ge=0.0, le=1.0)
+    prob_under_3_5: float = Field(default=1.0, ge=0.0, le=1.0)
     prob_btts_yes: float = Field(ge=0.0, le=1.0)
     prob_btts_no: float = Field(ge=0.0, le=1.0)
+    prob_dc_1x: float = Field(default=0.0, ge=0.0, le=1.0)
+    prob_dc_x2: float = Field(default=0.0, ge=0.0, le=1.0)
+    prob_dc_12: float = Field(default=0.0, ge=0.0, le=1.0)
     expected_goal_diff: float
     tail_mass_truncated: float = Field(ge=0.0, le=1.0)
+    fair_ahi_line: Optional[float] = None
     ahi_table: List[AHISettlementRow] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -166,6 +198,9 @@ class ForecastRecord(BaseModel):
     home_history_count: int = 0
     away_history_count: int = 0
     coverage: float = Field(default=0.0, ge=0.0, le=1.0)
+    confidence_tier: str = "BELOW_THRESHOLD"
+    recommended_pick: Optional[str] = None
+    market_anchor_used: bool = False
     reason_codes: List[str] = Field(default_factory=list)
     probabilities: Optional[ScoreDistributionPayload] = None
 
@@ -208,6 +243,19 @@ class ExperimentDenominator(BaseModel):
     exclusions: Dict[str, int] = Field(default_factory=dict)
 
 
+class ConfidenceTierMetrics(BaseModel):
+    market: str
+    threshold: float
+    n_selected: int
+    coverage_pct: float
+    hit_rate_pct: float
+    ci_lower: float
+    ci_upper: float
+    avg_fair_odds: Optional[float] = None
+    realized_roi_pct: Optional[float] = None
+    ece: Optional[float] = None
+
+
 class ExperimentRunSummary(BaseModel):
     experiment_id: str
     dataset_version: str
@@ -217,6 +265,8 @@ class ExperimentRunSummary(BaseModel):
     input_manifest_hash: str
     denominator: ExperimentDenominator
     models: List[ModelComparisonRow]
+    confidence_tiers: Dict[str, List[ConfidenceTierMetrics]] = Field(default_factory=dict)
+    calibration_info: Optional[Dict[str, Any]] = None
     notes: List[str] = Field(default_factory=list)
 
 

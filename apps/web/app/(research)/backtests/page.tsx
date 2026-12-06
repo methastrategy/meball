@@ -119,6 +119,85 @@ export default function BacktestsPage() {
                 </tbody>
               </table>
             </div>
+
+            {/* Out-of-Fold Calibration Info */}
+            {exp.calibration_info ? (
+              <div className="rounded border border-pitch-border bg-pitch-dark px-3 py-2 font-mono text-xs text-slate-300">
+                Out-of-Fold Calibration ({exp.calibration_info.artifact_hash}): T ={" "}
+                <span className="text-emerald-400">{exp.calibration_info.temperature_1x2.toFixed(4)}</span> · n ={" "}
+                {exp.calibration_info.n_samples} · ECE {exp.calibration_info.ece_before.toFixed(4)} →{" "}
+                <span className="text-emerald-400">{exp.calibration_info.ece_after.toFixed(4)}</span>
+              </div>
+            ) : null}
+
+            {/* Selective High-Confidence Accuracy Matrix (70% / 75% / 80%+) */}
+            {exp.confidence_tiers && Object.keys(exp.confidence_tiers).length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Selective High-Confidence Accuracy Tiers (Out-of-Sample)
+                </h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-xs tabular-nums">
+                    <thead>
+                      <tr className="border-b border-pitch-border bg-pitch-elevated text-slate-300">
+                        <th className="px-3 py-2 font-semibold">Model</th>
+                        <th className="px-3 py-2 font-semibold">Market</th>
+                        <th className="px-3 py-2 font-semibold">Gate P ≥</th>
+                        <th className="px-3 py-2 font-semibold">Selected (Cov%)</th>
+                        <th className="px-3 py-2 font-semibold">Hit Rate (95% Wilson CI)</th>
+                        <th className="px-3 py-2 font-semibold">Avg Fair Odds</th>
+                        <th className="px-3 py-2 font-semibold">Realized ROI</th>
+                        <th className="px-3 py-2 font-semibold">ECE</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-pitch-border">
+                      {Object.entries(exp.confidence_tiers).flatMap(([modelId, tiers]) =>
+                        tiers
+                          .filter((t) => t.threshold >= 0.7 && t.n_selected > 0)
+                          .map((t) => (
+                            <tr
+                              key={`${modelId}-${t.market}-${t.threshold}`}
+                              className="hover:bg-pitch-elevated/40"
+                            >
+                              <td className="px-3 py-2 font-mono font-semibold text-slate-100">{modelId}</td>
+                              <td className="px-3 py-2 font-mono text-emerald-400">{t.market}</td>
+                              <td className="px-3 py-2 font-mono text-slate-200">
+                                {(t.threshold * 100).toFixed(0)}%
+                              </td>
+                              <td className="px-3 py-2 font-mono text-slate-300">
+                                {t.n_selected} ({t.coverage_pct.toFixed(1)}%)
+                              </td>
+                              <td className="px-3 py-2 font-mono font-semibold text-emerald-300">
+                                {t.hit_rate_pct.toFixed(2)}%{" "}
+                                <span className="font-normal text-slate-400">
+                                  [{t.ci_lower.toFixed(1)}%, {t.ci_upper.toFixed(1)}%]
+                                </span>
+                              </td>
+                              <td className="px-3 py-2 font-mono text-slate-300">
+                                {t.avg_fair_odds ? t.avg_fair_odds.toFixed(3) : "—"}
+                              </td>
+                              <td
+                                className={`px-3 py-2 font-mono ${
+                                  t.realized_roi_pct !== null && t.realized_roi_pct >= 0
+                                    ? "text-emerald-400"
+                                    : "text-slate-300"
+                                }`}
+                              >
+                                {t.realized_roi_pct !== null
+                                  ? `${t.realized_roi_pct >= 0 ? "+" : ""}${t.realized_roi_pct.toFixed(2)}%`
+                                  : "—"}
+                              </td>
+                              <td className="px-3 py-2 font-mono text-slate-300">
+                                {t.ece !== null ? t.ece.toFixed(4) : "—"}
+                              </td>
+                            </tr>
+                          ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : null}
           </section>
         ))
       )}

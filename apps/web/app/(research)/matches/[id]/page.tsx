@@ -109,26 +109,36 @@ export default function MatchPage({ params }: { params: { id: string } }) {
 
             <div className="rounded-lg border border-pitch-border bg-pitch-card p-4">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Over / Under 2.5
+                Totals &amp; Double Chance
               </h2>
-              <p className="mt-2 font-mono text-xl font-bold tabular-nums text-emerald-400">
-                O {(dist.prob_over_2_5 * 100).toFixed(1)}%
+              <p className="mt-2 font-mono text-lg font-bold tabular-nums text-emerald-400">
+                O2.5 {(dist.prob_over_2_5 * 100).toFixed(1)}% · U2.5 {(dist.prob_under_2_5 * 100).toFixed(1)}%
               </p>
-              <p className="mt-1 font-mono text-sm tabular-nums text-slate-400">
-                U {(dist.prob_under_2_5 * 100).toFixed(1)}%
+              <p className="mt-1 font-mono text-xs tabular-nums text-slate-300">
+                O1.5 {((dist.prob_over_1_5 ?? 0) * 100).toFixed(1)}% · O3.5{" "}
+                {((dist.prob_over_3_5 ?? 0) * 100).toFixed(1)}%
+              </p>
+              <p className="mt-1 font-mono text-xs tabular-nums text-slate-400">
+                1X {((dist.prob_dc_1x ?? dist.prob_home + dist.prob_draw) * 100).toFixed(1)}% · X2{" "}
+                {((dist.prob_dc_x2 ?? dist.prob_away + dist.prob_draw) * 100).toFixed(1)}%
               </p>
             </div>
 
             <div className="rounded-lg border border-pitch-border bg-pitch-card p-4">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                BTTS (Both Score)
+                BTTS &amp; Confidence Tier
               </h2>
-              <p className="mt-2 font-mono text-xl font-bold tabular-nums text-emerald-400">
-                Yes {(dist.prob_btts_yes * 100).toFixed(1)}%
+              <p className="mt-2 font-mono text-lg font-bold tabular-nums text-emerald-400">
+                BTTS Yes {(dist.prob_btts_yes * 100).toFixed(1)}%
               </p>
-              <p className="mt-1 font-mono text-sm tabular-nums text-slate-400">
-                No {(dist.prob_btts_no * 100).toFixed(1)}%
+              <p className="mt-1 font-mono text-xs tabular-nums text-slate-300">
+                Tier: {forecast.confidence_tier ?? "BELOW_THRESHOLD"}
               </p>
+              {forecast.recommended_pick ? (
+                <p className="mt-1 font-mono text-xs tabular-nums text-amber-300">
+                  Top Pick: {forecast.recommended_pick}
+                </p>
+              ) : null}
             </div>
           </section>
 
@@ -154,7 +164,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
             <h2 className="mb-3 text-sm font-semibold text-slate-100">
               Asian Handicap Index (AHI · Regulation Score)
             </h2>
-            <AHITable rows={dist.ahi_table} />
+            <AHITable rows={dist.ahi_table} fairLine={dist.fair_ahi_line} />
           </section>
         </>
       )}

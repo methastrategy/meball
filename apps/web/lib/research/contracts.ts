@@ -42,6 +42,9 @@ export interface AHISettlementRow {
   expected_return: number;
   win_prob: number;
   lose_prob: number;
+  fair_decimal_odds?: number | null;
+  market_decimal_odds?: number | null;
+  value_edge_pct?: number | null;
 }
 
 export interface ScoreDistributionPayload {
@@ -50,12 +53,20 @@ export interface ScoreDistributionPayload {
   prob_home: number;
   prob_draw: number;
   prob_away: number;
+  prob_over_1_5?: number;
+  prob_under_1_5?: number;
   prob_over_2_5: number;
   prob_under_2_5: number;
+  prob_over_3_5?: number;
+  prob_under_3_5?: number;
   prob_btts_yes: number;
   prob_btts_no: number;
+  prob_dc_1x?: number;
+  prob_dc_x2?: number;
+  prob_dc_12?: number;
   expected_goal_diff: number;
   tail_mass_truncated: number;
+  fair_ahi_line?: number | null;
   ahi_table: AHISettlementRow[];
 }
 
@@ -128,6 +139,9 @@ export interface ForecastRecord {
   home_history_count: number;
   away_history_count: number;
   coverage: number;
+  confidence_tier?: string;
+  recommended_pick?: string | null;
+  market_anchor_used?: boolean;
   reason_codes: string[];
   probabilities: ScoreDistributionPayload | null;
 }
@@ -221,6 +235,19 @@ export interface MarketMetricSummary {
   ece: number;
 }
 
+export interface ConfidenceTierMetrics {
+  market: string;
+  threshold: number;
+  n_selected: number;
+  coverage_pct: number;
+  hit_rate_pct: number;
+  ci_lower: number;
+  ci_upper: number;
+  avg_fair_odds: number | null;
+  realized_roi_pct: number | null;
+  ece: number | null;
+}
+
 export interface ExperimentRunSummary {
   experiment_id: string;
   dataset_version: string;
@@ -241,6 +268,15 @@ export interface ExperimentRunSummary {
     model_label: string;
     markets: MarketMetricSummary[];
   }>;
+  confidence_tiers?: Record<string, ConfidenceTierMetrics[]>;
+  calibration_info?: {
+    artifact_hash: string;
+    trained_through_utc: string;
+    n_samples: number;
+    temperature_1x2: number;
+    ece_before: number;
+    ece_after: number;
+  } | null;
   notes: string[];
 }
 

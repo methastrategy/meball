@@ -15,6 +15,7 @@ from football_engine.research.contracts import (
     CanonicalTeam,
     FixtureRevision,
     IssuanceMode,
+    PreMatchOddsSnapshot,
     QuarantineRecord,
     ResultRevision,
     SourceManifest,
@@ -47,6 +48,7 @@ class ResearchStore:
         self.fixtures_path = self.dataset_dir / "fixtures.parquet"
         self.fixture_revisions_path = self.dataset_dir / "fixture_revisions.parquet"
         self.result_revisions_path = self.dataset_dir / "result_revisions.parquet"
+        self.odds_path = self.dataset_dir / "pre_match_odds.parquet"
         self.quarantine_path = self.dataset_dir / "quarantine.parquet"
         self.manifest_path = self.dataset_dir / "manifest.json"
 
@@ -221,8 +223,18 @@ class ResearchStore:
         _ = mode  # Both ISSUED and HISTORICAL_REPLAY strictly enforce observed_at <= cutoff_utc
         cutoff = _to_utc(cutoff_utc).isoformat()
         with self._connect() as con:
+            cols_info = con.execute(
+                "DESCRIBE SELECT * FROM read_parquet(?)", [str(self.result_revisions_path)]
+            ).fetchall()
+            col_names = {c[0] for c in cols_info}
+            has_shots = {"home_shots", "away_shots", "home_sot", "away_sot"}.issubset(col_names)
+            shot_cols = (
+                "home_shots, away_shots, home_sot, away_sot, "
+                if has_shots
+                else "NULL AS home_shots, NULL AS away_shots, NULL AS home_sot, NULL AS away_sot, "
+            )
             rows = con.execute(
-                "SELECT revision_id, fixture_id, home_goals, away_goals, observed_at, "
+                f"SELECT revision_id, fixture_id, home_goals, away_goals, {shot_cols}observed_at, "
                 "effective_from, revision_seq, is_regulation_time, reason "
                 "FROM ("
                 "  SELECT *, ROW_NUMBER() OVER ("
@@ -239,14 +251,50 @@ class ResearchStore:
                 fixture_id=r[1],
                 home_goals=int(r[2]),
                 away_goals=int(r[3]),
-                observed_at=_to_utc(r[4]),
-                effective_from=_to_utc(r[5]),
-                revision_seq=int(r[6]),
-                is_regulation_time=bool(r[7]),
-                reason=r[8],
+                home_shots=int(r[4]) if r[4] is not None else None,
+                away_shots=int(r[5]) if r[5] is not None else None,
+                home_sot=int(r[6]) if r[6] is not None else None,
+                away_sot=int(r[7]) if r[7] is not None else None,
+                observed_at=_to_utc(r[8]),
+                effective_from=_to_utc(r[9]),
+                revision_seq=int(r[10]),
+                is_regulation_time=bool(r[11]),
+                reason=r[12],
             )
             for r in rows
         ]
+
+    def list_pre_match_odds(self) -> Dict[str, PreMatchOddsSnapshot]:
+        """Return pre-match odds snapshots keyed by fixture_id (empty if unavailable)."""
+        if not self.odds_path.exists():
+            return {}
+        with self._connect() as con:
+            rows = con.execute(
+                "SELECT fixture_id, source_book, odds_home, odds_draw, odds_away, "
+                "ah_line, ah_home_odds, ah_away_odds, over_2_5_odds, under_2_5_odds, "
+                "closing_home, closing_draw, closing_away "
+                "FROM read_parquet(?)",
+                [str(self.odds_path)],
+            ).fetchall()
+        out: Dict[str, PreMatchOddsSnapshot] = {}
+        for r in rows:
+            snap = PreMatchOddsSnapshot(
+                fixture_id=r[0],
+                source_book=r[1] or "Pinnacle",
+                odds_home=float(r[2]) if r[2] is not None else None,
+                odds_draw=float(r[3]) if r[3] is not None else None,
+                odds_away=float(r[4]) if r[4] is not None else None,
+                ah_line=float(r[5]) if r[5] is not None else None,
+                ah_home_odds=float(r[6]) if r[6] is not None else None,
+                ah_away_odds=float(r[7]) if r[7] is not None else None,
+                over_2_5_odds=float(r[8]) if r[8] is not None else None,
+                under_2_5_odds=float(r[9]) if r[9] is not None else None,
+                closing_home=float(r[10]) if r[10] is not None else None,
+                closing_draw=float(r[11]) if r[11] is not None else None,
+                closing_away=float(r[12]) if r[12] is not None else None,
+            )
+            out[snap.fixture_id] = snap
+        return out
 
     def get_fixture_revisions_history(self, fixture_id: str) -> List[FixtureRevision]:
         with self._connect() as con:

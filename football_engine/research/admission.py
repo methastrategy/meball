@@ -20,6 +20,7 @@ from football_engine.research.contracts import (
     CanonicalTeam,
     CompetitionCode,
     FixtureRevision,
+    PreMatchOddsSnapshot,
     QuarantineRecord,
     ResultRevision,
     SourceManifest,
@@ -130,11 +131,31 @@ RESULT_REVISIONS_SCHEMA = pa.schema([
     ("fixture_id", pa.string()),
     ("home_goals", pa.int64()),
     ("away_goals", pa.int64()),
+    ("home_shots", pa.int64()),
+    ("away_shots", pa.int64()),
+    ("home_sot", pa.int64()),
+    ("away_sot", pa.int64()),
     ("observed_at", pa.string()),
     ("effective_from", pa.string()),
     ("revision_seq", pa.int64()),
     ("is_regulation_time", pa.bool_()),
     ("reason", pa.string()),
+])
+
+ODDS_SCHEMA = pa.schema([
+    ("fixture_id", pa.string()),
+    ("source_book", pa.string()),
+    ("odds_home", pa.float64()),
+    ("odds_draw", pa.float64()),
+    ("odds_away", pa.float64()),
+    ("ah_line", pa.float64()),
+    ("ah_home_odds", pa.float64()),
+    ("ah_away_odds", pa.float64()),
+    ("over_2_5_odds", pa.float64()),
+    ("under_2_5_odds", pa.float64()),
+    ("closing_home", pa.float64()),
+    ("closing_draw", pa.float64()),
+    ("closing_away", pa.float64()),
 ])
 
 QUARANTINE_SCHEMA = pa.schema([
@@ -780,6 +801,19 @@ def ingest_source_directory(
                     )
 
     # Load result_revisions
+    def _opt_int(val: Optional[str]) -> Optional[int]:
+        s = (val or "").strip()
+        if not s:
+            return None
+        return int(float(s))
+
+    def _opt_float(val: Optional[str]) -> Optional[float]:
+        s = (val or "").strip()
+        if not s:
+            return None
+        v = float(s)
+        return v if math.isfinite(v) else None
+
     r_revs: List[ResultRevision] = []
     rrev_csv = src / "result_revisions.csv"
     if rrev_csv.exists():
@@ -796,6 +830,10 @@ def ingest_source_directory(
                             fixture_id=fx_id,
                             home_goals=int(row["home_goals"]),
                             away_goals=int(row["away_goals"]),
+                            home_shots=_opt_int(row.get("home_shots")),
+                            away_shots=_opt_int(row.get("away_shots")),
+                            home_sot=_opt_int(row.get("home_sot")),
+                            away_sot=_opt_int(row.get("away_sot")),
                             observed_at=_parse_utc(row["observed_at"]),
                             effective_from=_parse_utc(row["effective_from"]),
                             revision_seq=int(row.get("revision_seq") or 1),
@@ -816,6 +854,36 @@ def ingest_source_directory(
                         )
                     )
 
+    # Load optional pre_match_odds (odds.csv)
+    odds_rows: List[PreMatchOddsSnapshot] = []
+    odds_csv = src / "odds.csv"
+    if odds_csv.exists():
+        with odds_csv.open("r", encoding="utf-8", newline="") as f:
+            for idx, row in enumerate(csv.DictReader(f), start=1):
+                fx_id = (row.get("fixture_id") or "").strip()
+                if fx_id not in admitted_fixture_ids:
+                    continue
+                try:
+                    odds_rows.append(
+                        PreMatchOddsSnapshot(
+                            fixture_id=fx_id,
+                            source_book=(row.get("source_book") or "Pinnacle").strip(),
+                            odds_home=_opt_float(row.get("odds_home")),
+                            odds_draw=_opt_float(row.get("odds_draw")),
+                            odds_away=_opt_float(row.get("odds_away")),
+                            ah_line=_opt_float(row.get("ah_line")),
+                            ah_home_odds=_opt_float(row.get("ah_home_odds")),
+                            ah_away_odds=_opt_float(row.get("ah_away_odds")),
+                            over_2_5_odds=_opt_float(row.get("over_2_5_odds")),
+                            under_2_5_odds=_opt_float(row.get("under_2_5_odds")),
+                            closing_home=_opt_float(row.get("closing_home")),
+                            closing_draw=_opt_float(row.get("closing_draw")),
+                            closing_away=_opt_float(row.get("closing_away")),
+                        )
+                    )
+                except Exception:
+                    continue
+
     # Persist Parquet + manifest.json
     dest = Path(research_root) / dataset_version
     dest.mkdir(parents=True, exist_ok=True)
@@ -824,6 +892,7 @@ def ingest_source_directory(
     _write_parquet(fixtures, dest / "fixtures.parquet", FIXTURES_SCHEMA)
     _write_parquet(f_revs, dest / "fixture_revisions.parquet", FIXTURE_REVISIONS_SCHEMA)
     _write_parquet(r_revs, dest / "result_revisions.parquet", RESULT_REVISIONS_SCHEMA)
+    _write_parquet(odds_rows, dest / "pre_match_odds.parquet", ODDS_SCHEMA)
     _write_parquet(quarantine, dest / "quarantine.parquet", QUARANTINE_SCHEMA)
 
     manifest = SourceManifest(

@@ -50,7 +50,7 @@ def test_walk_forward_paired_comparison_and_denominators(tmp_path: Path):
 
     assert [m.model_id for m in summary.models] == ["D02", "E02", "B00"]
     for m in summary.models:
-        assert [mkt.market for mkt in m.markets] == ["1X2", "OU_2_5", "BTTS", "AHI_PROXY"]
+        assert [mkt.market for mkt in m.markets] == ["1X2", "OU_2_5", "BTTS", "AHI_FAIR"]
         for mkt in m.markets:
             assert mkt.n_resolved == summary.denominator.resolved
             assert mkt.log_loss.ci_lower <= mkt.log_loss.value <= mkt.log_loss.ci_upper

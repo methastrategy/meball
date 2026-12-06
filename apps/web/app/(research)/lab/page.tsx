@@ -26,6 +26,10 @@ export default function LabPage() {
   const [lambdaAway, setLambdaAway] = useState(1.15);
   const [rho, setRho] = useState(-0.06);
   const [ahiLine, setAhiLine] = useState(-0.5);
+  const [mktHomeOdds, setMktHomeOdds] = useState(1.95);
+  const [mktDrawOdds, setMktDrawOdds] = useState(3.55);
+  const [mktAwayOdds, setMktAwayOdds] = useState(4.10);
+  const [mktAhiOdds, setMktAhiOdds] = useState(1.92);
 
   const sim = useMemo(() => {
     const maxG = 8;
@@ -71,8 +75,39 @@ export default function LabPage() {
     }
 
     const expReturn = pFw + 0.5 * pHw - 0.5 * pHl - pFl;
-    return { matrix, pH, pD, pA, pO25, pBtts, pFw, pHw, pP, pHl, pFl, expReturn };
-  }, [lambdaHome, lambdaAway, rho, ahiLine]);
+    const winProb = pFw + 0.5 * pHw;
+    const loseProb = pFl + 0.5 * pHl;
+    const fairAhiOdds = winProb > 1e-6 ? 1 + loseProb / winProb : null;
+    const ahiEvPct = mktAhiOdds > 1 ? ((mktAhiOdds - 1) * winProb - loseProb) * 100 : 0;
+
+    const valid1x2 = mktHomeOdds > 1 && mktDrawOdds > 1 && mktAwayOdds > 1;
+    const invH = valid1x2 ? 1 / mktHomeOdds : 0;
+    const invD = valid1x2 ? 1 / mktDrawOdds : 0;
+    const invA = valid1x2 ? 1 / mktAwayOdds : 0;
+    const overround = invH + invD + invA;
+    const mktShinH = overround > 0 ? invH / overround : 0;
+    const edgeHomePct = valid1x2 ? (pH * mktHomeOdds - 1) * 100 : 0;
+
+    return {
+      matrix,
+      pH,
+      pD,
+      pA,
+      pO25,
+      pBtts,
+      pFw,
+      pHw,
+      pP,
+      pHl,
+      pFl,
+      expReturn,
+      fairAhiOdds,
+      ahiEvPct,
+      overround,
+      mktShinH,
+      edgeHomePct,
+    };
+  }, [lambdaHome, lambdaAway, rho, ahiLine, mktHomeOdds, mktDrawOdds, mktAwayOdds, mktAhiOdds]);
 
   return (
     <div className="space-y-6">
@@ -182,7 +217,77 @@ export default function LabPage() {
           <p className={`mt-1 text-sm font-bold ${sim.expReturn >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
             E[Return]: {sim.expReturn >= 0 ? "+" : ""}
             {sim.expReturn.toFixed(4)}
+            {sim.fairAhiOdds ? ` · Fair Odds: ${sim.fairAhiOdds.toFixed(3)}` : ""}
           </p>
+        </div>
+      </section>
+
+      {/* De-vig & Value Edge Calculator */}
+      <section className="space-y-4 rounded-lg border border-pitch-border bg-pitch-card p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-slate-100">
+            Market De-vig &amp; Value Edge (EV) Calculator (DEMO)
+          </h2>
+          <span className="font-mono text-xs text-slate-400">
+            Overround: {(sim.overround * 100).toFixed(2)}% (Margin {((sim.overround - 1) * 100).toFixed(2)}%)
+          </span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-4">
+          <label className="space-y-1 text-xs text-slate-300">
+            <span className="font-mono">Market 1 (Home)</span>
+            <input
+              type="number"
+              step="0.01"
+              min="1.01"
+              value={mktHomeOdds}
+              onChange={(e) => setMktHomeOdds(Number(e.target.value))}
+              className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+            />
+          </label>
+          <label className="space-y-1 text-xs text-slate-300">
+            <span className="font-mono">Market X (Draw)</span>
+            <input
+              type="number"
+              step="0.01"
+              min="1.01"
+              value={mktDrawOdds}
+              onChange={(e) => setMktDrawOdds(Number(e.target.value))}
+              className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+            />
+          </label>
+          <label className="space-y-1 text-xs text-slate-300">
+            <span className="font-mono">Market 2 (Away)</span>
+            <input
+              type="number"
+              step="0.01"
+              min="1.01"
+              value={mktAwayOdds}
+              onChange={(e) => setMktAwayOdds(Number(e.target.value))}
+              className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+            />
+          </label>
+          <label className="space-y-1 text-xs text-slate-300">
+            <span className="font-mono">Market AHI Home Odds</span>
+            <input
+              type="number"
+              step="0.01"
+              min="1.01"
+              value={mktAhiOdds}
+              onChange={(e) => setMktAhiOdds(Number(e.target.value))}
+              className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+            />
+          </label>
+        </div>
+        <div className="flex flex-wrap gap-4 font-mono text-xs tabular-nums">
+          <span className={sim.edgeHomePct >= 0 ? "text-emerald-400" : "text-rose-400"}>
+            1X2 Home EV: {sim.edgeHomePct >= 0 ? "+" : ""}
+            {sim.edgeHomePct.toFixed(2)}% (Market Implied {(sim.mktShinH * 100).toFixed(1)}%)
+          </span>
+          <span className={sim.ahiEvPct >= 0 ? "text-emerald-400" : "text-rose-400"}>
+            AHI ({ahiLine > 0 ? `+${ahiLine.toFixed(2)}` : ahiLine.toFixed(2)}) EV:{" "}
+            {sim.ahiEvPct >= 0 ? "+" : ""}
+            {sim.ahiEvPct.toFixed(2)}%
+          </span>
         </div>
       </section>
 

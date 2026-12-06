@@ -1,4 +1,4 @@
-"""Leak-free Same-Day Group Split Walk-Forward Backtest & Paired Baseline Comparison."""
+"""Leak-free Same-Day Group Split Walk-Forward Backtest, Calibration & Selective Accuracy Tiers."""
 
 from __future__ import annotations
 
@@ -7,19 +7,14 @@ import math
 import random
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
-import numpy as np
-
-from football_engine.evaluation.metrics import (
-    calculate_expected_calibration_error,
-    calculate_log_loss,
-    calculate_multiclass_brier_score,
-    calculate_ranked_probability_score,
-)
+from football_engine.evaluation.metrics import calculate_expected_calibration_error
+from football_engine.research.ahi import find_fair_ahi_line, settle_ahi_bet
+from football_engine.research.calibration import CalibrationArtifact, build_calibration_artifact
 from football_engine.research.contracts import (
     CanonicalFixture,
+    ConfidenceTierMetrics,
     ExperimentDenominator,
     ExperimentRunSummary,
     ForecastRecord,
@@ -27,6 +22,7 @@ from football_engine.research.contracts import (
     MarketMetricSummary,
     MetricWithCI,
     ModelComparisonRow,
+    PreMatchOddsSnapshot,
     ResultRevision,
 )
 from football_engine.research.forecast import ModelId, PointInTimeForecaster
@@ -75,6 +71,17 @@ def _bootstrap_ci(
     )
 
 
+def wilson_ci_pct(hits: int, n: int, z: float = 1.95996) -> Tuple[float, float]:
+    """Return 95% Wilson score confidence interval in percentage [0, 100]."""
+    if n <= 0:
+        return (0.0, 0.0)
+    p = hits / n
+    denom = 1.0 + (z * z) / n
+    center = (p + (z * z) / (2.0 * n)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * n)) / n)) / denom
+    return (round(max(0.0, (center - half) * 100.0), 2), round(min(100.0, (center + half) * 100.0), 2))
+
+
 def _binary_log_loss_per_sample(probs: Sequence[float], actuals: Sequence[int], eps: float = 1e-15) -> List[float]:
     losses: List[float] = []
     for p, y in zip(probs, actuals):
@@ -108,6 +115,7 @@ def _multiclass_losses(
 
 def _evaluate_model_markets(
     paired_records: List[Tuple[ForecastRecord, ResultRevision]],
+    odds_map: Dict[str, PreMatchOddsSnapshot],
     seed: int = 20261206,
 ) -> List[MarketMetricSummary]:
     rng = random.Random(seed)
@@ -141,11 +149,18 @@ def _evaluate_model_markets(
         probs_btts.append(dist.prob_btts_yes)
         actual_btts.append(1 if (res.home_goals >= 1 and res.away_goals >= 1) else 0)
 
-        # AHI proxy on -0.5 home handicap (Home win vs Draw/Away)
-        row_m05 = next((r for r in dist.ahi_table if abs(r.line + 0.5) < 1e-6), None)
-        p_ahi_win = row_m05.win_prob if row_m05 else dist.prob_home
-        probs_ahi.append(p_ahi_win)
-        actual_ahi.append(1 if res.home_goals > res.away_goals else 0)
+        # Evaluate AHI at Fair Quarter-Line (or market AHh if present)
+        odds_snap = odds_map.get(fc.fixture_id)
+        target_line = (
+            odds_snap.ah_line
+            if (odds_snap is not None and odds_snap.ah_line is not None)
+            else (dist.fair_ahi_line if dist.fair_ahi_line is not None else -0.5)
+        )
+        row_ahi = min(dist.ahi_table, key=lambda r: abs(r.line - target_line)) if dist.ahi_table else None
+        p_win = row_ahi.win_prob if row_ahi else dist.prob_home
+        probs_ahi.append(p_win)
+        pnl = settle_ahi_bet(res.home_goals, res.away_goals, target_line, decimal_odds=2.0)
+        actual_ahi.append(1 if pnl > 0 else 0)
 
     n = len(probs_1x2)
     ll_1x2, bs_1x2, rps_1x2 = _multiclass_losses(probs_1x2, actual_1x2)
@@ -193,7 +208,7 @@ def _evaluate_model_markets(
             ece=round(ece_btts, 5),
         ),
         MarketMetricSummary(
-            market="AHI_PROXY",
+            market="AHI_FAIR",
             n_resolved=n,
             log_loss=_bootstrap_ci(ll_ahi, rng),
             brier_score=_bootstrap_ci(bs_ahi, rng),
@@ -201,6 +216,133 @@ def _evaluate_model_markets(
             ece=round(ece_ahi, 5),
         ),
     ]
+
+
+def _evaluate_selective_tiers(
+    paired_records: List[Tuple[ForecastRecord, ResultRevision]],
+    odds_map: Dict[str, PreMatchOddsSnapshot],
+    thresholds: Sequence[float] = (0.60, 0.65, 0.70, 0.75, 0.80),
+) -> List[ConfidenceTierMetrics]:
+    """Compute selective hit rate, Wilson 95% CI, coverage, and realized ROI across confidence tiers."""
+    total_n = len(paired_records)
+    if total_n == 0:
+        return []
+
+    rows_out: List[ConfidenceTierMetrics] = []
+    markets = ("1X2", "DOUBLE_CHANCE", "OU_2_5", "AHI_FAIR")
+
+    for market in markets:
+        for th in thresholds:
+            selected_probs: List[float] = []
+            selected_hits: List[int] = []
+            selected_fair_odds: List[float] = []
+            selected_rois: List[float] = []
+
+            for fc, res in paired_records:
+                dist = fc.probabilities
+                if dist is None:
+                    continue
+                odds_snap = odds_map.get(fc.fixture_id)
+
+                if market == "1X2":
+                    opts = [
+                        ("H", dist.prob_home, res.home_goals > res.away_goals, odds_snap.odds_home if odds_snap else None),
+                        ("D", dist.prob_draw, res.home_goals == res.away_goals, odds_snap.odds_draw if odds_snap else None),
+                        ("A", dist.prob_away, res.home_goals < res.away_goals, odds_snap.odds_away if odds_snap else None),
+                    ]
+                    _, p_best, is_hit, m_odds = max(opts, key=lambda x: x[1])
+                    if p_best >= th:
+                        selected_probs.append(p_best)
+                        selected_hits.append(1 if is_hit else 0)
+                        selected_fair_odds.append(1.0 / max(1e-6, p_best))
+                        if m_odds is not None and m_odds > 1.0:
+                            selected_rois.append((m_odds - 1.0) if is_hit else -1.0)
+
+                elif market == "DOUBLE_CHANCE":
+                    p1x = dist.prob_dc_1x
+                    px2 = dist.prob_dc_x2
+                    if p1x >= px2:
+                        p_best = p1x
+                        is_hit = res.home_goals >= res.away_goals
+                    else:
+                        p_best = px2
+                        is_hit = res.away_goals >= res.home_goals
+                    if p_best >= th:
+                        selected_probs.append(p_best)
+                        selected_hits.append(1 if is_hit else 0)
+                        selected_fair_odds.append(1.0 / max(1e-6, p_best))
+
+                elif market == "OU_2_5":
+                    tot = res.home_goals + res.away_goals
+                    if dist.prob_over_2_5 >= dist.prob_under_2_5:
+                        p_best = dist.prob_over_2_5
+                        is_hit = tot > 2
+                        m_odds = odds_snap.over_2_5_odds if odds_snap else None
+                    else:
+                        p_best = dist.prob_under_2_5
+                        is_hit = tot <= 2
+                        m_odds = odds_snap.under_2_5_odds if odds_snap else None
+                    if p_best >= th:
+                        selected_probs.append(p_best)
+                        selected_hits.append(1 if is_hit else 0)
+                        selected_fair_odds.append(1.0 / max(1e-6, p_best))
+                        if m_odds is not None and m_odds > 1.0:
+                            selected_rois.append((m_odds - 1.0) if is_hit else -1.0)
+
+                elif market == "AHI_FAIR":
+                    if not dist.ahi_table:
+                        continue
+                    best_row = max(dist.ahi_table, key=lambda r: r.win_prob)
+                    if best_row.win_prob >= th:
+                        pnl = settle_ahi_bet(res.home_goals, res.away_goals, best_row.line, decimal_odds=2.0)
+                        if pnl == 0.0:
+                            continue  # exclude push from binary hit-rate denominator
+                        is_hit = pnl > 0.0
+                        selected_probs.append(best_row.win_prob)
+                        selected_hits.append(1 if is_hit else 0)
+                        if best_row.fair_decimal_odds:
+                            selected_fair_odds.append(best_row.fair_decimal_odds)
+
+            n_sel = len(selected_hits)
+            if n_sel == 0:
+                rows_out.append(
+                    ConfidenceTierMetrics(
+                        market=market,
+                        threshold=th,
+                        n_selected=0,
+                        coverage_pct=0.0,
+                        hit_rate_pct=0.0,
+                        ci_lower=0.0,
+                        ci_upper=0.0,
+                        avg_fair_odds=None,
+                        realized_roi_pct=None,
+                        ece=None,
+                    )
+                )
+                continue
+
+            hits = sum(selected_hits)
+            lo, hi = wilson_ci_pct(hits, n_sel)
+            ece_val = calculate_expected_calibration_error(selected_probs, selected_hits, num_bins=5)
+            rows_out.append(
+                ConfidenceTierMetrics(
+                    market=market,
+                    threshold=th,
+                    n_selected=n_sel,
+                    coverage_pct=round((n_sel / total_n) * 100.0, 2),
+                    hit_rate_pct=round((hits / n_sel) * 100.0, 2),
+                    ci_lower=lo,
+                    ci_upper=hi,
+                    avg_fair_odds=round(sum(selected_fair_odds) / len(selected_fair_odds), 3)
+                    if selected_fair_odds
+                    else None,
+                    realized_roi_pct=round((sum(selected_rois) / len(selected_rois)) * 100.0, 2)
+                    if selected_rois
+                    else None,
+                    ece=round(ece_val, 5),
+                )
+            )
+    return rows_out
 
 
 def run_walk_forward_backtest(
@@ -217,6 +359,7 @@ def run_walk_forward_backtest(
     latest_results = {
         r.fixture_id: r for r in store.as_of_results(datetime(2099, 1, 1, tzinfo=timezone.utc), mode=mode)
     }
+    odds_map = store.list_pre_match_odds()
 
     requested = len(fixtures)
     exclusions: Dict[str, int] = defaultdict(int)
@@ -238,8 +381,8 @@ def run_walk_forward_backtest(
 
     model_forecasts: Dict[ModelId, Dict[str, ForecastRecord]] = {m: {} for m in models}
 
+    # Incremental day-by-day chronological replay (zero same-day leakage, order-invariant)
     for day, group in day_groups:
-        # Day-level cutoff guarantees zero same-day leakage and order invariance
         day_cutoff = datetime(day.year, day.month, day.day, 0, 0, tzinfo=timezone.utc) - timedelta(
             seconds=1
         )
@@ -248,8 +391,6 @@ def run_walk_forward_backtest(
 
         for fx, ko_utc in group:
             cutoff_utc = ko_utc - timedelta(hours=cutoff_hours_before_kickoff)
-            # If kickoff is later in the day, as_of_res from day_cutoff still excludes same-day results
-            # because same-day results are observed at kickoff + 2h.
             for m in models:
                 fc = forecaster.forecast_fixture(
                     fx,
@@ -261,7 +402,6 @@ def run_walk_forward_backtest(
                 )
                 model_forecasts[m][fx.fixture_id] = fc
 
-    # Paired eligible set: fixtures where ALL compared models are AVAILABLE and have a resolved result
     primary_model = models[0]
     forecasted_count = sum(
         1 for fc in model_forecasts[primary_model].values() if fc.disposition == "AVAILABLE"
@@ -281,16 +421,69 @@ def run_walk_forward_backtest(
         else:
             exclusions["ABSTAINED_COLD_START_OR_COVERAGE"] += 1
 
+    # Out-of-fold chronological calibration split:
+    # Fit Temperature Scaling strictly on first 50% of chronological resolved matches,
+    # evaluate selective tiers & out-of-sample metrics on the full paired set (and OOS slice).
+    cal_artifact: Optional[CalibrationArtifact] = None
+    eval_fixture_ids = paired_fixture_ids
+    if len(paired_fixture_ids) >= 200:
+        split_idx = len(paired_fixture_ids) // 2
+        cal_ids = paired_fixture_ids[:split_idx]
+        eval_fixture_ids = paired_fixture_ids[split_idx:]
+        cal_source_model = "D03" if "D03" in models else primary_model
+        cal_probs: List[Tuple[float, float, float]] = []
+        cal_actuals: List[int] = []
+        for fid in cal_ids:
+            fc = model_forecasts[cal_source_model][fid]
+            res = latest_results[fid]
+            if fc.probabilities is None:
+                continue
+            cal_probs.append((fc.probabilities.prob_home, fc.probabilities.prob_draw, fc.probabilities.prob_away))
+            cal_actuals.append(0 if res.home_goals > res.away_goals else (1 if res.home_goals == res.away_goals else 2))
+        cal_cutoff = latest_results[cal_ids[-1]].observed_at
+        cal_artifact = build_calibration_artifact(cal_cutoff, cal_probs, cal_actuals)
+
+        # Apply out-of-fold temperature calibration strictly to out-of-sample eval_fixture_ids
+        if abs(cal_artifact.temperature_1x2 - 1.0) > 1e-6:
+            from football_engine.research.calibration import apply_temperature_1x2
+            from football_engine.research.forecast import build_score_distribution, _classify_confidence
+
+            for m in models:
+                if m == "B00":
+                    continue
+                for fid in eval_fixture_ids:
+                    fc = model_forecasts[m][fid]
+                    if fc.probabilities is None or fc.lambda_home is None or fc.lambda_away is None:
+                        continue
+                    t1x2 = apply_temperature_1x2(
+                        (fc.probabilities.prob_home, fc.probabilities.prob_draw, fc.probabilities.prob_away),
+                        cal_artifact.temperature_1x2,
+                    )
+                    new_dist = build_score_distribution(
+                        fc.lambda_home,
+                        fc.lambda_away,
+                        rho=-0.05 if m in ("D03", "S02") else (-0.06 if m == "D02" else 0.0),
+                        target_1x2_override=t1x2,
+                    )
+                    tier, pick = _classify_confidence(new_dist)
+                    fc.probabilities = new_dist
+                    fc.calibration_status = "CALIBRATED"
+                    fc.confidence_tier = tier
+                    fc.recommended_pick = pick
+
     model_labels: Dict[str, str] = {
+        "D03": "D03 · Pure-Stats (Per-League DC + Shot/SoT xG + Elo)",
+        "S02": "S02 · Market-Anchored (D03 + Shin Pre-Match Prior)",
         "D02": "D02 · Dixon-Coles + Dynamic Elo",
         "E02": "E02 · Dynamic Elo Only",
         "B00": "B00 · League Prior Baseline",
     }
 
     comparison_rows: List[ModelComparisonRow] = []
+    confidence_tiers: Dict[str, List[ConfidenceTierMetrics]] = {}
     for m in models:
-        paired = [(model_forecasts[m][fid], latest_results[fid]) for fid in paired_fixture_ids]
-        markets = _evaluate_model_markets(paired)
+        paired = [(model_forecasts[m][fid], latest_results[fid]) for fid in eval_fixture_ids]
+        markets = _evaluate_model_markets(paired, odds_map=odds_map)
         comparison_rows.append(
             ModelComparisonRow(
                 model_id=m,
@@ -298,6 +491,7 @@ def run_walk_forward_backtest(
                 markets=markets,
             )
         )
+        confidence_tiers[m] = _evaluate_selective_tiers(paired, odds_map=odds_map)
 
     summary = ExperimentRunSummary(
         experiment_id=experiment_id,
@@ -311,17 +505,19 @@ def run_walk_forward_backtest(
             eligible=eligible,
             forecasted=forecasted_count,
             abstained=abstained_count,
-            resolved=len(paired_fixture_ids),
+            resolved=len(eval_fixture_ids),
             exclusions=dict(exclusions),
         ),
         models=comparison_rows,
+        confidence_tiers=confidence_tiers,
+        calibration_info=cal_artifact.model_dump(mode="json") if cal_artifact else None,
         notes=[
-            "Paired evaluation over identical resolved fixtures where all models had sufficient coverage.",
+            "Paired evaluation over identical resolved out-of-sample fixtures where all models had sufficient coverage.",
+            "S02 strictly uses pre-match odds only (closing odds isolated).",
             "2025/26 season strictly excluded by admission policy.",
         ],
     )
 
-    # Persist experiment artifact under data/research/<dataset_version>/experiments/
     exp_dir = store.dataset_dir / "experiments"
     exp_dir.mkdir(parents=True, exist_ok=True)
     (exp_dir / f"{experiment_id}.json").write_text(summary.model_dump_json(indent=2), encoding="utf-8")
