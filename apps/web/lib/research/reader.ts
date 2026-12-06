@@ -24,11 +24,17 @@ function resolveReleasesRoot(): string {
   if (process.env.MEBALL_RELEASES_ROOT) {
     return process.env.MEBALL_RELEASES_ROOT;
   }
-  const fromApp = path.resolve(process.cwd(), "..", "..", "data", "releases");
-  if (fs.existsSync(fromApp)) {
-    return fromApp;
+  const candidates = [
+    path.resolve(process.cwd(), "..", "..", "data", "releases"),
+    path.resolve(process.cwd(), "data", "releases"),
+    path.resolve(process.cwd(), "apps", "web", "data", "releases"),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(path.join(candidate, "active.json"))) {
+      return candidate;
+    }
   }
-  return path.resolve(process.cwd(), "data", "releases");
+  return candidates[1];
 }
 
 function emptyMeta(): ResearchMeta {

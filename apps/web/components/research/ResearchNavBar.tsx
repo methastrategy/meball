@@ -19,42 +19,55 @@ export function ResearchNavBar() {
   const { lang, setLang, timezone, t } = useResearchLocale();
 
   return (
-    <div className="mb-8 border-b border-pitch-border pb-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            {t("meBall 2.0 Research Preview", "meBall 2.0 พื้นที่วิจัยเชิงปริมาณ")}
-          </p>
-          <p className="mt-0.5 text-xs text-slate-400">
-            {t(`Local-first · ${timezone}`, `ประมวลผลบนเครื่อง · ${timezone}`)}
-          </p>
+    <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b12]/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/today"
+            className="touch-target flex items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-md border border-emerald-500/40 bg-emerald-500/15 font-mono text-xs font-extrabold text-emerald-400">
+              mB
+            </span>
+            <span className="text-base font-bold tracking-tight text-slate-100">meBall</span>
+          </Link>
+          <span className="hidden rounded border border-emerald-500/30 bg-emerald-950/40 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300 sm:inline-block">
+            2.0 Quant
+          </span>
         </div>
-        <button
-          type="button"
-          onClick={() => setLang(lang === "en" ? "th" : "en")}
-          className="touch-target rounded-md border border-pitch-border bg-pitch-card px-3 text-xs font-semibold text-slate-200 hover:bg-pitch-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
-        >
-          {lang === "en" ? "TH / EN" : "EN / TH"}
-        </button>
+
+        <nav aria-label="Research" className="order-3 flex w-full flex-wrap gap-1.5 border-t border-slate-800/60 pt-2.5 md:order-2 md:w-auto md:border-t-0 md:pt-0">
+          {NAV_ITEMS.map(({ href, en, th }) => {
+            const active = pathname === href || pathname?.startsWith(`${href}/`);
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`touch-target rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 ${
+                  active
+                    ? "border border-emerald-500/40 bg-[#121a2a] text-emerald-300"
+                    : "border border-transparent text-slate-300 hover:bg-[#101726] hover:text-white"
+                }`}
+              >
+                {t(en, th)}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="order-2 flex items-center gap-2 md:order-3">
+          <span className="hidden rounded border border-slate-800 bg-[#0d1320] px-2.5 py-1.5 font-mono text-[11px] text-slate-400 sm:inline-block">
+            {timezone === "Asia/Bangkok" ? "ICT (UTC+7)" : "UTC"}
+          </span>
+          <button
+            type="button"
+            onClick={() => setLang(lang === "en" ? "th" : "en")}
+            className="touch-target rounded-md border border-slate-700/80 bg-[#101726] px-3 text-xs font-semibold text-slate-200 hover:border-emerald-500/40 hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+          >
+            {lang === "en" ? "TH / EN" : "EN / TH"}
+          </button>
+        </div>
       </div>
-      <nav aria-label="Research" className="mt-3 flex flex-wrap gap-2">
-        {NAV_ITEMS.map(({ href, en, th }) => {
-          const active = pathname === href || pathname?.startsWith(`${href}/`);
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={`touch-target rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 ${
-                active
-                  ? "border border-emerald-500/40 bg-pitch-elevated text-emerald-300"
-                  : "border border-transparent text-slate-300 hover:bg-pitch-card hover:text-white"
-              }`}
-            >
-              {t(en, th)}
-            </Link>
-          );
-        })}
-      </nav>
-    </div>
+    </header>
   );
 }

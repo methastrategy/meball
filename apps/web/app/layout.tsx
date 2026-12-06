@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "../components/Navbar";
 
 export const metadata: Metadata = {
-  title: "meBall — Football Quant Intelligence Platform",
-  description: "Evidence-driven football quantitative analytics, Dixon-Coles distributions, and real-time intelligence.",
+  title: "meBall 2.0 — Football Quant Intelligence Platform",
+  description:
+    "Evidence-driven football quantitative analytics, Dixon-Coles & Dynamic Elo distributions, and out-of-sample walk-forward evaluation.",
 };
 
 export default function RootLayout({
@@ -22,13 +22,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-pitch-dark text-slate-100 antialiased flex flex-col">
-        <Navbar />
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {children}
-        </main>
-        <footer className="border-t border-pitch-border/60 py-6 text-center text-xs text-slate-500">
-          <p>meBall Quant Intelligence Platform • Built for Evidence-Driven Analysis • UTC Storage / Asia/Bangkok Display</p>
+      <body className="min-h-screen bg-[#070b12] text-slate-100 antialiased flex flex-col">
+        <main className="flex-1 w-full">{children}</main>
+        <footer className="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
+          <p>
+            meBall 2.0 Quant Intelligence · Point-in-Time Provenance · ISO 8601 UTC Storage / Asia/Bangkok Display
+          </p>
         </footer>
       </body>
     </html>
