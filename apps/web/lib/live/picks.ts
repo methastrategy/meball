@@ -7,6 +7,8 @@ export interface GradedPickItem extends LiveMatchItem {
   bucket: "UPCOMING_OR_TODAY" | "PAST_SETTLED";
   grade1x2: Grade1x2;
   gradeHandicap: GradeHdp;
+  liveGrade1x2?: Grade1x2;
+  liveGradeHandicap?: GradeHdp;
 }
 
 export interface PicksSummaryResponse {
@@ -36,10 +38,10 @@ export interface PicksSummaryResponse {
   picks: GradedPickItem[];
 }
 
-export function grade1x2Outcome(m: LiveMatchItem): Grade1x2 {
+export function grade1x2Outcome(m: LiveMatchItem, includeLive = false): Grade1x2 {
   const v = m.verdict.verdict1x2;
   if (v.status !== "PICK" || !v.side) return null;
-  if (m.status !== "FINISHED" || m.homeScore === null || m.awayScore === null) {
+  if ((m.status !== "FINISHED" && !(includeLive && (m.status === "LIVE" || m.status === "HALFTIME"))) || m.homeScore === null || m.awayScore === null) {
     return "PENDING";
   }
   const hg = m.homeScore;
@@ -52,10 +54,10 @@ export function grade1x2Outcome(m: LiveMatchItem): Grade1x2 {
   return null;
 }
 
-export function gradeHandicapOutcome(m: LiveMatchItem): GradeHdp {
+export function gradeHandicapOutcome(m: LiveMatchItem, includeLive = false): GradeHdp {
   const v = m.verdict.verdictHandicap;
   if (v.status !== "PICK" || !v.side || v.line === undefined) return null;
-  if (m.status !== "FINISHED" || m.homeScore === null || m.awayScore === null) {
+  if ((m.status !== "FINISHED" && !(includeLive && (m.status === "LIVE" || m.status === "HALFTIME"))) || m.homeScore === null || m.awayScore === null) {
     return "PENDING";
   }
   const hg = m.homeScore;
@@ -96,6 +98,8 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
         bucket: isPast ? "PAST_SETTLED" : "UPCOMING_OR_TODAY",
         grade1x2: g1x2,
         gradeHandicap: ghdp,
+        liveGrade1x2: m.status === "LIVE" || m.status === "HALFTIME" ? grade1x2Outcome(m, true) : null,
+        liveGradeHandicap: m.status === "LIVE" || m.status === "HALFTIME" ? gradeHandicapOutcome(m, true) : null,
       });
     }
   }
