@@ -4,15 +4,18 @@
 
 :root,
 [data-theme="dark"] {
-  --bg-canvas: #090b0e;
-  --bg-surface: #111419;
-  --bg-elevated: #181d24;
-  --bg-muted: #131820;
+  --bg-canvas: #101010;
+  --brand-accent: #d9b873;
+  --brand-soft: #2b251b;
+  --brand-on-accent: #16130e;
+  --bg-surface: #181818;
+  --bg-elevated: #242424;
+  --bg-muted: #1d1d1d;
   --border-hairline: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --ink-primary: #f3f5f8;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #8e98a8;
+  --ink-secondary: #d0d0d0;
+  --ink-muted: #a5a5a5;
   --accent-pick: #10b981;
   --accent-pick-bg: rgba(16, 185, 129, 0.14);
   --accent-pick-border: rgba(16, 185, 129, 0.36);
@@ -30,10 +33,13 @@
 }
 
 [data-theme="light"] {
-  --bg-canvas: #f7f6f2;
+  --bg-canvas: #f5f5f4;
+  --brand-accent: #795616;
+  --brand-soft: #f0e6cf;
+  --brand-on-accent: #ffffff;
   --bg-surface: #ffffff;
-  --bg-elevated: #efece6;
-  --bg-muted: #f2efe9;
+  --bg-elevated: #eaeaea;
+  --bg-muted: #f0f0f0;
   --border-hairline: rgba(17, 19, 24, 0.1);
   --border-strong: rgba(17, 19, 24, 0.2);
   --ink-primary: #111318;
@@ -108,3 +114,9 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Consumer shell: fluid type; preserve user font scaling and semantic pick colors. */
+.matchday-shell { font-size: clamp(0.875rem, 0.83rem + 0.2vw, 1rem); }
+.matchday-shell .matchday-team { font-size: clamp(0.875rem, 0.82rem + 0.24vw, 1rem); }
+.matchday-shell .matchday-title { font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem); }
+.matchday-shell :focus-visible { outline-color: var(--brand-accent); }
