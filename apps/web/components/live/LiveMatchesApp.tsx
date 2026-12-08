@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, RefreshCw, Search, Star, X } from "lucide-react";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LiveMatchItem, LiveScheduleResponse } from "@/lib/live/schedule";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell, type MatchdayView } from "./AppShell";
@@ -47,34 +47,39 @@ export function LiveMatchesApp({ initialData, initialDates, view = "matches" }: 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const fetchDate = useCallback(async (targetDate: string) => {
-    setSelectedDate(targetDate);
-    setLoading(true);
-    setErrorMsg(null);
+  const requestVersion = useRef(0);
+  const fetchDate = useCallback(async (targetDate: string, background = false) => {
+    const version = ++requestVersion.current;
+    if (!background) {
+      setSelectedDate(targetDate);
+      setLoading(true);
+      setErrorMsg(null);
+    }
     try {
       const res = await fetch(`/api/v1/live/matches?date=${encodeURIComponent(targetDate)}`);
       const json = await res.json();
+      if (version !== requestVersion.current) return;
       if (!res.ok || json.error) {
-        setErrorMsg(json.error?.message ?? "Unable to load matches");
+        if (!background) setErrorMsg(json.error?.message ?? "Unable to load matches");
       } else {
         setData(json as LiveScheduleResponse);
       }
     } catch {
-      setErrorMsg("Network error");
+      if (version === requestVersion.current && !background) setErrorMsg("Network error");
     } finally {
-      setLoading(false);
+      if (version === requestVersion.current) setLoading(false);
     }
   }, []);
 
   // Auto-refresh every 60s when viewing Today and there are live or upcoming matches
   useEffect(() => {
-    if (selectedDate !== initialDates.today) return;
+    if (view === "settings" || loading || errorMsg || selectedDate !== initialDates.today) return;
     if (data.counts.live === 0 && data.counts.upcoming === 0) return;
     const timer = setInterval(() => {
-      void fetchDate(selectedDate);
+      void fetchDate(selectedDate, true);
     }, 60_000);
     return () => clearInterval(timer);
-  }, [selectedDate, initialDates.today, data.counts.live, data.counts.upcoming, fetchDate]);
+  }, [selectedDate, initialDates.today, data.counts.live, data.counts.upcoming, fetchDate, view, loading, errorMsg]);
 
   const availableLeagues = useMemo(() => {
     const map = new Map<string, { code: string; nameTh: string; nameEn: string }>();
@@ -364,10 +369,10 @@ export function LiveMatchesApp({ initialData, initialDates, view = "matches" }: 
               </div>
               <button
                 type="button"
-                onClick={clearPinned}
+                onClick={() => { if (window.confirm(t("ล้างรายการโปรดทุกวันหรือไม่?", "Clear favorites across all dates?"))) clearPinned(); }}
                 className="touch-target rounded px-2 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
               >
-                {t("ล้างหมุด", "Clear")}
+                {t("ล้างทั้งหมด", "Clear all")}
               </button>
             </div>
             <div className="divide-y divide-[var(--border-hairline)]">
