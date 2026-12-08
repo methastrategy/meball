@@ -1,34 +1,24 @@
-# meBall — Design System (`DESIGN.md`)
+# meBall — Premium Black & Gold
 
-## 1. Aesthetic Thesis & Brand Tone
-- **Archetype:** Dual-Theme Matchday Broadcast (`Pitch Dark` default) + Editorial Sports Broadsheet (`Daylight Paper`).
-- **Tone:** Crisp, high-contrast, scannable, utilitarian, Thai-first bilingual (`TH` / `EN`).
-- **What it is NOT:** Not a purple/indigo AI SaaS dashboard, not a neon cyberpunk betting site, not a quant research terminal. Zero visible formulas, zero score matrices, zero nested card-in-card box soup.
+## Product direction
+Mobile-first football scores, with research progressively disclosed. The landing page is a matchday list, not a forecast dashboard. Brand identity is original; borrow interaction principles, not visual assets, from consumer scores apps.
 
-## 2. Color & Surface Tokens
+## Consumer navigation
+Scores, Leagues, Favorites, Analysis and Settings. Sidebar on large screens; safe-area bottom navigation on small screens. Scores and league/favorite views share the existing date and status filters. Favorites are currently match pins scoped to the selected date. Analysis links to Picks, forecasts, performance, lab and backtests. Research retains its existing workspace until the integration phase.
 
-| Token | Pitch Dark (`[data-theme="dark"]`) | Editorial Light (`[data-theme="light"]`) | Role |
-| :--- | :--- | :--- | :--- |
-| `--bg-canvas` | `#090b0e` | `#f7f6f2` | Page background |
-| `--bg-surface` | `#111419` | `#ffffff` | Primary surface / panels |
-| `--bg-elevated` | `#181d24` | `#efece6` | Hover / nested subtle surface |
-| `--border-hairline` | `rgba(255, 255, 255, 0.08)` | `rgba(17, 19, 24, 0.10)` | `1px` crisp structural borders |
-| `--ink-primary` | `#f3f5f8` | `#111318` | Primary text & winning scores |
-| `--ink-muted` | `#8e98a8` | `#5a6270` | Secondary labels & `ไม่น่าเล่น` |
-| `--accent-pick` | `#10b981` | `#047857` | `1X2` recommended pick |
-| `--accent-hdp` | `#f59e0b` | `#b45309` | `ต่อ/รอง` (Handicap) pick |
-| `--accent-live` | `#f43f5e` | `#dc2626` | `LIVE` status & loss indicators |
+## Tokens
+Dark: canvas #101010, surface #181818, elevated #242424, brand #d9b873, brand soft #2b251b, on-brand #16130e. Light: canvas #f5f5f4, surface #ffffff, elevated #eaeaea, brand #795616, brand soft #f0e6cf, on-brand #ffffff. Gold is a brand accent; retain separate semantic colors for picks, handicap, wins, losses and LIVE. Never encode a status by color alone. Avoid gradients, glow and stacked cards.
 
-## 3. Typography Tokens
-- `--font-display`: `"Space Grotesk", "IBM Plex Sans Thai", sans-serif`
-- `--font-body`: `"Inter", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif`
-- `--font-mono`: `"JetBrains Mono", ui-monospace, SFMono-Regular, monospace`
-- **Thai Calibration:** `letter-spacing: 0` on Thai text, `line-height: 1.72`, `font-variant-numeric: tabular-nums` for kickoff times, scores, and track record percentages.
+## Typography and responsive behavior
+Keep existing Inter / IBM Plex Sans Thai / Space Grotesk typography and tabular scores. Use rem-based fluid sizing with clamp for team labels and headings, responsive spacing, user text scaling, visible focus, reduced-motion support and minimum 44px interactive targets. Verify at 320, 390, 768, 1024 and 1440px and 200% zoom.
 
-## 4. Layout & Motion Rules
-- **Adaptive Shell:** Single-row Desktop Topbar (`max-w-4xl`) + Mobile Bottom Tab Bar (`>= 56px` + safe area).
-- **Touch Targets:** Minimum `44x44px` on all interactive controls.
-- **Motion:** `cubic-bezier(0.22, 1, 0.36, 1)` (`150–220ms`), GPU-only (`transform`, `opacity`), zero `transition-all`, full `@media (prefers-reduced-motion: reduce)` support.
+## Match disclosure
+Default rows show status/time, teams, crests, score and favorite control. Expand overview first; analysis is a separate tab. Existing live screening verdicts are not live predictions. The live schedule exposes no detailed statistics, lineups, or probability distribution. Do not fabricate them or link directly to a research fixture using a provider match ID. A verified fixture identity resolver and data availability contract are prerequisites for full Match Center integration.
 
-## 5. Project-Specific Banned Slop
-- No purple/indigo gradients (`MD301`), no neon glow halos (`MD302`), no decorative glassmorphism stacks (`MD304`), no `border-l-4` stripe crutches (`MD305`), no nested bordered cards inside bordered cards (`MD309`).
+## Delivery and quality gates
+1. Foundation (branch implementation): neutral/gold theme, consumer navigation, existing date/league/status/search/pin functionality, expandable match overview and screening tab, links to research.
+2. Match Center: verify provider fixture identity (competition, teams, kickoff, source IDs), expose real match events/stats/lineups/standings and model provenance only when available; provide explicit unavailable/ambiguous states; preserve pre-match vs in-play distinction.
+3. Research: unify styling/navigation, preserve existing models, data release semantics and track records. No changes to formulas, calibration or provider selection without separate review.
+4. QA: run web lint, typecheck, build and Playwright. Cover all navigation links, TH/EN and theme persistence, keyboard/focus, narrow mobile, pin/unpin, league/date/status/search, empty/error states, rapid date switching, polling, no fabricated stats and forecast identity. Compare results with main. Review deployment preview before merge. No production changes until checks pass.
+
+Phase 1 is source implementation, not a certification that runtime tests have passed.
