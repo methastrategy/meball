@@ -14,6 +14,8 @@ export default async function HomePage({ searchParams }: { searchParams?: { view
     plus3: getBangkokDateString(3),
   };
 
-  const initialData = await getLiveScheduleForDate(initialDates.today);
+  const initialData = view === "settings"
+    ? { date: initialDates.today, updatedAt: new Date().toISOString(), counts: { total: 0, live: 0, upcoming: 0, finished: 0, picks: 0 }, matches: [] }
+    : await getLiveScheduleForDate(initialDates.today);
   return <LiveMatchesApp key={view} initialData={initialData} initialDates={initialDates} view={view} />;
 }
