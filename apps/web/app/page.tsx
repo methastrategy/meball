@@ -3,7 +3,9 @@ import { getBangkokDateString, getLiveScheduleForDate } from "@/lib/live/schedul
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams?: { view?: string | string[] } }) {
+  const requested = searchParams?.view;
+  const view = requested === "leagues" || requested === "favorites" || requested === "settings" ? requested : "matches";
   const initialDates = {
     yesterday: getBangkokDateString(-1),
     today: getBangkokDateString(0),
@@ -13,5 +15,5 @@ export default async function HomePage() {
   };
 
   const initialData = await getLiveScheduleForDate(initialDates.today);
-  return <LiveMatchesApp initialData={initialData} initialDates={initialDates} />;
+  return <LiveMatchesApp key={view} initialData={initialData} initialDates={initialDates} view={view} />;
 }
