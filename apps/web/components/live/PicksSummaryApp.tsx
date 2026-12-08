@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useMemo, useState } from "react";
 import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
@@ -111,6 +112,11 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
           </p>
         </div>
 
+        <nav aria-label={t("เครื่องมือวิเคราะห์ขั้นสูง", "Advanced research")} className="flex flex-wrap gap-2">
+          {[{href:"/today",label:t("พยากรณ์รายวัน","Daily forecasts")},{href:"/performance",label:t("ประสิทธิภาพโมเดล","Model performance")},{href:"/lab",label:"Research Lab"},{href:"/backtests",label:"Backtests"}].map(item => (
+            <Link key={item.href} href={item.href} className="touch-target rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--brand-accent)]">{item.label}</Link>
+          ))}
+        </nav>
         {/* 3 Clean Summary Cards with Visual Ratio Bars */}
         <section className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
