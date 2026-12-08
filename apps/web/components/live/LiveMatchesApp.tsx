@@ -4,12 +4,13 @@ import { ChevronDown, RefreshCw, Search, Star, X } from "lucide-react";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import type { LiveMatchItem, LiveScheduleResponse } from "@/lib/live/schedule";
 import { useAppPreferences } from "./AppPreferencesProvider";
-import { AppShell } from "./AppShell";
+import { AppShell, type MatchdayView } from "./AppShell";
 import { DateRollerStrip } from "./DateRollerStrip";
 import { MatchRow } from "./MatchRow";
 
 interface LiveMatchesAppProps {
   initialData: LiveScheduleResponse;
+  view?: MatchdayView;
   initialDates: {
     yesterday: string;
     today: string;
@@ -34,8 +35,8 @@ function formatBangkokTime(isoStr: string): string {
   }
 }
 
-export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProps) {
-  const { lang, t, isPinned, togglePin, clearPinned } = useAppPreferences();
+export function LiveMatchesApp({ initialData, initialDates, view = "matches" }: LiveMatchesAppProps) {
+  const { lang, t, isPinned, togglePin, clearPinned, theme, toggleTheme, toggleLang } = useAppPreferences();
   const [data, setData] = useState<LiveScheduleResponse>(initialData);
   const [selectedDate, setSelectedDate] = useState<string>(initialData.date);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
@@ -88,6 +89,7 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
   const filteredMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return data.matches.filter((m) => {
+      if (view === "favorites" && !isPinned(m.id)) return false;
       if (leagueFilter !== "ALL" && m.leagueCode !== leagueFilter) return false;
       if (statusFilter === "LIVE" && m.status !== "LIVE" && m.status !== "HALFTIME") return false;
       if (statusFilter === "UPCOMING" && m.status !== "UPCOMING") return false;
@@ -99,7 +101,7 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
       }
       return true;
     });
-  }, [data.matches, leagueFilter, statusFilter, picksOnly, searchQuery]);
+  }, [data.matches, leagueFilter, statusFilter, picksOnly, searchQuery, view, isPinned]);
 
   const pinnedMatches = useMemo(
     () => filteredMatches.filter((m) => isPinned(m.id)),
@@ -136,12 +138,34 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
     setCollapsedLeagues((prev) => ({ ...prev, [code]: !prev[code] }));
   }, []);
 
+  if (view === "settings") {
+    return (
+      <AppShell activeTab="settings">
+        <h1 className="matchday-title font-display font-bold">{t("การตั้งค่า", "Settings")}</h1>
+        <section className="mt-4 divide-y divide-[var(--border-hairline)] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4">
+          <div className="flex items-center justify-between gap-3 py-3">
+            <span>{t("ธีม", "Appearance")}</span>
+            <button type="button" onClick={toggleTheme} className="touch-target rounded-lg bg-[var(--brand-soft)] px-4 text-[var(--brand-accent)]">{theme === "dark" ? t("มืด", "Dark") : t("สว่าง", "Light")}</button>
+          </div>
+          <div className="flex items-center justify-between gap-3 py-3">
+            <span>{t("ภาษา", "Language")}</span>
+            <button type="button" onClick={toggleLang} className="touch-target rounded-lg bg-[var(--brand-soft)] px-4 text-[var(--brand-accent)]">{lang === "th" ? "ไทย" : "English"}</button>
+          </div>
+          <p className="py-4 text-sm text-[var(--ink-muted)]">{t("ขนาดตัวอักษรปรับตามหน้าจอ · เวลาประเทศไทย UTC+7", "Responsive typography · Asia/Bangkok UTC+7")}</p>
+        </section>
+      </AppShell>
+    );
+  }
+
   return (
-    <AppShell activeTab="matches" liveCount={data.counts.live} onLiveClick={() => setStatusFilter("LIVE")}>
+    <AppShell activeTab={view} liveCount={data.counts.live} onLiveClick={() => setStatusFilter("LIVE")}>
       <div className="space-y-3.5">
-        <h1 className="sr-only">
-          {t("ตารางบอลสดและผลคัดกรองคู่บอล", "Live Football Schedule and Match Picks")}
-        </h1>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h1 className="matchday-title font-display font-bold">
+            {view === "leagues" ? t("ลีกการแข่งขัน", "Leagues") : view === "favorites" ? t("รายการโปรด", "Favorites") : t("ผลฟุตบอล", "Football scores")}
+          </h1>
+          <span className="text-xs text-[var(--ink-muted)]">{t("เวลาประเทศไทย", "Thailand time")}</span>
+        </div>
 
         {/* Interactive Date Roller Strip */}
         <DateRollerStrip
@@ -153,6 +177,17 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
           onSelectDate={(nextDate) => void fetchDate(nextDate)}
         />
 
+        {view === "leagues" && (
+          <section aria-label={t("เลือกลีกของวันที่เลือก", "Browse leagues on selected date")} className="grid grid-cols-2 gap-2 md:grid-cols-3">
+            {availableLeagues.map(lg => (
+              <button key={lg.code} type="button" aria-pressed={leagueFilter === lg.code} onClick={() => setLeagueFilter(leagueFilter === lg.code ? "ALL" : lg.code)}
+                className={`min-h-[52px] rounded-lg border px-3 text-left font-medium ${leagueFilter === lg.code ? "border-[var(--brand-accent)] bg-[var(--brand-soft)] text-[var(--brand-accent)]" : "border-[var(--border-hairline)] bg-[var(--bg-surface)]"}`}>
+                {lang === "th" ? lg.nameTh : lg.nameEn}
+              </button>
+            ))}
+          </section>
+        )}
+        {view === "favorites" && <p className="text-xs text-[var(--ink-muted)]">{t("คู่ที่ติดดาวในวันที่เลือก", "Starred matches for the selected date")}</p>}
         {/* Compact 2-Row Control Toolbar */}
         <section
           aria-label={t("แถบค้นหาและตัวกรอง", "Search and filters")}
@@ -315,7 +350,7 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
         </section>
 
         {/* Pinned Watchlist Section */}
-        {!loading && !errorMsg && pinnedMatches.length > 0 ? (
+        {view === "favorites" && !loading && !errorMsg && pinnedMatches.length > 0 ? (
           <section
             aria-label={t("คู่ที่ติดตาม", "Pinned matches")}
             className="overflow-hidden rounded-xl border border-[var(--accent-hdp-border)] bg-[var(--bg-surface)]"
@@ -370,12 +405,12 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
               {t("ลองใหม่", "Retry")}
             </button>
           </div>
-        ) : groupedByLeague.length === 0 ? (
+        ) : view === "favorites" && pinnedMatches.length > 0 ? null : groupedByLeague.length === 0 ? (
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
             <p className="text-sm font-medium text-[var(--ink-secondary)]">
               {hasActiveFilters
                 ? t("ไม่พบคู่บอลที่ตรงกับตัวกรองหรือคำค้นหา", "No matches match your current filters.")
-                : t("ไม่มีคู่แข่งขันในวันที่เลือก", "No matches scheduled for this date.")}
+                : view === "favorites" ? t("ยังไม่มีคู่ที่ติดดาวในวันที่เลือก", "No starred matches for this date.") : t("ไม่มีคู่แข่งขันในวันที่เลือก", "No matches scheduled for this date.")}
             </p>
             {hasActiveFilters ? (
               <button
@@ -406,7 +441,7 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
                       <h2 className="truncate text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
                         {group.leagueName}
                       </h2>
-                      {group.picksCount > 0 ? (
+                      {picksOnly && group.picksCount > 0 ? (
                         <span className="font-mono-num shrink-0 rounded bg-[var(--accent-pick-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-pick)]">
                           {group.picksCount} {t("น่าเชียร์", "picks")}
                         </span>
