@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
@@ -13,49 +14,48 @@ interface PicksSummaryAppProps {
 type ViewTab = "UPCOMING" | "PAST" | "ALL";
 type MarketFilter = "ALL" | "1X2" | "HDP";
 
-function render1x2Badge(grade: Grade1x2, lang: "th" | "en") {
-  if (!grade) return null;
-  if (grade === "WIN") {
-    return (
-      <span className="rounded bg-[var(--accent-pick-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-pick)]">
-        {lang === "th" ? "เข้าเป้า" : "Win"}
-      </span>
-    );
+type DisplayGrade = Grade1x2 | GradeHdp;
+
+function gradeTone(grade: DisplayGrade | undefined): string {
+  switch (grade) {
+    case "WIN":
+    case "FULL_WIN": return "bg-[#166534] text-white";
+    case "HALF_WIN": return "bg-[#bbf7d0] text-[#14532d]";
+    case "LOSS":
+    case "FULL_LOSS": return "bg-[#b91c1c] text-white";
+    case "HALF_LOSS": return "bg-[#fecaca] text-[#7f1d1d]";
+    default: return "bg-[var(--bg-elevated)] text-[var(--ink-secondary)]";
   }
-  if (grade === "LOSS") {
-    return (
-      <span className="rounded bg-[var(--accent-live-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-live)]">
-        {lang === "th" ? "พลาด" : "Loss"}
-      </span>
-    );
-  }
-  return (
-    <span className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
-      {lang === "th" ? "รอผล" : "Pending"}
-    </span>
-  );
 }
 
-function renderHdpBadge(grade: GradeHdp, lang: "th" | "en") {
-  if (!grade) return null;
-  const map: Record<Exclude<GradeHdp, null>, { cls: string; th: string; en: string }> = {
-    FULL_WIN: { cls: "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]", th: "เข้าเต็ม", en: "Full Win" },
-    HALF_WIN: { cls: "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)] opacity-85", th: "เข้าครึ่ง", en: "Half Win" },
-    PUSH: { cls: "bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]", th: "เจ๊า", en: "Push" },
-    HALF_LOSS: { cls: "bg-[var(--accent-live-bg)] text-[var(--accent-live)] opacity-85", th: "เสียครึ่ง", en: "Half Loss" },
-    FULL_LOSS: { cls: "bg-[var(--accent-live-bg)] text-[var(--accent-live)]", th: "เสียเต็ม", en: "Full Loss" },
-    PENDING: { cls: "bg-[var(--bg-elevated)] text-[var(--ink-muted)]", th: "รอผล", en: "Pending" },
+function gradeLabel(grade: DisplayGrade | undefined, lang: "th" | "en", live: boolean): string {
+  const labels: Record<Exclude<DisplayGrade, null>, [string, string]> = {
+    WIN: ["ชนะ", "Win"],
+    LOSS: ["แพ้", "Loss"],
+    FULL_WIN: ["ชนะเต็ม", "Full win"],
+    HALF_WIN: ["ชนะครึ่ง", "Half win"],
+    PUSH: ["เจ๊า", "Push"],
+    HALF_LOSS: ["แพ้ครึ่ง", "Half loss"],
+    FULL_LOSS: ["แพ้เต็ม", "Full loss"],
+    PENDING: ["รอผล", "Pending"],
   };
-  const cfg = map[grade];
-  return (
-    <span className={`rounded px-2 py-0.5 text-[11px] font-bold ${cfg.cls}`}>
-      {lang === "th" ? cfg.th : cfg.en}
-    </span>
-  );
+  const label = labels[grade ?? "PENDING"][lang === "th" ? 0 : 1];
+  if (!live) return label;
+  if (!grade || grade === "PENDING") return lang === "th" ? "รอสกอร์สด" : "Awaiting score";
+  return lang === "th" ? `ณ ตอนนี้: ${label}` : `Live: ${label}`;
 }
 
 export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
   const { lang, t } = useAppPreferences();
+  const router = useRouter();
+  const hasLive = initialData.picks.some(p => p.status === "LIVE" || p.status === "HALFTIME");
+  useEffect(() => {
+    if (!hasLive) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") router.refresh();
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, [hasLive, router]);
   const [viewTab, setViewTab] = useState<ViewTab>("ALL");
   const [marketFilter, setMarketFilter] = useState<MarketFilter>("ALL");
   const [leagueFilter, setLeagueFilter] = useState<string>("ALL");
@@ -169,7 +169,7 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                   style={{ width: `${(sh.fullWins / shTotal) * 100}%` }}
                 />
                 <div
-                  className="bg-[var(--accent-win)] opacity-60"
+                  className="bg-[#bbf7d0]"
                   style={{ width: `${(sh.halfWins / shTotal) * 100}%` }}
                 />
                 <div
@@ -177,7 +177,7 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                   style={{ width: `${(sh.pushes / shTotal) * 100}%` }}
                 />
                 <div
-                  className="bg-[var(--accent-loss)] opacity-60"
+                  className="bg-[#fecaca]"
                   style={{ width: `${(sh.halfLosses / shTotal) * 100}%` }}
                 />
                 <div
@@ -298,6 +298,7 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
           ) : null}
         </section>
 
+        <p className="text-xs text-[var(--ink-muted)]">{t("ผลระหว่างเกมเป็นสถานะตามสกอร์ล่าสุดของตัวเลือกที่แสดง ยังไม่รวมในสถิติย้อนหลัง", "Live grades reflect the current score and displayed pick; they are excluded from settled statistics.")}</p>
         {/* Grouped Picks List */}
         {groupedByDate.length === 0 ? (
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
@@ -329,6 +330,8 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                     const isFin = m.status === "FINISHED";
                     const v1 = m.verdict.verdict1x2;
                     const vh = m.verdict.verdictHandicap;
+                    const g1 = isLive ? m.liveGrade1x2 : m.grade1x2;
+                    const gh = isLive ? m.liveGradeHandicap : m.gradeHandicap;
 
                     return (
                       <div
@@ -368,20 +371,20 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                         {/* Show ONLY picked markets (no SKIP pills) */}
                         <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
                           {v1.status === "PICK" ? (
-                            <div className="flex items-center gap-2 rounded-lg bg-[var(--accent-pick-bg)] px-3 py-1.5 text-xs">
-                              <span className="font-semibold text-[var(--accent-pick)]">
+                            <div className={`flex flex-wrap items-center gap-2 rounded-lg px-3 py-1.5 text-xs ${gradeTone(g1)}`}>
+                              <span className="font-semibold">
                                 1X2: {lang === "th" ? v1.labelTh : v1.labelEn}
                               </span>
-                              {render1x2Badge(m.grade1x2, lang)}
+                              <span className="border-l border-current pl-2 font-bold">{gradeLabel(g1, lang, isLive)}</span>
                             </div>
                           ) : null}
 
                           {vh.status === "PICK" ? (
-                            <div className="flex items-center gap-2 rounded-lg bg-[var(--accent-hdp-bg)] px-3 py-1.5 text-xs">
-                              <span className="font-semibold text-[var(--accent-hdp)]">
+                            <div className={`flex flex-wrap items-center gap-2 rounded-lg px-3 py-1.5 text-xs ${gradeTone(gh)}`}>
+                              <span className="font-semibold">
                                 {t("ต่อ/รอง", "HDP")}: {lang === "th" ? vh.labelTh : vh.labelEn}
                               </span>
-                              {renderHdpBadge(m.gradeHandicap, lang)}
+                              <span className="border-l border-current pl-2 font-bold">{gradeLabel(gh, lang, isLive)}</span>
                             </div>
                           ) : null}
                         </div>
