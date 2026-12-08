@@ -1,7 +1,7 @@
 "use client";
 
-import { Star } from "lucide-react";
-import React from "react";
+import { ChevronDown, Star } from "lucide-react";
+import React, { useState } from "react";
 import type { LiveMatchItem } from "@/lib/live/schedule";
 
 interface MatchRowProps {
@@ -12,6 +12,8 @@ interface MatchRowProps {
 }
 
 export function MatchRow({ match: m, lang, pinned, onTogglePin }: MatchRowProps) {
+  const [expanded, setExpanded] = useState(false);
+  const [tab, setTab] = useState<"overview" | "analysis">("overview");
   const isLive = m.status === "LIVE" || m.status === "HALFTIME";
   const isFin = m.status === "FINISHED";
   const v1x2 = m.verdict.verdict1x2;
@@ -22,11 +24,7 @@ export function MatchRow({ match: m, lang, pinned, onTogglePin }: MatchRowProps)
   const awayWon = isFin && m.homeScore !== null && m.awayScore !== null && m.awayScore > m.homeScore;
 
   return (
-    <div
-      className={`flex flex-col gap-2.5 px-3 py-3 transition-colors duration-150 hover:bg-[var(--bg-elevated)]/60 sm:flex-row sm:items-center sm:justify-between sm:px-4 ${
-        hasAnyPick ? "" : "opacity-90"
-      }`}
-    >
+    <div className="px-2 py-2 sm:px-4">
       {/* Left: Pin + Time/Status + Teams + Score */}
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
         <button
@@ -49,6 +47,7 @@ export function MatchRow({ match: m, lang, pinned, onTogglePin }: MatchRowProps)
           <Star className={`h-4 w-4 ${pinned ? "fill-current" : ""}`} />
         </button>
 
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)} className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-lg px-1 text-left hover:bg-[var(--bg-elevated)]">
         {/* Time / Status Badge */}
         <div className="font-mono-num w-14 shrink-0 text-center text-xs">
           {isLive ? (
@@ -78,7 +77,7 @@ export function MatchRow({ match: m, lang, pinned, onTogglePin }: MatchRowProps)
                 <img src={m.homeLogo} alt="" className="h-4 w-4 shrink-0 object-contain" />
               ) : null}
               <span
-                className={`truncate text-sm font-semibold ${
+                className={`matchday-team truncate font-semibold ${
                   awayWon ? "text-[var(--ink-muted)]" : "text-[var(--ink-primary)]"
                 }`}
               >
@@ -107,7 +106,7 @@ export function MatchRow({ match: m, lang, pinned, onTogglePin }: MatchRowProps)
                 <img src={m.awayLogo} alt="" className="h-4 w-4 shrink-0 object-contain" />
               ) : null}
               <span
-                className={`truncate text-sm font-semibold ${
+                className={`matchday-team truncate font-semibold ${
                   homeWon ? "text-[var(--ink-muted)]" : "text-[var(--ink-primary)]"
                 }`}
               >
@@ -129,10 +128,29 @@ export function MatchRow({ match: m, lang, pinned, onTogglePin }: MatchRowProps)
             ) : null}
           </div>
         </div>
+        <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 text-[var(--ink-muted)] ${expanded ? "rotate-180" : ""}`} />
+        </button>
       </div>
-
-      {/* Right: Smart Quiet-Skip Verdicts */}
-      <div className="flex flex-wrap items-center gap-1.5 pl-11 sm:shrink-0 sm:justify-end sm:pl-0">
+      {expanded && (
+        <section className="ml-2 mt-2 border-t border-[var(--border-hairline)] px-2 py-3 sm:ml-12">
+          <div role="group" aria-label={lang === "th" ? "รายละเอียดการแข่งขัน" : "Match details"} className="mb-3 flex gap-2">
+            {(["overview","analysis"] as const).map(value => (
+              <button key={value} type="button" aria-pressed={tab === value} onClick={() => setTab(value)} className={`touch-target rounded-lg px-3 text-xs font-semibold ${tab === value ? "bg-[var(--brand-soft)] text-[var(--brand-accent)]" : "text-[var(--ink-secondary)]"}`}>
+                {value === "overview" ? (lang === "th" ? "ภาพรวม" : "Overview") : (lang === "th" ? "วิเคราะห์" : "Analysis")}
+              </button>
+            ))}
+          </div>
+          {tab === "overview" ? (
+            <dl className="grid grid-cols-2 gap-2 text-sm">
+              <dt className="text-[var(--ink-muted)]">{lang === "th" ? "เวลาเริ่ม (ไทย)" : "Kickoff (ICT)"}</dt><dd>{m.kickoffTimeBkk}</dd>
+              <dt className="text-[var(--ink-muted)]">{lang === "th" ? "สนาม" : "Venue"}</dt><dd>{m.venue ?? "—"}</dd>
+              <dt className="text-[var(--ink-muted)]">{lang === "th" ? "ลีก" : "League"}</dt><dd>{lang === "th" ? m.leagueNameTh : m.leagueNameEn}</dd>
+            </dl>
+          ) : (
+            <>
+              <p className="mb-2 text-xs text-[var(--ink-muted)]">{lang === "th" ? "ผลคัดกรองจากระบบเดิม · ไม่ใช่การวิเคราะห์สด" : "Existing screening verdict · not live analysis"}</p>
+      {/* Screening verdicts */}
+      <div className="flex flex-wrap items-center gap-1.5">
         {hasAnyPick ? (
           <>
             {v1x2.status === "PICK" ? (
@@ -156,6 +174,11 @@ export function MatchRow({ match: m, lang, pinned, onTogglePin }: MatchRowProps)
           </span>
         )}
       </div>
+            <p className="mt-3 text-xs text-[var(--ink-muted)]">{lang === "th" ? "ยังไม่มีรายละเอียดความน่าจะเป็นหรือสถิติรายคู่จากแหล่งข้อมูลนี้" : "Detailed probabilities and match statistics are not available from this feed."}</p>
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }
