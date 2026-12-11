@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { fixtureHref } from "@/lib/live/fixture-link";
 import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
@@ -100,19 +103,19 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
     <AppShell activeTab="picks">
       <div className="space-y-5">
         <div>
-          <h1 className="font-display text-xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-2xl">
-            {t("สรุปผลงาน & ทรรศนะที่คัดให้", "Picks & Track Record")}
+          <h1 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+            {t("สรุปผลงานก่อนแข่ง", "Picks & Track Record")}
           </h1>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
             {t(
-              "แสดงเฉพาะคู่ที่เครื่องมือคัดกรองให้เล่นเท่านั้น (ตัดคู่ที่ไม่น่าเล่นออกทั้งหมด) ทั้งผลย้อนหลัง วันนี้ และล่วงหน้า 1–2 วัน",
-              "Shows only recommended picks (skipped matches excluded) across recent results, today, and 1–2 days ahead."
+              "นับเฉพาะคู่ที่มีผลคัดกรองจากโมเดลที่ผ่านการสอบเทียบและบันทึกไว้ก่อนแข่ง",
+              "Only calibrated forecasts issued before kick-off count toward this record."
             )}
           </p>
         </div>
 
         {/* 3 Clean Summary Cards with Visual Ratio Bars */}
-        <section className="grid gap-3 sm:grid-cols-3">
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
             <p className="text-xs font-medium text-[var(--ink-muted)]">
               {t("ผลงาน 1X2 ย้อนหลัง", "1X2 Track Record")}
@@ -182,9 +185,9 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
             ) : null}
           </div>
 
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <div className="col-span-2 sm:col-span-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
             <p className="text-xs font-medium text-[var(--ink-muted)]">
-              {t("รอเตะ / ล่วงหน้า 1–2 วัน", "Active & Upcoming Picks")}
+              {t("กำลังแข่งและรอผล", "Active & Upcoming Picks")}
             </p>
             <p className="font-mono-num mt-1.5 text-2xl font-bold text-[var(--ink-primary)]">
               {initialData.counts.upcomingAndToday}{" "}
@@ -200,9 +203,9 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
         </section>
 
         {/* Unified View Tabs + Market Filter + League Chips */}
-        <section className="space-y-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+        <section className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Time view">
+            <div className="sport-segments grid w-full grid-cols-3" role="group" aria-label="Time view">
               {[
                 {
                   id: "ALL" as const,
@@ -225,9 +228,9 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                   type="button"
                   aria-pressed={viewTab === tab.id}
                   onClick={() => setViewTab(tab.id)}
-                  className={`touch-target rounded-lg px-3.5 text-xs font-semibold transition-[background-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                  className={`touch-target rounded-lg px-1 text-xs font-semibold transition-[background-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                     viewTab === tab.id
-                      ? "bg-[var(--accent-pick)] text-white hover:opacity-95"
+                      ? "bg-[var(--accent-pick)] text-[var(--bg-canvas)] hover:opacity-95"
                       : "bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]"
                   }`}
                 >
@@ -260,34 +263,18 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
           </div>
 
           {availableLeagues.length > 1 ? (
-            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-[var(--border-hairline)] pt-2">
-              <button
-                type="button"
-                aria-pressed={leagueFilter === "ALL"}
-                onClick={() => setLeagueFilter("ALL")}
-                className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
-                  leagueFilter === "ALL"
-                    ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:opacity-95"
-                    : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                }`}
+            <div className="border-t border-[var(--border-hairline)] pt-2">
+              <select
+                aria-label={t("กรองตามลีก", "Filter by league")}
+                value={leagueFilter}
+                onChange={(event) => setLeagueFilter(event.target.value)}
+                className="block min-h-11 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--ink-secondary)] sm:max-w-60"
               >
-                {t("ทุกลีก", "All Leagues")}
-              </button>
-              {availableLeagues.map((lg) => (
-                <button
-                  key={lg.code}
-                  type="button"
-                  aria-pressed={leagueFilter === lg.code}
-                  onClick={() => setLeagueFilter(lg.code)}
-                  className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
-                    leagueFilter === lg.code
-                      ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:opacity-95"
-                      : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                  }`}
-                >
-                  {lang === "th" ? lg.nameTh : lg.nameEn}
-                </button>
-              ))}
+                <option value="ALL">{t("ทุกลีก", "All leagues")}</option>
+                {availableLeagues.map((league) => (
+                  <option key={league.code} value={league.code}>{t(league.nameTh, league.nameEn)}</option>
+                ))}
+              </select>
             </div>
           ) : null}
         </section>
@@ -296,7 +283,7 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
         {groupedByDate.length === 0 ? (
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
             <p className="text-sm text-[var(--ink-secondary)]">
-              {t("ยังไม่มีคู่ที่เข้าเกณฑ์คัดกรองในช่วงที่เลือก", "No recommended picks found in this view.")}
+              {t("ยังไม่มีผลคัดกรองก่อนแข่งที่ตรงกับช่วงและตัวกรองนี้", "No recommended picks found in this view.")}
             </p>
           </div>
         ) : (
@@ -347,8 +334,12 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                             ) : null}
                           </div>
 
-                          <div className="flex items-center gap-3">
-                            <p className="truncate text-sm font-semibold text-[var(--ink-primary)]">
+                          <Link
+                            href={`${fixtureHref(m)}?from=picks`}
+                            prefetch={false}
+                            className="flex min-h-11 items-center gap-2 rounded-lg"
+                          >
+                            <p className="min-w-0 flex-1 break-words text-sm font-semibold text-[var(--ink-primary)]">
                               {m.homeName} <span className="text-[var(--ink-muted)]">vs</span> {m.awayName}
                             </p>
                             {m.homeScore !== null && m.awayScore !== null ? (
@@ -356,11 +347,12 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                                 {m.homeScore} - {m.awayScore}
                               </span>
                             ) : null}
-                          </div>
+                            <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+                          </Link>
                         </div>
 
                         {/* Show ONLY picked markets (no SKIP pills) */}
-                        <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
+                        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:max-w-[42%] sm:justify-end">
                           {v1.status === "PICK" ? (
                             <div className="flex items-center gap-2 rounded-lg bg-[var(--accent-pick-bg)] px-3 py-1.5 text-xs">
                               <span className="font-semibold text-[var(--accent-pick)]">

@@ -5,6 +5,7 @@ import {
   normMatchTeam,
   type RawProviderMatch,
 } from "./providers";
+import { readFixtureFromRelease, readTodayFromRelease } from "../research/reader";
 import { computeSilentVerdict, type MatchVerdict } from "./verdict";
 
 export type LiveMatchStatus = "LIVE" | "HALFTIME" | "UPCOMING" | "FINISHED" | "POSTPONED";
@@ -46,6 +47,7 @@ export interface LiveMatchItem {
   awayScore: number | null;
   venue: string | null;
   verdict: MatchVerdict;
+  marketReference?: { home: number; draw: number; away: number; source: string; observedAt: string };
 }
 
 export interface LiveScheduleResponse {
@@ -185,10 +187,10 @@ async function fetchEspnLeagueEvents(
       const ml = (o0?.moneyline ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
       const ps = (o0?.pointSpread ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
 
-      const homeOdds = americanToDecimal((ml.home?.open?.odds ?? ml.home?.close?.odds) as string | undefined);
-      const drawOdds = americanToDecimal((ml.draw?.open?.odds ?? ml.draw?.close?.odds) as string | undefined);
-      const awayOdds = americanToDecimal((ml.away?.open?.odds ?? ml.away?.close?.odds) as string | undefined);
-      const rawSpread = (ps.home?.open?.line ?? ps.home?.close?.line) as string | undefined;
+      const homeOdds = americanToDecimal((ml.home?.open?.odds) as string | undefined);
+      const drawOdds = americanToDecimal((ml.draw?.open?.odds) as string | undefined);
+      const awayOdds = americanToDecimal((ml.away?.open?.odds) as string | undefined);
+      const rawSpread = (ps.home?.open?.line) as string | undefined;
       const spreadLine = rawSpread && Number.isFinite(Number(rawSpread)) ? Number(rawSpread) : null;
 
       const venueObj = (comp.venue ?? {}) as Record<string, unknown>;
@@ -252,7 +254,7 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
   const ingestRaw = (rawList: RawProviderMatch[]) => {
     for (const m of rawList) {
       if (m.dateBkk !== validDate) continue;
-      const key = `${m.dateBkk}::${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`;
+      const key = `${m.leagueCode}::${m.kickoffUtc}::${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`;
       const existing = mergedByKey.get(key);
       if (!existing) {
         mergedByKey.set(key, m);
@@ -278,26 +280,42 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
   ingestRaw(afMatches);
 
   const rawMatches = Array.from(mergedByKey.values());
-  const activeLeagues = Array.from(new Set(rawMatches.map((m) => m.leagueCode)));
-  const oddsApiMap = await fetchTheOddsApiMap(activeLeagues);
-
+  const upcoming = rawMatches.filter(m => m.status === "UPCOMING" && Date.parse(m.kickoffUtc) > Date.now());
+  const oddsMap = await fetchTheOddsApiMap(Array.from(new Set(upcoming.map(m => m.leagueCode))));
+  const release = readTodayFromRelease(validDate).body;
+  const fixtures = release.data?.fixtures ?? [];
   const matches: LiveMatchItem[] = rawMatches.map((m) => {
-    const oddsMatch = oddsApiMap.get(`${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`);
-    const homeOdds = oddsMatch?.homeOdds ?? m.homeOdds;
-    const drawOdds = oddsMatch?.drawOdds ?? m.drawOdds;
-    const awayOdds = oddsMatch?.awayOdds ?? m.awayOdds;
-    const spreadLine = oddsMatch?.spreadLine ?? m.spreadLine;
-
-    const verdict = computeSilentVerdict({
-      homeName: m.homeName,
-      homeShort: m.homeShort,
-      awayName: m.awayName,
-      awayShort: m.awayShort,
-      homeOdds,
-      drawOdds,
-      awayOdds,
-      spreadLine,
-    });
+    const sameTeam = (team: string, full: string, short: string) => {
+      const name = normMatchTeam(team);
+      return name && (name === normMatchTeam(full) || name === normMatchTeam(short));
+    };
+    const candidates = fixtures.filter(f =>
+      f.competition_code === m.leagueCode && Date.parse(f.kickoff_utc) === Date.parse(m.kickoffUtc)
+      && sameTeam(f.home_team_name, m.homeName, m.homeShort)
+      && sameTeam(f.away_team_name, m.awayName, m.awayShort));
+    const candidate = candidates.length === 1 ? candidates[0] : null;
+    const detail = candidate?.forecast?.issuance_mode === "ISSUED"
+      ? readFixtureFromRelease(candidate.fixture_id).body : null;
+    const record = detail?.data?.forecast;
+    const verified = candidate && record && detail?.data && detail.meta.release_id === release.meta.release_id
+      && record.fixture_id === candidate.fixture_id && record.forecast_id === candidate.forecast?.forecast_id
+      && Date.parse(detail.data.latest_schedule.kickoff_utc) === Date.parse(m.kickoffUtc);
+    const verdict = computeSilentVerdict(m, verified ? record : null);
+    let marketReference: LiveMatchItem["marketReference"];
+    const kickoff = Date.parse(m.kickoffUtc);
+    if (m.status === "UPCOMING" && Date.now() < kickoff) {
+      const odds = oddsMap.get(`${kickoff}::${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`);
+      const prices = odds ?? m;
+      const { homeOdds, drawOdds, awayOdds } = prices;
+      if (homeOdds && drawOdds && awayOdds && [homeOdds, drawOdds, awayOdds].every(p => Number.isFinite(p) && p > 1)) {
+        const total = 1 / homeOdds + 1 / drawOdds + 1 / awayOdds;
+        marketReference = {
+          home: 1 / homeOdds / total, draw: 1 / drawOdds / total, away: 1 / awayOdds / total,
+          source: odds ? "The Odds API" : "ESPN Open",
+          observedAt: odds?.observedAt ?? new Date().toISOString(),
+        };
+      }
+    }
 
     return {
       id: m.id,
@@ -319,6 +337,7 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
       awayScore: m.awayScore,
       venue: m.venue,
       verdict,
+      marketReference,
     };
   });
 

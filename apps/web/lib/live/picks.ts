@@ -83,7 +83,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
   for (const res of settled) {
     if (res.status !== "fulfilled") continue;
     for (const m of res.value.matches) {
-      if (!m.verdict.isRecommended) continue;
+      if (!m.verdict.isRecommended || !m.verdict.forecast || m.verdict.status !== "AVAILABLE") continue;
       if (seen.has(m.id)) continue;
       seen.add(m.id);
 
@@ -132,6 +132,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
 
   const settled1x2 = wins1x2 + losses1x2;
   const nonPushHdp = fw + hw + hl + fl;
+  const decidedStake = fw + fl + 0.5 * (hw + hl);
   const settledHdp = nonPushHdp + push;
 
   return {
@@ -156,7 +157,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
       pushes: push,
       halfLosses: hl,
       fullLosses: fl,
-      winRatePct: nonPushHdp > 0 ? Number((((fw + 0.5 * hw) / nonPushHdp) * 100).toFixed(1)) : null,
+      winRatePct: decidedStake > 0 ? Number((((fw + 0.5 * hw) / decidedStake) * 100).toFixed(1)) : null,
     },
     picks,
   };

@@ -13,11 +13,11 @@ test("root path / renders redesigned live football schedule, switches, and bilin
   await expect(page.getByRole("button", { name: "พรุ่งนี้" })).toBeVisible();
   await expect(page.getByRole("button", { name: /ทั้งหมด/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /กำลังเตะ/ })).toBeVisible();
-  await expect(page.getByRole("switch", { name: /เฉพาะคู่น่าเชียร์/ })).toBeVisible();
+  await expect(page.getByRole("switch", { name: /เฉพาะคู่ที่ผ่านเกณฑ์/ })).toBeVisible();
   await expect(page.getByRole("searchbox", { name: "ค้นหาทีมหรือลีก" })).toBeVisible();
 
   // Toggle Picks-Only switch
-  const picksSwitch = page.getByRole("switch", { name: /เฉพาะคู่น่าเชียร์/ });
+  const picksSwitch = page.getByRole("switch", { name: /เฉพาะคู่ที่ผ่านเกณฑ์/ });
   await picksSwitch.click();
   await expect(picksSwitch).toHaveAttribute("aria-checked", "true");
   await picksSwitch.click();
@@ -51,7 +51,7 @@ test("/api/v1/live/matches validates date parameter and returns structured sched
   expect(Array.isArray(body.matches)).toBe(true);
 });
 
-test("roller arrows, Jump-to-Today, quick search, pin watchlist, and league collapse work", async ({ page }) => {
+test("date arrows, return to today, search, pin watchlist, and league collapse work", async ({ page }) => {
   const runtimeErrors: string[] = [];
   page.on("pageerror", (error) => runtimeErrors.push(error.message));
 
@@ -75,7 +75,7 @@ test("roller arrows, Jump-to-Today, quick search, pin watchlist, and league coll
   }
 
   // Collapse and expand first league section if present
-  const leagueToggles = page.locator('button[aria-expanded="true"]');
+  const leagueToggles = page.locator("button[aria-expanded]");
   if ((await leagueToggles.count()) > 0) {
     const firstLeague = leagueToggles.first();
     await firstLeague.click();
@@ -149,4 +149,28 @@ test("/picks displays track record summary, filters out SKIP matches, and naviga
   await page.setViewportSize({ width: 390, height: 844 });
   const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(scrollWidth).toBeLessThanOrEqual(390);
+});
+
+test("mobile fixtures open a shareable match with coverage and return to the same date", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/?date=2026-12-06");
+  const fixture = page.getByRole("link", { name: "รายละเอียด Everton พบ Fulham" });
+  await expect(fixture).toHaveAttribute("href", "/match/2026-12-06/401879212");
+  await fixture.click();
+
+  await expect(page.getByRole("heading", { name: "Everton พบ Fulham" })).toHaveCount(1);
+  await expect(page.getByText(/งดทำนาย.*ABSTAIN/)).toBeVisible();
+  await expect(page.getByText(/ความน่าจะเป็นจากราคาตลาด/)).toHaveCount(0);
+  await expect(page.getByText("Thierno Barry", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "รายชื่อ", exact: true }).click();
+  await expect(page.getByText("Jordan Pickford", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "สถิติ", exact: true }).click();
+  await expect(page.getByRole("rowheader", { name: "ยิงเข้ากรอบ" })).toBeVisible();
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.getByRole("button", { name: "ติดตาม", exact: true }).click();
+  await page.getByRole("link", { name: "กลับหน้ารายการ" }).click();
+  await expect(page).toHaveURL("/?date=2026-12-06");
+  await expect(page.getByRole("region", { name: "คู่ที่ติดตาม" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

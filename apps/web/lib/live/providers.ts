@@ -27,6 +27,7 @@ export interface RawProviderMatch {
 }
 
 export interface OddsEnrichment {
+  observedAt: string;
   homeOdds: number | null;
   drawOdds: number | null;
   awayOdds: number | null;
@@ -311,8 +312,11 @@ export async function fetchTheOddsApiMap(
             }
           }
 
-          if (homeOdds || spreadLine !== null) {
-            out.set(`${normMatchTeam(home)}::${normMatchTeam(away)}`, {
+          const kickoff = Date.parse(String(ev.commence_time));
+          const observedAt = String(bm.last_update ?? "");
+          if (homeOdds && drawOdds && awayOdds && Date.parse(observedAt) <= Date.now() && Date.now() < kickoff) {
+            out.set(`${kickoff}::${normMatchTeam(home)}::${normMatchTeam(away)}`, {
+              observedAt,
               homeOdds,
               drawOdds,
               awayOdds,

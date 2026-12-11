@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { AppPreferencesProvider } from "@/components/live/AppPreferencesProvider";
 import "./globals.css";
 
@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description:
     "ตารางแข่งขันฟุตบอลสด ผลบอลวันนี้ และผลคัดกรองคู่บอล 1X2 และต่อ/รอง แบบอ่านง่าย",
 };
+
+export const viewport: Viewport = { viewportFit: "cover" };
 
 const PRE_HYDRATION_SCRIPT = `(function(){try{var t=localStorage.getItem("meball-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="dark";}var l=localStorage.getItem("meball-lang");if(l==="th"||l==="en"){document.documentElement.lang=l;}}catch(e){}})();`;
 
