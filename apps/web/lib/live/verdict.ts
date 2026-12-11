@@ -127,9 +127,11 @@ export function computeSilentVerdict(input: RawProviderMatch, record?: ForecastR
   // A synthetic fair line cannot be used to settle a historical selection.
   let verdictHandicap: SimpleVerdictHandicap = { status: "SKIP", labelTh: "ไม่มีราคา ณ เวลาทำนาย", labelEn: "No recorded line" };
   const lines = Array.isArray(dist.ahi_table) ? dist.ahi_table.filter(row =>
-    row?.line_origin === "MANUAL_INPUT" && Number.isInteger(row.line * 4)) : [];
+    (row?.line_origin === "OBSERVED_MARKET" || row?.line_origin === "MANUAL_INPUT")
+    && typeof row.line === "number" && Number.isInteger(row.line * 4)) : [];
   if (lines.length === 1) {
     const targetLine = lines[0].line;
+    verdictHandicap = { status: "SKIP", labelTh: "ไม่ผ่านเกณฑ์", labelEn: "Below threshold" };
     const matrix = dist.matrix;
     const maxG = dist.max_goals;
     let homeWinProb = 0;

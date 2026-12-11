@@ -12,8 +12,8 @@ import numpy as np
 from football_engine.models.dixon_coles import DixonColesModel
 from football_engine.models.elo import DynamicEloEngine
 from football_engine.normalization.odds import devig_shin
-from football_engine.research.ahi import compute_ahi_table, find_fair_ahi_line
-from football_engine.research.calibration import CalibrationArtifact, apply_temperature_1x2
+from football_engine.research.ahi import compute_ahi_row, compute_ahi_table, find_fair_ahi_line
+from football_engine.research.calibration import CalibrationArtifact
 from football_engine.research.contracts import (
     CalibrationStatus,
     CanonicalFixture,
@@ -35,6 +35,22 @@ LEAGUE_RHO_DEFAULTS: Dict[str, float] = {
     "UCL": -0.055,
     "UEL": -0.055,
 }
+
+
+def with_observed_handicap(
+    distribution: ScoreDistributionPayload,
+    snapshot: Optional[PreMatchOddsSnapshot],
+    cutoff: datetime,
+) -> ScoreDistributionPayload:
+    """Evaluate a market's signed home line only when its snapshot was already available."""
+    if snapshot is None or not snapshot.available_at(cutoff):
+        return distribution
+    line = snapshot.ah_line
+    if line is None or not math.isfinite(line) or not (line * 4).is_integer():
+        return distribution
+    row = compute_ahi_row(distribution.matrix, line, line_origin="OBSERVED_MARKET")
+    rows = [entry for entry in distribution.ahi_table if entry.line != row.line]
+    return distribution.model_copy(update={"ahi_table": sorted([*rows, row], key=lambda entry: entry.line)})
 
 
 def _derive_from_matrix(matrix: np.ndarray, tail_mass: float) -> ScoreDistributionPayload:
@@ -328,6 +344,8 @@ class PointInTimeForecaster:
         precomputed_frev: Optional[Dict[str, FixtureRevision]] = None,
         calibration: Optional[CalibrationArtifact] = None,
     ) -> ForecastRecord:
+        if calibration is not None and calibration.trained_through_utc >= cutoff_utc:
+            calibration = None
         results = (
             precomputed_results
             if precomputed_results is not None
@@ -437,14 +455,12 @@ class PointInTimeForecaster:
         dist = build_score_distribution(lam_h, lam_a, rho=rho, max_goals=self.max_goals)
         target_1x2: Optional[Tuple[float, float, float]] = (dist.prob_home, dist.prob_draw, dist.prob_away)
 
-        if calibration is not None:
-            target_1x2 = apply_temperature_1x2(target_1x2, calibration.temperature_1x2)
-
         market_anchor_used = False
         if model_id == "S02":
             odds_snap = self._odds_by_fixture.get(fixture.fixture_id)
             if (
                 odds_snap is not None
+                and odds_snap.available_at(cutoff_utc)
                 and odds_snap.odds_home is not None
                 and odds_snap.odds_draw is not None
                 and odds_snap.odds_away is not None
@@ -469,6 +485,9 @@ class PointInTimeForecaster:
                 target_1x2 = (eh / esum, ed / esum, ea / esum)
                 market_anchor_used = True
 
+        if calibration is not None:
+            target_1x2 = calibration.apply_1x2(target_1x2)
+
         if calibration is not None or market_anchor_used:
             dist = build_score_distribution(
                 lam_h,
@@ -478,6 +497,7 @@ class PointInTimeForecaster:
                 target_1x2_override=target_1x2,
             )
 
+        dist = with_observed_handicap(dist, self._odds_by_fixture.get(fixture.fixture_id), cutoff_utc)
         tier, pick = _classify_confidence(dist)
         return ForecastRecord(
             forecast_id=f"fc_{forecast_id}",

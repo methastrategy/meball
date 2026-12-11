@@ -9,8 +9,10 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional, Sequence, Tuple
 
+import numpy as np
+
 from football_engine.evaluation.metrics import calculate_expected_calibration_error
-from football_engine.research.ahi import find_fair_ahi_line, settle_ahi_bet
+from football_engine.research.ahi import classify_ahi_outcome
 from football_engine.research.calibration import CalibrationArtifact, build_calibration_artifact
 from football_engine.research.contracts import (
     CanonicalFixture,
@@ -25,7 +27,14 @@ from football_engine.research.contracts import (
     PreMatchOddsSnapshot,
     ResultRevision,
 )
-from football_engine.research.forecast import ModelId, PointInTimeForecaster
+from football_engine.research.forecast import (
+    ModelId,
+    PointInTimeForecaster,
+    _classify_confidence,
+    _derive_from_matrix,
+    _rescale_matrix_1x2,
+    with_observed_handicap,
+)
 from football_engine.research.store import ResearchStore
 
 
@@ -113,9 +122,13 @@ def _multiclass_losses(
     return ll_list, bs_list, rps_list
 
 
+# Common home lines chosen before evaluation. The same fixtures and lines are scored for every model.
+AHI_EVALUATION_LINES = (-1.0, -0.75, -0.25, 0.0, 0.25, 0.75, 1.0)
+AHI_CODES = ("FW", "HW", "P", "HL", "FL")
+
+
 def _evaluate_model_markets(
     paired_records: List[Tuple[ForecastRecord, ResultRevision]],
-    odds_map: Dict[str, PreMatchOddsSnapshot],
     seed: int = 20261206,
 ) -> List[MarketMetricSummary]:
     rng = random.Random(seed)
@@ -130,6 +143,8 @@ def _evaluate_model_markets(
     actual_btts: List[int] = []
     probs_ahi: List[float] = []
     actual_ahi: List[int] = []
+    ll_ahi: List[float] = []
+    bs_ahi: List[float] = []
 
     for fc, res in paired_records:
         dist = fc.probabilities
@@ -149,18 +164,21 @@ def _evaluate_model_markets(
         probs_btts.append(dist.prob_btts_yes)
         actual_btts.append(1 if (res.home_goals >= 1 and res.away_goals >= 1) else 0)
 
-        # Evaluate AHI at Fair Quarter-Line (or market AHh if present)
-        odds_snap = odds_map.get(fc.fixture_id)
-        target_line = (
-            odds_snap.ah_line
-            if (odds_snap is not None and odds_snap.ah_line is not None)
-            else (dist.fair_ahi_line if dist.fair_ahi_line is not None else -0.5)
-        )
-        row_ahi = min(dist.ahi_table, key=lambda r: abs(r.line - target_line)) if dist.ahi_table else None
-        p_win = row_ahi.win_prob if row_ahi else dist.prob_home
-        probs_ahi.append(p_win)
-        pnl = settle_ahi_bet(res.home_goals, res.away_goals, target_line, decimal_odds=2.0)
-        actual_ahi.append(1 if pnl > 0 else 0)
+        settled = {row.line: row for row in dist.ahi_table}
+        line_log_losses = []
+        line_brier_scores = []
+        for line in AHI_EVALUATION_LINES:
+            row = settled[line]
+            probs = (row.p_full_win, row.p_half_win, row.p_push, row.p_half_loss, row.p_full_loss)
+            code, _ = classify_ahi_outcome(res.home_goals, res.away_goals, line)
+            actual = AHI_CODES.index(code)
+            best = max(range(len(probs)), key=probs.__getitem__)
+            probs_ahi.append(probs[best])
+            actual_ahi.append(int(best == actual))
+            line_log_losses.append(-math.log(max(1e-15, probs[actual])))
+            line_brier_scores.append(sum((p - (i == actual)) ** 2 for i, p in enumerate(probs)))
+        ll_ahi.append(sum(line_log_losses) / len(AHI_EVALUATION_LINES))
+        bs_ahi.append(sum(line_brier_scores) / len(AHI_EVALUATION_LINES))
 
     n = len(probs_1x2)
     ll_1x2, bs_1x2, rps_1x2 = _multiclass_losses(probs_1x2, actual_1x2)
@@ -178,8 +196,6 @@ def _evaluate_model_markets(
     bs_btts = _binary_brier_per_sample(probs_btts, actual_btts)
     ece_btts = calculate_expected_calibration_error(probs_btts, actual_btts, num_bins=10)
 
-    ll_ahi = _binary_log_loss_per_sample(probs_ahi, actual_ahi)
-    bs_ahi = _binary_brier_per_sample(probs_ahi, actual_ahi)
     ece_ahi = calculate_expected_calibration_error(probs_ahi, actual_ahi, num_bins=10)
 
     return [
@@ -243,6 +259,8 @@ def _evaluate_selective_tiers(
                 if dist is None:
                     continue
                 odds_snap = odds_map.get(fc.fixture_id)
+                if odds_snap is not None and not odds_snap.available_at(fc.data_cutoff_at):
+                    odds_snap = None
 
                 if market == "1X2":
                     opts = [
@@ -292,16 +310,15 @@ def _evaluate_selective_tiers(
                 elif market == "AHI_FAIR":
                     if not dist.ahi_table:
                         continue
-                    best_row = max(dist.ahi_table, key=lambda r: r.win_prob)
-                    if best_row.win_prob >= th:
-                        pnl = settle_ahi_bet(res.home_goals, res.away_goals, best_row.line, decimal_odds=2.0)
-                        if pnl == 0.0:
-                            continue  # exclude push from binary hit-rate denominator
-                        is_hit = pnl > 0.0
-                        selected_probs.append(best_row.win_prob)
-                        selected_hits.append(1 if is_hit else 0)
-                        if best_row.fair_decimal_odds:
-                            selected_fair_odds.append(best_row.fair_decimal_odds)
+                    row = next(row for row in dist.ahi_table if row.line == -0.75)
+                    home_win = row.p_full_win + row.p_half_win
+                    away_win = row.p_full_loss + row.p_half_loss
+                    p_best = max(home_win, away_win)
+                    if p_best >= th:
+                        _, settlement = classify_ahi_outcome(res.home_goals, res.away_goals, row.line)
+                        is_hit = settlement > 0 if home_win >= away_win else settlement < 0
+                        selected_probs.append(p_best)
+                        selected_hits.append(int(is_hit))
 
             n_sel = len(selected_hits)
             if n_sel == 0:
@@ -352,6 +369,8 @@ def run_walk_forward_backtest(
     models: Sequence[ModelId] = ("D02", "E02", "B00"),
     min_matches: int = 5,
     cutoff_hours_before_kickoff: float = 1.0,
+    *,
+    fit_outcome_bias: bool = True,
 ) -> Tuple[ExperimentRunSummary, Dict[ModelId, List[ForecastRecord]]]:
     """Execute leak-free Same-Day Group Split walk-forward evaluation across paired models."""
     fixtures = store.list_fixtures()
@@ -391,14 +410,19 @@ def run_walk_forward_backtest(
 
         for fx, ko_utc in group:
             cutoff_utc = ko_utc - timedelta(hours=cutoff_hours_before_kickoff)
+            results_at_cutoff = as_of_res
+            schedules_at_cutoff = as_of_frev
+            if cutoff_utc < day_cutoff:
+                results_at_cutoff = store.as_of_results(cutoff_utc, mode=mode)
+                schedules_at_cutoff = store.as_of_fixture_revisions(cutoff_utc)
             for m in models:
                 fc = forecaster.forecast_fixture(
                     fx,
                     cutoff_utc=cutoff_utc,
                     mode=mode,
                     model_id=m,
-                    precomputed_results=as_of_res,
-                    precomputed_frev=as_of_frev,
+                    precomputed_results=results_at_cutoff,
+                    precomputed_frev=schedules_at_cutoff,
                 )
                 model_forecasts[m][fx.fixture_id] = fc
 
@@ -413,7 +437,7 @@ def run_walk_forward_backtest(
     paired_fixture_ids: List[str] = []
     for fx, _ in eligible_pairs:
         fid = fx.fixture_id
-        if fid not in latest_results:
+        if fid not in latest_results or not latest_results[fid].is_regulation_time:
             exclusions["UNRESOLVED_RESULT"] += 1
             continue
         if all(model_forecasts[m][fid].disposition == "AVAILABLE" for m in models):
@@ -421,55 +445,51 @@ def run_walk_forward_backtest(
         else:
             exclusions["ABSTAINED_COLD_START_OR_COVERAGE"] += 1
 
-    # Out-of-fold chronological calibration split:
-    # Fit Temperature Scaling strictly on first 50% of chronological resolved matches,
-    # evaluate selective tiers & out-of-sample metrics on the full paired set (and OOS slice).
-    cal_artifact: Optional[CalibrationArtifact] = None
+    paired_fixture_ids.sort(key=lambda fid: model_forecasts[primary_model][fid].data_cutoff_at)
+
+    # Fit each model only on results known before the first evaluation day.
+    artifacts: Dict[str, CalibrationArtifact] = {}
     eval_fixture_ids = paired_fixture_ids
     if len(paired_fixture_ids) >= 200:
         split_idx = len(paired_fixture_ids) // 2
-        cal_ids = paired_fixture_ids[:split_idx]
-        eval_fixture_ids = paired_fixture_ids[split_idx:]
-        cal_source_model = "D03" if "D03" in models else primary_model
-        cal_probs: List[Tuple[float, float, float]] = []
-        cal_actuals: List[int] = []
-        for fid in cal_ids:
-            fc = model_forecasts[cal_source_model][fid]
-            res = latest_results[fid]
-            if fc.probabilities is None:
-                continue
-            cal_probs.append((fc.probabilities.prob_home, fc.probabilities.prob_draw, fc.probabilities.prob_away))
-            cal_actuals.append(0 if res.home_goals > res.away_goals else (1 if res.home_goals == res.away_goals else 2))
-        cal_cutoff = latest_results[cal_ids[-1]].observed_at
-        cal_artifact = build_calibration_artifact(cal_cutoff, cal_probs, cal_actuals)
-
-        # Apply out-of-fold temperature calibration strictly to out-of-sample eval_fixture_ids
-        if abs(cal_artifact.temperature_1x2 - 1.0) > 1e-6:
-            from football_engine.research.calibration import apply_temperature_1x2
-            from football_engine.research.forecast import build_score_distribution, _classify_confidence
-
+        boundary = model_forecasts[primary_model][paired_fixture_ids[split_idx]].data_cutoff_at
+        boundary = boundary.replace(hour=0, minute=0, second=0, microsecond=0)
+        cal_ids = [fid for fid in paired_fixture_ids
+                   if model_forecasts[primary_model][fid].data_cutoff_at < boundary]
+        cal_results = {res.fixture_id: res for res in store.as_of_results(boundary, mode=mode)
+                       if res.observed_at < boundary and res.effective_from < boundary and res.is_regulation_time}
+        cal_ids = [fid for fid in cal_ids if fid in cal_results]
+        if len(cal_ids) >= 100:
+            eval_fixture_ids = [fid for fid in paired_fixture_ids
+                                if model_forecasts[primary_model][fid].data_cutoff_at >= boundary]
+            cal_cutoff = max(max(cal_results[fid].observed_at, cal_results[fid].effective_from) for fid in cal_ids)
             for m in models:
                 if m == "B00":
                     continue
+                distributions = [model_forecasts[m][fid].probabilities for fid in cal_ids]
+                cal_probs = [(d.prob_home, d.prob_draw, d.prob_away) for d in distributions if d is not None]
+                cal_actuals = [
+                    0 if res.home_goals > res.away_goals else (1 if res.home_goals == res.away_goals else 2)
+                    for res in (cal_results[fid] for fid in cal_ids)
+                ]
+                artifact = build_calibration_artifact(
+                    cal_cutoff, cal_probs, cal_actuals, fit_outcome_bias=fit_outcome_bias and m == "D03"
+                )
+                artifacts[m] = artifact
                 for fid in eval_fixture_ids:
                     fc = model_forecasts[m][fid]
-                    if fc.probabilities is None or fc.lambda_home is None or fc.lambda_away is None:
+                    dist = fc.probabilities
+                    if dist is None:
                         continue
-                    t1x2 = apply_temperature_1x2(
-                        (fc.probabilities.prob_home, fc.probabilities.prob_draw, fc.probabilities.prob_away),
-                        cal_artifact.temperature_1x2,
+                    target = artifact.apply_1x2((dist.prob_home, dist.prob_draw, dist.prob_away))
+                    matrix = _rescale_matrix_1x2(np.asarray(dist.matrix), target)
+                    fc.probabilities = with_observed_handicap(
+                        _derive_from_matrix(matrix, dist.tail_mass_truncated),
+                        odds_map.get(fid),
+                        fc.data_cutoff_at,
                     )
-                    new_dist = build_score_distribution(
-                        fc.lambda_home,
-                        fc.lambda_away,
-                        rho=-0.05 if m in ("D03", "S02") else (-0.06 if m == "D02" else 0.0),
-                        target_1x2_override=t1x2,
-                    )
-                    tier, pick = _classify_confidence(new_dist)
-                    fc.probabilities = new_dist
                     fc.calibration_status = "CALIBRATED"
-                    fc.confidence_tier = tier
-                    fc.recommended_pick = pick
+                    fc.confidence_tier, fc.recommended_pick = _classify_confidence(fc.probabilities)
 
     model_labels: Dict[str, str] = {
         "D03": "D03 · Pure-Stats (Per-League DC + Shot/SoT xG + Elo)",
@@ -483,7 +503,7 @@ def run_walk_forward_backtest(
     confidence_tiers: Dict[str, List[ConfidenceTierMetrics]] = {}
     for m in models:
         paired = [(model_forecasts[m][fid], latest_results[fid]) for fid in eval_fixture_ids]
-        markets = _evaluate_model_markets(paired, odds_map=odds_map)
+        markets = _evaluate_model_markets(paired)
         comparison_rows.append(
             ModelComparisonRow(
                 model_id=m,
@@ -493,6 +513,7 @@ def run_walk_forward_backtest(
         )
         confidence_tiers[m] = _evaluate_selective_tiers(paired, odds_map=odds_map)
 
+    cal_artifact = artifacts.get(primary_model) or next(iter(artifacts.values()), None)
     summary = ExperimentRunSummary(
         experiment_id=experiment_id,
         dataset_version=store.dataset_version,
@@ -510,10 +531,15 @@ def run_walk_forward_backtest(
         ),
         models=comparison_rows,
         confidence_tiers=confidence_tiers,
-        calibration_info=cal_artifact.model_dump(mode="json") if cal_artifact else None,
+        calibration_info={
+            **cal_artifact.model_dump(mode="json"),
+            "by_model": {model: artifact.model_dump(mode="json") for model, artifact in artifacts.items()},
+        } if cal_artifact else None,
         notes=[
             "Paired evaluation over identical resolved out-of-sample fixtures where all models had sufficient coverage.",
-            "S02 strictly uses pre-match odds only (closing odds isolated).",
+            "Handicap scores all five regulation settlement outcomes over common fixed quarter-lines.",
+            "Handicap confidence tiers use home -0.75 or the corresponding away +0.75.",
+            "Calibration uses only regulation results available before the held-out evaluation period.",
             "2025/26 season strictly excluded by admission policy.",
         ],
     )

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -84,9 +84,12 @@ def test_s02_never_leaks_closing_odds(tmp_path) -> None:
     fc_engine = PointInTimeForecaster(store)
     fc_engine._odds_by_fixture[target.fixture_id] = PreMatchOddsSnapshot(
         fixture_id=target.fixture_id,
+        observed_at=cutoff - timedelta(minutes=10),
+        effective_from=cutoff - timedelta(minutes=10),
         odds_home=1.80,
         odds_draw=3.60,
         odds_away=4.50,
+        ah_line=-0.75,
         closing_home=1.10,
         closing_draw=9.00,
         closing_away=20.00,
@@ -96,9 +99,12 @@ def test_s02_never_leaks_closing_odds(tmp_path) -> None:
     # Mutate closing odds drastically; S02 output must remain bit-for-bit identical
     fc_engine._odds_by_fixture[target.fixture_id] = PreMatchOddsSnapshot(
         fixture_id=target.fixture_id,
+        observed_at=cutoff - timedelta(minutes=10),
+        effective_from=cutoff - timedelta(minutes=10),
         odds_home=1.80,
         odds_draw=3.60,
         odds_away=4.50,
+        ah_line=-0.75,
         closing_home=5.00,
         closing_draw=3.50,
         closing_away=1.60,
@@ -106,6 +112,18 @@ def test_s02_never_leaks_closing_odds(tmp_path) -> None:
     out_b = fc_engine.forecast_fixture(target, cutoff_utc=cutoff, model_id="S02")
 
     assert out_a.market_anchor_used is True
+    assert out_a.probabilities is not None
+    market_line = next(row for row in out_a.probabilities.ahi_table if row.line_origin == "OBSERVED_MARKET")
+    assert market_line.line == -0.75
+    assert sum((market_line.p_full_win, market_line.p_half_win, market_line.p_push,
+                market_line.p_half_loss, market_line.p_full_loss)) == pytest.approx(1.0)
+    snapshot = fc_engine._odds_by_fixture[target.fixture_id]
+    for observed in (None, cutoff + timedelta(seconds=1)):
+        fc_engine._odds_by_fixture[target.fixture_id] = snapshot.model_copy(update={"observed_at": observed})
+        blocked = fc_engine.forecast_fixture(target, cutoff_utc=cutoff, model_id="S02")
+        assert blocked.market_anchor_used is False
+        assert blocked.probabilities is not None
+        assert all(row.line_origin != "OBSERVED_MARKET" for row in blocked.probabilities.ahi_table)
     assert out_a.probabilities is not None and out_b.probabilities is not None
     assert out_a.probabilities.prob_home == out_b.probabilities.prob_home
     assert out_a.probabilities.prob_draw == out_b.probabilities.prob_draw

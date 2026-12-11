@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field, model_validator
 IssuanceMode = Literal["ISSUED", "HISTORICAL_REPLAY"]
 Disposition = Literal["AVAILABLE", "ABSTAIN", "DATA_BLOCKED", "INVALID"]
 CalibrationStatus = Literal["UNVALIDATED_RESEARCH", "CALIBRATED"]
-LineOrigin = Literal["SYNTHETIC_PROXY", "MANUAL_INPUT", "DEMO"]
+LineOrigin = Literal["SYNTHETIC_PROXY", "MANUAL_INPUT", "OBSERVED_MARKET", "DEMO"]
 CompetitionCode = Literal["EPL", "SERIE_A", "BUNDESLIGA", "UCL", "UEL"]
 FixtureStatus = Literal["SCHEDULED", "POSTPONED", "FINISHED", "CANCELLED"]
 
@@ -90,6 +90,8 @@ class ResultRevision(BaseModel):
 
 class PreMatchOddsSnapshot(BaseModel):
     fixture_id: str
+    observed_at: Optional[datetime] = None
+    effective_from: Optional[datetime] = None
     source_book: str = "Pinnacle"
     odds_home: Optional[float] = Field(default=None, gt=1.0)
     odds_draw: Optional[float] = Field(default=None, gt=1.0)
@@ -103,6 +105,12 @@ class PreMatchOddsSnapshot(BaseModel):
     closing_home: Optional[float] = Field(default=None, gt=1.0)
     closing_draw: Optional[float] = Field(default=None, gt=1.0)
     closing_away: Optional[float] = Field(default=None, gt=1.0)
+
+    def available_at(self, cutoff: datetime) -> bool:
+        return all(
+            instant is not None and instant.utcoffset() is not None and instant <= cutoff
+            for instant in (self.observed_at, self.effective_from)
+        )
 
 
 class QuarantineRecord(BaseModel):

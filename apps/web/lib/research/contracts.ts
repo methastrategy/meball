@@ -1,7 +1,7 @@
 export type IssuanceMode = "ISSUED" | "HISTORICAL_REPLAY";
 export type Disposition = "AVAILABLE" | "ABSTAIN" | "DATA_BLOCKED" | "INVALID";
 export type CalibrationStatus = "UNVALIDATED_RESEARCH" | "CALIBRATED";
-export type LineOrigin = "SYNTHETIC_PROXY" | "MANUAL_INPUT" | "DEMO";
+export type LineOrigin = "SYNTHETIC_PROXY" | "MANUAL_INPUT" | "OBSERVED_MARKET" | "DEMO";
 
 export interface ActiveReleasePointer {
   release_id: string;

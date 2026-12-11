@@ -23,6 +23,15 @@ class CalibrationArtifact(BaseModel):
     ece_before: float = 0.0
     ece_after: float = 0.0
     binary_params: Dict[str, Tuple[float, float]] = Field(default_factory=dict)
+    outcome_bias_1x2: Tuple[float, float, float] = (0.0, 0.0, 0.0)
+
+    def apply_1x2(self, probs: Tuple[float, float, float]) -> Tuple[float, float, float]:
+        scaled = apply_temperature_1x2(probs, self.temperature_1x2)
+        logits = [math.log(max(1e-12, p)) + bias for p, bias in zip(scaled, self.outcome_bias_1x2)]
+        offset = max(logits)
+        home, draw, away = (math.exp(logit - offset) for logit in logits)
+        total = home + draw + away
+        return home / total, draw / total, away / total
 
 
 def apply_temperature_1x2(
@@ -121,6 +130,8 @@ def build_calibration_artifact(
     probs_1x2: Sequence[Tuple[float, float, float]],
     actuals_1x2: Sequence[int],
     binary_datasets: Optional[Dict[str, Tuple[Sequence[float], Sequence[int]]]] = None,
+    *,
+    fit_outcome_bias: bool = False,
 ) -> CalibrationArtifact:
     t_1x2, ece_b, ece_a = fit_temperature_1x2(probs_1x2, actuals_1x2)
     b_params: Dict[str, Tuple[float, float]] = {}
@@ -128,11 +139,33 @@ def build_calibration_artifact(
         for name, (ps, ys) in binary_datasets.items():
             b_params[name] = fit_binary_platt(ps, ys)
 
+    bias = (0.0, 0.0, 0.0)
+    if fit_outcome_bias and len(actuals_1x2) >= 100 and len(set(actuals_1x2)) == 3:
+        scaled = np.array([apply_temperature_1x2(p, t_1x2) for p in probs_1x2])
+        logp = np.log(np.clip(scaled, 1e-12, 1))
+        targets = np.asarray(actuals_1x2)
+
+        def loss(params: np.ndarray) -> float:
+            logits = logp + np.array([params[0], params[1], 0.0])
+            nll = np.logaddexp.reduce(logits, axis=1) - logits[np.arange(len(targets)), targets]
+            return float(nll.mean() + 0.02 * np.dot(params, params))
+
+        fit = minimize(loss, np.zeros(2), bounds=[(-0.5, 0.5), (-0.5, 0.5)])
+        if fit.success and loss(fit.x) < loss(np.zeros(2)):
+            candidate = scaled * np.exp([*fit.x, 0.0])
+            candidate /= candidate.sum(axis=1, keepdims=True)
+            hits = (candidate.argmax(axis=1) == targets).astype(int)
+            candidate_ece = calculate_expected_calibration_error(candidate.max(axis=1).tolist(), hits.tolist(), num_bins=10)
+            if candidate_ece <= ece_a + 0.015:
+                bias = (float(fit.x[0]), float(fit.x[1]), 0.0)
+                ece_a = round(candidate_ece, 5)
+
     payload = {
         "trained_through_utc": trained_through_utc.isoformat(),
         "n_samples": len(probs_1x2),
         "temperature_1x2": t_1x2,
         "binary_params": b_params,
+        "outcome_bias_1x2": bias,
     }
     h = hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()[:16]
     return CalibrationArtifact(
@@ -143,4 +176,5 @@ def build_calibration_artifact(
         ece_before=ece_b,
         ece_after=ece_a,
         binary_params=b_params,
+        outcome_bias_1x2=bias,
     )

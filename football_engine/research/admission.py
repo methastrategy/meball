@@ -156,6 +156,8 @@ ODDS_SCHEMA = pa.schema([
     ("closing_home", pa.float64()),
     ("closing_draw", pa.float64()),
     ("closing_away", pa.float64()),
+    ("observed_at", pa.string()),
+    ("effective_from", pa.string()),
 ])
 
 QUARANTINE_SCHEMA = pa.schema([
@@ -867,6 +869,8 @@ def ingest_source_directory(
                     odds_rows.append(
                         PreMatchOddsSnapshot(
                             fixture_id=fx_id,
+                            observed_at=_parse_utc(row["observed_at"]) if row.get("observed_at") else None,
+                            effective_from=_parse_utc(row["effective_from"]) if row.get("effective_from") else None,
                             source_book=(row.get("source_book") or "Pinnacle").strip(),
                             odds_home=_opt_float(row.get("odds_home")),
                             odds_draw=_opt_float(row.get("odds_draw")),

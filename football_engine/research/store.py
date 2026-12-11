@@ -269,10 +269,15 @@ class ResearchStore:
         if not self.odds_path.exists():
             return {}
         with self._connect() as con:
+            columns = {row[0] for row in con.execute(
+                "DESCRIBE SELECT * FROM read_parquet(?)", [str(self.odds_path)]
+            ).fetchall()}
+            observed = "observed_at" if "observed_at" in columns else "NULL"
+            effective = "effective_from" if "effective_from" in columns else "NULL"
             rows = con.execute(
                 "SELECT fixture_id, source_book, odds_home, odds_draw, odds_away, "
                 "ah_line, ah_home_odds, ah_away_odds, over_2_5_odds, under_2_5_odds, "
-                "closing_home, closing_draw, closing_away "
+                f"closing_home, closing_draw, closing_away, {observed}, {effective} "
                 "FROM read_parquet(?)",
                 [str(self.odds_path)],
             ).fetchall()
@@ -292,6 +297,8 @@ class ResearchStore:
                 closing_home=float(r[10]) if r[10] is not None else None,
                 closing_draw=float(r[11]) if r[11] is not None else None,
                 closing_away=float(r[12]) if r[12] is not None else None,
+                observed_at=_to_utc(r[13]) if r[13] is not None else None,
+                effective_from=_to_utc(r[14]) if r[14] is not None else None,
             )
             out[snap.fixture_id] = snap
         return out
