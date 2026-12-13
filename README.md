@@ -53,3 +53,22 @@ python -m uvicorn apps.api.main:app --reload --port 8000
 - [Backtesting Framework](docs/BACKTESTING.md)
 - [UI Design System](docs/UI_DESIGN_SYSTEM.md)
 - [Development Roadmap](docs/ROADMAP.md)
+
+
+---
+
+## Project Structure
+
+```text
+meball/
+├── apps/             # Web frontend and FastAPI backend
+├── data/             # Datasets and fixtures
+├── database/         # Schema and migrations
+├── docs/             # Blueprints, specs, and design docs
+├── football_engine/  # Core prediction & analytics engine
+└── tests/            # Automated tests
+```
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
