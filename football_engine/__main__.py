@@ -14,6 +14,7 @@ from football_engine.research.football_data_uk import fetch_and_prepare_fd_uk
 from football_engine.research.forecast import ModelId, PointInTimeForecaster
 from football_engine.research.publisher import publish_release, restore_release
 from football_engine.research.store import ResearchStore
+from football_engine.research.sweep import run_parameter_sweep
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -67,6 +68,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_res = sub.add_parser("restore", help="Verify and restore active.json pointer to an earlier release")
     p_res.add_argument("--release-id", required=True)
     p_res.add_argument("--releases-root", default="apps/web/data/releases")
+
+    p_sw = sub.add_parser("sweep", help="Run out-of-sample S02 blend-weight & +EV gate sweep")
+    p_sw.add_argument("--dataset-version", required=True)
+    p_sw.add_argument("--experiment-id", default="exp-fd-uk-v2")
+    p_sw.add_argument("--research-root", default="data/research")
+    p_sw.add_argument("--out-json", default="data/experiments/sweep_report.json")
+    p_sw.add_argument("--out-md", default="docs/EXPERIMENT_REPORT.md")
 
     return parser
 
@@ -134,6 +142,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.command == "restore":
         manifest = restore_release(release_id=args.release_id, releases_root=args.releases_root)
         print(manifest.model_dump_json(indent=2))
+        return 0
+
+    if args.command == "sweep":
+        store = ResearchStore(dataset_version=args.dataset_version, research_root=args.research_root)
+        report = run_parameter_sweep(
+            store=store,
+            experiment_id=args.experiment_id,
+            out_json=args.out_json,
+            out_md=args.out_md,
+        )
+        print(json.dumps({
+            "n_oos_evaluated": report["n_oos_evaluated"],
+            "recommended_w_model": report["recommended_w_model"],
+            "out_json": args.out_json,
+            "out_md": args.out_md,
+        }, indent=2))
         return 0
 
     parser.print_help()
