@@ -235,4 +235,32 @@ test.describe("meBall v3 Hybrid Split-Pane Workstation", () => {
     );
     expect(fallbackParsed.statistics[0]).toMatchObject({ homeValue: "10", awayValue: "4" });
   });
+
+  test("Research pages share unified AppShell, sub-tabs, and dual-theme toggle", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    // Click วิจัยโมเดล in unified topbar
+    await page.getByRole("link", { name: /วิจัยโมเดล|Research/i }).first().click();
+    await page.waitForURL("**/backtests");
+
+    // Unified AppShell 3-tab nav remains present with Research active
+    const researchMainTab = page.locator('nav[aria-label="Main"] a[href="/backtests"]');
+    await expect(researchMainTab).toHaveAttribute("aria-current", "page");
+
+    // Research sub-tabs render inside the unified shell
+    const subNav = page.locator('nav[aria-label="Research Sections"]');
+    await expect(subNav).toBeVisible();
+    for (const href of ["/backtests", "/performance", "/lab", "/data", "/settings"]) {
+      await expect(subNav.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+
+    // Dark <-> Light theme toggle works seamlessly on /backtests
+    await page.waitForLoadState("networkidle");
+    const html = page.locator("html");
+    const initialTheme = await html.getAttribute("data-theme");
+    await page.getByRole("button", { name: /Switch to (light|dark) mode|สลับเป็นโหมด/i }).click();
+    const toggledTheme = await html.getAttribute("data-theme");
+    expect(toggledTheme).not.toBe(initialTheme);
+  });
 });

@@ -15,33 +15,33 @@ const STATE_STYLES: Record<
   { border: string; bg: string; text: string; Icon: React.ComponentType<{ className?: string }> }
 > = {
   loading: {
-    border: "border-pitch-border",
-    bg: "bg-pitch-card",
-    text: "text-slate-300",
+    border: "border-[var(--border-hairline)]",
+    bg: "bg-[var(--bg-surface)]",
+    text: "text-[var(--ink-secondary)]",
     Icon: Loader2,
   },
   error: {
-    border: "border-rose-500/40",
-    bg: "bg-rose-950/30",
-    text: "text-rose-300",
+    border: "border-[var(--accent-live-border)]",
+    bg: "bg-[var(--accent-live-bg)]",
+    text: "text-[var(--accent-live)]",
     Icon: AlertTriangle,
   },
   empty: {
-    border: "border-pitch-border",
-    bg: "bg-pitch-card",
-    text: "text-slate-300",
+    border: "border-[var(--border-hairline)]",
+    bg: "bg-[var(--bg-surface)]",
+    text: "text-[var(--ink-secondary)]",
     Icon: Database,
   },
   stale: {
-    border: "border-amber-500/40",
-    bg: "bg-amber-950/30",
-    text: "text-amber-300",
+    border: "border-[var(--accent-hdp-border)]",
+    bg: "bg-[var(--accent-hdp-bg)]",
+    text: "text-[var(--accent-hdp)]",
     Icon: Clock,
   },
   abstain: {
-    border: "border-amber-500/40",
-    bg: "bg-amber-950/25",
-    text: "text-amber-200",
+    border: "border-[var(--accent-hdp-border)]",
+    bg: "bg-[var(--accent-hdp-bg)]",
+    text: "text-[var(--accent-hdp)]",
     Icon: Ban,
   },
 };
@@ -53,19 +53,19 @@ export function ResearchStateBanner({ state, title, message, reasonCodes }: Bann
   return (
     <div
       role="status"
-      className={`rounded-lg border ${cfg.border} ${cfg.bg} p-4 ${cfg.text}`}
+      className={`rounded-xl border ${cfg.border} ${cfg.bg} p-4 ${cfg.text}`}
     >
       <div className="flex items-start gap-3">
         <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${state === "loading" ? "animate-spin" : ""}`} />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-slate-100">{title}</p>
-          <p className="mt-1 text-xs leading-relaxed text-slate-300">{message}</p>
+          <p className="text-sm font-semibold text-[var(--ink-primary)]">{title}</p>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{message}</p>
           {reasonCodes && reasonCodes.length > 0 ? (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {reasonCodes.map((code) => (
                 <span
                   key={code}
-                  className="rounded border border-amber-500/40 bg-amber-950/50 px-2 py-0.5 font-mono text-[11px] text-amber-200"
+                  className="font-mono-num rounded border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent-hdp)]"
                 >
                   {code}
                 </span>
@@ -90,23 +90,23 @@ export function ProvenanceBadges({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {isDemo ? (
-        <span className="rounded border border-rose-500/40 bg-rose-950/40 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-rose-300">
+        <span className="rounded border border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[var(--accent-live)]">
           DEMO — NOT RECORDED IN FORECAST LEDGER
         </span>
       ) : null}
       {issuanceMode ? (
         <span
-          className={`rounded border px-2 py-0.5 font-mono text-[11px] font-medium ${
+          className={`font-mono-num rounded border px-2 py-0.5 text-[11px] font-medium ${
             issuanceMode === "HISTORICAL_REPLAY"
-              ? "border-amber-500/40 bg-amber-950/40 text-amber-300"
-              : "border-emerald-500/40 bg-emerald-950/40 text-emerald-300"
+              ? "border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]"
+              : "border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
           }`}
         >
           {issuanceMode}
         </span>
       ) : null}
       {calibrationStatus ? (
-        <span className="rounded border border-pitch-border bg-pitch-elevated px-2 py-0.5 font-mono text-[11px] text-slate-300">
+        <span className="font-mono-num rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--ink-secondary)]">
           {calibrationStatus}
         </span>
       ) : null}

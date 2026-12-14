@@ -11,8 +11,8 @@ export default function BacktestsPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">Backtests</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--ink-primary)]">Backtests</h1>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">
             Leak-free Same-Day Group Split walk-forward evaluation on paired resolved fixtures.
           </p>
         </div>
@@ -29,15 +29,15 @@ export default function BacktestsPage() {
         />
       ) : (
         experiments.map((exp) => (
-          <section key={exp.experiment_id} className="space-y-4 rounded-lg border border-pitch-border bg-pitch-card p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-pitch-border pb-3">
+          <section key={exp.experiment_id} className="space-y-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
               <div>
-                <h2 className="font-mono text-base font-bold text-emerald-400">{exp.experiment_id}</h2>
-                <p className="font-mono text-xs text-slate-400">
+                <h2 className="font-mono-num text-base font-bold text-[var(--accent-pick)]">{exp.experiment_id}</h2>
+                <p className="font-mono-num text-xs text-[var(--ink-muted)]">
                   Policy: {exp.split_policy} · Dataset: {exp.dataset_version}
                 </p>
               </div>
-              <span className="font-mono text-xs text-slate-400">
+              <span className="font-mono-num text-xs text-[var(--ink-muted)]">
                 Hash: {exp.input_manifest_hash.slice(0, 12)}…
               </span>
             </div>
@@ -51,9 +51,9 @@ export default function BacktestsPage() {
                 { label: "Abstained", val: exp.denominator.abstained },
                 { label: "Paired Resolved", val: exp.denominator.resolved },
               ].map((d) => (
-                <div key={d.label} className="rounded border border-pitch-border bg-pitch-dark p-3">
-                  <p className="text-xs text-slate-400">{d.label}</p>
-                  <p className="mt-1 font-mono text-lg font-bold tabular-nums text-slate-100">{d.val}</p>
+                <div key={d.label} className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+                  <p className="text-xs text-[var(--ink-muted)]">{d.label}</p>
+                  <p className="font-mono-num mt-1 text-lg font-bold text-[var(--ink-primary)]">{d.val}</p>
                 </div>
               ))}
             </div>
@@ -64,7 +64,7 @@ export default function BacktestsPage() {
                 {Object.entries(exp.denominator.exclusions).map(([reason, count]) => (
                   <span
                     key={reason}
-                    className="rounded border border-amber-500/30 bg-amber-950/30 px-2.5 py-1 font-mono text-amber-200"
+                    className="font-mono-num rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2.5 py-1 text-[var(--accent-hdp)]"
                   >
                     {reason}: {count}
                   </span>
@@ -76,7 +76,7 @@ export default function BacktestsPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs tabular-nums">
                 <thead>
-                  <tr className="border-b border-pitch-border bg-pitch-elevated text-slate-300">
+                  <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
                     <th className="px-3 py-2 font-semibold">Model</th>
                     <th className="px-3 py-2 font-semibold">Market</th>
                     <th className="px-3 py-2 font-semibold">N</th>
@@ -86,33 +86,33 @@ export default function BacktestsPage() {
                     <th className="px-3 py-2 font-semibold">ECE</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-pitch-border">
+                <tbody className="divide-y divide-[var(--border-hairline)]">
                   {exp.models.flatMap((model) =>
                     model.markets.map((mkt, idx) => (
-                      <tr key={`${model.model_id}-${mkt.market}`} className="hover:bg-pitch-elevated/40">
-                        <td className="px-3 py-2 font-mono font-semibold text-slate-100">
+                      <tr key={`${model.model_id}-${mkt.market}`} className="transition-colors [&:hover]:bg-[var(--bg-elevated)]">
+                        <td className="font-mono-num px-3 py-2 font-semibold text-[var(--ink-primary)]">
                           {idx === 0 ? model.model_label : ""}
                         </td>
-                        <td className="px-3 py-2 font-mono text-emerald-400">{mkt.market}</td>
-                        <td className="px-3 py-2 font-mono text-slate-300">{mkt.n_resolved}</td>
-                        <td className="px-3 py-2 font-mono text-slate-100">
+                        <td className="font-mono-num px-3 py-2 font-semibold text-[var(--accent-pick)]">{mkt.market}</td>
+                        <td className="font-mono-num px-3 py-2 text-[var(--ink-secondary)]">{mkt.n_resolved}</td>
+                        <td className="font-mono-num px-3 py-2 text-[var(--ink-primary)]">
                           {mkt.log_loss.value.toFixed(4)}{" "}
-                          <span className="text-slate-400">
+                          <span className="text-[var(--ink-muted)]">
                             [{mkt.log_loss.ci_lower.toFixed(4)}, {mkt.log_loss.ci_upper.toFixed(4)}]
                           </span>
                         </td>
-                        <td className="px-3 py-2 font-mono text-slate-100">
+                        <td className="font-mono-num px-3 py-2 text-[var(--ink-primary)]">
                           {mkt.brier_score.value.toFixed(4)}{" "}
-                          <span className="text-slate-400">
+                          <span className="text-[var(--ink-muted)]">
                             [{mkt.brier_score.ci_lower.toFixed(4)}, {mkt.brier_score.ci_upper.toFixed(4)}]
                           </span>
                         </td>
-                        <td className="px-3 py-2 font-mono text-slate-100">
+                        <td className="font-mono-num px-3 py-2 text-[var(--ink-primary)]">
                           {mkt.rps
                             ? `${mkt.rps.value.toFixed(4)} [${mkt.rps.ci_lower.toFixed(4)}, ${mkt.rps.ci_upper.toFixed(4)}]`
                             : "—"}
                         </td>
-                        <td className="px-3 py-2 font-mono text-slate-200">{mkt.ece.toFixed(4)}</td>
+                        <td className="font-mono-num px-3 py-2 text-[var(--ink-secondary)]">{mkt.ece.toFixed(4)}</td>
                       </tr>
                     ))
                   )}
@@ -122,24 +122,24 @@ export default function BacktestsPage() {
 
             {/* Out-of-Fold Calibration Info */}
             {exp.calibration_info ? (
-              <div className="rounded border border-pitch-border bg-pitch-dark px-3 py-2 font-mono text-xs text-slate-300">
+              <div className="font-mono-num rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--ink-secondary)]">
                 Out-of-Fold Calibration ({exp.calibration_info.artifact_hash}): T ={" "}
-                <span className="text-emerald-400">{exp.calibration_info.temperature_1x2.toFixed(4)}</span> · n ={" "}
+                <span className="font-semibold text-[var(--accent-pick)]">{exp.calibration_info.temperature_1x2.toFixed(4)}</span> · n ={" "}
                 {exp.calibration_info.n_samples} · ECE {exp.calibration_info.ece_before.toFixed(4)} →{" "}
-                <span className="text-emerald-400">{exp.calibration_info.ece_after.toFixed(4)}</span>
+                <span className="font-semibold text-[var(--accent-pick)]">{exp.calibration_info.ece_after.toFixed(4)}</span>
               </div>
             ) : null}
 
             {/* Selective High-Confidence Accuracy Matrix (70% / 75% / 80%+) */}
             {exp.confidence_tiers && Object.keys(exp.confidence_tiers).length > 0 ? (
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
                   Selective High-Confidence Accuracy Tiers (Out-of-Sample)
                 </h3>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs tabular-nums">
                     <thead>
-                      <tr className="border-b border-pitch-border bg-pitch-elevated text-slate-300">
+                      <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
                         <th className="px-3 py-2 font-semibold">Model</th>
                         <th className="px-3 py-2 font-semibold">Market</th>
                         <th className="px-3 py-2 font-semibold">Gate P ≥</th>
@@ -150,44 +150,44 @@ export default function BacktestsPage() {
                         <th className="px-3 py-2 font-semibold">ECE</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-pitch-border">
+                    <tbody className="divide-y divide-[var(--border-hairline)]">
                       {Object.entries(exp.confidence_tiers).flatMap(([modelId, tiers]) =>
                         tiers
                           .filter((t) => t.threshold >= 0.7 && t.n_selected > 0)
                           .map((t) => (
                             <tr
                               key={`${modelId}-${t.market}-${t.threshold}`}
-                              className="hover:bg-pitch-elevated/40"
+                              className="transition-colors [&:hover]:bg-[var(--bg-elevated)]"
                             >
-                              <td className="px-3 py-2 font-mono font-semibold text-slate-100">{modelId}</td>
-                              <td className="px-3 py-2 font-mono text-emerald-400">{t.market}</td>
-                              <td className="px-3 py-2 font-mono text-slate-200">
+                              <td className="font-mono-num px-3 py-2 font-semibold text-[var(--ink-primary)]">{modelId}</td>
+                              <td className="font-mono-num px-3 py-2 font-semibold text-[var(--accent-pick)]">{t.market}</td>
+                              <td className="font-mono-num px-3 py-2 text-[var(--ink-secondary)]">
                                 {(t.threshold * 100).toFixed(0)}%
                               </td>
-                              <td className="px-3 py-2 font-mono text-slate-300">
+                              <td className="font-mono-num px-3 py-2 text-[var(--ink-secondary)]">
                                 {t.n_selected} ({t.coverage_pct.toFixed(1)}%)
                               </td>
-                              <td className="px-3 py-2 font-mono font-semibold text-emerald-300">
+                              <td className="font-mono-num px-3 py-2 font-semibold text-[var(--accent-pick)]">
                                 {t.hit_rate_pct.toFixed(2)}%{" "}
-                                <span className="font-normal text-slate-400">
+                                <span className="font-normal text-[var(--ink-muted)]">
                                   [{t.ci_lower.toFixed(1)}%, {t.ci_upper.toFixed(1)}%]
                                 </span>
                               </td>
-                              <td className="px-3 py-2 font-mono text-slate-300">
+                              <td className="font-mono-num px-3 py-2 text-[var(--ink-secondary)]">
                                 {t.avg_fair_odds ? t.avg_fair_odds.toFixed(3) : "—"}
                               </td>
                               <td
-                                className={`px-3 py-2 font-mono ${
+                                className={`font-mono-num px-3 py-2 ${
                                   t.realized_roi_pct !== null && t.realized_roi_pct >= 0
-                                    ? "text-emerald-400"
-                                    : "text-slate-300"
+                                    ? "font-semibold text-[var(--accent-pick)]"
+                                    : "text-[var(--ink-secondary)]"
                                 }`}
                               >
                                 {t.realized_roi_pct !== null
                                   ? `${t.realized_roi_pct >= 0 ? "+" : ""}${t.realized_roi_pct.toFixed(2)}%`
                                   : "—"}
                               </td>
-                              <td className="px-3 py-2 font-mono text-slate-300">
+                              <td className="font-mono-num px-3 py-2 text-[var(--ink-secondary)]">
                                 {t.ece !== null ? t.ece.toFixed(4) : "—"}
                               </td>
                             </tr>

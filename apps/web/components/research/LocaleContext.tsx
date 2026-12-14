@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { useAppPreferences } from "@/components/live/AppPreferencesProvider";
 
 export type ResearchLocale = "en" | "th";
 export type DisplayTimezone = "Asia/Bangkok" | "UTC";
@@ -17,28 +18,17 @@ interface LocaleContextValue {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function ResearchLocaleProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<ResearchLocale>("en");
+  const { lang, setLang } = useAppPreferences();
   const [timezone, setTimezoneState] = useState<DisplayTimezone>("Asia/Bangkok");
 
   useEffect(() => {
     try {
-      const savedLang = window.localStorage.getItem("meball_lang");
       const savedTz = window.localStorage.getItem("meball_tz");
-      if (savedLang === "en" || savedLang === "th") setLangState(savedLang);
       if (savedTz === "Asia/Bangkok" || savedTz === "UTC") setTimezoneState(savedTz);
     } catch {
       // ignore storage access issues
     }
   }, []);
-
-  const setLang = (next: ResearchLocale) => {
-    setLangState(next);
-    try {
-      window.localStorage.setItem("meball_lang", next);
-    } catch {
-      // ignore
-    }
-  };
 
   const setTimezone = (next: DisplayTimezone) => {
     setTimezoneState(next);

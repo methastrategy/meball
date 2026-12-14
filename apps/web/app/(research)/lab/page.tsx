@@ -113,10 +113,10 @@ export default function LabPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--ink-primary)]">
             {t("Lab", "ห้องทดลองโมเดล")}
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">
             {t(
               "Interactive Dixon-Coles & AHI parameter sandbox. Calculations stay local and never mutate the ledger.",
               "ทดลองปรับพารามิเตอร์ Dixon-Coles และ AHI แบบจำลอง โดยไม่บันทึกลงสมุดบันทึกคำพยากรณ์จริง"
@@ -126,11 +126,11 @@ export default function LabPage() {
         <ProvenanceBadges isDemo />
       </header>
 
-      <section className="grid gap-4 rounded-lg border border-pitch-border bg-pitch-card p-5 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="space-y-1.5 text-xs text-slate-300">
-          <span className="flex justify-between font-mono">
+      <section className="grid gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:grid-cols-2 lg:grid-cols-4">
+        <label className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
+          <span className="font-mono-num flex justify-between">
             <span>λ Home</span>
-            <span className="text-emerald-400">{lambdaHome.toFixed(2)}</span>
+            <span className="font-semibold text-[var(--accent-pick)]">{lambdaHome.toFixed(2)}</span>
           </span>
           <input
             type="range"
@@ -139,14 +139,14 @@ export default function LabPage() {
             step="0.05"
             value={lambdaHome}
             onChange={(e) => setLambdaHome(Number(e.target.value))}
-            className="touch-target w-full accent-emerald-500"
+            className="touch-target w-full accent-[var(--accent-pick)]"
           />
         </label>
 
-        <label className="space-y-1.5 text-xs text-slate-300">
-          <span className="flex justify-between font-mono">
+        <label className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
+          <span className="font-mono-num flex justify-between">
             <span>λ Away</span>
-            <span className="text-rose-400">{lambdaAway.toFixed(2)}</span>
+            <span className="font-semibold text-[var(--accent-live)]">{lambdaAway.toFixed(2)}</span>
           </span>
           <input
             type="range"
@@ -155,14 +155,14 @@ export default function LabPage() {
             step="0.05"
             value={lambdaAway}
             onChange={(e) => setLambdaAway(Number(e.target.value))}
-            className="touch-target w-full accent-rose-500"
+            className="touch-target w-full accent-[var(--accent-live)]"
           />
         </label>
 
-        <label className="space-y-1.5 text-xs text-slate-300">
-          <span className="flex justify-between font-mono">
+        <label className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
+          <span className="font-mono-num flex justify-between">
             <span>Dixon-Coles ρ</span>
-            <span className="text-amber-300">{rho.toFixed(2)}</span>
+            <span className="font-semibold text-[var(--accent-hdp)]">{rho.toFixed(2)}</span>
           </span>
           <input
             type="range"
@@ -171,19 +171,19 @@ export default function LabPage() {
             step="0.01"
             value={rho}
             onChange={(e) => setRho(Number(e.target.value))}
-            className="touch-target w-full accent-amber-400"
+            className="touch-target w-full accent-[var(--accent-hdp)]"
           />
         </label>
 
-        <label className="space-y-1.5 text-xs text-slate-300">
-          <span className="flex justify-between font-mono">
+        <label className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
+          <span className="font-mono-num flex justify-between">
             <span>AHI Home Line (DEMO)</span>
-            <span className="text-slate-100">{ahiLine > 0 ? `+${ahiLine.toFixed(2)}` : ahiLine.toFixed(2)}</span>
+            <span className="font-semibold text-[var(--ink-primary)]">{ahiLine > 0 ? `+${ahiLine.toFixed(2)}` : ahiLine.toFixed(2)}</span>
           </span>
           <select
             value={ahiLine}
             onChange={(e) => setAhiLine(Number(e.target.value))}
-            className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+            className="touch-target font-mono-num w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)]"
           >
             {Array.from({ length: 17 }, (_, i) => Number((-2.0 + 0.25 * i).toFixed(2))).map((l) => (
               <option key={l} value={l}>
@@ -195,26 +195,26 @@ export default function LabPage() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-lg border border-pitch-border bg-pitch-card p-4">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">1X2 Simulated</h2>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">1X2 Simulated</h2>
           <div className="mt-3">
             <ProbabilityBar probHome={sim.pH} probDraw={sim.pD} probAway={sim.pA} />
           </div>
         </div>
-        <div className="rounded-lg border border-pitch-border bg-pitch-card p-4 font-mono tabular-nums">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Totals & BTTS</h2>
-          <p className="mt-2 text-sm text-emerald-400">Over 2.5: {(sim.pO25 * 100).toFixed(1)}%</p>
-          <p className="mt-1 text-sm text-slate-300">BTTS Yes: {(sim.pBtts * 100).toFixed(1)}%</p>
+        <div className="font-mono-num rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">Totals & BTTS</h2>
+          <p className="mt-2 text-sm font-semibold text-[var(--accent-pick)]">Over 2.5: {(sim.pO25 * 100).toFixed(1)}%</p>
+          <p className="mt-1 text-sm text-[var(--ink-secondary)]">BTTS Yes: {(sim.pBtts * 100).toFixed(1)}%</p>
         </div>
-        <div className="rounded-lg border border-pitch-border bg-pitch-card p-4 font-mono tabular-nums">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="font-mono-num rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
             AHI {ahiLine > 0 ? `+${ahiLine.toFixed(2)}` : ahiLine.toFixed(2)} (DEMO)
           </h2>
-          <p className="mt-2 text-xs text-slate-300">
+          <p className="mt-2 text-xs text-[var(--ink-secondary)]">
             FW {(sim.pFw * 100).toFixed(1)}% · HW {(sim.pHw * 100).toFixed(1)}% · P {(sim.pP * 100).toFixed(1)}% · HL{" "}
             {(sim.pHl * 100).toFixed(1)}% · FL {(sim.pFl * 100).toFixed(1)}%
           </p>
-          <p className={`mt-1 text-sm font-bold ${sim.expReturn >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+          <p className={`mt-1 text-sm font-bold ${sim.expReturn >= 0 ? "text-[var(--accent-pick)]" : "text-[var(--accent-live)]"}`}>
             E[Return]: {sim.expReturn >= 0 ? "+" : ""}
             {sim.expReturn.toFixed(4)}
             {sim.fairAhiOdds ? ` · Fair Odds: ${sim.fairAhiOdds.toFixed(3)}` : ""}
@@ -223,67 +223,67 @@ export default function LabPage() {
       </section>
 
       {/* De-vig & Value Edge Calculator */}
-      <section className="space-y-4 rounded-lg border border-pitch-border bg-pitch-card p-5">
+      <section className="space-y-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-slate-100">
+          <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
             Market De-vig &amp; Value Edge (EV) Calculator (DEMO)
           </h2>
-          <span className="font-mono text-xs text-slate-400">
+          <span className="font-mono-num text-xs text-[var(--ink-muted)]">
             Overround: {(sim.overround * 100).toFixed(2)}% (Margin {((sim.overround - 1) * 100).toFixed(2)}%)
           </span>
         </div>
         <div className="grid gap-3 sm:grid-cols-4">
-          <label className="space-y-1 text-xs text-slate-300">
-            <span className="font-mono">Market 1 (Home)</span>
+          <label className="space-y-1 text-xs text-[var(--ink-secondary)]">
+            <span className="font-mono-num">Market 1 (Home)</span>
             <input
               type="number"
               step="0.01"
               min="1.01"
               value={mktHomeOdds}
               onChange={(e) => setMktHomeOdds(Number(e.target.value))}
-              className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+              className="touch-target font-mono-num w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)]"
             />
           </label>
-          <label className="space-y-1 text-xs text-slate-300">
-            <span className="font-mono">Market X (Draw)</span>
+          <label className="space-y-1 text-xs text-[var(--ink-secondary)]">
+            <span className="font-mono-num">Market X (Draw)</span>
             <input
               type="number"
               step="0.01"
               min="1.01"
               value={mktDrawOdds}
               onChange={(e) => setMktDrawOdds(Number(e.target.value))}
-              className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+              className="touch-target font-mono-num w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)]"
             />
           </label>
-          <label className="space-y-1 text-xs text-slate-300">
-            <span className="font-mono">Market 2 (Away)</span>
+          <label className="space-y-1 text-xs text-[var(--ink-secondary)]">
+            <span className="font-mono-num">Market 2 (Away)</span>
             <input
               type="number"
               step="0.01"
               min="1.01"
               value={mktAwayOdds}
               onChange={(e) => setMktAwayOdds(Number(e.target.value))}
-              className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+              className="touch-target font-mono-num w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)]"
             />
           </label>
-          <label className="space-y-1 text-xs text-slate-300">
-            <span className="font-mono">Market AHI Home Odds</span>
+          <label className="space-y-1 text-xs text-[var(--ink-secondary)]">
+            <span className="font-mono-num">Market AHI Home Odds</span>
             <input
               type="number"
               step="0.01"
               min="1.01"
               value={mktAhiOdds}
               onChange={(e) => setMktAhiOdds(Number(e.target.value))}
-              className="touch-target w-full rounded border border-pitch-border bg-pitch-dark px-2.5 font-mono text-xs text-slate-100"
+              className="touch-target font-mono-num w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)]"
             />
           </label>
         </div>
-        <div className="flex flex-wrap gap-4 font-mono text-xs tabular-nums">
-          <span className={sim.edgeHomePct >= 0 ? "text-emerald-400" : "text-rose-400"}>
+        <div className="font-mono-num flex flex-wrap gap-4 text-xs">
+          <span className={sim.edgeHomePct >= 0 ? "font-semibold text-[var(--accent-pick)]" : "font-semibold text-[var(--accent-live)]"}>
             1X2 Home EV: {sim.edgeHomePct >= 0 ? "+" : ""}
             {sim.edgeHomePct.toFixed(2)}% (Market Implied {(sim.mktShinH * 100).toFixed(1)}%)
           </span>
-          <span className={sim.ahiEvPct >= 0 ? "text-emerald-400" : "text-rose-400"}>
+          <span className={sim.ahiEvPct >= 0 ? "font-semibold text-[var(--accent-pick)]" : "font-semibold text-[var(--accent-live)]"}>
             AHI ({ahiLine > 0 ? `+${ahiLine.toFixed(2)}` : ahiLine.toFixed(2)}) EV:{" "}
             {sim.ahiEvPct >= 0 ? "+" : ""}
             {sim.ahiEvPct.toFixed(2)}%
@@ -291,8 +291,8 @@ export default function LabPage() {
         </div>
       </section>
 
-      <section className="rounded-lg border border-pitch-border bg-pitch-card p-5">
-        <h2 className="mb-3 text-sm font-semibold text-slate-100">Simulated Joint Score Matrix (DEMO)</h2>
+      <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+        <h2 className="mb-3 text-sm font-semibold text-[var(--ink-primary)]">Simulated Joint Score Matrix (DEMO)</h2>
         <ScoreMatrixGrid matrix={sim.matrix} homeName="Home (Sim)" awayName="Away (Sim)" />
       </section>
     </div>
