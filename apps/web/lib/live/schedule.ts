@@ -352,6 +352,8 @@ async function fetchLiveScheduleInternal(
     const drawOdds = oddsMatch?.drawOdds ?? m.drawOdds;
     const awayOdds = oddsMatch?.awayOdds ?? m.awayOdds;
     const spreadLine = oddsMatch?.spreadLine ?? m.spreadLine;
+    const spreadHomeOdds = oddsMatch?.spreadHomeOdds ?? m.spreadHomeOdds ?? null;
+    const spreadAwayOdds = oddsMatch?.spreadAwayOdds ?? m.spreadAwayOdds ?? null;
 
     const verdict = computeSilentVerdict({
       homeName: m.homeName,
@@ -363,8 +365,8 @@ async function fetchLiveScheduleInternal(
       drawOdds,
       awayOdds,
       spreadLine,
-      spreadHomeOdds: m.spreadHomeOdds ?? null,
-      spreadAwayOdds: m.spreadAwayOdds ?? null,
+      spreadHomeOdds,
+      spreadAwayOdds,
       asOfUtc: m.kickoffUtc,
     });
 
