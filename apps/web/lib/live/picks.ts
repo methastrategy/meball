@@ -83,7 +83,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
   for (const res of settled) {
     if (res.status !== "fulfilled") continue;
     for (const m of res.value.matches) {
-      if (!m.verdict.isRecommended) continue;
+      if (!m.verdict.isRecommended && m.verdict.quant.valueEdge?.isPositiveEv !== true) continue;
       if (seen.has(m.id)) continue;
       seen.add(m.id);
 

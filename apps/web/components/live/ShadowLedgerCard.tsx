@@ -105,10 +105,17 @@ export function ShadowLedgerCard() {
   }, [lang]);
 
   const isStale = React.useMemo(() => {
-    if (!summary?.updatedAt) return false;
-    const ageMs = Date.now() - new Date(summary.updatedAt).getTime();
-    return Number.isFinite(ageMs) && ageMs > 60 * 60 * 1000;
-  }, [summary?.updatedAt]);
+    if (!summary || summary.totalCaptured === 0) return false;
+    const nowMs = Date.now();
+    const ageMs = nowMs - new Date(summary.updatedAt).getTime();
+    if (Number.isFinite(ageMs) && ageMs > 60 * 60 * 1000) return true;
+    // Also flag stale if any pending pick kicked off > 3h ago without reconciliation
+    return summary.recentEntries.some((entry) => {
+      if (entry.status !== "PENDING" || !entry.kickoffUtc) return false;
+      const koAgeMs = nowMs - new Date(entry.kickoffUtc).getTime();
+      return Number.isFinite(koAgeMs) && koAgeMs > 3 * 60 * 60 * 1000;
+    });
+  }, [summary]);
 
   const isInsufficientSample = summary !== null && summary.totalCaptured > 0 && summary.settled < 5;
 
@@ -311,20 +318,37 @@ export function ShadowLedgerCard() {
                         </span>
                       ) : null}
                       {entry.status === "SETTLED" ? (
-                        <span
-                          className={`font-mono-num rounded px-2 py-0.5 text-[11px] font-bold ${
-                            entry.grade1x2 === "WIN"
-                              ? "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
-                              : entry.grade1x2 === "LOSS"
-                                ? "bg-[var(--accent-live-bg)] text-[var(--accent-live)]"
-                                : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
-                          }`}
-                        >
-                          {entry.grade1x2 ?? "SETTLED"}
-                          {typeof entry.flatPnl1x2 === "number"
-                            ? ` (${entry.flatPnl1x2 >= 0 ? "+" : ""}${entry.flatPnl1x2.toFixed(2)}u)`
-                            : ""}
-                        </span>
+                        (() => {
+                          const displayPnl =
+                            typeof entry.flatPnl1x2 === "number"
+                              ? entry.flatPnl1x2
+                              : typeof entry.positiveEvPnl === "number"
+                                ? entry.positiveEvPnl
+                                : null;
+                          const displayGrade =
+                            entry.grade1x2 ??
+                            (typeof entry.positiveEvPnl === "number"
+                              ? entry.positiveEvPnl >= 0
+                                ? "WIN"
+                                : "LOSS"
+                              : "SETTLED");
+                          return (
+                            <span
+                              className={`font-mono-num rounded px-2 py-0.5 text-[11px] font-bold ${
+                                displayGrade === "WIN"
+                                  ? "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
+                                  : displayGrade === "LOSS"
+                                    ? "bg-[var(--accent-live-bg)] text-[var(--accent-live)]"
+                                    : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
+                              }`}
+                            >
+                              {displayGrade}
+                              {displayPnl !== null
+                                ? ` (${displayPnl >= 0 ? "+" : ""}${displayPnl.toFixed(2)}u)`
+                                : ""}
+                            </span>
+                          );
+                        })()
                       ) : (
                         <span className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
                           {t("รอผล", "Pending")}

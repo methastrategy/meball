@@ -249,6 +249,15 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
       expect((updated.get("arsenal") ?? 0) > 1700).toBe(true);
       expect((updated.get("chelsea") ?? 0) < 1650).toBe(true);
 
+      // Point-in-Time cutoff (beforeUtc) must exclude matches at or after the cutoff (zero future leakage)
+      const beforeSecond = computeRollingEloOverlay(base, tmpDir, "2026-12-10T20:00:00Z");
+      expect(beforeSecond.get("arsenal")).toBe(a1);
+      expect(beforeSecond.get("chelsea")).toBe(c1);
+
+      const beforeFirst = computeRollingEloOverlay(base, tmpDir, "2026-12-10T15:00:00Z");
+      expect(beforeFirst.get("arsenal")).toBe(1700);
+      expect(beforeFirst.get("chelsea")).toBe(1650);
+
       // Explicit homeElo/awayElo must bypass rolling overlay completely
       resetRollingEloCache();
       const explicitVerdict = computeSilentVerdict({
@@ -331,6 +340,94 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
       awayOdds: 1.4,
     });
     expect(lowProbUnderdog.quant.valueEdge?.isPositiveEv).toBe(false);
+  });
+
+  test("Shadow ledger reconciles standalone +EV picks into positiveEvSettled and positiveEvRoiPct", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "meball-ev-ledger-"));
+    const ledgerFile = path.join(tmpDir, "paper_ledger.jsonl");
+    const prevLedgerPath = process.env.MEBALL_LEDGER_PATH;
+    process.env.MEBALL_LEDGER_PATH = ledgerFile;
+
+    try {
+      const evVerdict = computeSilentVerdict({
+        leagueCode: "LIGUE_1",
+        homeName: "PSG",
+        homeShort: "PSG",
+        awayName: "Lille",
+        awayShort: "LIL",
+        homeElo: 1880,
+        awayElo: 1580,
+        homeAttack: 1.55,
+        homeDefense: 0.72,
+        awayAttack: 0.95,
+        awayDefense: 1.15,
+        baseHomeGoals: 1.48,
+        baseAwayGoals: 1.12,
+        homeOdds: 2.4,
+        drawOdds: 3.5,
+        awayOdds: 3.1,
+        spreadLine: -0.5,
+      });
+      expect(evVerdict.verdict1x2.status).toBe("SKIP");
+      expect(evVerdict.quant.valueEdge?.isPositiveEv).toBe(true);
+      expect(evVerdict.quant.valueEdge?.bestSide).toBe("HOME");
+
+      const upcoming: LiveScheduleResponse = {
+        date: "2026-12-14",
+        updatedAt: "2026-12-14T03:00:00.000Z",
+        counts: { total: 1, live: 0, upcoming: 1, finished: 0, picks: 1 },
+        matches: [
+          {
+            id: "espn_ev_only_1",
+            leagueCode: "LIGUE_1",
+            leagueNameEn: "Ligue 1",
+            leagueNameTh: "ลีกเอิง",
+            homeName: "PSG",
+            homeShort: "PSG",
+            homeLogo: null,
+            awayName: "Lille",
+            awayShort: "LIL",
+            awayLogo: null,
+            kickoffUtc: "2026-12-14T20:00:00Z",
+            kickoffTimeBkk: "03:00",
+            dateBkk: "2026-12-14",
+            status: "UPCOMING",
+            minuteDisplay: "03:00",
+            homeScore: null,
+            awayScore: null,
+            venue: "Parc des Princes",
+            verdict: evVerdict,
+          },
+        ],
+      };
+
+      expect(captureUpcomingPicks(upcoming)).toEqual({ captured: 1, skippedExisting: 0 });
+
+      const finished: LiveScheduleResponse = {
+        ...upcoming,
+        counts: { total: 1, live: 0, upcoming: 0, finished: 1, picks: 1 },
+        matches: [
+          {
+            ...upcoming.matches[0],
+            status: "FINISHED",
+            minuteDisplay: "FT",
+            homeScore: 2,
+            awayScore: 1,
+          },
+        ],
+      };
+
+      expect(reconcileLedgerWithSchedule(finished)).toEqual({ settled: 1 });
+      const summary = getLedgerSummary();
+      expect(summary.settled).toBe(1);
+      expect(summary.positiveEvSettled).toBe(1);
+      expect(summary.positiveEvRoiPct).toBe(140);
+      expect(summary.recentEntries[0]?.positiveEvPnl).toBe(1.4);
+    } finally {
+      if (prevLedgerPath === undefined) delete process.env.MEBALL_LEDGER_PATH;
+      else process.env.MEBALL_LEDGER_PATH = prevLedgerPath;
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 
   test("ShadowLedgerCard renders on /picks with 1-click Sync & Reconcile button", async ({ page }) => {

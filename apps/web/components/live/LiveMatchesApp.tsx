@@ -117,7 +117,7 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
       if (statusFilter === "LIVE" && m.status !== "LIVE" && m.status !== "HALFTIME") return false;
       if (statusFilter === "UPCOMING" && m.status !== "UPCOMING") return false;
       if (statusFilter === "FINISHED" && m.status !== "FINISHED") return false;
-      if (picksOnly && !m.verdict.isRecommended) return false;
+      if (picksOnly && !m.verdict.isRecommended && m.verdict.quant.valueEdge?.isPositiveEv !== true) return false;
       if (q) {
         const hay = `${m.homeName} ${m.homeShort} ${m.awayName} ${m.awayShort} ${m.leagueNameTh} ${m.leagueNameEn}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -139,7 +139,8 @@ export function LiveMatchesApp({ initialData, initialDates }: LiveMatchesAppProp
     for (const m of filteredMatches) {
       const existing = groups.get(m.leagueCode);
       const lname = lang === "th" ? m.leagueNameTh : m.leagueNameEn;
-      const pickInc = m.verdict.isRecommended ? 1 : 0;
+      const pickInc =
+        m.verdict.isRecommended || m.verdict.quant.valueEdge?.isPositiveEv === true ? 1 : 0;
       const liveInc = m.status === "LIVE" || m.status === "HALFTIME" ? 1 : 0;
       if (existing) {
         existing.items.push(m);

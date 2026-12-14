@@ -26,6 +26,7 @@ export interface PaperLedgerEntry {
   grade1x2: Grade1x2;
   gradeHandicap: GradeHdp;
   flatPnl1x2: number | null;
+  positiveEvPnl?: number | null;
   brier1x2: number | null;
   logLoss1x2: number | null;
 }
@@ -175,6 +176,7 @@ export function captureUpcomingPicks(schedule: LiveScheduleResponse): {
       grade1x2: null,
       gradeHandicap: null,
       flatPnl1x2: null,
+      positiveEvPnl: null,
       brier1x2: null,
       logLoss1x2: null,
     });
@@ -257,6 +259,20 @@ export function reconcileLedgerWithSchedule(schedule: LiveScheduleResponse): {
       }
     }
 
+    let positiveEvPnl: number | null = null;
+    if (
+      entry.valueEdge?.isPositiveEv &&
+      entry.valueEdge.bestSide &&
+      typeof entry.valueEdge.decimalOdds === "number" &&
+      entry.valueEdge.decimalOdds > 1.0
+    ) {
+      const evWon =
+        (entry.valueEdge.bestSide === "HOME" && live.homeScore > live.awayScore) ||
+        (entry.valueEdge.bestSide === "DRAW" && live.homeScore === live.awayScore) ||
+        (entry.valueEdge.bestSide === "AWAY" && live.awayScore > live.homeScore);
+      positiveEvPnl = Number((evWon ? entry.valueEdge.decimalOdds - 1.0 : -1.0).toFixed(4));
+    }
+
     entries[i] = {
       ...entry,
       status: "SETTLED",
@@ -266,6 +282,7 @@ export function reconcileLedgerWithSchedule(schedule: LiveScheduleResponse): {
       grade1x2,
       gradeHandicap,
       flatPnl1x2,
+      positiveEvPnl,
       brier1x2,
       logLoss1x2,
     };
@@ -304,9 +321,17 @@ export function getLedgerSummary(): PaperLedgerSummary {
       if (typeof e.flatPnl1x2 === "number") {
         pnlSum += e.flatPnl1x2;
         pnlCount += 1;
-        if (e.valueEdge?.isPositiveEv) {
+      }
+      if (e.valueEdge?.isPositiveEv) {
+        const evPnl =
+          typeof e.positiveEvPnl === "number"
+            ? e.positiveEvPnl
+            : e.positiveEvPnl === undefined && typeof e.flatPnl1x2 === "number"
+              ? e.flatPnl1x2
+              : null;
+        if (evPnl !== null) {
           posEvCount += 1;
-          posEvPnlSum += e.flatPnl1x2;
+          posEvPnlSum += evPnl;
         }
       }
       if (typeof e.brier1x2 === "number") {
@@ -322,10 +347,18 @@ export function getLedgerSummary(): PaperLedgerSummary {
     }
   }
 
+  let latestActivityIso: string | null = null;
+  for (const e of entries) {
+    const ts = e.settledAt ?? e.capturedAt;
+    if (ts && (!latestActivityIso || ts > latestActivityIso)) {
+      latestActivityIso = ts;
+    }
+  }
+
   const dec1x2 = wins1x2 + losses1x2;
   return {
     ledgerPath: filePath,
-    updatedAt: new Date().toISOString(),
+    updatedAt: latestActivityIso ?? new Date().toISOString(),
     totalCaptured: entries.length,
     settled: settledCount,
     pending: pendingCount,

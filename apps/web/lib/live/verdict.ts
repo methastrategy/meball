@@ -81,6 +81,7 @@ export interface VerdictInput {
   drawOdds?: number | null;
   awayOdds?: number | null;
   spreadLine?: number | null;
+  asOfUtc?: string | null;
 }
 
 export const LEAGUE_RHO_DEFAULTS: Record<string, number> = {
@@ -381,7 +382,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     bundled.teams.forEach((prior, key) => {
       baseElos.set(key, prior.elo);
     });
-    rollingElos = getCachedRollingElos(baseElos);
+    rollingElos = getCachedRollingElos(baseElos, input.asOfUtc);
   }
 
   const hElo = hasExplicitElo

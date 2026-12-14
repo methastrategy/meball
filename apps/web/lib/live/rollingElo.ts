@@ -87,17 +87,18 @@ export function resolveRollingCacheDir(): string | null {
   return null;
 }
 
-let cachedSignature: string | null = null;
-let cachedRollingMap: Map<string, number> | null = null;
+let cachedDirSignature: string | null = null;
+let cachedRollingByCutoff = new Map<string, Map<string, number>>();
 
 export function resetRollingEloCache(): void {
-  cachedSignature = null;
-  cachedRollingMap = null;
+  cachedDirSignature = null;
+  cachedRollingByCutoff = new Map<string, Map<string, number>>();
 }
 
 export function computeRollingEloOverlay(
   baseElos: Map<string, number>,
-  cacheDir?: string | null
+  cacheDir?: string | null,
+  beforeUtc?: string | null
 ): Map<string, number> {
   const ratings = new Map<string, number>(baseElos);
   const targetDir = cacheDir === undefined ? resolveRollingCacheDir() : cacheDir;
@@ -152,9 +153,12 @@ export function computeRollingEloOverlay(
         if (seenIds.has(dedupeKey)) continue;
         seenIds.add(dedupeKey);
 
+        const kickoff = m.kickoffUtc || `${m.dateBkk ?? "1970-01-01"}T00:00:00Z`;
+        if (beforeUtc && kickoff >= beforeUtc) continue;
+
         settledMatches.push({
           key: dedupeKey,
-          kickoff: m.kickoffUtc || `${m.dateBkk ?? "1970-01-01"}T00:00:00Z`,
+          kickoff,
           homeKey,
           awayKey,
           homeGoals: m.homeScore,
@@ -179,7 +183,10 @@ export function computeRollingEloOverlay(
   return ratings;
 }
 
-export function getCachedRollingElos(baseElos: Map<string, number>): Map<string, number> {
+export function getCachedRollingElos(
+  baseElos: Map<string, number>,
+  beforeUtc?: string | null
+): Map<string, number> {
   const dir = resolveRollingCacheDir();
   if (!dir) return baseElos;
 
@@ -202,12 +209,21 @@ export function getCachedRollingElos(baseElos: Map<string, number>): Map<string,
     return baseElos;
   }
 
-  if (cachedSignature === sig && cachedRollingMap) {
-    return cachedRollingMap;
+  if (cachedDirSignature !== sig) {
+    cachedDirSignature = sig;
+    cachedRollingByCutoff = new Map<string, Map<string, number>>();
   }
 
-  const next = computeRollingEloOverlay(baseElos, dir);
-  cachedSignature = sig;
-  cachedRollingMap = next;
+  const cutoffKey = beforeUtc ?? "__ALL__";
+  const hit = cachedRollingByCutoff.get(cutoffKey);
+  if (hit) {
+    return hit;
+  }
+
+  const next = computeRollingEloOverlay(baseElos, dir, beforeUtc);
+  if (cachedRollingByCutoff.size >= 64) {
+    cachedRollingByCutoff.clear();
+  }
+  cachedRollingByCutoff.set(cutoffKey, next);
   return next;
 }
