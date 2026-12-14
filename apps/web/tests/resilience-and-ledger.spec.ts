@@ -13,7 +13,8 @@ import {
   reconcileLedgerWithSchedule,
 } from "../lib/live/ledger";
 import type { LiveScheduleResponse } from "../lib/live/schedule";
-import { computeSilentVerdict } from "../lib/live/verdict";
+import { computeRollingEloOverlay, resetRollingEloCache, updateDynamicElo } from "../lib/live/rollingElo";
+import { BLEND_W_MARKET, BLEND_W_MODEL, computeSilentVerdict } from "../lib/live/verdict";
 
 test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
   test("Settled-day cache persists past dates, rejects path traversal, and skips live/today dates", () => {
@@ -187,5 +188,155 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
     const missingMatchRes = await request.get("/api/v1/live/match/fd_999999?league=EPL&status=FINISHED");
     expect(missingMatchRes.status()).toBe(200);
     expect(missingMatchRes.headers()["cache-control"]).not.toContain("3600");
+  });
+
+  test("Rolling Dynamic Elo updates chronologically from settled schedules and respects explicit Elo override", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "meball-rolling-elo-"));
+    try {
+      const settledFile = path.join(tmpDir, "schedule-2026-12-10.json");
+      fs.writeFileSync(
+        settledFile,
+        JSON.stringify({
+          date: "2026-12-10",
+          matches: [
+            {
+              id: "m_elo_2",
+              homeName: "Chelsea",
+              awayName: "Arsenal",
+              kickoffUtc: "2026-12-10T20:00:00Z",
+              dateBkk: "2026-12-10",
+              status: "FINISHED",
+              homeScore: 0,
+              awayScore: 2,
+            },
+            {
+              id: "m_elo_1",
+              homeName: "Arsenal",
+              awayName: "Chelsea",
+              kickoffUtc: "2026-12-10T15:00:00Z",
+              dateBkk: "2026-12-10",
+              status: "FINISHED",
+              homeScore: 3,
+              awayScore: 0,
+            },
+            {
+              id: "m_elo_upcoming",
+              homeName: "Arsenal",
+              awayName: "Chelsea",
+              kickoffUtc: "2026-12-10T22:00:00Z",
+              dateBkk: "2026-12-10",
+              status: "UPCOMING",
+              homeScore: null,
+              awayScore: null,
+            },
+          ],
+        }),
+        "utf-8"
+      );
+
+      const base = new Map<string, number>([
+        ["arsenal", 1700],
+        ["chelsea", 1650],
+      ]);
+      const updated = computeRollingEloOverlay(base, tmpDir);
+
+      // Compute expected sequential result: m_elo_1 (Arsenal 3-0 Chelsea), then m_elo_2 (Chelsea 0-2 Arsenal)
+      const [a1, c1] = updateDynamicElo(1700, 1650, 3, 0);
+      const [c2, a2] = updateDynamicElo(c1, a1, 0, 2);
+
+      expect(updated.get("arsenal")).toBe(a2);
+      expect(updated.get("chelsea")).toBe(c2);
+      expect((updated.get("arsenal") ?? 0) > 1700).toBe(true);
+      expect((updated.get("chelsea") ?? 0) < 1650).toBe(true);
+
+      // Explicit homeElo/awayElo must bypass rolling overlay completely
+      resetRollingEloCache();
+      const explicitVerdict = computeSilentVerdict({
+        leagueCode: "EPL",
+        homeName: "Arsenal",
+        homeShort: "ARS",
+        awayName: "Chelsea",
+        awayShort: "CHE",
+        homeElo: 1555,
+        awayElo: 1545,
+      });
+      expect(explicitVerdict.quant.homeElo).toBe(1555);
+      expect(explicitVerdict.quant.awayElo).toBe(1545);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("v3.1 sweep-optimal blend (0.15/0.85), +EV gate, and Dual Strategy pickTag", () => {
+    expect(BLEND_W_MODEL).toBe(0.15);
+    expect(BLEND_W_MARKET).toBe(0.85);
+
+    // BOTH: High Hit-Rate + +EV Value
+    const bothVerdict = computeSilentVerdict({
+      leagueCode: "EPL",
+      homeName: "Man City",
+      homeShort: "MCI",
+      awayName: "Sheffield",
+      awayShort: "SHU",
+      homeElo: 1950,
+      awayElo: 1420,
+      homeAttack: 1.65,
+      homeDefense: 0.68,
+      awayAttack: 0.75,
+      awayDefense: 1.35,
+      baseHomeGoals: 1.5,
+      baseAwayGoals: 1.1,
+      homeOdds: 1.42,
+      drawOdds: 5.0,
+      awayOdds: 8.5,
+      spreadLine: -1.5,
+    });
+    expect(bothVerdict.quant.valueEdge?.isPositiveEv).toBe(true);
+    expect(bothVerdict.pickTag).toBe("BOTH");
+
+    // VALUE_EV only (P >= 0.35, EV >= 2%, Edge >= 1%, but below 0.70 straight / 0.78 DC)
+    const evOnly = computeSilentVerdict({
+      leagueCode: "LIGUE_1",
+      homeName: "PSG",
+      homeShort: "PSG",
+      awayName: "Lille",
+      awayShort: "LIL",
+      homeElo: 1880,
+      awayElo: 1580,
+      homeAttack: 1.55,
+      homeDefense: 0.72,
+      awayAttack: 0.95,
+      awayDefense: 1.15,
+      baseHomeGoals: 1.48,
+      baseAwayGoals: 1.12,
+      homeOdds: 2.4,
+      drawOdds: 3.5,
+      awayOdds: 3.1,
+      spreadLine: -0.5,
+    });
+    expect(evOnly.quant.valueEdge?.isPositiveEv).toBe(true);
+    expect(evOnly.pickTag).toBe("VALUE_EV");
+
+    // Low probability underdog should NOT pass +EV gate (P < 0.35)
+    const lowProbUnderdog = computeSilentVerdict({
+      leagueCode: "EPL",
+      homeName: "Underdog FC",
+      homeShort: "UND",
+      awayName: "Giant FC",
+      awayShort: "GIA",
+      homeElo: 1620,
+      awayElo: 1700,
+      homeOdds: 8.0,
+      drawOdds: 4.5,
+      awayOdds: 1.4,
+    });
+    expect(lowProbUnderdog.quant.valueEdge?.isPositiveEv).toBe(false);
+  });
+
+  test("ShadowLedgerCard renders on /picks with 1-click Sync & Reconcile button", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/picks", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("shadow-ledger-card")).toBeVisible();
+    await expect(page.getByTestId("shadow-ledger-sync-btn")).toBeVisible();
   });
 });

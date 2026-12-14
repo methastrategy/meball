@@ -27,7 +27,11 @@ export function MatchRow({
   const isFin = m.status === "FINISHED";
   const v1x2 = m.verdict.verdict1x2;
   const vHdp = m.verdict.verdictHandicap;
-  const hasAnyPick = v1x2.status === "PICK" || vHdp.status === "PICK";
+  const pickTag = m.verdict.pickTag;
+  const showHighHit = pickTag === "HIGH_HIT" || pickTag === "BOTH";
+  const showValueEv = pickTag === "VALUE_EV" || pickTag === "BOTH";
+  const evPct = m.verdict.quant.valueEdge?.evPct;
+  const hasAnyPick = v1x2.status === "PICK" || vHdp.status === "PICK" || showValueEv;
 
   const homeWon = isFin && m.homeScore !== null && m.awayScore !== null && m.homeScore > m.awayScore;
   const awayWon = isFin && m.homeScore !== null && m.awayScore !== null && m.awayScore > m.homeScore;
@@ -162,11 +166,27 @@ export function MatchRow({
         </button>
       </div>
 
-      {/* Right: Optional Inline Verdicts (1X2 + HDP) & Inspect Indicator */}
+      {/* Right: Optional Inline Verdicts (Dual Strategy Badges + 1X2 + HDP) & Inspect Indicator */}
       <div className="flex flex-wrap items-center gap-1.5 pl-11 sm:shrink-0 sm:justify-end sm:pl-0">
         {showVerdicts ? (
           hasAnyPick ? (
             <>
+              {showHighHit ? (
+                <span
+                  data-badge="high-hit"
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-pick)]"
+                >
+                  {lang === "th" ? "เน้นชัวร์" : "HIGH HIT"}
+                </span>
+              ) : null}
+              {showValueEv ? (
+                <span
+                  data-badge="value-ev"
+                  className="font-mono-num inline-flex items-center gap-1 rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-hdp)]"
+                >
+                  {typeof evPct === "number" ? `+EV ${evPct.toFixed(1)}%` : "+EV"}
+                </span>
+              ) : null}
               {v1x2.status === "PICK" ? (
                 <span className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-pick-bg)] px-2 py-1 text-xs font-semibold text-[var(--accent-pick)]">
                   <span className="text-[10px] font-bold uppercase opacity-75">1X2</span>

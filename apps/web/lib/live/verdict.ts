@@ -1,9 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getCachedRollingElos } from "./rollingElo";
 
 export type VerdictStatus = "PICK" | "SKIP";
 
+export type PickTag = "HIGH_HIT" | "VALUE_EV" | "BOTH" | null;
+
 export type QuantDataSource = "ELO_AND_MARKET" | "MARKET_ONLY" | "ELO_ONLY" | "ABSTAIN";
+
+export const BLEND_W_MODEL = 0.15;
+export const BLEND_W_MARKET = 0.85;
 
 export interface SimpleVerdict1x2 {
   status: VerdictStatus;
@@ -50,6 +56,7 @@ export interface MatchVerdict {
   verdict1x2: SimpleVerdict1x2;
   verdictHandicap: SimpleVerdictHandicap;
   isRecommended: boolean;
+  pickTag: PickTag;
   quant: MatchVerdictQuant;
 }
 
@@ -356,15 +363,33 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     Number.isFinite(input.awayElo);
 
   const bundled = hasExplicitElo ? null : loadBundledPriors();
+  const hNorm = normTeam(input.homeName);
+  const hShortNorm = normTeam(input.homeShort);
+  const aNorm = normTeam(input.awayName);
+  const aShortNorm = normTeam(input.awayShort);
+
   const hPrior = bundled
-    ? bundled.teams.get(normTeam(input.homeName)) ?? bundled.teams.get(normTeam(input.homeShort)) ?? null
+    ? bundled.teams.get(hNorm) ?? bundled.teams.get(hShortNorm) ?? null
     : null;
   const aPrior = bundled
-    ? bundled.teams.get(normTeam(input.awayName)) ?? bundled.teams.get(normTeam(input.awayShort)) ?? null
+    ? bundled.teams.get(aNorm) ?? bundled.teams.get(aShortNorm) ?? null
     : null;
 
-  const hElo = hasExplicitElo ? (input.homeElo as number) : hPrior?.elo ?? null;
-  const aElo = hasExplicitElo ? (input.awayElo as number) : aPrior?.elo ?? null;
+  let rollingElos: Map<string, number> | null = null;
+  if (!hasExplicitElo && bundled) {
+    const baseElos = new Map<string, number>();
+    bundled.teams.forEach((prior, key) => {
+      baseElos.set(key, prior.elo);
+    });
+    rollingElos = getCachedRollingElos(baseElos);
+  }
+
+  const hElo = hasExplicitElo
+    ? (input.homeElo as number)
+    : rollingElos?.get(hNorm) ?? rollingElos?.get(hShortNorm) ?? hPrior?.elo ?? null;
+  const aElo = hasExplicitElo
+    ? (input.awayElo as number)
+    : rollingElos?.get(aNorm) ?? rollingElos?.get(aShortNorm) ?? aPrior?.elo ?? null;
 
   const hasOdds =
     typeof input.homeOdds === "number" &&
@@ -382,6 +407,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       verdict1x2: { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" },
       verdictHandicap: { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" },
       isRecommended: false,
+      pickTag: null,
       quant: {
         dataSource: "ABSTAIN",
         calibrated: false,
@@ -515,10 +541,10 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     marketDevig1x2 = { home: round6(mh), draw: round6(md), away: round6(ma) };
 
     if (hasElo) {
-      // S02 log-linear blend (40% calibrated Elo/DC, 60% Shin de-vigged pre-match prior)
-      const lh = 0.4 * Math.log(Math.max(1e-6, pH)) + 0.6 * Math.log(Math.max(1e-6, mh));
-      const ld = 0.4 * Math.log(Math.max(1e-6, pD)) + 0.6 * Math.log(Math.max(1e-6, md));
-      const la = 0.4 * Math.log(Math.max(1e-6, pA)) + 0.6 * Math.log(Math.max(1e-6, ma));
+      // S02 log-linear blend (sweep-optimal 15% calibrated Elo/DC, 85% Shin de-vigged pre-match prior)
+      const lh = BLEND_W_MODEL * Math.log(Math.max(1e-6, pH)) + BLEND_W_MARKET * Math.log(Math.max(1e-6, mh));
+      const ld = BLEND_W_MODEL * Math.log(Math.max(1e-6, pD)) + BLEND_W_MARKET * Math.log(Math.max(1e-6, md));
+      const la = BLEND_W_MODEL * Math.log(Math.max(1e-6, pA)) + BLEND_W_MARKET * Math.log(Math.max(1e-6, ma));
       const mMax = Math.max(lh, ld, la);
       const eh = Math.exp(lh - mMax);
       const ed = Math.exp(ld - mMax);
@@ -623,7 +649,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       decimalOdds: round2(best.odds),
       edgePct,
       evPct,
-      isPositiveEv: evPct >= 3.0 && edgePct >= 2.0,
+      isPositiveEv: evPct >= 2.0 && edgePct >= 1.0 && best.model >= 0.35,
     };
   }
 
@@ -719,10 +745,20 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     };
   }
 
+  const isHighHit =
+    (verdict1x2.side === "HOME" && pH >= 0.7) ||
+    (verdict1x2.side === "AWAY" && pA >= 0.7) ||
+    (verdict1x2.side === "1X" && pH + pD >= 0.78) ||
+    (verdict1x2.side === "X2" && pA + pD >= 0.78);
+  const isValueEv = valueEdge?.isPositiveEv === true;
+  const pickTag: PickTag =
+    isHighHit && isValueEv ? "BOTH" : isHighHit ? "HIGH_HIT" : isValueEv ? "VALUE_EV" : null;
+
   return {
     verdict1x2,
     verdictHandicap,
     isRecommended: verdict1x2.status === "PICK" || verdictHandicap.status === "PICK",
+    pickTag,
     quant: {
       dataSource,
       calibrated,

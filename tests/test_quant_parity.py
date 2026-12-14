@@ -39,7 +39,19 @@ def _run_ts_verdicts(cases: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
     verdict_url = VERDICT_TS_PATH.resolve().as_uri()
     script = (
-        f"import {{ computeSilentVerdict }} from {json.dumps(verdict_url)};\n"
+        "import { registerHooks } from 'node:module';\n"
+        "registerHooks({\n"
+        "  resolve(specifier, context, nextResolve) {\n"
+        "    try { return nextResolve(specifier, context); }\n"
+        "    catch (err) {\n"
+        "      if (specifier.startsWith('./') && !specifier.endsWith('.ts')) {\n"
+        "        return nextResolve(`${specifier}.ts`, context);\n"
+        "      }\n"
+        "      throw err;\n"
+        "    }\n"
+        "  },\n"
+        "});\n"
+        f"const {{ computeSilentVerdict }} = await import({json.dumps(verdict_url)});\n"
         "const chunks = [];\n"
         "for await (const chunk of process.stdin) chunks.push(chunk);\n"
         "const cases = JSON.parse(Buffer.concat(chunks).toString('utf8'));\n"
@@ -123,9 +135,9 @@ def _compute_python_reference(case: Dict[str, Any]) -> Dict[str, Any]:
         market_devig = {"home": mh, "draw": md, "away": ma}
 
         if has_elo:
-            lh = 0.4 * math.log(max(1e-6, model_1x2[0])) + 0.6 * math.log(max(1e-6, mh))
-            ld = 0.4 * math.log(max(1e-6, model_1x2[1])) + 0.6 * math.log(max(1e-6, md))
-            la = 0.4 * math.log(max(1e-6, model_1x2[2])) + 0.6 * math.log(max(1e-6, ma))
+            lh = 0.15 * math.log(max(1e-6, model_1x2[0])) + 0.85 * math.log(max(1e-6, mh))
+            ld = 0.15 * math.log(max(1e-6, model_1x2[1])) + 0.85 * math.log(max(1e-6, md))
+            la = 0.15 * math.log(max(1e-6, model_1x2[2])) + 0.85 * math.log(max(1e-6, ma))
             m_max = max(lh, ld, la)
             eh, ed, ea = math.exp(lh - m_max), math.exp(ld - m_max), math.exp(la - m_max)
             es = eh + ed + ea
@@ -163,11 +175,41 @@ def _compute_python_reference(case: Dict[str, Any]) -> Dict[str, Any]:
             "bestSide": best[0],
             "edgePct": edge_pct,
             "evPct": ev_pct,
-            "isPositiveEv": ev_pct >= 3.0 and edge_pct >= 2.0,
+            "isPositiveEv": ev_pct >= 2.0 and edge_pct >= 1.0 and best[1] >= 0.35,
         }
+
+    p_h = final_dist.prob_home
+    p_d = final_dist.prob_draw
+    p_a = final_dist.prob_away
+    side_1x2 = None
+    if p_h >= 0.62 and p_h > p_a:
+        side_1x2 = "HOME"
+    elif p_a >= 0.62 and p_a > p_h:
+        side_1x2 = "AWAY"
+    elif p_h + p_d >= 0.74 and p_h > p_a:
+        side_1x2 = "1X"
+    elif p_a + p_d >= 0.74 and p_a > p_h:
+        side_1x2 = "X2"
+
+    is_high_hit = (
+        (side_1x2 == "HOME" and p_h >= 0.70)
+        or (side_1x2 == "AWAY" and p_a >= 0.70)
+        or (side_1x2 == "1X" and p_h + p_d >= 0.78)
+        or (side_1x2 == "X2" and p_a + p_d >= 0.78)
+    )
+    is_value_ev = bool(value_edge and value_edge["isPositiveEv"])
+    if is_high_hit and is_value_ev:
+        pick_tag = "BOTH"
+    elif is_high_hit:
+        pick_tag = "HIGH_HIT"
+    elif is_value_ev:
+        pick_tag = "VALUE_EV"
+    else:
+        pick_tag = None
 
     return {
         "dataSource": data_source,
+        "pickTag": pick_tag,
         "lambdaHome": lam_h,
         "lambdaAway": lam_a,
         "probs1x2": {
@@ -200,12 +242,15 @@ def test_python_typescript_quant_parity():
 
         if py_ref["dataSource"] == "ABSTAIN":
             assert ts_res["isRecommended"] is False
+            assert ts_res["pickTag"] is None
             assert ts_res["verdict1x2"]["status"] == "SKIP"
             assert ts_res["verdictHandicap"]["status"] == "SKIP"
             assert q["probs1x2"] is None
             assert q["scoreMatrix6x6"] is None
             assert q["fairAhiLine"] is None
             continue
+
+        assert ts_res["pickTag"] == py_ref["pickTag"], f"[{cid}] pickTag mismatch"
 
         assert abs(q["lambdaHome"] - py_ref["lambdaHome"]) <= eps, f"[{cid}] lambdaHome drift"
         assert abs(q["lambdaAway"] - py_ref["lambdaAway"]) <= eps, f"[{cid}] lambdaAway drift"

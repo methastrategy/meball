@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import type { LiveScheduleResponse } from "./schedule";
 
@@ -11,6 +12,9 @@ function resolveCacheDir(): string {
     return path.isAbsolute(configured)
       ? configured
       : path.resolve(process.cwd(), configured);
+  }
+  if (process.env.VERCEL === "1") {
+    return path.join(os.tmpdir(), "meball", "live-cache");
   }
   return path.resolve(process.cwd(), ".cache", "live");
 }

@@ -6,6 +6,7 @@ import csv
 import hashlib
 import io
 import json
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -33,6 +34,47 @@ FD_UK_SEASONS: Dict[str, str] = {
 }
 
 BASE_URL = "https://www.football-data.co.uk/mmz4281"
+
+FD_UK_HTTP_HEADERS: Dict[str, str] = {
+    "User-Agent": "meBall-Quant-Research/3.1 (+https://github.com/meball; polite-research-client)",
+    "Accept": "text/csv,text/plain;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.8",
+}
+
+
+def _download_csv_with_retry(
+    client: httpx.Client,
+    url: str,
+    max_attempts: int = 2,
+    backoff_seconds: float = 1.0,
+) -> str:
+    """Fetch a public CSV with polite headers and bounded exponential backoff on transient failures."""
+    attempts = max(1, int(max_attempts))
+    last_exc: Optional[Exception] = None
+    for attempt in range(attempts):
+        try:
+            resp = client.get(url)
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < attempts - 1:
+                if backoff_seconds > 0:
+                    time.sleep(backoff_seconds * (2**attempt))
+                continue
+            resp.raise_for_status()
+            return resp.content.decode("utf-8-sig", errors="replace")
+        except (httpx.RequestError, httpx.HTTPStatusError) as exc:
+            last_exc = exc
+            is_retryable_status = (
+                isinstance(exc, httpx.HTTPStatusError)
+                and exc.response is not None
+                and exc.response.status_code in (429, 500, 502, 503, 504)
+            )
+            if attempt < attempts - 1 and (isinstance(exc, httpx.RequestError) or is_retryable_status):
+                if backoff_seconds > 0:
+                    time.sleep(backoff_seconds * (2**attempt))
+                continue
+            raise
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError(f"Failed to download CSV from {url}")
 
 
 def _parse_fd_date_time(date_str: str, time_str: Optional[str]) -> Optional[datetime]:
@@ -80,6 +122,8 @@ def fetch_and_prepare_fd_uk(
     seasons: Sequence[str] = tuple(FD_UK_SEASONS.keys()),
     leagues: Sequence[str] = tuple(FD_UK_LEAGUES.keys()),
     timeout_seconds: float = 20.0,
+    max_attempts: int = 2,
+    retry_backoff_seconds: float = 1.0,
 ) -> Dict[str, Any]:
     """Download public CSVs from football-data.co.uk and normalize into meBall admission CSVs."""
     for sc in seasons:
@@ -109,7 +153,11 @@ def fetch_and_prepare_fd_uk(
     downloaded_files: List[str] = []
     skipped_rows = 0
 
-    with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
+    with httpx.Client(
+        timeout=timeout_seconds,
+        follow_redirects=True,
+        headers=FD_UK_HTTP_HEADERS,
+    ) as client:
         for sc in seasons:
             season_label = FD_UK_SEASONS[sc]
             for lc in leagues:
@@ -119,9 +167,12 @@ def fetch_and_prepare_fd_uk(
                     csv_text = cache_file.read_text(encoding="utf-8-sig", errors="replace")
                 else:
                     url = f"{BASE_URL}/{sc}/{lc}.csv"
-                    resp = client.get(url)
-                    resp.raise_for_status()
-                    csv_text = resp.content.decode("utf-8-sig", errors="replace")
+                    csv_text = _download_csv_with_retry(
+                        client,
+                        url,
+                        max_attempts=max_attempts,
+                        backoff_seconds=retry_backoff_seconds,
+                    )
                     cache_file.write_text(csv_text, encoding="utf-8")
                 downloaded_files.append(f"{sc}_{lc}.csv")
 

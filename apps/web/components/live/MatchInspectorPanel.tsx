@@ -278,34 +278,57 @@ export function MatchInspectorPanel({
             </div>
           ) : (
             <div className="space-y-4">
-              {/* Active Verdicts */}
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span
-                    className={`rounded-md px-2 py-1 text-xs font-semibold ${
-                      match.verdict.verdict1x2.status === "PICK"
-                        ? "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
-                        : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
-                    }`}
-                  >
-                    1X2: {lang === "th" ? match.verdict.verdict1x2.labelTh : match.verdict.verdict1x2.labelEn}
-                  </span>
-                  <span
-                    className={`rounded-md px-2 py-1 text-xs font-semibold ${
-                      match.verdict.verdictHandicap.status === "PICK"
-                        ? "bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]"
-                        : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
-                    }`}
-                  >
-                    HDP:{" "}
-                    {lang === "th"
-                      ? match.verdict.verdictHandicap.labelTh
-                      : match.verdict.verdictHandicap.labelEn}
+              {/* Active Verdicts & Dual Strategy Badges */}
+              <div className="space-y-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`rounded-md px-2 py-1 text-xs font-semibold ${
+                        match.verdict.verdict1x2.status === "PICK"
+                          ? "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
+                          : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
+                      }`}
+                    >
+                      1X2: {lang === "th" ? match.verdict.verdict1x2.labelTh : match.verdict.verdict1x2.labelEn}
+                    </span>
+                    <span
+                      className={`rounded-md px-2 py-1 text-xs font-semibold ${
+                        match.verdict.verdictHandicap.status === "PICK"
+                          ? "bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]"
+                          : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
+                      }`}
+                    >
+                      HDP:{" "}
+                      {lang === "th"
+                        ? match.verdict.verdictHandicap.labelTh
+                        : match.verdict.verdictHandicap.labelEn}
+                    </span>
+                  </div>
+                  <span className="font-mono-num rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
+                    {q.dataSource}
                   </span>
                 </div>
-                <span className="font-mono-num rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
-                  {q.dataSource}
-                </span>
+
+                {match.verdict.pickTag ? (
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-hairline)] pt-2">
+                    {match.verdict.pickTag === "HIGH_HIT" || match.verdict.pickTag === "BOTH" ? (
+                      <span
+                        data-badge="inspector-high-hit"
+                        className="inline-flex items-center rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-pick)]"
+                      >
+                        {lang === "th" ? "เน้นชัวร์ · High Hit-Rate" : "HIGH HIT-RATE"}
+                      </span>
+                    ) : null}
+                    {match.verdict.pickTag === "VALUE_EV" || match.verdict.pickTag === "BOTH" ? (
+                      <span
+                        data-badge="inspector-value-ev"
+                        className="inline-flex items-center rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-hdp)]"
+                      >
+                        {lang === "th" ? "คุ้มค่าราคา · +EV Value" : "+EV VALUE"}
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
 
               {/* 1X2 Probability Distribution */}
@@ -404,7 +427,7 @@ export function MatchInspectorPanel({
                 <div
                   className={`rounded-lg border p-3 ${
                     q.valueEdge.isPositiveEv
-                      ? "border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)]"
+                      ? "border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)]"
                       : "border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
                   }`}
                 >
@@ -413,7 +436,7 @@ export function MatchInspectorPanel({
                       {lang === "th" ? "ความได้เปรียบราคา (Value Edge)" : "Market Value Edge"}
                     </span>
                     {q.valueEdge.isPositiveEv ? (
-                      <span className="font-mono-num rounded bg-[var(--accent-pick)] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="font-mono-num rounded bg-[var(--accent-hdp)] px-1.5 py-0.5 text-[10px] font-bold text-white">
                         +EV VALUE
                       </span>
                     ) : null}
@@ -434,7 +457,7 @@ export function MatchInspectorPanel({
                       <span
                         className={
                           q.valueEdge.isPositiveEv
-                            ? "font-bold text-[var(--accent-pick)]"
+                            ? "font-bold text-[var(--accent-hdp)]"
                             : "font-semibold text-[var(--ink-secondary)]"
                         }
                       >
@@ -445,6 +468,11 @@ export function MatchInspectorPanel({
                       </span>
                     </div>
                   </div>
+                  <p className="font-mono-num mt-1.5 text-[10px] text-[var(--ink-muted)]">
+                    {lang === "th"
+                      ? "เกณฑ์ +EV (15/85 OOS): EV ≥ 2.0% · Edge ≥ 1.0% · P ≥ 35%"
+                      : "+EV Gate (15/85 OOS): EV ≥ 2.0% · Edge ≥ 1.0% · P ≥ 35%"}
+                  </p>
                 </div>
               ) : null}
             </div>

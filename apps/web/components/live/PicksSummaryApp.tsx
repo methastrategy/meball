@@ -6,6 +6,7 @@ import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
 import { MatchInspectorPanel } from "./MatchInspectorPanel";
+import { ShadowLedgerCard } from "./ShadowLedgerCard";
 
 interface PicksSummaryAppProps {
   initialData: PicksSummaryResponse;
@@ -226,6 +227,9 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
           </div>
         </section>
 
+        {/* Paper-Trading Shadow Ledger (Point-in-Time Reconciliation) */}
+        <ShadowLedgerCard />
+
         {/* Unified View Tabs + Market Filter + League Chips */}
         <section className="space-y-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -350,6 +354,10 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                     const isFin = m.status === "FINISHED";
                     const v1 = m.verdict.verdict1x2;
                     const vh = m.verdict.verdictHandicap;
+                    const pickTag = m.verdict.pickTag;
+                    const showHighHit = pickTag === "HIGH_HIT" || pickTag === "BOTH";
+                    const showValueEv = pickTag === "VALUE_EV" || pickTag === "BOTH";
+                    const evPct = m.verdict.quant.valueEdge?.evPct;
 
                     return (
                       <button
@@ -388,8 +396,26 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                           </div>
                         </div>
 
-                        {/* Show ONLY picked markets (no SKIP pills) */}
+                        {/* Show Dual Strategy Badges + picked markets (no SKIP pills) */}
                         <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
+                          {showHighHit ? (
+                            <span
+                              data-badge="picks-high-hit"
+                              className="inline-flex items-center rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-pick)]"
+                            >
+                              {t("เน้นชัวร์", "HIGH HIT")}
+                            </span>
+                          ) : null}
+
+                          {showValueEv ? (
+                            <span
+                              data-badge="picks-value-ev"
+                              className="font-mono-num inline-flex items-center rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-hdp)]"
+                            >
+                              {typeof evPct === "number" ? `+EV ${evPct.toFixed(1)}%` : "+EV"}
+                            </span>
+                          ) : null}
+
                           {v1.status === "PICK" ? (
                             <div className="flex items-center gap-2 rounded-lg bg-[var(--accent-pick-bg)] px-3 py-1.5 text-xs">
                               <span className="font-semibold text-[var(--accent-pick)]">

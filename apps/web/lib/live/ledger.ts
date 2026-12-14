@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { grade1x2Outcome, gradeHandicapOutcome, type Grade1x2, type GradeHdp } from "./picks";
 import type { LiveMatchItem, LiveScheduleResponse } from "./schedule";
@@ -46,10 +47,15 @@ export interface PaperLedgerSummary {
   recentEntries: PaperLedgerEntry[];
 }
 
+const memoryLedgerByPath = new Map<string, PaperLedgerEntry[]>();
+
 function resolveLedgerPath(): string {
   const configured = process.env.MEBALL_LEDGER_PATH?.trim();
   if (configured) {
     return path.isAbsolute(configured) ? configured : path.resolve(process.cwd(), configured);
+  }
+  if (process.env.VERCEL === "1") {
+    return path.join(os.tmpdir(), "meball", "paper_ledger.jsonl");
   }
   const repoDataDir = path.resolve(process.cwd(), "..", "..", "data");
   if (fs.existsSync(repoDataDir)) {
@@ -60,7 +66,9 @@ function resolveLedgerPath(): string {
 
 function readLedgerEntries(filePath: string): PaperLedgerEntry[] {
   try {
-    if (!fs.existsSync(filePath)) return [];
+    if (!fs.existsSync(filePath)) {
+      return memoryLedgerByPath.get(filePath)?.map((e) => ({ ...e })) ?? [];
+    }
     const raw = fs.readFileSync(filePath, "utf-8");
     const entries: PaperLedgerEntry[] = [];
     for (const line of raw.split(/\r?\n/)) {
@@ -75,13 +83,15 @@ function readLedgerEntries(filePath: string): PaperLedgerEntry[] {
         // Ignore malformed lines
       }
     }
+    memoryLedgerByPath.set(filePath, entries);
     return entries;
   } catch {
-    return [];
+    return memoryLedgerByPath.get(filePath)?.map((e) => ({ ...e })) ?? [];
   }
 }
 
 function writeLedgerEntries(filePath: string, entries: PaperLedgerEntry[]): void {
+  memoryLedgerByPath.set(filePath, entries.map((e) => ({ ...e })));
   try {
     const dir = path.dirname(filePath);
     fs.mkdirSync(dir, { recursive: true });
@@ -90,7 +100,7 @@ function writeLedgerEntries(filePath: string, entries: PaperLedgerEntry[]): void
     fs.writeFileSync(tmpPath, body, "utf-8");
     fs.renameSync(tmpPath, filePath);
   } catch {
-    // Graceful no-op on read-only environments
+    // Graceful fallback to in-memory ledger on read-only environments
   }
 }
 
@@ -101,6 +111,7 @@ function toDummyLiveMatchItem(entry: PaperLedgerEntry, live: LiveMatchItem): Liv
       verdict1x2: entry.verdict1x2,
       verdictHandicap: entry.verdictHandicap,
       isRecommended: true,
+      pickTag: entry.valueEdge?.isPositiveEv ? "VALUE_EV" : null,
       quant: {
         dataSource: entry.dataSource,
         calibrated: false,
