@@ -154,11 +154,11 @@ export function MatchInspectorPanel({
           </div>
           <div className="flex items-center gap-1">
             <Link
-              href="/backtests"
-              title={lang === "th" ? "เปิดหน้าวิจัยโมเดล" : "Open Research View"}
+              href="/performance"
+              title={lang === "th" ? "ดูสถิติและประวัติระบบ" : "System Stats & History"}
               className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-[11px] font-semibold text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
-              <span>{lang === "th" ? "วิจัย" : "Research"}</span>
+              <span>{lang === "th" ? "สถิติ" : "Stats"}</span>
               <ExternalLink className="h-3 w-3" />
             </Link>
             <button
@@ -282,27 +282,24 @@ export function MatchInspectorPanel({
               <div className="space-y-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`rounded-md px-2 py-1 text-xs font-semibold ${
-                        match.verdict.verdict1x2.status === "PICK"
-                          ? "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
-                          : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
-                      }`}
-                    >
-                      1X2: {lang === "th" ? match.verdict.verdict1x2.labelTh : match.verdict.verdict1x2.labelEn}
-                    </span>
-                    <span
-                      className={`rounded-md px-2 py-1 text-xs font-semibold ${
-                        match.verdict.verdictHandicap.status === "PICK"
-                          ? "bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]"
-                          : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
-                      }`}
-                    >
-                      HDP:{" "}
-                      {lang === "th"
-                        ? match.verdict.verdictHandicap.labelTh
-                        : match.verdict.verdictHandicap.labelEn}
-                    </span>
+                    {match.verdict.verdict1x2.status === "PICK" ? (
+                      <span className="font-mono-num rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-2 py-1 text-xs font-semibold text-[var(--accent-pick)]">
+                        {lang === "th" ? match.verdict.verdict1x2.labelTh : match.verdict.verdict1x2.labelEn}
+                      </span>
+                    ) : null}
+                    {match.verdict.verdictHandicap.status === "PICK" ? (
+                      <span className="font-mono-num rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-1 text-xs font-semibold text-[var(--accent-hdp)]">
+                        {lang === "th"
+                          ? match.verdict.verdictHandicap.labelTh
+                          : match.verdict.verdictHandicap.labelEn}
+                      </span>
+                    ) : null}
+                    {match.verdict.verdict1x2.status !== "PICK" &&
+                    match.verdict.verdictHandicap.status !== "PICK" ? (
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        {lang === "th" ? "ไม่มีคำแนะนำ" : "No active pick"}
+                      </span>
+                    ) : null}
                   </div>
                   <span className="font-mono-num rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
                     {q.dataSource}

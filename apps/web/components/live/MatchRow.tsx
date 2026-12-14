@@ -166,47 +166,29 @@ export function MatchRow({
         </button>
       </div>
 
-      {/* Right: Optional Inline Verdicts (Dual Strategy Badges + 1X2 + HDP) & Inspect Indicator */}
+      {/* Right: Optional Inline Verdicts (Compact 1X2 / HDP / +EV — nothing shown when skipped) */}
       <div className="flex flex-wrap items-center gap-1.5 pl-11 sm:shrink-0 sm:justify-end sm:pl-0">
-        {showVerdicts ? (
-          hasAnyPick ? (
-            <>
-              {showHighHit ? (
-                <span
-                  data-badge="high-hit"
-                  className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-pick)]"
-                >
-                  {lang === "th" ? "เน้นชัวร์" : "HIGH HIT"}
-                </span>
-              ) : null}
-              {showValueEv ? (
-                <span
-                  data-badge="value-ev"
-                  className="font-mono-num inline-flex items-center gap-1 rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-hdp)]"
-                >
-                  {typeof evPct === "number" ? `+EV ${evPct.toFixed(1)}%` : "+EV"}
-                </span>
-              ) : null}
-              {v1x2.status === "PICK" ? (
-                <span className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-pick-bg)] px-2 py-1 text-xs font-semibold text-[var(--accent-pick)]">
-                  <span className="text-[10px] font-bold uppercase opacity-75">1X2</span>
-                  <span>{lang === "th" ? v1x2.labelTh : v1x2.labelEn}</span>
-                </span>
-              ) : null}
-              {vHdp.status === "PICK" ? (
-                <span className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-hdp-bg)] px-2 py-1 text-xs font-semibold text-[var(--accent-hdp)]">
-                  <span className="text-[10px] font-bold uppercase opacity-75">
-                    {lang === "th" ? "ต่อ/รอง" : "HDP"}
-                  </span>
-                  <span>{lang === "th" ? vHdp.labelTh : vHdp.labelEn}</span>
-                </span>
-              ) : null}
-            </>
-          ) : (
-            <span className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
-              {lang === "th" ? "ไม่น่าเล่น" : "Skip"}
-            </span>
-          )
+        {showVerdicts && hasAnyPick ? (
+          <>
+            {v1x2.status === "PICK" ? (
+              <span className="font-mono-num inline-flex items-center rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-pick)]">
+                {lang === "th" ? v1x2.labelTh : v1x2.labelEn}
+              </span>
+            ) : null}
+            {vHdp.status === "PICK" ? (
+              <span className="font-mono-num inline-flex items-center rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-hdp)]">
+                {lang === "th" ? vHdp.labelTh : vHdp.labelEn}
+              </span>
+            ) : null}
+            {showValueEv ? (
+              <span
+                data-badge="value-ev"
+                className="font-mono-num inline-flex items-center rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--accent-hdp)]"
+              >
+                {typeof evPct === "number" ? `+EV ${evPct.toFixed(1)}%` : "+EV"}
+              </span>
+            ) : null}
+          </>
         ) : null}
 
         <ChevronRight

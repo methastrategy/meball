@@ -236,26 +236,29 @@ test.describe("meBall v3 Hybrid Split-Pane Workstation", () => {
     expect(fallbackParsed.statistics[0]).toMatchObject({ homeValue: "10", awayValue: "4" });
   });
 
-  test("Research pages share unified AppShell, sub-tabs, and dual-theme toggle", async ({ page }) => {
+  test("Stats pages share unified AppShell, streamlined history tabs, and dual-theme toggle", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // Click วิจัยโมเดล in unified topbar
-    await page.getByRole("link", { name: /วิจัยโมเดล|Research/i }).first().click();
-    await page.waitForURL("**/backtests");
+    // Skip labels ("ไม่น่าเล่น") must never render on match rows
+    await expect(page.getByText("ไม่น่าเล่น")).toHaveCount(0);
 
-    // Unified AppShell 3-tab nav remains present with Research active
-    const researchMainTab = page.locator('nav[aria-label="Main"] a[href="/backtests"]');
-    await expect(researchMainTab).toHaveAttribute("aria-current", "page");
+    // Click สถิติระบบ in unified topbar
+    await page.getByRole("link", { name: /สถิติระบบ|Stats/i }).first().click();
+    await page.waitForURL("**/performance");
 
-    // Research sub-tabs render inside the unified shell
+    // Unified AppShell 3-tab nav remains present with Stats active
+    const statsMainTab = page.locator('nav[aria-label="Main"] a[href="/performance"]');
+    await expect(statsMainTab).toHaveAttribute("aria-current", "page");
+
+    // Only Performance & Backtests appear in sub-tabs (Lab/Data/Settings removed from nav)
     const subNav = page.locator('nav[aria-label="Research Sections"]');
     await expect(subNav).toBeVisible();
-    for (const href of ["/backtests", "/performance", "/lab", "/data", "/settings"]) {
-      await expect(subNav.locator(`a[href="${href}"]`)).toBeVisible();
-    }
+    await expect(subNav.locator('a[href="/performance"]')).toBeVisible();
+    await expect(subNav.locator('a[href="/backtests"]')).toBeVisible();
+    await expect(subNav.locator('a[href="/lab"]')).toHaveCount(0);
 
-    // Dark <-> Light theme toggle works seamlessly on /backtests
+    // Dark <-> Light theme toggle works seamlessly on /performance
     await page.waitForLoadState("networkidle");
     const html = page.locator("html");
     const initialTheme = await html.getAttribute("data-theme");

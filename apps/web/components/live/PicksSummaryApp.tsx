@@ -417,18 +417,18 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                           ) : null}
 
                           {v1.status === "PICK" ? (
-                            <div className="flex items-center gap-2 rounded-lg bg-[var(--accent-pick-bg)] px-3 py-1.5 text-xs">
-                              <span className="font-semibold text-[var(--accent-pick)]">
-                                1X2: {lang === "th" ? v1.labelTh : v1.labelEn}
+                            <div className="flex items-center gap-2 rounded-lg border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-3 py-1.5 text-xs">
+                              <span className="font-mono-num font-semibold text-[var(--accent-pick)]">
+                                {lang === "th" ? v1.labelTh : v1.labelEn}
                               </span>
                               {render1x2Badge(m.grade1x2, lang)}
                             </div>
                           ) : null}
 
                           {vh.status === "PICK" ? (
-                            <div className="flex items-center gap-2 rounded-lg bg-[var(--accent-hdp-bg)] px-3 py-1.5 text-xs">
-                              <span className="font-semibold text-[var(--accent-hdp)]">
-                                {t("ต่อ/รอง", "HDP")}: {lang === "th" ? vh.labelTh : vh.labelEn}
+                            <div className="flex items-center gap-2 rounded-lg border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-3 py-1.5 text-xs">
+                              <span className="font-mono-num font-semibold text-[var(--accent-hdp)]">
+                                {lang === "th" ? vh.labelTh : vh.labelEn}
                               </span>
                               {renderHdpBadge(m.gradeHandicap, lang)}
                             </div>

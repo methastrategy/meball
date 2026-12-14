@@ -6,11 +6,8 @@ import React from "react";
 import { useResearchLocale } from "./LocaleContext";
 
 const NAV_ITEMS = [
-  { href: "/backtests", en: "Backtests", th: "แบ็กเทสต์" },
-  { href: "/performance", en: "Performance", th: "ผลประเมิน" },
-  { href: "/lab", en: "Lab", th: "ห้องทดลอง" },
-  { href: "/data", en: "Data", th: "แหล่งข้อมูล" },
-  { href: "/settings", en: "Settings", th: "ตั้งค่า" },
+  { href: "/performance", en: "Performance & History", th: "ประวัติและผลประเมิน" },
+  { href: "/backtests", en: "Backtest Summary", th: "สรุปสถิติย้อนหลัง" },
 ];
 
 export function ResearchNavBar() {

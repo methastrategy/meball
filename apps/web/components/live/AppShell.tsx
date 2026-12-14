@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, FlaskConical, Moon, Search, Sun, Trophy } from "lucide-react";
+import { BarChart3, CalendarDays, Moon, Search, Sun, Trophy } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import { useAppPreferences } from "./AppPreferencesProvider";
@@ -73,7 +73,7 @@ export function AppShell({
               {t("สรุปทรรศนะ", "Picks")}
             </Link>
             <Link
-              href="/backtests"
+              href="/performance"
               aria-current={activeTab === "research" ? "page" : undefined}
               className={`inline-flex min-h-[36px] items-center rounded-lg px-3.5 text-xs font-semibold transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                 activeTab === "research"
@@ -81,7 +81,7 @@ export function AppShell({
                   : "text-[var(--ink-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              {t("วิจัยโมเดล", "Research")}
+              {t("สถิติระบบ", "Stats")}
             </Link>
           </nav>
 
@@ -192,7 +192,7 @@ export function AppShell({
         </Link>
 
         <Link
-          href="/backtests"
+          href="/performance"
           aria-current={activeTab === "research" ? "page" : undefined}
           className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
             activeTab === "research" ? "text-[var(--accent-pick)]" : "text-[var(--ink-muted)]"
@@ -201,8 +201,8 @@ export function AppShell({
           {activeTab === "research" ? (
             <span className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-[var(--accent-pick)]" />
           ) : null}
-          <FlaskConical className="h-4 w-4" />
-          <span>{t("วิจัยโมเดล", "Research")}</span>
+          <BarChart3 className="h-4 w-4" />
+          <span>{t("สถิติระบบ", "Stats")}</span>
         </Link>
       </nav>
     </div>

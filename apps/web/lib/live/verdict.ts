@@ -671,29 +671,29 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     verdict1x2 = {
       status: "PICK",
       side: "HOME",
-      labelTh: `เชียร์ ${input.homeShort}`,
-      labelEn: `Back ${input.homeShort}`,
+      labelTh: `1 ${input.homeShort}`,
+      labelEn: `1 ${input.homeShort}`,
     };
   } else if (pA >= 0.62 && pA > pH) {
     verdict1x2 = {
       status: "PICK",
       side: "AWAY",
-      labelTh: `เชียร์ ${input.awayShort}`,
-      labelEn: `Back ${input.awayShort}`,
+      labelTh: `2 ${input.awayShort}`,
+      labelEn: `2 ${input.awayShort}`,
     };
   } else if (pH + pD >= 0.74 && pH > pA) {
     verdict1x2 = {
       status: "PICK",
       side: "1X",
-      labelTh: `เชียร์ ${input.homeShort} (ไม่แพ้)`,
-      labelEn: `${input.homeShort} (Win/Draw)`,
+      labelTh: `1X ${input.homeShort}`,
+      labelEn: `1X ${input.homeShort}`,
     };
   } else if (pA + pD >= 0.74 && pA > pH) {
     verdict1x2 = {
       status: "PICK",
       side: "X2",
-      labelTh: `เชียร์ ${input.awayShort} (ไม่แพ้)`,
-      labelEn: `${input.awayShort} (Win/Draw)`,
+      labelTh: `X2 ${input.awayShort}`,
+      labelEn: `X2 ${input.awayShort}`,
     };
   }
 
@@ -724,24 +724,22 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
   }
 
   if (homeWinProb >= 0.56 && homeWinProb > awayWinProb) {
-    const isGiving = targetLine < 0;
     const lineTxt = formatLine(targetLine);
     verdictHandicap = {
       status: "PICK",
       side: "HOME",
       line: targetLine,
-      labelTh: `${isGiving ? "ต่อ" : targetLine > 0 ? "รอง" : "เสมอ"} ${lineTxt} ${input.homeShort}`,
+      labelTh: `${input.homeShort} ${lineTxt}`,
       labelEn: `${input.homeShort} ${lineTxt}`,
     };
   } else if (awayWinProb >= 0.56 && awayWinProb > homeWinProb) {
     const awayLine = -targetLine;
-    const isGiving = awayLine < 0;
     const lineTxt = formatLine(awayLine);
     verdictHandicap = {
       status: "PICK",
       side: "AWAY",
       line: awayLine,
-      labelTh: `${isGiving ? "ต่อ" : awayLine > 0 ? "รอง" : "เสมอ"} ${lineTxt} ${input.awayShort}`,
+      labelTh: `${input.awayShort} ${lineTxt}`,
       labelEn: `${input.awayShort} ${lineTxt}`,
     };
   }

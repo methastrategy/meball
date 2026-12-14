@@ -5,8 +5,8 @@ import { ResearchLocaleProvider } from "@/components/research/LocaleContext";
 import { ResearchNavBar } from "@/components/research/ResearchNavBar";
 
 export const metadata: Metadata = {
-  title: "meBall — วิจัยโมเดล & Backtests",
-  description: "Point-in-time football quant research and out-of-sample forecast evaluation.",
+  title: "meBall — สถิติระบบ & ประวัติผลทำนาย",
+  description: "Historical prediction ledger, calibration stats, and out-of-sample evaluation summary.",
 };
 
 export default function ResearchLayout({ children }: { children: ReactNode }) {
