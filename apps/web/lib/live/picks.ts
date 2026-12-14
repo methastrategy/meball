@@ -5,6 +5,7 @@ import {
   type PaperLedgerEntry,
 } from "./ledger";
 import { getBangkokDateString, getLiveScheduleForDate, type LiveMatchItem } from "./schedule";
+import { buildDailyHandicapSteps, type DailyHandicapStepsResponse } from "./stepBuilder";
 
 export type Grade1x2 = "WIN" | "LOSS" | "PENDING" | null;
 export type GradeHdp = "FULL_WIN" | "HALF_WIN" | "PUSH" | "HALF_LOSS" | "FULL_LOSS" | "PENDING" | null;
@@ -42,6 +43,7 @@ export interface PicksSummaryResponse {
     fullLosses: number;
     winRatePct: number | null;
   };
+  dailySteps: DailyHandicapStepsResponse;
   picks: GradedPickItem[];
 }
 
@@ -291,6 +293,18 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
   const nonPushHdp = fw + hw + hl + fl;
   const settledHdp = nonPushHdp + push;
 
+  // Build Daily Handicap Step 3/4/5 from today's + next-day upcoming fixtures
+  const tomorrowDate = getBangkokDateString(1);
+  const upcomingPool: LiveMatchItem[] = [];
+  for (const res of settled) {
+    if (res.status !== "fulfilled") continue;
+    if (res.value.date !== todayDate && res.value.date !== tomorrowDate) continue;
+    for (const m of res.value.matches) {
+      if (m.status === "UPCOMING") upcomingPool.push(m);
+    }
+  }
+  const dailySteps = buildDailyHandicapSteps(upcomingPool, todayDate);
+
   return {
     updatedAt: new Date().toISOString(),
     todayDate,
@@ -316,6 +330,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
       fullLosses: fl,
       winRatePct: nonPushHdp > 0 ? Number((((fw + 0.5 * hw) / nonPushHdp) * 100).toFixed(1)) : null,
     },
+    dailySteps,
     picks,
   };
 }

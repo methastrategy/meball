@@ -24,6 +24,8 @@ export interface RawProviderMatch {
   drawOdds: number | null;
   awayOdds: number | null;
   spreadLine: number | null;
+  spreadHomeOdds?: number | null;
+  spreadAwayOdds?: number | null;
 }
 
 export interface OddsEnrichment {
@@ -31,6 +33,8 @@ export interface OddsEnrichment {
   drawOdds: number | null;
   awayOdds: number | null;
   spreadLine: number | null;
+  spreadHomeOdds?: number | null;
+  spreadAwayOdds?: number | null;
 }
 
 export function normMatchTeam(name: string): string {

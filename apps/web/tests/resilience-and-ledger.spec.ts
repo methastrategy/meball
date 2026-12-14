@@ -14,6 +14,7 @@ import {
 } from "../lib/live/ledger";
 import type { LiveScheduleResponse } from "../lib/live/schedule";
 import { computeRollingEloOverlay, resetRollingEloCache, updateDynamicElo } from "../lib/live/rollingElo";
+import { buildDailyHandicapSteps } from "../lib/live/stepBuilder";
 import { BLEND_W_MARKET, BLEND_W_MODEL, computeSilentVerdict } from "../lib/live/verdict";
 
 test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
@@ -435,5 +436,61 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
     await page.goto("/picks", { waitUntil: "networkidle" });
     await expect(page.getByTestId("shadow-ledger-card")).toBeVisible();
     await expect(page.getByTestId("shadow-ledger-sync-btn")).toBeVisible();
+  });
+
+  test("buildDailyHandicapSteps builds Step 3 READY and Step 4/5 ABSTAIN cleanly, and HandicapStepCard renders on /picks", async ({
+    page,
+  }) => {
+    const sampleMatches = [1, 2, 3].map((idx) => ({
+      id: `step_test_${idx}`,
+      leagueCode: "EPL",
+      leagueNameEn: "Premier League",
+      leagueNameTh: "พรีเมียร์ลีก",
+      homeName: `Home ${idx}`,
+      homeShort: `H${idx}`,
+      homeLogo: null,
+      awayName: `Away ${idx}`,
+      awayShort: `A${idx}`,
+      awayLogo: null,
+      kickoffUtc: `2026-12-15T2${idx}:00:00Z`,
+      kickoffTimeBkk: `0${idx}:00`,
+      dateBkk: "2026-12-15",
+      status: "UPCOMING" as const,
+      minuteDisplay: "",
+      homeScore: null,
+      awayScore: null,
+      venue: null,
+      verdict: computeSilentVerdict({
+        leagueCode: "EPL",
+        homeName: `Home ${idx}`,
+        homeShort: `H${idx}`,
+        awayName: `Away ${idx}`,
+        awayShort: `A${idx}`,
+        homeElo: 1780,
+        awayElo: 1540,
+        homeOdds: 1.55,
+        drawOdds: 4.1,
+        awayOdds: 6.0,
+        spreadLine: -0.75,
+        spreadHomeOdds: 1.92,
+        spreadAwayOdds: 1.98,
+      }),
+    }));
+
+    const steps = buildDailyHandicapSteps(sampleMatches, "2026-12-15");
+    expect(steps.qualifiedCount).toBe(3);
+    expect(steps.step3.status).toBe("READY");
+    expect(steps.step3.legs).toHaveLength(3);
+    expect(steps.step3.combinedMultiplier).toBeGreaterThan(1.0);
+    expect(steps.step4.status).toBe("ABSTAIN");
+    expect(steps.step5.status).toBe("ABSTAIN");
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/picks", { waitUntil: "networkidle" });
+    const stepCard = page.getByTestId("handicap-step-card");
+    await expect(stepCard).toBeVisible();
+    await expect(stepCard.getByRole("tab", { name: /สเต็ป 3/ })).toBeVisible();
+    await expect(stepCard.getByRole("tab", { name: /สเต็ป 4/ })).toBeVisible();
+    await expect(stepCard.getByRole("tab", { name: /สเต็ป 5/ })).toBeVisible();
   });
 });

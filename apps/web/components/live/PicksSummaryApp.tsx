@@ -5,6 +5,7 @@ import React, { useMemo, useState } from "react";
 import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
+import { HandicapStepCard } from "./HandicapStepCard";
 import { MatchInspectorPanel } from "./MatchInspectorPanel";
 import { ShadowLedgerCard } from "./ShadowLedgerCard";
 
@@ -276,6 +277,15 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
             </p>
           </div>
         </section>
+
+        {/* Daily Handicap Step 3 / 4 / 5 Builder */}
+        <HandicapStepCard
+          dailySteps={initialData.dailySteps}
+          onInspectMatchId={(matchId) => {
+            const found = initialData.picks.find((p) => p.id === matchId);
+            if (found) setSelectedPick(found);
+          }}
+        />
 
         {/* Paper-Trading Shadow Ledger (Point-in-Time Reconciliation) */}
         <ShadowLedgerCard />

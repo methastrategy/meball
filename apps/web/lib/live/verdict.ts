@@ -36,6 +36,22 @@ export interface ValueEdgeSummary {
   isPositiveEv: boolean;
 }
 
+export interface HandicapQuantSummary {
+  line: number;
+  side: "HOME" | "AWAY";
+  odds: number | null;
+  pFullWin: number;
+  pHalfWin: number;
+  pPush: number;
+  pHalfLoss: number;
+  pFullLoss: number;
+  nonLossProb: number;
+  effectiveWinProb: number;
+  evPct: number | null;
+  stepScore: number;
+  isMarketLine: boolean;
+}
+
 export interface MatchVerdictQuant {
   dataSource: QuantDataSource;
   calibrated: boolean;
@@ -50,6 +66,7 @@ export interface MatchVerdictQuant {
   fairAhiLine: number | null;
   scoreMatrix6x6: number[][] | null;
   valueEdge: ValueEdgeSummary | null;
+  handicapQuant?: HandicapQuantSummary | null;
 }
 
 export interface MatchVerdict {
@@ -81,6 +98,8 @@ export interface VerdictInput {
   drawOdds?: number | null;
   awayOdds?: number | null;
   spreadLine?: number | null;
+  spreadHomeOdds?: number | null;
+  spreadAwayOdds?: number | null;
   asOfUtc?: string | null;
 }
 
@@ -697,50 +716,146 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     };
   }
 
-  // Handicap Verdict on market spreadLine (or balanced fair quarter-line)
-  let verdictHandicap: SimpleVerdictHandicap = { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" };
-  const targetLine =
-    typeof input.spreadLine === "number" && Number.isFinite(input.spreadLine)
-      ? Math.round(input.spreadLine * 4) / 4
-      : fairAhiLine !== null
-        ? fairAhiLine
-        : pH > pA + 0.15
-          ? -0.5
-          : pA > pH + 0.15
-            ? 0.5
-            : 0.0;
+  // Handicap Verdict & 5-Outcome AH Quant Analysis (Phase 1 M3/M4 formula)
+  const hasMarketLine = typeof input.spreadLine === "number" && Number.isFinite(input.spreadLine);
+  const baseLine = hasMarketLine
+    ? Math.round((input.spreadLine as number) * 4) / 4
+    : fairAhiLine !== null
+      ? fairAhiLine
+      : pH > pA + 0.15
+        ? -0.5
+        : pA > pH + 0.15
+          ? 0.5
+          : 0.0;
 
-  let homeWinProb = 0;
-  let awayWinProb = 0;
-  for (let x = 0; x <= maxG; x++) {
-    for (let y = 0; y <= maxG; y++) {
-      const p = matrix[x][y];
-      const d = x - y + targetLine;
-      if (d > 0.25 + 1e-9) homeWinProb += p;
-      else if (Math.abs(d - 0.25) <= 1e-9) homeWinProb += 0.5 * p;
-      else if (Math.abs(d + 0.25) <= 1e-9) awayWinProb += 0.5 * p;
-      else if (d < -0.25 - 1e-9) awayWinProb += p;
-    }
+  const hasSpreadOdds =
+    hasMarketLine &&
+    typeof input.spreadHomeOdds === "number" &&
+    input.spreadHomeOdds > 1.01 &&
+    typeof input.spreadAwayOdds === "number" &&
+    input.spreadAwayOdds > 1.01;
+  let mktAhHome = 0.5;
+  let mktAhAway = 0.5;
+  if (hasSpreadOdds) {
+    const ih = 1.0 / (input.spreadHomeOdds as number);
+    const ia = 1.0 / (input.spreadAwayOdds as number);
+    mktAhHome = ih / (ih + ia);
+    mktAhAway = ia / (ih + ia);
   }
 
-  if (homeWinProb >= 0.56 && homeWinProb > awayWinProb) {
-    const lineTxt = formatLine(targetLine);
-    verdictHandicap = {
-      status: "PICK",
-      side: "HOME",
-      line: targetLine,
-      labelTh: `${input.homeShort} ${lineTxt}`,
-      labelEn: `${input.homeShort} ${lineTxt}`,
+  function evaluateAhSide(
+    side: "HOME" | "AWAY",
+    lineForSide: number,
+    odds: number | null,
+    mktWinProb: number | null
+  ): HandicapQuantSummary {
+    let pFw = 0;
+    let pHw = 0;
+    let pPush = 0;
+    let pHl = 0;
+    let pFl = 0;
+    for (let x = 0; x <= maxG; x++) {
+      for (let y = 0; y <= maxG; y++) {
+        const p = matrix[x][y];
+        const d = (side === "HOME" ? x - y : y - x) + lineForSide;
+        if (d > 0.25 + 1e-9) pFw += p;
+        else if (Math.abs(d - 0.25) <= 1e-9) pHw += p;
+        else if (Math.abs(d) <= 1e-9) pPush += p;
+        else if (Math.abs(d + 0.25) <= 1e-9) pHl += p;
+        else pFl += p;
+      }
+    }
+
+    if (mktWinProb !== null) {
+      const wM = 0.25;
+      const nonPush = Math.max(1e-9, 1.0 - pPush);
+      const modelCondWin = (pFw + 0.5 * pHw) / nonPush;
+      const blendedCond = wM * modelCondWin + (1.0 - wM) * mktWinProb;
+      const scaleW = modelCondWin > 1e-6 ? blendedCond / modelCondWin : 1.0;
+      const scaleL = 1.0 - modelCondWin > 1e-6 ? (1.0 - blendedCond) / (1.0 - modelCondWin) : 1.0;
+      pFw *= scaleW;
+      pHw *= scaleW;
+      pHl *= scaleL;
+      pFl *= scaleL;
+      const tot = pFw + pHw + pPush + pHl + pFl;
+      if (tot > 0) {
+        pFw /= tot;
+        pHw /= tot;
+        pPush /= tot;
+        pHl /= tot;
+        pFl /= tot;
+      }
+    }
+
+    const nonLossProb = 1.0 - pFl;
+    const effectiveWinProb = pFw + 0.5 * pHw;
+    const evRaw =
+      odds !== null && odds > 1.01
+        ? pFw * (odds - 1.0) + 0.5 * pHw * (odds - 1.0) - 0.5 * pHl - pFl
+        : null;
+    const evClamped = evRaw !== null ? Math.max(-0.05, Math.min(0.15, evRaw)) : 0.0;
+    const stepScore =
+      0.45 * nonLossProb + 0.35 * effectiveWinProb + 0.20 * ((evClamped + 0.05) / 0.20);
+
+    return {
+      line: lineForSide,
+      side,
+      odds: odds !== null ? round2(odds) : null,
+      pFullWin: round6(pFw),
+      pHalfWin: round6(pHw),
+      pPush: round6(pPush),
+      pHalfLoss: round6(pHl),
+      pFullLoss: round6(pFl),
+      nonLossProb: round6(nonLossProb),
+      effectiveWinProb: round6(effectiveWinProb),
+      evPct: evRaw !== null ? round2(evRaw * 100) : null,
+      stepScore: round6(stepScore),
+      isMarketLine: hasMarketLine,
     };
-  } else if (awayWinProb >= 0.56 && awayWinProb > homeWinProb) {
-    const awayLine = -targetLine;
-    const lineTxt = formatLine(awayLine);
+  }
+
+  let bestAh: HandicapQuantSummary;
+  if (hasMarketLine) {
+    const hCand = evaluateAhSide(
+      "HOME",
+      baseLine,
+      input.spreadHomeOdds ?? null,
+      hasSpreadOdds ? mktAhHome : null
+    );
+    const aCand = evaluateAhSide(
+      "AWAY",
+      -baseLine,
+      input.spreadAwayOdds ?? null,
+      hasSpreadOdds ? mktAhAway : null
+    );
+    bestAh = hCand.stepScore >= aCand.stepScore ? hCand : aCand;
+  } else {
+    // Evaluate protective quarter-lines around fairAhiLine when market spread is absent
+    const candidateBaseLines = Array.from(
+      new Set([baseLine, Math.round((baseLine - 0.25) * 4) / 4, Math.round((baseLine + 0.25) * 4) / 4])
+    );
+    const cands: HandicapQuantSummary[] = [];
+    for (const ln of candidateBaseLines) {
+      cands.push(evaluateAhSide("HOME", ln, null, null));
+      cands.push(evaluateAhSide("AWAY", -ln, null, null));
+    }
+    cands.sort((a, b) => b.stepScore - a.stepScore);
+    bestAh = cands[0];
+  }
+
+  let verdictHandicap: SimpleVerdictHandicap = { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" };
+  if (
+    bestAh.effectiveWinProb >= 0.54 ||
+    (bestAh.nonLossProb >= 0.64 && bestAh.effectiveWinProb >= 0.52)
+  ) {
+    const teamShort = bestAh.side === "HOME" ? input.homeShort : input.awayShort;
+    const lineTxt = formatLine(bestAh.line);
     verdictHandicap = {
       status: "PICK",
-      side: "AWAY",
-      line: awayLine,
-      labelTh: `${input.awayShort} ${lineTxt}`,
-      labelEn: `${input.awayShort} ${lineTxt}`,
+      side: bestAh.side,
+      line: bestAh.line,
+      labelTh: `${teamShort} ${lineTxt}`,
+      labelEn: `${teamShort} ${lineTxt}`,
     };
   }
 
@@ -772,6 +887,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       fairAhiLine,
       scoreMatrix6x6,
       valueEdge,
+      handicapQuant: bestAh,
     },
   };
 }

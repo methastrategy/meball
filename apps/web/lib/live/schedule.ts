@@ -202,6 +202,8 @@ async function fetchEspnLeagueEvents(
       const awayOdds = americanToDecimal((ml.away?.open?.odds ?? ml.away?.close?.odds) as string | undefined);
       const rawSpread = (ps.home?.open?.line ?? ps.home?.close?.line) as string | undefined;
       const spreadLine = rawSpread && Number.isFinite(Number(rawSpread)) ? Number(rawSpread) : null;
+      const spreadHomeOdds = americanToDecimal((ps.home?.open?.odds ?? ps.home?.close?.odds) as string | undefined);
+      const spreadAwayOdds = americanToDecimal((ps.away?.open?.odds ?? ps.away?.close?.odds) as string | undefined);
 
       const venueObj = (comp.venue ?? {}) as Record<string, unknown>;
       items.push({
@@ -228,6 +230,8 @@ async function fetchEspnLeagueEvents(
         drawOdds,
         awayOdds,
         spreadLine,
+        spreadHomeOdds,
+        spreadAwayOdds,
       });
     }
     return items;
@@ -359,6 +363,8 @@ async function fetchLiveScheduleInternal(
       drawOdds,
       awayOdds,
       spreadLine,
+      spreadHomeOdds: m.spreadHomeOdds ?? null,
+      spreadAwayOdds: m.spreadAwayOdds ?? null,
       asOfUtc: m.kickoffUtc,
     });
 
