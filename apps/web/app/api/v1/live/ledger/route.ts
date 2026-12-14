@@ -22,22 +22,26 @@ export async function GET() {
 }
 
 export async function POST() {
-  const offsets = [-2, -1, 0];
+  const offsets = [-2, -1, 0, 1];
   const schedules = await Promise.allSettled(
     offsets.map((off) => getLiveScheduleForDate(getBangkokDateString(off)))
   );
 
-  let capture = { captured: 0, skippedExisting: 0, supabaseSynced: false };
+  let totalCaptured = 0;
+  let totalSkipped = 0;
   let totalSettled = 0;
   let supabaseSynced = false;
 
   for (let i = 0; i < schedules.length; i++) {
     const res = schedules[i];
     if (res.status !== "fulfilled") continue;
+    if (offsets[i] >= 0) {
+      const cap = await captureUpcomingPicksAsync(res.value);
+      totalCaptured += cap.captured;
+      totalSkipped += cap.skippedExisting;
+      supabaseSynced = supabaseSynced || cap.supabaseSynced;
+    }
     if (offsets[i] === 0) {
-      capture = await captureUpcomingPicksAsync(res.value);
-      supabaseSynced = supabaseSynced || capture.supabaseSynced;
-
       const todayBkk = getBangkokDateString(0);
       const dailySteps = buildDailyHandicapSteps(res.value.matches, todayBkk);
       const stepCap = await captureDailyStepsAsync(dailySteps);
@@ -53,7 +57,7 @@ export async function POST() {
 
   return NextResponse.json(
     {
-      capture: { captured: capture.captured, skippedExisting: capture.skippedExisting },
+      capture: { captured: totalCaptured, skippedExisting: totalSkipped },
       reconcile: { settled: totalSettled },
       supabaseSynced,
       summary: await getLedgerSummaryAsync(),

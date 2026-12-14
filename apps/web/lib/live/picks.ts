@@ -1,7 +1,7 @@
 import {
-  captureUpcomingPicks,
+  captureUpcomingPicksAsync,
   getLedgerEntriesMapAsync,
-  reconcileLedgerWithSchedule,
+  reconcileLedgerWithScheduleAsync,
   type PaperLedgerEntry,
 } from "./ledger";
 import { getBangkokDateString, getLiveScheduleForDate, type LiveMatchItem } from "./schedule";
@@ -208,10 +208,10 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
   for (const res of settled) {
     if (res.status !== "fulfilled") continue;
     try {
-      captureUpcomingPicks(res.value);
-      reconcileLedgerWithSchedule(res.value);
+      await captureUpcomingPicksAsync(res.value);
+      await reconcileLedgerWithScheduleAsync(res.value);
     } catch {
-      // Never block /picks rendering if ledger disk write is unavailable
+      // Never block /picks rendering if ledger disk/DB write is unavailable
     }
   }
 
