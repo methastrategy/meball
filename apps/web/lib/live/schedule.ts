@@ -149,14 +149,21 @@ async function fetchEspnLeagueEvents(
 ): Promise<RawProviderMatch[]> {
   const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.slug}/scoreboard?dates=${dateCompact}`;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const res = await fetch(url, {
+    const fetchPromise = fetch(url, {
       signal: controller.signal,
-      next: { revalidate: 30 },
+      cache: "no-store",
       headers: { Accept: "application/json" },
     });
-    if (!res.ok) return [];
+    const timeoutPromise = new Promise<null>((resolve) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        resolve(null);
+      }, 4500);
+    });
+    const res = await Promise.race([fetchPromise, timeoutPromise]);
+    if (!res || !res.ok) return [];
     const data = (await res.json()) as { events?: Array<Record<string, unknown>> };
     const items: RawProviderMatch[] = [];
 
@@ -227,13 +234,17 @@ async function fetchEspnLeagueEvents(
   } catch {
     return [];
   } finally {
-    clearTimeout(timer);
+    if (timer) clearTimeout(timer);
   }
 }
 
 export interface LiveScheduleOptions {
   forceRefresh?: boolean;
 }
+
+const HOT_TTL_MS = 45_000;
+const hotScheduleCache = new Map<string, { expiresAt: number; payload: LiveScheduleResponse }>();
+const inFlightSchedules = new Map<string, Promise<LiveScheduleResponse>>();
 
 export async function getLiveScheduleForDate(
   targetDateBkk?: string,
@@ -247,12 +258,38 @@ export async function getLiveScheduleForDate(
   const todayBkk = getBangkokDateString(0);
   const isPastDate = validDate < todayBkk;
 
-  if (isPastDate && !options?.forceRefresh) {
-    const cached = readSettledScheduleCache(validDate);
-    if (cached) {
-      return cached;
+  if (!options?.forceRefresh) {
+    if (isPastDate) {
+      const cached = readSettledScheduleCache(validDate);
+      if (cached) {
+        return cached;
+      }
+    } else {
+      const hot = hotScheduleCache.get(validDate);
+      if (hot && hot.expiresAt > Date.now()) {
+        return hot.payload;
+      }
+    }
+    const pending = inFlightSchedules.get(validDate);
+    if (pending) {
+      return pending;
     }
   }
+
+  const work = fetchLiveScheduleInternal(validDate, todayBkk, isPastDate).finally(() => {
+    inFlightSchedules.delete(validDate);
+  });
+  if (!options?.forceRefresh) {
+    inFlightSchedules.set(validDate, work);
+  }
+  return work;
+}
+
+async function fetchLiveScheduleInternal(
+  validDate: string,
+  todayBkk: string,
+  isPastDate: boolean
+): Promise<LiveScheduleResponse> {
 
   const prevCompact = shiftYmdCompact(validDate, -1);
   const curCompact = shiftYmdCompact(validDate, 0);
@@ -370,6 +407,11 @@ export async function getLiveScheduleForDate(
 
   if (isEligibleSettledSchedule(validDate, todayBkk, response)) {
     writeSettledScheduleCache(validDate, response);
+  } else {
+    hotScheduleCache.set(validDate, {
+      expiresAt: Date.now() + HOT_TTL_MS,
+      payload: response,
+    });
   }
 
   return response;
