@@ -1,0 +1,735 @@
+"use client";
+
+import { AlertTriangle, BarChart3, ExternalLink, Grid3X3, RefreshCw, ShieldAlert, Users, X } from "lucide-react";
+import Link from "next/link";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import type { LiveMatchDetailPayload } from "@/lib/live/matchDetail";
+import type { LiveMatchItem } from "@/lib/live/schedule";
+
+interface MatchInspectorPanelProps {
+  match: LiveMatchItem;
+  lang: "th" | "en";
+  onClose: () => void;
+  isDrawer?: boolean;
+}
+
+type InspectorTab = "QUANT" | "MATRIX" | "STATS" | "LINEUPS";
+
+function fmtPct(v: number | null | undefined): string {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "-";
+  return `${(v * 100).toFixed(1)}%`;
+}
+
+function fmtLine(line: number | null | undefined): string {
+  if (typeof line !== "number" || !Number.isFinite(line)) return "-";
+  return line > 0 ? `+${line}` : `${line}`;
+}
+
+function fmtBkkTime(isoStr: string | undefined): string {
+  if (!isoStr) return "--:--";
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Bangkok",
+    }).format(new Date(isoStr));
+  } catch {
+    return "--:--";
+  }
+}
+
+export function MatchInspectorPanel({
+  match,
+  lang,
+  onClose,
+  isDrawer = false,
+}: MatchInspectorPanelProps) {
+  const [activeTab, setActiveTab] = useState<InspectorTab>("QUANT");
+  const [detail, setDetail] = useState<LiveMatchDetailPayload | null>(null);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [detailError, setDetailError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const loadDetail = useCallback(async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    setDetailLoading(true);
+    setDetailError(null);
+    try {
+      const qs = new URLSearchParams({
+        league: match.leagueCode,
+        status: match.status,
+      });
+      const res = await fetch(`/api/v1/live/match/${encodeURIComponent(match.id)}?${qs.toString()}`, {
+        signal: controller.signal,
+      });
+      const json = await res.json();
+      if (controller.signal.aborted) return;
+      if (!res.ok || json.error) {
+        setDetailError(json.error?.message ?? "Failed to fetch match summary");
+      } else {
+        setDetail(json as LiveMatchDetailPayload);
+      }
+    } catch (err) {
+      if (controller.signal.aborted || (err instanceof Error && err.name === "AbortError")) {
+        return;
+      }
+      setDetailError(lang === "th" ? "ไม่สามารถเชื่อมต่อข้อมูลการแข่งขันได้" : "Network error loading match detail");
+    } finally {
+      if (!controller.signal.aborted) {
+        setDetailLoading(false);
+      }
+    }
+  }, [match.id, match.leagueCode, match.status, lang]);
+
+  // Abort in-flight request and reset detail when switching matches or unmounting
+  useEffect(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setDetail(null);
+    setDetailError(null);
+    setDetailLoading(false);
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, [match.id]);
+
+  // Close drawer on Escape key
+  useEffect(() => {
+    if (!isDrawer) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isDrawer, onClose]);
+
+  // Lazy-fetch ESPN summary when user opens Stats or Lineups tab
+  useEffect(() => {
+    if ((activeTab === "STATS" || activeTab === "LINEUPS") && !detail && !detailLoading && !detailError) {
+      void loadDetail();
+    }
+  }, [activeTab, detail, detailLoading, detailError, loadDetail]);
+
+  const q = match.verdict.quant;
+  const isLive = match.status === "LIVE" || match.status === "HALFTIME";
+
+  const top3Scores = React.useMemo(() => {
+    if (!q?.scoreMatrix6x6) return [];
+    const list: Array<{ x: number; y: number; p: number }> = [];
+    for (let x = 0; x < 6; x++) {
+      for (let y = 0; y < 6; y++) {
+        list.push({ x, y, p: q.scoreMatrix6x6[x]?.[y] ?? 0 });
+      }
+    }
+    list.sort((a, b) => b.p - a.p);
+    return list.slice(0, 3);
+  }, [q?.scoreMatrix6x6]);
+
+  const maxMatrixCell = top3Scores[0]?.p ?? 0.15;
+
+  return (
+    <section
+      aria-label={lang === "th" ? "แผงวิเคราะห์คู่บอล" : "Match Quant Inspector"}
+      className={`flex flex-col overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] ${
+        isDrawer ? "max-h-[85vh]" : "max-h-[calc(100vh-88px)]"
+      }`}
+    >
+      {/* Header */}
+      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-4 py-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="font-mono-num rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--ink-secondary)]">
+              {match.leagueCode}
+            </span>
+            <span className="truncate text-xs font-medium text-[var(--ink-muted)]">
+              {lang === "th" ? match.leagueNameTh : match.leagueNameEn}
+            </span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Link
+              href="/backtests"
+              title={lang === "th" ? "เปิดหน้าวิจัยโมเดล" : "Open Research View"}
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 text-[11px] font-semibold text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            >
+              <span>{lang === "th" ? "วิจัย" : "Research"}</span>
+              <ExternalLink className="h-3 w-3" />
+            </Link>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={lang === "th" ? "ปิดแผงวิเคราะห์" : "Close match inspector"}
+              className="touch-target rounded-lg text-[var(--ink-muted)] transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Scoreboard Banner */}
+        <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <div className="flex flex-col items-center gap-1 text-center">
+            {match.homeLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={match.homeLogo} alt="" className="h-8 w-8 object-contain" />
+            ) : null}
+            <p className="line-clamp-2 text-xs font-bold text-[var(--ink-primary)]">{match.homeName}</p>
+            {q?.homeElo !== null && q?.homeElo !== undefined ? (
+              <span className="font-mono-num text-[10px] text-[var(--ink-muted)]">
+                Elo {q.homeElo.toFixed(0)}
+              </span>
+            ) : null}
+          </div>
+
+          <div className="flex flex-col items-center gap-1 px-2">
+            {match.homeScore !== null && match.awayScore !== null ? (
+              <p
+                className={`font-mono-num text-2xl font-bold tracking-tight ${
+                  isLive ? "text-[var(--accent-live)]" : "text-[var(--ink-primary)]"
+                }`}
+              >
+                {match.homeScore} - {match.awayScore}
+              </p>
+            ) : (
+              <p className="font-mono-num text-lg font-bold text-[var(--ink-primary)]">
+                {match.kickoffTimeBkk}
+              </p>
+            )}
+            <span
+              className={`font-mono-num rounded px-2 py-0.5 text-[10px] font-bold ${
+                isLive
+                  ? "bg-[var(--accent-live-bg)] text-[var(--accent-live)]"
+                  : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
+              }`}
+            >
+              {isLive ? match.minuteDisplay : match.status === "FINISHED" ? "FT" : match.dateBkk}
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center gap-1 text-center">
+            {match.awayLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={match.awayLogo} alt="" className="h-8 w-8 object-contain" />
+            ) : null}
+            <p className="line-clamp-2 text-xs font-bold text-[var(--ink-primary)]">{match.awayName}</p>
+            {q?.awayElo !== null && q?.awayElo !== undefined ? (
+              <span className="font-mono-num text-[10px] text-[var(--ink-muted)]">
+                Elo {q.awayElo.toFixed(0)}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      {/* 4 Inspector Tabs */}
+      <div
+        role="tablist"
+        aria-label={lang === "th" ? "แท็บข้อมูลการแข่งขัน" : "Inspector tabs"}
+        className="grid grid-cols-4 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1"
+      >
+        {(
+          [
+            { id: "QUANT", labelTh: "Quant", labelEn: "Quant", icon: BarChart3 },
+            { id: "MATRIX", labelTh: "เมทริกซ์", labelEn: "Matrix", icon: Grid3X3 },
+            { id: "STATS", labelTh: "สถิติ", labelEn: "Stats", icon: RefreshCw },
+            { id: "LINEUPS", labelTh: "รายชื่อ", labelEn: "Lineups", icon: Users },
+          ] as const
+        ).map((tab) => {
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setActiveTab(tab.id)}
+              className={`min-h-[40px] rounded-lg px-2 text-xs font-semibold transition-colors duration-150 [&:hover]:text-[var(--ink-primary)] [&:active]:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                active
+                  ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-sm ring-1 ring-[var(--border-strong)]"
+                  : "text-[var(--ink-muted)]"
+              }`}
+            >
+              {lang === "th" ? tab.labelTh : tab.labelEn}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tab Body (Scrollable) */}
+      <div className="flex-1 space-y-4 overflow-y-auto p-4">
+        {activeTab === "QUANT" ? (
+          !q || q.dataSource === "ABSTAIN" || !q.probs1x2 ? (
+            <div className="rounded-lg border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] p-4 text-center">
+              <ShieldAlert className="mx-auto h-6 w-6 text-[var(--accent-hdp)]" />
+              <p className="mt-2 text-xs font-bold text-[var(--ink-primary)]">
+                {lang === "th" ? "ABSTAIN · ข้อมูลไม่เพียงพอ" : "ABSTAIN · Insufficient Data"}
+              </p>
+              <p className="mt-1 text-[11px] text-[var(--ink-muted)]">
+                {lang === "th"
+                  ? "ไม่มีทั้งค่า Elo ในคลังวิจัยและราคาตลาด 3-way จึงงดสร้างความน่าจะเป็นจำลอง"
+                  : "Neither historical Elo nor 3-way market odds are available. No fabricated probabilities emitted."}
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {/* Active Verdicts */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`rounded-md px-2 py-1 text-xs font-semibold ${
+                      match.verdict.verdict1x2.status === "PICK"
+                        ? "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
+                        : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
+                    }`}
+                  >
+                    1X2: {lang === "th" ? match.verdict.verdict1x2.labelTh : match.verdict.verdict1x2.labelEn}
+                  </span>
+                  <span
+                    className={`rounded-md px-2 py-1 text-xs font-semibold ${
+                      match.verdict.verdictHandicap.status === "PICK"
+                        ? "bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]"
+                        : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
+                    }`}
+                  >
+                    HDP:{" "}
+                    {lang === "th"
+                      ? match.verdict.verdictHandicap.labelTh
+                      : match.verdict.verdictHandicap.labelEn}
+                  </span>
+                </div>
+                <span className="font-mono-num rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
+                  {q.dataSource}
+                </span>
+              </div>
+
+              {/* 1X2 Probability Distribution */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold text-[var(--ink-secondary)]">
+                  <span>{lang === "th" ? "ความน่าจะเป็น 1X2 (S02 / Dixon-Coles)" : "1X2 Model Distribution"}</span>
+                  {q.marketDevig1x2 ? (
+                    <span className="text-[10px] font-medium text-[var(--ink-muted)]">
+                      {lang === "th" ? "เทียบ Shin Market" : "vs Shin Market"}
+                    </span>
+                  ) : null}
+                </div>
+
+                {(
+                  [
+                    {
+                      label: match.homeShort,
+                      model: q.probs1x2.home,
+                      market: q.marketDevig1x2?.home ?? null,
+                      barClass: "bg-[var(--accent-pick)]",
+                    },
+                    {
+                      label: lang === "th" ? "เสมอ" : "Draw",
+                      model: q.probs1x2.draw,
+                      market: q.marketDevig1x2?.draw ?? null,
+                      barClass: "bg-[var(--ink-muted)]",
+                    },
+                    {
+                      label: match.awayShort,
+                      model: q.probs1x2.away,
+                      market: q.marketDevig1x2?.away ?? null,
+                      barClass: "bg-[var(--accent-hdp)]",
+                    },
+                  ] as const
+                ).map((row) => (
+                  <div key={row.label} className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[var(--ink-primary)]">{row.label}</span>
+                      <div className="font-mono-num flex items-center gap-2">
+                        <span className="font-bold text-[var(--ink-primary)]">{fmtPct(row.model)}</span>
+                        {row.market !== null ? (
+                          <span className="text-[11px] text-[var(--ink-muted)]">
+                            (Mkt {fmtPct(row.market)})
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                      <div
+                        className={`h-full rounded-full ${row.barClass}`}
+                        style={{ width: `${Math.min(100, Math.max(2, row.model * 100))}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Quant Key Metrics Grid */}
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                    {lang === "th" ? "คาดการณ์ประตู (λ)" : "Expected Goals (λ)"}
+                  </p>
+                  <p className="font-mono-num mt-1 text-sm font-bold text-[var(--ink-primary)]">
+                    {q.lambdaHome?.toFixed(2) ?? "-"} - {q.lambdaAway?.toFixed(2) ?? "-"}
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                    {lang === "th" ? "Fair AHI Line" : "Fair AHI Line"}
+                  </p>
+                  <p className="font-mono-num mt-1 text-sm font-bold text-[var(--accent-hdp)]">
+                    {fmtLine(q.fairAhiLine)}
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                    Over 2.5
+                  </p>
+                  <p className="font-mono-num mt-1 text-sm font-bold text-[var(--ink-primary)]">
+                    {fmtPct(q.over25Prob)}
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                    BTTS (Yes)
+                  </p>
+                  <p className="font-mono-num mt-1 text-sm font-bold text-[var(--ink-primary)]">
+                    {fmtPct(q.bttsProb)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )
+        ) : activeTab === "MATRIX" ? (
+          !q?.scoreMatrix6x6 ? (
+            <div className="rounded-lg border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] p-4 text-center text-xs text-[var(--ink-secondary)]">
+              {lang === "th"
+                ? "ABSTAIN · ไม่มีข้อมูลเพียงพอสำหรับสร้าง Score Matrix 6×6"
+                : "ABSTAIN · Insufficient data to compute 6×6 Score Matrix."}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {/* Top 3 Exact Scores */}
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-bold text-[var(--ink-secondary)]">
+                  {lang === "th" ? "สกอร์ที่มีโอกาสสูงสุด 3 อันดับ" : "Top 3 Exact Scores"}
+                </p>
+                <div className="flex items-center gap-1.5">
+                  {top3Scores.map((s) => (
+                    <span
+                      key={`${s.x}-${s.y}`}
+                      className="font-mono-num rounded bg-[var(--accent-pick-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-pick)]"
+                    >
+                      {s.x}-{s.y} ({(s.p * 100).toFixed(1)}%)
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* 6x6 Matrix Grid */}
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-center">
+                  <thead>
+                    <tr>
+                      <th className="p-1 text-[10px] font-semibold text-[var(--ink-muted)]">
+                        H \ A
+                      </th>
+                      {[0, 1, 2, 3, 4, 5].map((y) => (
+                        <th key={y} className="font-mono-num p-1 text-[11px] font-bold text-[var(--ink-muted)]">
+                          {y}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {q.scoreMatrix6x6.map((row, x) => (
+                      <tr key={x}>
+                        <th className="font-mono-num p-1 text-[11px] font-bold text-[var(--ink-muted)]">
+                          {x}
+                        </th>
+                        {row.map((prob, y) => {
+                          const intensity = maxMatrixCell > 0 ? Math.min(1, prob / maxMatrixCell) : 0;
+                          const isTop = top3Scores.some((t) => t.x === x && t.y === y);
+                          return (
+                            <td key={y} className="p-0.5">
+                              <div
+                                className={`font-mono-num flex h-9 items-center justify-center rounded text-[11px] ${
+                                  isTop
+                                    ? "font-bold ring-1 ring-[var(--accent-pick)] text-[var(--ink-primary)]"
+                                    : "text-[var(--ink-secondary)]"
+                                }`}
+                                style={{
+                                  backgroundColor: `rgba(16, 185, 129, ${(0.04 + intensity * 0.34).toFixed(3)})`,
+                                }}
+                                title={`${match.homeShort} ${x} - ${y} ${match.awayShort}: ${(prob * 100).toFixed(2)}%`}
+                              >
+                                {(prob * 100).toFixed(1)}
+                              </div>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[10px] text-[var(--ink-muted)]">
+                {lang === "th"
+                  ? "หน่วย: เปอร์เซ็นต์ (%) จากการแจกแจง Dixon-Coles 9×9 (ปรับสมดุลช่วง 0-5 ประตู)"
+                  : "Values in % from normalized Dixon-Coles bivariate Poisson distribution (0-5 goals slice)."}
+              </p>
+            </div>
+          )
+        ) : activeTab === "STATS" ? (
+          detailLoading ? (
+            <div className="space-y-2.5" aria-busy="true">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-10 animate-pulse rounded-lg bg-[var(--bg-elevated)]" />
+              ))}
+            </div>
+          ) : detailError ? (
+            <div className="rounded-lg border border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] p-4 text-center">
+              <AlertTriangle className="mx-auto h-5 w-5 text-[var(--accent-live)]" />
+              <p className="mt-1.5 text-xs font-medium text-[var(--accent-live)]">{detailError}</p>
+              <button
+                type="button"
+                onClick={() => void loadDetail()}
+                className="touch-target mt-2 rounded-lg border border-[var(--accent-live-border)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-primary)] transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+              >
+                {lang === "th" ? "ลองโหลดใหม่" : "Retry"}
+              </button>
+            </div>
+          ) : !detail || detail.provider === "UNAVAILABLE" ? (
+            <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 text-center text-xs text-[var(--ink-muted)]">
+              {lang === "th"
+                ? "ยังไม่มีสถิติสดจาก ESPN สำหรับคู่นี้"
+                : "Live ESPN match statistics are unavailable for this fixture."}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {/* Stale / Freshness Timestamp & Manual Refresh */}
+              <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
+                <span className="font-mono-num">
+                  {lang === "th"
+                    ? `อัปเดต ${fmtBkkTime(detail.fetchedAt)} น. · ${detail.provider}`
+                    : `Updated ${fmtBkkTime(detail.fetchedAt)} BKK · ${detail.provider}`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void loadDetail()}
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98]"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  <span>{lang === "th" ? "รีเฟรช" : "Refresh"}</span>
+                </button>
+              </div>
+
+              {/* Venue & Officials */}
+              {(detail.venue || detail.officials.length > 0) ? (
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-[11px] text-[var(--ink-muted)]">
+                  {detail.venue ? (
+                    <p>
+                      <span className="font-semibold text-[var(--ink-secondary)]">
+                        {lang === "th" ? "สนาม: " : "Venue: "}
+                      </span>
+                      {detail.venue}
+                    </p>
+                  ) : null}
+                  {detail.officials.length > 0 ? (
+                    <p className="mt-0.5">
+                      <span className="font-semibold text-[var(--ink-secondary)]">
+                        {lang === "th" ? "ผู้ตัดสิน: " : "Referee: "}
+                      </span>
+                      {detail.officials[0]}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {/* Team Stats Comparison */}
+              {detail.statistics.length > 0 ? (
+                <div className="space-y-2.5">
+                  <p className="text-xs font-bold text-[var(--ink-secondary)]">
+                    {lang === "th" ? "สถิติการแข่งขัน" : "Match Statistics"}
+                  </p>
+                  {detail.statistics.map((st) => {
+                    const h = st.homeNumeric ?? 0;
+                    const a = st.awayNumeric ?? 0;
+                    const tot = h + a;
+                    const hPct = tot > 0 ? (h / tot) * 100 : 50;
+                    return (
+                      <div key={st.key} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-mono-num font-bold text-[var(--ink-primary)]">
+                            {st.homeValue}
+                          </span>
+                          <span className="text-[11px] text-[var(--ink-muted)]">{st.label}</span>
+                          <span className="font-mono-num font-bold text-[var(--ink-primary)]">
+                            {st.awayValue}
+                          </span>
+                        </div>
+                        <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                          <div
+                            className="h-full bg-[var(--accent-pick)]"
+                            style={{ width: `${hPct}%` }}
+                          />
+                          <div
+                            className="h-full bg-[var(--accent-hdp)]"
+                            style={{ width: `${100 - hPct}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-center text-xs text-[var(--ink-muted)]">
+                  {lang === "th" ? "ยังไม่มีสถิติการแข่งขัน" : "No match statistics recorded yet."}
+                </p>
+              )}
+
+              {/* Key Events Timeline */}
+              {detail.events.length > 0 ? (
+                <div className="space-y-2 border-t border-[var(--border-hairline)] pt-3">
+                  <p className="text-xs font-bold text-[var(--ink-secondary)]">
+                    {lang === "th" ? "เหตุการณ์สำคัญ" : "Key Events"}
+                  </p>
+                  <div className="space-y-1.5">
+                    {detail.events.slice(0, 14).map((ev, idx) => (
+                      <div
+                        key={`${ev.minute}-${idx}`}
+                        className="flex items-center justify-between gap-2 rounded-lg bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs"
+                      >
+                        <span className="font-mono-num w-10 shrink-0 font-bold text-[var(--ink-muted)]">
+                          {ev.minute}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate text-[var(--ink-primary)]">
+                          {ev.player || ev.label}
+                        </span>
+                        <span
+                          className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                            ev.type === "GOAL" || ev.type === "PENALTY"
+                              ? "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
+                              : ev.type === "RED_CARD"
+                                ? "bg-[var(--accent-live-bg)] text-[var(--accent-live)]"
+                                : ev.type === "YELLOW_CARD"
+                                  ? "bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]"
+                                  : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
+                          }`}
+                        >
+                          {ev.type.replace("_", " ")}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          )
+        ) : (
+          /* LINEUPS TAB */
+          detailLoading ? (
+            <div className="space-y-2.5" aria-busy="true">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-10 animate-pulse rounded-lg bg-[var(--bg-elevated)]" />
+              ))}
+            </div>
+          ) : detailError ? (
+            <div className="rounded-lg border border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] p-4 text-center">
+              <AlertTriangle className="mx-auto h-5 w-5 text-[var(--accent-live)]" />
+              <p className="mt-1.5 text-xs font-medium text-[var(--accent-live)]">{detailError}</p>
+              <button
+                type="button"
+                onClick={() => void loadDetail()}
+                className="touch-target mt-2 rounded-lg border border-[var(--accent-live-border)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-primary)] transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+              >
+                {lang === "th" ? "ลองโหลดใหม่" : "Retry"}
+              </button>
+            </div>
+          ) : !detail?.lineups.home && !detail?.lineups.away ? (
+            <div className="space-y-2">
+              {detail ? (
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
+                  <span className="font-mono-num">
+                    {lang === "th"
+                      ? `อัปเดต ${fmtBkkTime(detail.fetchedAt)} น.`
+                      : `Updated ${fmtBkkTime(detail.fetchedAt)} BKK`}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void loadDetail()}
+                    className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98]"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    <span>{lang === "th" ? "รีเฟรช" : "Refresh"}</span>
+                  </button>
+                </div>
+              ) : null}
+              <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 text-center text-xs text-[var(--ink-muted)]">
+                {lang === "th"
+                  ? "ยังไม่มีประกาศรายชื่อผู้เล่น 11 ตัวจริง (ปกติประกาศ ~1 ชม. ก่อนแข่ง)"
+                  : "Official starting lineups are not yet announced (typically published ~60m pre-kickoff)."}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
+                <span className="font-mono-num">
+                  {lang === "th"
+                    ? `อัปเดต ${fmtBkkTime(detail.fetchedAt)} น. · ${detail.provider}`
+                    : `Updated ${fmtBkkTime(detail.fetchedAt)} BKK · ${detail.provider}`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void loadDetail()}
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98]"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  <span>{lang === "th" ? "รีเฟรช" : "Refresh"}</span>
+                </button>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {[detail.lineups.home, detail.lineups.away].map((lu, idx) =>
+                  lu ? (
+                    <div
+                      key={idx}
+                      className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3"
+                    >
+                      <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
+                        <p className="truncate text-xs font-bold text-[var(--ink-primary)]">
+                          {lu.teamName || (idx === 0 ? match.homeShort : match.awayShort)}
+                        </p>
+                        {lu.formation ? (
+                          <span className="font-mono-num rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-pick)]">
+                            {lu.formation}
+                          </span>
+                        ) : null}
+                      </div>
+                      <ul className="mt-2 space-y-1 text-xs">
+                        {lu.starters.map((p, pIdx) => (
+                          <li key={pIdx} className="flex items-center justify-between gap-2">
+                            <span className="truncate text-[var(--ink-primary)]">
+                              <span className="font-mono-num mr-1.5 text-[10px] text-[var(--ink-muted)]">
+                                {p.jersey || "-"}
+                              </span>
+                              {p.name}
+                            </span>
+                            {p.position ? (
+                              <span className="font-mono-num text-[10px] text-[var(--ink-muted)]">
+                                {p.position}
+                              </span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null
+                )}
+              </div>
+            </div>
+          )
+        )}
+      </div>
+    </section>
+  );
+}

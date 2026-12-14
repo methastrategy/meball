@@ -33,6 +33,7 @@ node_modules/
 .next/
 out/
 .turbo/
+.cache/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

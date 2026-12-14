@@ -120,7 +120,7 @@ export function DateRollerStrip({
           type="button"
           aria-label={lang === "th" ? "ย้อนกลับ 1 วัน" : "Previous day"}
           onClick={() => onSelectDate(shiftYmd(selectedDate, -1))}
-          className="touch-target shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--accent-pick-border)] hover:text-[var(--accent-pick)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+          className="touch-target shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] [&:hover]:border-[var(--accent-pick-border)] [&:hover]:text-[var(--accent-pick)] [&:active]:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -163,10 +163,10 @@ export function DateRollerStrip({
                     if (dragState.current.moved) return;
                     onSelectDate(ymd);
                   }}
-                  className={`touch-target shrink-0 snap-center flex-col rounded-lg px-3.5 py-1.5 transition-[transform,opacity,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${wheelScale} ${
+                  className={`touch-target shrink-0 snap-center flex-col rounded-lg px-3.5 py-1.5 transition-[transform,opacity,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] [&:active]:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${wheelScale} ${
                     active
-                      ? "bg-[var(--accent-pick)] text-white hover:opacity-95"
-                      : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                      ? "bg-[var(--accent-pick)] text-white [&:hover]:opacity-95"
+                      : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)]"
                   }`}
                 >
                   <span className="text-xs font-bold leading-tight">{top}</span>
@@ -188,7 +188,7 @@ export function DateRollerStrip({
           type="button"
           aria-label={lang === "th" ? "ถัดไป 1 วัน" : "Next day"}
           onClick={() => onSelectDate(shiftYmd(selectedDate, 1))}
-          className="touch-target shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--accent-pick-border)] hover:text-[var(--accent-pick)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+          className="touch-target shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[transform,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] [&:hover]:border-[var(--accent-pick-border)] [&:hover]:text-[var(--accent-pick)] [&:active]:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -200,7 +200,7 @@ export function DateRollerStrip({
           <button
             type="button"
             onClick={() => onSelectDate(todayDate)}
-            className="touch-target gap-1.5 rounded-lg border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-3 text-xs font-semibold text-[var(--accent-pick)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+            className="touch-target gap-1.5 rounded-lg border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-3 text-xs font-semibold text-[var(--accent-pick)] transition-[opacity,transform] duration-150 [&:hover]:opacity-90 [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>{lang === "th" ? "กลับวันนี้" : "Today"}</span>

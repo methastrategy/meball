@@ -96,17 +96,31 @@ async def test_sse_reconnect_via_query_param():
 
 
 @pytest.mark.asyncio
-async def test_sse_post_broadcast_endpoint():
+async def test_sse_post_broadcast_endpoint(monkeypatch):
+    monkeypatch.setenv("INTERNAL_API_SECRET", "test-internal-secret")
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
         res = await client.post(
             "/api/v1/fixtures/live/broadcast",
+            headers={"X-Internal-Secret": "test-internal-secret"},
             json={"event_type": "injury_time", "data": {"minutes_added": 5}},
         )
         assert res.status_code == 200
         data = res.json()
         assert data["status"] == "broadcasted"
         assert "event_id" in data
+
+
+@pytest.mark.asyncio
+async def test_sse_broadcast_fails_closed_when_secret_unset(monkeypatch):
+    monkeypatch.delenv("INTERNAL_API_SECRET", raising=False)
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        res = await client.post(
+            "/api/v1/fixtures/live/broadcast",
+            json={"event_type": "injury_time", "data": {"minutes_added": 5}},
+        )
+        assert res.status_code == 503
 
 
 @pytest.mark.asyncio

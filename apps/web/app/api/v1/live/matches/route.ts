@@ -13,7 +13,8 @@ export async function GET(request: NextRequest) {
   }
 
   const targetDate = dateParam || getBangkokDateString(0);
-  const payload = await getLiveScheduleForDate(targetDate);
+  const forceRefresh = request.nextUrl.searchParams.get("force") === "1";
+  const payload = await getLiveScheduleForDate(targetDate, { forceRefresh });
   return NextResponse.json(payload, {
     status: 200,
     headers: {

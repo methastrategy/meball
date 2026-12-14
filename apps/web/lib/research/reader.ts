@@ -25,16 +25,16 @@ function resolveReleasesRoot(): string {
     return process.env.MEBALL_RELEASES_ROOT;
   }
   const candidates = [
-    path.resolve(process.cwd(), "..", "..", "data", "releases"),
-    path.resolve(process.cwd(), "data", "releases"),
     path.resolve(process.cwd(), "apps", "web", "data", "releases"),
+    path.resolve(process.cwd(), "data", "releases"),
+    path.resolve(process.cwd(), "..", "..", "data", "releases"),
   ];
   for (const candidate of candidates) {
     if (fs.existsSync(path.join(candidate, "active.json"))) {
       return candidate;
     }
   }
-  return candidates[1];
+  return candidates[0];
 }
 
 function emptyMeta(): ResearchMeta {

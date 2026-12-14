@@ -75,9 +75,10 @@ test("roller arrows, Jump-to-Today, quick search, pin watchlist, and league coll
   }
 
   // Collapse and expand first league section if present
-  const leagueToggles = page.locator('button[aria-expanded="true"]');
+  const leagueToggles = page.locator("section button[aria-expanded]");
   if ((await leagueToggles.count()) > 0) {
     const firstLeague = leagueToggles.first();
+    await expect(firstLeague).toHaveAttribute("aria-expanded", "true");
     await firstLeague.click();
     await expect(firstLeague).toHaveAttribute("aria-expanded", "false");
     await firstLeague.click();

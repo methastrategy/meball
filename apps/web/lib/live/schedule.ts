@@ -1,4 +1,9 @@
 import {
+  isEligibleSettledSchedule,
+  readSettledScheduleCache,
+  writeSettledScheduleCache,
+} from "./cache";
+import {
   fetchApiFootballMatches,
   fetchFootballDataOrgMatches,
   fetchTheOddsApiMap,
@@ -226,11 +231,28 @@ async function fetchEspnLeagueEvents(
   }
 }
 
-export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<LiveScheduleResponse> {
+export interface LiveScheduleOptions {
+  forceRefresh?: boolean;
+}
+
+export async function getLiveScheduleForDate(
+  targetDateBkk?: string,
+  options?: LiveScheduleOptions
+): Promise<LiveScheduleResponse> {
   const validDate =
     targetDateBkk && /^\d{4}-\d{2}-\d{2}$/.test(targetDateBkk)
       ? targetDateBkk
       : getBangkokDateString(0);
+
+  const todayBkk = getBangkokDateString(0);
+  const isPastDate = validDate < todayBkk;
+
+  if (isPastDate && !options?.forceRefresh) {
+    const cached = readSettledScheduleCache(validDate);
+    if (cached) {
+      return cached;
+    }
+  }
 
   const prevCompact = shiftYmdCompact(validDate, -1);
   const curCompact = shiftYmdCompact(validDate, 0);
@@ -279,7 +301,9 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
 
   const rawMatches = Array.from(mergedByKey.values());
   const activeLeagues = Array.from(new Set(rawMatches.map((m) => m.leagueCode)));
-  const oddsApiMap = await fetchTheOddsApiMap(activeLeagues);
+  const oddsApiMap = isPastDate
+    ? new Map<string, never>()
+    : await fetchTheOddsApiMap(activeLeagues);
 
   const matches: LiveMatchItem[] = rawMatches.map((m) => {
     const oddsMatch = oddsApiMap.get(`${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`);
@@ -293,6 +317,7 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
       homeShort: m.homeShort,
       awayName: m.awayName,
       awayShort: m.awayShort,
+      leagueCode: m.leagueCode,
       homeOdds,
       drawOdds,
       awayOdds,
@@ -330,7 +355,7 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
     return a.kickoffUtc.localeCompare(b.kickoffUtc);
   });
 
-  return {
+  const response: LiveScheduleResponse = {
     date: validDate,
     updatedAt: new Date().toISOString(),
     counts: {
@@ -342,4 +367,10 @@ export async function getLiveScheduleForDate(targetDateBkk?: string): Promise<Li
     },
     matches,
   };
+
+  if (isEligibleSettledSchedule(validDate, todayBkk, response)) {
+    writeSettledScheduleCache(validDate, response);
+  }
+
+  return response;
 }

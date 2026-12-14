@@ -62,11 +62,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("--release-id", default=None)
     p_pub.add_argument("--mode", choices=["issued", "historical_replay"], default="historical_replay")
     p_pub.add_argument("--research-root", default="data/research")
-    p_pub.add_argument("--releases-root", default="data/releases")
+    p_pub.add_argument("--releases-root", default="apps/web/data/releases")
 
     p_res = sub.add_parser("restore", help="Verify and restore active.json pointer to an earlier release")
     p_res.add_argument("--release-id", required=True)
-    p_res.add_argument("--releases-root", default="data/releases")
+    p_res.add_argument("--releases-root", default="apps/web/data/releases")
 
     return parser
 

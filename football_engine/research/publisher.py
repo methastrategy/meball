@@ -85,7 +85,7 @@ def publish_release(
     release_id: Optional[str] = None,
     mode: IssuanceMode = "HISTORICAL_REPLAY",
     research_root: str | Path = "data/research",
-    releases_root: str | Path = "data/releases",
+    releases_root: str | Path = "apps/web/data/releases",
 ) -> ReleaseManifest:
     """Build, verify, and atomically publish an immutable JSON release."""
     store = ResearchStore(dataset_version=dataset_version, research_root=research_root)
@@ -409,7 +409,7 @@ def publish_release(
     return manifest
 
 
-def restore_release(release_id: str, releases_root: str | Path = "data/releases") -> ReleaseManifest:
+def restore_release(release_id: str, releases_root: str | Path = "apps/web/data/releases") -> ReleaseManifest:
     """Validate and atomically switch active.json back to an existing release_id."""
     _validate_id(release_id, "release_id")
     rel_root = Path(releases_root)

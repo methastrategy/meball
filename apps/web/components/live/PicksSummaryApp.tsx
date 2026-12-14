@@ -1,9 +1,11 @@
 "use client";
 
+import { ChevronRight, Database } from "lucide-react";
 import React, { useMemo, useState } from "react";
 import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
+import { MatchInspectorPanel } from "./MatchInspectorPanel";
 
 interface PicksSummaryAppProps {
   initialData: PicksSummaryResponse;
@@ -58,6 +60,20 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
   const [viewTab, setViewTab] = useState<ViewTab>("ALL");
   const [marketFilter, setMarketFilter] = useState<MarketFilter>("ALL");
   const [leagueFilter, setLeagueFilter] = useState<string>("ALL");
+  const [selectedPick, setSelectedPick] = useState<GradedPickItem | null>(null);
+
+  const updatedBkk = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+        timeZone: "Asia/Bangkok",
+      }).format(new Date(initialData.updatedAt));
+    } catch {
+      return "--:--";
+    }
+  }, [initialData.updatedAt]);
 
   const availableLeagues = useMemo(() => {
     const map = new Map<string, { code: string; nameTh: string; nameEn: string }>();
@@ -99,16 +115,27 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
   return (
     <AppShell activeTab="picks">
       <div className="space-y-5">
-        <div>
-          <h1 className="font-display text-xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-2xl">
-            {t("สรุปผลงาน & ทรรศนะที่คัดให้", "Picks & Track Record")}
-          </h1>
-          <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            {t(
-              "แสดงเฉพาะคู่ที่เครื่องมือคัดกรองให้เล่นเท่านั้น (ตัดคู่ที่ไม่น่าเล่นออกทั้งหมด) ทั้งผลย้อนหลัง วันนี้ และล่วงหน้า 1–2 วัน",
-              "Shows only recommended picks (skipped matches excluded) across recent results, today, and 1–2 days ahead."
-            )}
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="font-display text-xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-2xl">
+              {t("สรุปผลงาน & ทรรศนะที่คัดให้", "Picks & Track Record")}
+            </h1>
+            <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              {t(
+                "แสดงเฉพาะคู่ที่เครื่องมือคัดกรองให้เล่นเท่านั้น (คลิกที่แต่ละคู่เพื่อเปิด Quant Inspector)",
+                "Shows only recommended picks across recent results, today, and 1-2 days ahead. Click any row to inspect."
+              )}
+            </p>
+          </div>
+          <div
+            data-testid="cache-freshness-badge"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] text-[var(--ink-muted)]"
+          >
+            <Database className="h-3.5 w-3.5 text-[var(--accent-pick)]" />
+            <span className="font-mono-num">
+              {t(`อัปเดต ${updatedBkk} น. · แคชวันจบแล้ว`, `Updated ${updatedBkk} BKK · Settled Cache`)}
+            </span>
+          </div>
         </div>
 
         {/* 3 Clean Summary Cards with Visual Ratio Bars */}
@@ -225,10 +252,10 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                   type="button"
                   aria-pressed={viewTab === tab.id}
                   onClick={() => setViewTab(tab.id)}
-                  className={`touch-target rounded-lg px-3.5 text-xs font-semibold transition-[background-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                  className={`touch-target rounded-lg px-3.5 text-xs font-semibold transition-[background-color,color,opacity] duration-150 [&:active]:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                     viewTab === tab.id
-                      ? "bg-[var(--accent-pick)] text-white hover:opacity-95"
-                      : "bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]"
+                      ? "bg-[var(--accent-pick)] text-white [&:hover]:opacity-95"
+                      : "bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:bg-[var(--bg-elevated)] [&:hover]:text-[var(--ink-primary)]"
                   }`}
                 >
                   {t(tab.th, tab.en)}
@@ -247,10 +274,10 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                   type="button"
                   aria-pressed={marketFilter === mf.id}
                   onClick={() => setMarketFilter(mf.id)}
-                  className={`touch-target rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                  className={`touch-target rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 [&:active]:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                     marketFilter === mf.id
-                      ? "border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] text-[var(--accent-pick)] hover:opacity-95"
-                      : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                      ? "border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] text-[var(--accent-pick)] [&:hover]:opacity-95"
+                      : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] [&:hover]:text-[var(--ink-primary)]"
                   }`}
                 >
                   {t(mf.th, mf.en)}
@@ -265,10 +292,10 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                 type="button"
                 aria-pressed={leagueFilter === "ALL"}
                 onClick={() => setLeagueFilter("ALL")}
-                className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 [&:active]:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                   leagueFilter === "ALL"
-                    ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:opacity-95"
-                    : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                    ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] [&:hover]:opacity-95"
+                    : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] [&:hover]:text-[var(--ink-primary)]"
                 }`}
               >
                 {t("ทุกลีก", "All Leagues")}
@@ -279,10 +306,10 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                   type="button"
                   aria-pressed={leagueFilter === lg.code}
                   onClick={() => setLeagueFilter(lg.code)}
-                  className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                  className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-[background-color,border-color,color,opacity] duration-150 [&:active]:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                     leagueFilter === lg.code
-                      ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:opacity-95"
-                      : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                      ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] [&:hover]:opacity-95"
+                      : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] [&:hover]:text-[var(--ink-primary)]"
                   }`}
                 >
                   {lang === "th" ? lg.nameTh : lg.nameEn}
@@ -325,9 +352,11 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                     const vh = m.verdict.verdictHandicap;
 
                     return (
-                      <div
+                      <button
                         key={m.id}
-                        className="flex flex-col gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-[var(--bg-elevated)]/50 sm:flex-row sm:items-center sm:justify-between"
+                        type="button"
+                        onClick={() => setSelectedPick(m)}
+                        className="group flex w-full flex-col gap-3 px-4 py-3.5 text-left transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:active]:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--ink-muted)]">
@@ -378,8 +407,10 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                               {renderHdpBadge(m.gradeHandicap, lang)}
                             </div>
                           ) : null}
+
+                          <ChevronRight className="hidden h-4 w-4 text-[var(--ink-muted)] opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:opacity-100 sm:inline-block" />
                         </div>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -388,6 +419,26 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
           </div>
         )}
       </div>
+
+      {/* Click-to-Inspect Drawer */}
+      {selectedPick ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("แผงวิเคราะห์คู่บอล", "Match Quant Inspector")}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-2 sm:items-center sm:p-4"
+          onClick={() => setSelectedPick(null)}
+        >
+          <div className="w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
+            <MatchInspectorPanel
+              match={selectedPick}
+              lang={lang}
+              onClose={() => setSelectedPick(null)}
+              isDrawer={true}
+            />
+          </div>
+        </div>
+      ) : null}
     </AppShell>
   );
 }
