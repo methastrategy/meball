@@ -257,6 +257,62 @@ const ODDS_API_SPORT_MAP: Record<string, string> = {
   UEL: "soccer_uefa_europa_league",
 };
 
+export function parseTheOddsApiEvent(
+  ev: Record<string, unknown>
+): { key: string; odds: OddsEnrichment } | null {
+  const home = String(ev.home_team ?? "");
+  const away = String(ev.away_team ?? "");
+  if (!home || !away) return null;
+  const bms = (ev.bookmakers as Array<Record<string, unknown>> | undefined) ?? [];
+  const bm = bms.find((b) => b.key === "pinnacle") ?? bms[0];
+  if (!bm) return null;
+
+  let homeOdds: number | null = null;
+  let drawOdds: number | null = null;
+  let awayOdds: number | null = null;
+  let spreadLine: number | null = null;
+  let spreadHomeOdds: number | null = null;
+  let spreadAwayOdds: number | null = null;
+
+  const mkts = (bm.markets as Array<Record<string, unknown>> | undefined) ?? [];
+  for (const mk of mkts) {
+    const outcomes = (mk.outcomes as Array<Record<string, unknown>> | undefined) ?? [];
+    if (mk.key === "h2h") {
+      for (const oc of outcomes) {
+        const nm = String(oc.name ?? "");
+        const pr = Number(oc.price);
+        if (!Number.isFinite(pr) || pr <= 1.0) continue;
+        if (nm === home) homeOdds = pr;
+        else if (nm === away) awayOdds = pr;
+        else if (nm.toLowerCase() === "draw") drawOdds = pr;
+      }
+    } else if (mk.key === "spreads") {
+      const hOut = outcomes.find((oc) => String(oc.name ?? "") === home);
+      const aOut = outcomes.find((oc) => String(oc.name ?? "") === away);
+      if (hOut && typeof hOut.point === "number") {
+        spreadLine = hOut.point;
+      }
+      const hPr = Number(hOut?.price);
+      const aPr = Number(aOut?.price);
+      if (Number.isFinite(hPr) && hPr > 1.0) spreadHomeOdds = hPr;
+      if (Number.isFinite(aPr) && aPr > 1.0) spreadAwayOdds = aPr;
+    }
+  }
+
+  if (!homeOdds && spreadLine === null) return null;
+  return {
+    key: `${normMatchTeam(home)}::${normMatchTeam(away)}`,
+    odds: {
+      homeOdds,
+      drawOdds,
+      awayOdds,
+      spreadLine,
+      spreadHomeOdds,
+      spreadAwayOdds,
+    },
+  };
+}
+
 export async function fetchTheOddsApiMap(
   activeLeagueCodes: string[]
 ): Promise<Map<string, OddsEnrichment>> {
@@ -283,45 +339,9 @@ export async function fetchTheOddsApiMap(
         if (!res.ok) return;
         const events = (await res.json()) as Array<Record<string, unknown>>;
         for (const ev of events) {
-          const home = String(ev.home_team ?? "");
-          const away = String(ev.away_team ?? "");
-          if (!home || !away) continue;
-          const bms = (ev.bookmakers as Array<Record<string, unknown>> | undefined) ?? [];
-          const bm = bms.find((b) => b.key === "pinnacle") ?? bms[0];
-          if (!bm) continue;
-
-          let homeOdds: number | null = null;
-          let drawOdds: number | null = null;
-          let awayOdds: number | null = null;
-          let spreadLine: number | null = null;
-
-          const mkts = (bm.markets as Array<Record<string, unknown>> | undefined) ?? [];
-          for (const mk of mkts) {
-            const outcomes = (mk.outcomes as Array<Record<string, unknown>> | undefined) ?? [];
-            if (mk.key === "h2h") {
-              for (const oc of outcomes) {
-                const nm = String(oc.name ?? "");
-                const pr = Number(oc.price);
-                if (!Number.isFinite(pr) || pr <= 1.0) continue;
-                if (nm === home) homeOdds = pr;
-                else if (nm === away) awayOdds = pr;
-                else if (nm.toLowerCase() === "draw") drawOdds = pr;
-              }
-            } else if (mk.key === "spreads") {
-              const hOut = outcomes.find((oc) => String(oc.name ?? "") === home);
-              if (hOut && typeof hOut.point === "number") {
-                spreadLine = hOut.point;
-              }
-            }
-          }
-
-          if (homeOdds || spreadLine !== null) {
-            out.set(`${normMatchTeam(home)}::${normMatchTeam(away)}`, {
-              homeOdds,
-              drawOdds,
-              awayOdds,
-              spreadLine,
-            });
+          const parsed = parseTheOddsApiEvent(ev);
+          if (parsed) {
+            out.set(parsed.key, parsed.odds);
           }
         }
       } catch {

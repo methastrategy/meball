@@ -14,6 +14,7 @@ import {
 } from "../lib/live/ledger";
 import type { LiveScheduleResponse } from "../lib/live/schedule";
 import { computeRollingEloOverlay, resetRollingEloCache, updateDynamicElo } from "../lib/live/rollingElo";
+import { parseTheOddsApiEvent } from "../lib/live/providers";
 import { buildDailyHandicapSteps } from "../lib/live/stepBuilder";
 import { BLEND_W_MARKET, BLEND_W_MODEL, computeSilentVerdict } from "../lib/live/verdict";
 
@@ -492,5 +493,39 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
     await expect(stepCard.getByRole("tab", { name: /สเต็ป 3/ })).toBeVisible();
     await expect(stepCard.getByRole("tab", { name: /สเต็ป 4/ })).toBeVisible();
     await expect(stepCard.getByRole("tab", { name: /สเต็ป 5/ })).toBeVisible();
+  });
+
+  test("parseTheOddsApiEvent extracts Pinnacle spreadLine, spreadHomeOdds, and spreadAwayOdds", () => {
+    const parsed = parseTheOddsApiEvent({
+      home_team: "Arsenal",
+      away_team: "Chelsea",
+      bookmakers: [
+        {
+          key: "pinnacle",
+          markets: [
+            {
+              key: "h2h",
+              outcomes: [
+                { name: "Arsenal", price: 1.75 },
+                { name: "Draw", price: 3.85 },
+                { name: "Chelsea", price: 4.8 },
+              ],
+            },
+            {
+              key: "spreads",
+              outcomes: [
+                { name: "Arsenal", point: -0.75, price: 1.94 },
+                { name: "Chelsea", point: 0.75, price: 1.96 },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    expect(parsed).not.toBeNull();
+    expect(parsed?.key).toBe("arsenal::chelsea");
+    expect(parsed?.odds.spreadLine).toBe(-0.75);
+    expect(parsed?.odds.spreadHomeOdds).toBe(1.94);
+    expect(parsed?.odds.spreadAwayOdds).toBe(1.96);
   });
 });
