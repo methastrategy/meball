@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-03-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_965680701ca9",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 27,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Inter",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-04T19:45:00+00:00",
+      "kickoff_bangkok": "2024-03-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-03-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_11e0190b3c9d011d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7740667680509399,
+        "prob_draw": 0.15202612257981715,
+        "prob_away": 0.0739071093692429,
+        "prob_over_2_5": 0.569836199845956,
+        "prob_btts_yes": 0.43355413649111013
+      }
+    },
+    {
+      "fixture_id": "fx_d3860a521b24",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 27,
+      "home_team_id": "tm_3a6cd26c1357",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Sheffield United",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Sheffield United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-04T20:00:00+00:00",
+      "kickoff_bangkok": "2024-03-05T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 6,
+        "observed_at": "2024-03-04T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d0c72f855038e37a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-04T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.08203877795355966,
+        "prob_draw": 0.13800188724334675,
+        "prob_away": 0.7799593348030937,
+        "prob_over_2_5": 0.6281754058445455,
+        "prob_btts_yes": 0.5004483437323647
+      }
+    }
+  ]
+}

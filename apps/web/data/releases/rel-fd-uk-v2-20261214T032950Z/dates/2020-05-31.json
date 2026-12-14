@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-05-31",
+  "fixtures": [
+    {
+      "fixture_id": "fx_54dbb4bec01e",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 26,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_a9e94a6f902a",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "Fortuna Dusseldorf",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-30T17:30:00+00:00",
+      "kickoff_bangkok": "2020-05-31T00:30:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 0,
+        "observed_at": "2020-05-30T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ebd27e754b2897bc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-30T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.794657518439767,
+        "prob_draw": 0.1224703468321397,
+        "prob_away": 0.08287213472809343,
+        "prob_over_2_5": 0.7985340860137968,
+        "prob_btts_yes": 0.62226100381781
+      }
+    },
+    {
+      "fixture_id": "fx_35e42d454824",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 26,
+      "home_team_id": "tm_5ee67d653e53",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "M'gladbach",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "M'gladbach Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-31T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-31T21:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2020-05-31T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_334abe71f186c678",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-31T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6172589119821802,
+        "prob_draw": 0.19153106168758333,
+        "prob_away": 0.19121002633023648,
+        "prob_over_2_5": 0.7235976690259242,
+        "prob_btts_yes": 0.6712810721981667
+      }
+    }
+  ]
+}

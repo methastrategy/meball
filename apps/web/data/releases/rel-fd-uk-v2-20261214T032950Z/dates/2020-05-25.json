@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-05-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b6161d1a2e47",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 25,
+      "home_team_id": "tm_5c6cd52a1650",
+      "away_team_id": "tm_a9e94a6f902a",
+      "home_team_name": "FC Koln",
+      "away_team_name": "Fortuna Dusseldorf",
+      "is_neutral_venue": false,
+      "venue": "FC Koln Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-24T17:00:00+00:00",
+      "kickoff_bangkok": "2020-05-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2020-05-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4e0e558eaad3c577",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.589491158247325,
+        "prob_draw": 0.19897435756267998,
+        "prob_away": 0.21153448418999496,
+        "prob_over_2_5": 0.7183014118439576,
+        "prob_btts_yes": 0.6783370503033909
+      }
+    }
+  ]
+}

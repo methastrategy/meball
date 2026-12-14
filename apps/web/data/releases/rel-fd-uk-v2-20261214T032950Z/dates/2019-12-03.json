@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2019-12-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1b037cf4302d",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 12,
+      "home_team_id": "tm_5656d18fc786",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Mainz",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Mainz Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-02T19:30:00+00:00",
+      "kickoff_bangkok": "2019-12-03T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-12-02T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f9231f3d952dd982",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-02T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34413300013317605,
+        "prob_draw": 0.20552702013087779,
+        "prob_away": 0.45033997973594625,
+        "prob_over_2_5": 0.7886769028743573,
+        "prob_btts_yes": 0.7694369440210141
+      }
+    },
+    {
+      "fixture_id": "fx_34e90f674408",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 14,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-02T19:45:00+00:00",
+      "kickoff_bangkok": "2019-12-03T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "observed_at": "2019-12-02T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d2742dd8fe73c650",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-02T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.549720694392585,
+        "prob_draw": 0.24413867338708636,
+        "prob_away": 0.20614063222032863,
+        "prob_over_2_5": 0.5445788127909326,
+        "prob_btts_yes": 0.5489099204200865
+      }
+    }
+  ]
+}

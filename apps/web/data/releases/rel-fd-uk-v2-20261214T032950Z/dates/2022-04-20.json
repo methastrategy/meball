@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-04-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d1e60ed8c536",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 32,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-19T20:00:00+00:00",
+      "kickoff_bangkok": "2022-04-20T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2022-04-19T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_31132ee8aa28ec25",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-19T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6354457911893595,
+        "prob_draw": 0.20502961112663715,
+        "prob_away": 0.15952459768400334,
+        "prob_over_2_5": 0.6169312383505634,
+        "prob_btts_yes": 0.5675327547194079
+      }
+    }
+  ]
+}

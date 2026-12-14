@@ -1,0 +1,200 @@
+{
+  "date_bangkok": "2019-08-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0a8c0c27f31f",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_5ee67d653e53",
+      "away_team_id": "tm_c6c9f4a186a3",
+      "home_team_name": "M'gladbach",
+      "away_team_name": "Schalke 04",
+      "is_neutral_venue": false,
+      "venue": "M'gladbach Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-17T17:30:00+00:00",
+      "kickoff_bangkok": "2019-08-18T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2019-08-17T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_644f7189b125a7f0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-17T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_b8d6f706fcb1",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 2,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Man City",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-17T17:30:00+00:00",
+      "kickoff_bangkok": "2019-08-18T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2019-08-17T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ad385ef0129da450",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-17T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_3bf6aebd1812",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 2,
+      "home_team_id": "tm_3a6cd26c1357",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Sheffield United",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Sheffield United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-18T14:00:00+00:00",
+      "kickoff_bangkok": "2019-08-18T21:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-08-18T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_65c500ecc19c9615",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-18T13:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_ad7ac8730c37",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_cbdf17dcbdbf",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "Ein Frankfurt",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "Ein Frankfurt Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-18T14:30:00+00:00",
+      "kickoff_bangkok": "2019-08-18T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-08-18T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9c791a4a2b995ac3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-18T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_34963dc8d27d",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 2,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-18T16:30:00+00:00",
+      "kickoff_bangkok": "2019-08-18T23:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-08-18T18:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3a6e86ebc95d689e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-18T15:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

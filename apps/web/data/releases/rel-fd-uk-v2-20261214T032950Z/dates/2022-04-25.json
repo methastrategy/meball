@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-04-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3d71f9c65289",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 34,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Genoa",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-24T17:00:00+00:00",
+      "kickoff_bangkok": "2022-04-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-04-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d4a5b18fc4857609",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.41788594558411485,
+        "prob_draw": 0.2656504195766514,
+        "prob_away": 0.31646363483923373,
+        "prob_over_2_5": 0.5387826695753266,
+        "prob_btts_yes": 0.5791653072892208
+      }
+    },
+    {
+      "fixture_id": "fx_81d13ef18a7a",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 34,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Lazio",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-24T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-04-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_da3bc781430652c8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35407655731754273,
+        "prob_draw": 0.25023535365337074,
+        "prob_away": 0.3956880890290866,
+        "prob_over_2_5": 0.6127672330962124,
+        "prob_btts_yes": 0.6382323396351417
+      }
+    }
+  ]
+}

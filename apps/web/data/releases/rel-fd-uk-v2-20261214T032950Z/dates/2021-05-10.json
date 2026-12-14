@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-05-10",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3daafd4d7454",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 29,
+      "home_team_id": "tm_a2ea6b47fb48",
+      "away_team_id": "tm_e50624dc9ea9",
+      "home_team_name": "Hertha",
+      "away_team_name": "Bielefeld",
+      "is_neutral_venue": false,
+      "venue": "Hertha Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-09T17:00:00+00:00",
+      "kickoff_bangkok": "2021-05-10T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-05-09T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0116eaac63d1a657",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-09T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5493734757670706,
+        "prob_draw": 0.22836556609757858,
+        "prob_away": 0.2222609581353508,
+        "prob_over_2_5": 0.5991313081451191,
+        "prob_btts_yes": 0.5928424610487577
+      }
+    },
+    {
+      "fixture_id": "fx_7c04f19ec2e6",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 35,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_a61853813c21",
+      "home_team_name": "Roma",
+      "away_team_name": "Crotone",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-09T17:00:00+00:00",
+      "kickoff_bangkok": "2021-05-10T00:00:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 0,
+        "observed_at": "2021-05-09T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d57b04d154785eb6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-09T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7120683509791509,
+        "prob_draw": 0.1585372858730533,
+        "prob_away": 0.12939436314779576,
+        "prob_over_2_5": 0.7787531021017872,
+        "prob_btts_yes": 0.6712729854720412
+      }
+    },
+    {
+      "fixture_id": "fx_6ab4f2f92b21",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 35,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_b3bb26b97911",
+      "home_team_name": "Arsenal",
+      "away_team_name": "West Brom",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-09T19:00:00+00:00",
+      "kickoff_bangkok": "2021-05-10T02:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-05-09T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_25dffd7dfaee751a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-09T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.616576983185151,
+        "prob_draw": 0.22445829868631642,
+        "prob_away": 0.15896471812853258,
+        "prob_over_2_5": 0.5342257722335071,
+        "prob_btts_yes": 0.5054991096883297
+      }
+    },
+    {
+      "fixture_id": "fx_0c5a13349bc5",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 35,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Juventus",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-09T19:45:00+00:00",
+      "kickoff_bangkok": "2021-05-10T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2021-05-09T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7a69e73b316e5164",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-09T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5207300665211249,
+        "prob_draw": 0.22359503459584915,
+        "prob_away": 0.255674898883026,
+        "prob_over_2_5": 0.6811790703384735,
+        "prob_btts_yes": 0.671647340375592
+      }
+    }
+  ]
+}

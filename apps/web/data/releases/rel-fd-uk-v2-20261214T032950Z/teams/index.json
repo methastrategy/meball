@@ -1,0 +1,668 @@
+{
+  "teams": [
+    {
+      "team_id": "tm_664a898d5188",
+      "canonical_name": "Augsburg",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1486.95,
+      "attack_factor": 0.8753,
+      "defense_factor": 1.1275
+    },
+    {
+      "team_id": "tm_83a8166a7a51",
+      "canonical_name": "Bayern Munich",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1822.85,
+      "attack_factor": 1.7565,
+      "defense_factor": 0.7934
+    },
+    {
+      "team_id": "tm_e50624dc9ea9",
+      "canonical_name": "Bielefeld",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1400.38,
+      "attack_factor": 0.9814,
+      "defense_factor": 1.0145
+    },
+    {
+      "team_id": "tm_2a8ba0566f1e",
+      "canonical_name": "Bochum",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1396.18,
+      "attack_factor": 0.9282,
+      "defense_factor": 1.2512
+    },
+    {
+      "team_id": "tm_2c23c7c1e631",
+      "canonical_name": "Darmstadt",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1327.6,
+      "attack_factor": 0.866,
+      "defense_factor": 1.322
+    },
+    {
+      "team_id": "tm_4a5b121a1cb3",
+      "canonical_name": "Dortmund",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1685.99,
+      "attack_factor": 1.3758,
+      "defense_factor": 1.0235
+    },
+    {
+      "team_id": "tm_cbdf17dcbdbf",
+      "canonical_name": "Ein Frankfurt",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1641.33,
+      "attack_factor": 1.2273,
+      "defense_factor": 1.0374
+    },
+    {
+      "team_id": "tm_5c6cd52a1650",
+      "canonical_name": "FC Koln",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1420.19,
+      "attack_factor": 0.9476,
+      "defense_factor": 1.1175
+    },
+    {
+      "team_id": "tm_a9e94a6f902a",
+      "canonical_name": "Fortuna Dusseldorf",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1404.65,
+      "attack_factor": 0.9995,
+      "defense_factor": 1.0011
+    },
+    {
+      "team_id": "tm_6bd3a9994fda",
+      "canonical_name": "Freiburg",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1561.67,
+      "attack_factor": 1.0284,
+      "defense_factor": 1.1161
+    },
+    {
+      "team_id": "tm_814229d42699",
+      "canonical_name": "Greuther Furth",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1353.8,
+      "attack_factor": 0.9842,
+      "defense_factor": 1.0244
+    },
+    {
+      "team_id": "tm_6728fbd4bf94",
+      "canonical_name": "Heidenheim",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1432.31,
+      "attack_factor": 0.9057,
+      "defense_factor": 1.2143
+    },
+    {
+      "team_id": "tm_a2ea6b47fb48",
+      "canonical_name": "Hertha",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1375.23,
+      "attack_factor": 0.9807,
+      "defense_factor": 1.0928
+    },
+    {
+      "team_id": "tm_d685fb873787",
+      "canonical_name": "Hoffenheim",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1472.86,
+      "attack_factor": 1.0875,
+      "defense_factor": 1.3164
+    },
+    {
+      "team_id": "tm_4f95281e0a0b",
+      "canonical_name": "Holstein Kiel",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1416.68,
+      "attack_factor": 1.0195,
+      "defense_factor": 1.429
+    },
+    {
+      "team_id": "tm_e0787f10e930",
+      "canonical_name": "Leverkusen",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1766.33,
+      "attack_factor": 1.3766,
+      "defense_factor": 0.8873
+    },
+    {
+      "team_id": "tm_5ee67d653e53",
+      "canonical_name": "M'gladbach",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1496.1,
+      "attack_factor": 1.1191,
+      "defense_factor": 1.305
+    },
+    {
+      "team_id": "tm_5656d18fc786",
+      "canonical_name": "Mainz",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1596.82,
+      "attack_factor": 1.0936,
+      "defense_factor": 1.0285
+    },
+    {
+      "team_id": "tm_c3a8dd48bdc3",
+      "canonical_name": "Paderborn",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1328.07,
+      "attack_factor": 0.9995,
+      "defense_factor": 1.0016
+    },
+    {
+      "team_id": "tm_eabc48596012",
+      "canonical_name": "RB Leipzig",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1615.91,
+      "attack_factor": 1.1641,
+      "defense_factor": 1.0665
+    },
+    {
+      "team_id": "tm_c6c9f4a186a3",
+      "canonical_name": "Schalke 04",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1375.95,
+      "attack_factor": 0.9804,
+      "defense_factor": 1.0901
+    },
+    {
+      "team_id": "tm_01bbe1a5cacc",
+      "canonical_name": "St Pauli",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1453.78,
+      "attack_factor": 0.7868,
+      "defense_factor": 0.9487
+    },
+    {
+      "team_id": "tm_ebf7edc560ea",
+      "canonical_name": "Stuttgart",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1620.06,
+      "attack_factor": 1.2959,
+      "defense_factor": 1.0122
+    },
+    {
+      "team_id": "tm_13fc87cd21fd",
+      "canonical_name": "Union Berlin",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1469.36,
+      "attack_factor": 0.8835,
+      "defense_factor": 1.1023
+    },
+    {
+      "team_id": "tm_2fbaed05372d",
+      "canonical_name": "Werder Bremen",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1567.45,
+      "attack_factor": 1.0844,
+      "defense_factor": 1.136
+    },
+    {
+      "team_id": "tm_b33a7b81f804",
+      "canonical_name": "Wolfsburg",
+      "competition_code": "BUNDESLIGA",
+      "current_elo": 1511.5,
+      "attack_factor": 1.0483,
+      "defense_factor": 1.115
+    },
+    {
+      "team_id": "tm_0ad6b1a196a7",
+      "canonical_name": "Arsenal",
+      "competition_code": "EPL",
+      "current_elo": 1767.39,
+      "attack_factor": 1.2956,
+      "defense_factor": 0.7395
+    },
+    {
+      "team_id": "tm_7736c091344c",
+      "canonical_name": "Aston Villa",
+      "competition_code": "EPL",
+      "current_elo": 1642.13,
+      "attack_factor": 1.1178,
+      "defense_factor": 1.0107
+    },
+    {
+      "team_id": "tm_9ee1ab15d277",
+      "canonical_name": "Bournemouth",
+      "competition_code": "EPL",
+      "current_elo": 1579.33,
+      "attack_factor": 1.1189,
+      "defense_factor": 1.0228
+    },
+    {
+      "team_id": "tm_b558b55acf93",
+      "canonical_name": "Brentford",
+      "competition_code": "EPL",
+      "current_elo": 1578.15,
+      "attack_factor": 1.1342,
+      "defense_factor": 1.1499
+    },
+    {
+      "team_id": "tm_fa2fe357ae08",
+      "canonical_name": "Brighton",
+      "competition_code": "EPL",
+      "current_elo": 1606.19,
+      "attack_factor": 1.2057,
+      "defense_factor": 1.0653
+    },
+    {
+      "team_id": "tm_93e104d3cd6e",
+      "canonical_name": "Burnley",
+      "competition_code": "EPL",
+      "current_elo": 1359.02,
+      "attack_factor": 0.9406,
+      "defense_factor": 1.2364
+    },
+    {
+      "team_id": "tm_2b9f21caeb8d",
+      "canonical_name": "Chelsea",
+      "competition_code": "EPL",
+      "current_elo": 1659.84,
+      "attack_factor": 1.2274,
+      "defense_factor": 0.9318
+    },
+    {
+      "team_id": "tm_e76ce25d3de5",
+      "canonical_name": "Crystal Palace",
+      "competition_code": "EPL",
+      "current_elo": 1617.99,
+      "attack_factor": 1.088,
+      "defense_factor": 1.0133
+    },
+    {
+      "team_id": "tm_2fe47ea2c48c",
+      "canonical_name": "Everton",
+      "competition_code": "EPL",
+      "current_elo": 1567.57,
+      "attack_factor": 0.899,
+      "defense_factor": 0.9648
+    },
+    {
+      "team_id": "tm_bbd8ea1d695a",
+      "canonical_name": "Fulham",
+      "competition_code": "EPL",
+      "current_elo": 1542.62,
+      "attack_factor": 1.0613,
+      "defense_factor": 1.0684
+    },
+    {
+      "team_id": "tm_1b60c3b2b06b",
+      "canonical_name": "Ipswich",
+      "competition_code": "EPL",
+      "current_elo": 1348.91,
+      "attack_factor": 0.8029,
+      "defense_factor": 1.4125
+    },
+    {
+      "team_id": "tm_a3c54299658a",
+      "canonical_name": "Leeds",
+      "competition_code": "EPL",
+      "current_elo": 1368.68,
+      "attack_factor": 0.9844,
+      "defense_factor": 1.1039
+    },
+    {
+      "team_id": "tm_a9fd0bac49d1",
+      "canonical_name": "Leicester",
+      "competition_code": "EPL",
+      "current_elo": 1342.66,
+      "attack_factor": 0.7344,
+      "defense_factor": 1.3579
+    },
+    {
+      "team_id": "tm_f339b0f90278",
+      "canonical_name": "Liverpool",
+      "competition_code": "EPL",
+      "current_elo": 1783.09,
+      "attack_factor": 1.4901,
+      "defense_factor": 0.908
+    },
+    {
+      "team_id": "tm_20f7a14cb8ad",
+      "canonical_name": "Luton",
+      "competition_code": "EPL",
+      "current_elo": 1370.22,
+      "attack_factor": 0.9984,
+      "defense_factor": 1.3025
+    },
+    {
+      "team_id": "tm_be98a7dea9e2",
+      "canonical_name": "Man City",
+      "competition_code": "EPL",
+      "current_elo": 1773.32,
+      "attack_factor": 1.3869,
+      "defense_factor": 0.7919
+    },
+    {
+      "team_id": "tm_22b91cc62d60",
+      "canonical_name": "Man United",
+      "competition_code": "EPL",
+      "current_elo": 1495.99,
+      "attack_factor": 1.03,
+      "defense_factor": 1.0457
+    },
+    {
+      "team_id": "tm_013c89cc43d1",
+      "canonical_name": "Newcastle",
+      "competition_code": "EPL",
+      "current_elo": 1641.99,
+      "attack_factor": 1.2633,
+      "defense_factor": 1.0018
+    },
+    {
+      "team_id": "tm_84437d36dfcc",
+      "canonical_name": "Norwich",
+      "competition_code": "EPL",
+      "current_elo": 1262.85,
+      "attack_factor": 0.9761,
+      "defense_factor": 1.0331
+    },
+    {
+      "team_id": "tm_21da871ce3be",
+      "canonical_name": "Nott'm Forest",
+      "competition_code": "EPL",
+      "current_elo": 1578.56,
+      "attack_factor": 1.0375,
+      "defense_factor": 1.0631
+    },
+    {
+      "team_id": "tm_3a6cd26c1357",
+      "canonical_name": "Sheffield United",
+      "competition_code": "EPL",
+      "current_elo": 1249.86,
+      "attack_factor": 0.884,
+      "defense_factor": 1.4227
+    },
+    {
+      "team_id": "tm_a729d9273c84",
+      "canonical_name": "Southampton",
+      "competition_code": "EPL",
+      "current_elo": 1241.46,
+      "attack_factor": 0.6841,
+      "defense_factor": 1.4832
+    },
+    {
+      "team_id": "tm_13b14aa8840b",
+      "canonical_name": "Tottenham",
+      "competition_code": "EPL",
+      "current_elo": 1473.5,
+      "attack_factor": 1.1328,
+      "defense_factor": 1.2266
+    },
+    {
+      "team_id": "tm_ac39dd82fb72",
+      "canonical_name": "Watford",
+      "competition_code": "EPL",
+      "current_elo": 1291.43,
+      "attack_factor": 0.9823,
+      "defense_factor": 1.0235
+    },
+    {
+      "team_id": "tm_b3bb26b97911",
+      "canonical_name": "West Brom",
+      "competition_code": "EPL",
+      "current_elo": 1374.48,
+      "attack_factor": 0.9962,
+      "defense_factor": 1.0068
+    },
+    {
+      "team_id": "tm_f5aac839431c",
+      "canonical_name": "West Ham",
+      "competition_code": "EPL",
+      "current_elo": 1492.96,
+      "attack_factor": 0.9643,
+      "defense_factor": 1.203
+    },
+    {
+      "team_id": "tm_70f12b0b3f78",
+      "canonical_name": "Wolves",
+      "competition_code": "EPL",
+      "current_elo": 1489.81,
+      "attack_factor": 0.9939,
+      "defense_factor": 1.1474
+    },
+    {
+      "team_id": "tm_9ba9b2310d70",
+      "canonical_name": "Atalanta",
+      "competition_code": "SERIE_A",
+      "current_elo": 1733.84,
+      "attack_factor": 1.2853,
+      "defense_factor": 0.8613
+    },
+    {
+      "team_id": "tm_c7221574be63",
+      "canonical_name": "Benevento",
+      "competition_code": "SERIE_A",
+      "current_elo": 1366.33,
+      "attack_factor": 0.9976,
+      "defense_factor": 1.0055
+    },
+    {
+      "team_id": "tm_20fb669adad7",
+      "canonical_name": "Bologna",
+      "competition_code": "SERIE_A",
+      "current_elo": 1630.72,
+      "attack_factor": 1.0761,
+      "defense_factor": 0.8469
+    },
+    {
+      "team_id": "tm_e59716d4b3a9",
+      "canonical_name": "Brescia",
+      "competition_code": "SERIE_A",
+      "current_elo": 1324.18,
+      "attack_factor": 0.9991,
+      "defense_factor": 1.0026
+    },
+    {
+      "team_id": "tm_77902952099d",
+      "canonical_name": "Cagliari",
+      "competition_code": "SERIE_A",
+      "current_elo": 1454.8,
+      "attack_factor": 0.8542,
+      "defense_factor": 1.0579
+    },
+    {
+      "team_id": "tm_2d63531ba97d",
+      "canonical_name": "Como",
+      "competition_code": "SERIE_A",
+      "current_elo": 1566.44,
+      "attack_factor": 1.0497,
+      "defense_factor": 0.9318
+    },
+    {
+      "team_id": "tm_fcd13d020559",
+      "canonical_name": "Cremonese",
+      "competition_code": "SERIE_A",
+      "current_elo": 1421.51,
+      "attack_factor": 0.9655,
+      "defense_factor": 1.0701
+    },
+    {
+      "team_id": "tm_a61853813c21",
+      "canonical_name": "Crotone",
+      "competition_code": "SERIE_A",
+      "current_elo": 1348.28,
+      "attack_factor": 0.9981,
+      "defense_factor": 1.0096
+    },
+    {
+      "team_id": "tm_5bf353d09197",
+      "canonical_name": "Empoli",
+      "competition_code": "SERIE_A",
+      "current_elo": 1418.71,
+      "attack_factor": 0.7577,
+      "defense_factor": 1.1043
+    },
+    {
+      "team_id": "tm_ff7bf4ff3313",
+      "canonical_name": "Fiorentina",
+      "competition_code": "SERIE_A",
+      "current_elo": 1656.23,
+      "attack_factor": 1.0919,
+      "defense_factor": 0.899
+    },
+    {
+      "team_id": "tm_f72ae70fcd5e",
+      "canonical_name": "Frosinone",
+      "competition_code": "SERIE_A",
+      "current_elo": 1453.81,
+      "attack_factor": 0.9628,
+      "defense_factor": 1.1171
+    },
+    {
+      "team_id": "tm_b4dbc07d4bd4",
+      "canonical_name": "Genoa",
+      "competition_code": "SERIE_A",
+      "current_elo": 1528.11,
+      "attack_factor": 0.828,
+      "defense_factor": 0.975
+    },
+    {
+      "team_id": "tm_2e28f390c472",
+      "canonical_name": "Inter",
+      "competition_code": "SERIE_A",
+      "current_elo": 1827.86,
+      "attack_factor": 1.3205,
+      "defense_factor": 0.7817
+    },
+    {
+      "team_id": "tm_cf81a197b1a1",
+      "canonical_name": "Juventus",
+      "competition_code": "SERIE_A",
+      "current_elo": 1706.66,
+      "attack_factor": 1.1047,
+      "defense_factor": 0.8121
+    },
+    {
+      "team_id": "tm_33f609141dd1",
+      "canonical_name": "Lazio",
+      "competition_code": "SERIE_A",
+      "current_elo": 1652.12,
+      "attack_factor": 1.1103,
+      "defense_factor": 0.8918
+    },
+    {
+      "team_id": "tm_f18d4a07b559",
+      "canonical_name": "Lecce",
+      "competition_code": "SERIE_A",
+      "current_elo": 1435.1,
+      "attack_factor": 0.758,
+      "defense_factor": 1.0833
+    },
+    {
+      "team_id": "tm_85520f56ac4f",
+      "canonical_name": "Milan",
+      "competition_code": "SERIE_A",
+      "current_elo": 1675.55,
+      "attack_factor": 1.2133,
+      "defense_factor": 0.9241
+    },
+    {
+      "team_id": "tm_f0c0b8f641f6",
+      "canonical_name": "Monza",
+      "competition_code": "SERIE_A",
+      "current_elo": 1334.48,
+      "attack_factor": 0.7118,
+      "defense_factor": 1.2461
+    },
+    {
+      "team_id": "tm_ae69ccdae02d",
+      "canonical_name": "Napoli",
+      "competition_code": "SERIE_A",
+      "current_elo": 1739.67,
+      "attack_factor": 1.1111,
+      "defense_factor": 0.7079
+    },
+    {
+      "team_id": "tm_50b0442fbcdc",
+      "canonical_name": "Parma",
+      "competition_code": "SERIE_A",
+      "current_elo": 1433.17,
+      "attack_factor": 0.8963,
+      "defense_factor": 1.056
+    },
+    {
+      "team_id": "tm_4bec8f915fe1",
+      "canonical_name": "Roma",
+      "competition_code": "SERIE_A",
+      "current_elo": 1717.72,
+      "attack_factor": 1.1003,
+      "defense_factor": 0.8391
+    },
+    {
+      "team_id": "tm_e351b22bb936",
+      "canonical_name": "Salernitana",
+      "competition_code": "SERIE_A",
+      "current_elo": 1332.68,
+      "attack_factor": 0.8624,
+      "defense_factor": 1.242
+    },
+    {
+      "team_id": "tm_0c08e28f910f",
+      "canonical_name": "Sampdoria",
+      "competition_code": "SERIE_A",
+      "current_elo": 1337.41,
+      "attack_factor": 0.926,
+      "defense_factor": 1.0925
+    },
+    {
+      "team_id": "tm_09fac220f0c7",
+      "canonical_name": "Sassuolo",
+      "competition_code": "SERIE_A",
+      "current_elo": 1401.47,
+      "attack_factor": 0.9486,
+      "defense_factor": 1.1704
+    },
+    {
+      "team_id": "tm_3285737d9acb",
+      "canonical_name": "Spal",
+      "competition_code": "SERIE_A",
+      "current_elo": 1271.8,
+      "attack_factor": 0.9985,
+      "defense_factor": 1.0024
+    },
+    {
+      "team_id": "tm_59d1372acb77",
+      "canonical_name": "Spezia",
+      "competition_code": "SERIE_A",
+      "current_elo": 1396.45,
+      "attack_factor": 0.9385,
+      "defense_factor": 1.0554
+    },
+    {
+      "team_id": "tm_617695e1c595",
+      "canonical_name": "Torino",
+      "competition_code": "SERIE_A",
+      "current_elo": 1530.78,
+      "attack_factor": 0.8132,
+      "defense_factor": 0.9515
+    },
+    {
+      "team_id": "tm_18413d7f9cbd",
+      "canonical_name": "Udinese",
+      "competition_code": "SERIE_A",
+      "current_elo": 1465.45,
+      "attack_factor": 0.8711,
+      "defense_factor": 1.0677
+    },
+    {
+      "team_id": "tm_f880204f8685",
+      "canonical_name": "Venezia",
+      "competition_code": "SERIE_A",
+      "current_elo": 1397.46,
+      "attack_factor": 0.7731,
+      "defense_factor": 1.0972
+    },
+    {
+      "team_id": "tm_22e4fe5e3871",
+      "canonical_name": "Verona",
+      "competition_code": "SERIE_A",
+      "current_elo": 1441.21,
+      "attack_factor": 0.744,
+      "defense_factor": 1.0892
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-01-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2b46355b1efb",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 19,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Lazio",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-24T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-01-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7a027776e346891a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5186327240683472,
+        "prob_draw": 0.22056958829877021,
+        "prob_away": 0.26079768763288264,
+        "prob_over_2_5": 0.6984319151833971,
+        "prob_btts_yes": 0.6862841171282826
+      }
+    },
+    {
+      "fixture_id": "fx_2b4dc24a097f",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 17,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_5c6cd52a1650",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "FC Koln",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-24T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-01-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b9e2740df3732ddc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5443595499646492,
+        "prob_draw": 0.21404374077247312,
+        "prob_away": 0.24159670926287763,
+        "prob_over_2_5": 0.6844720149148679,
+        "prob_btts_yes": 0.6655389264374099
+      }
+    },
+    {
+      "fixture_id": "fx_00b977707eab",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 19,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Parma",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-24T19:45:00+00:00",
+      "kickoff_bangkok": "2021-01-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-01-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f4751feab8e6effe",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35396116278930134,
+        "prob_draw": 0.244028459455445,
+        "prob_away": 0.40201037775525367,
+        "prob_over_2_5": 0.6401367124329185,
+        "prob_btts_yes": 0.658861311652976
+      }
+    }
+  ]
+}

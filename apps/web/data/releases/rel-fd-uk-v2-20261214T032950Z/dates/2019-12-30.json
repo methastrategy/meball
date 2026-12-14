@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2019-12-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_05ed0fb57066",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 20,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Man City",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-29T18:00:00+00:00",
+      "kickoff_bangkok": "2019-12-30T01:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2019-12-29T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9124cfc62d020c19",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-29T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.557562080024152,
+        "prob_draw": 0.2337331841148529,
+        "prob_away": 0.2087047358609951,
+        "prob_over_2_5": 0.5700786829080033,
+        "prob_btts_yes": 0.5658954677466194
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-12-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ec3922d6d651",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-29T19:30:00+00:00",
+      "kickoff_bangkok": "2021-12-30T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-12-29T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0f15a5c9a3fc0654",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-29T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6218373323885685,
+        "prob_draw": 0.22845833137645868,
+        "prob_away": 0.14970433623497273,
+        "prob_over_2_5": 0.5021062180797897,
+        "prob_btts_yes": 0.47372159151784815
+      }
+    },
+    {
+      "fixture_id": "fx_f491959ae541",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Brentford",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-29T20:15:00+00:00",
+      "kickoff_bangkok": "2021-12-30T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-12-29T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5dc184e048ef7778",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-29T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.15335054551692942,
+        "prob_draw": 0.21083651592273758,
+        "prob_away": 0.635812938560333,
+        "prob_over_2_5": 0.5801026051674169,
+        "prob_btts_yes": 0.5345603862119879
+      }
+    }
+  ]
+}

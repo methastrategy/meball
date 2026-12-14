@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-10-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c44961165833",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 7,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Monza",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-06T17:00:00+00:00",
+      "kickoff_bangkok": "2024-10-07T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-10-06T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_be8fcf1fda613914",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-06T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.29317725312929244,
+        "prob_draw": 0.2704339474764129,
+        "prob_away": 0.43638879939429476,
+        "prob_over_2_5": 0.48081304353079374,
+        "prob_btts_yes": 0.4977186111953101
+      }
+    },
+    {
+      "fixture_id": "fx_e3e9eb5a8713",
+      "competition_code": "BUNDESLIGA",
+      "season": "2024/25",
+      "matchday": 6,
+      "home_team_id": "tm_ebf7edc560ea",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "Stuttgart",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "Stuttgart Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-06T18:30:00+00:00",
+      "kickoff_bangkok": "2024-10-07T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-10-06T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_884b1db5bc61f70d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-06T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7370798902677573,
+        "prob_draw": 0.13594029979873842,
+        "prob_away": 0.1269798099335043,
+        "prob_over_2_5": 0.7396754218857714,
+        "prob_btts_yes": 0.6673605119670247
+      }
+    },
+    {
+      "fixture_id": "fx_81f07b8b6ed9",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 7,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-06T19:45:00+00:00",
+      "kickoff_bangkok": "2024-10-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-10-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c6d28d67c94934ba",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3843371156793554,
+        "prob_draw": 0.2508933266014497,
+        "prob_away": 0.3647695577191949,
+        "prob_over_2_5": 0.5454329036425006,
+        "prob_btts_yes": 0.5693441394791081
+      }
+    }
+  ]
+}

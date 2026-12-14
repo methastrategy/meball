@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-10-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_232eb3e0c3ad",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 6,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Parma",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-09-30T19:45:00+00:00",
+      "kickoff_bangkok": "2024-10-01T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2024-09-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d53f2773e6307961",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-09-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4765532250895272,
+        "prob_draw": 0.2460733849801021,
+        "prob_away": 0.27737338993037086,
+        "prob_over_2_5": 0.5396514053677425,
+        "prob_btts_yes": 0.5532956081968368
+      }
+    },
+    {
+      "fixture_id": "fx_51e3f485748e",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 6,
+      "home_team_id": "tm_9ee1ab15d277",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Bournemouth",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Bournemouth Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-09-30T20:00:00+00:00",
+      "kickoff_bangkok": "2024-10-01T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2024-09-30T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a52a0027a5605209",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-09-30T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5948465136260158,
+        "prob_draw": 0.210999672899907,
+        "prob_away": 0.19415381347407726,
+        "prob_over_2_5": 0.5715367525249773,
+        "prob_btts_yes": 0.5512871334282745
+      }
+    }
+  ]
+}

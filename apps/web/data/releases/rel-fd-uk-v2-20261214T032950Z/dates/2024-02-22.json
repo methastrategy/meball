@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-02-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_f47d07366f2b",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 25,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_20f7a14cb8ad",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Luton",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-21T19:30:00+00:00",
+      "kickoff_bangkok": "2024-02-22T02:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2024-02-21T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_59d37301d6c131da",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-21T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7917210580292127,
+        "prob_draw": 0.1265752376079204,
+        "prob_away": 0.08170370436286692,
+        "prob_over_2_5": 0.672663849809936,
+        "prob_btts_yes": 0.5444658622870993
+      }
+    }
+  ]
+}

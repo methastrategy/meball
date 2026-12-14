@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-02-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_46457a667740",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 18,
+      "home_team_id": "tm_5656d18fc786",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "Mainz",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "Mainz Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-07T17:30:00+00:00",
+      "kickoff_bangkok": "2024-02-08T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-02-07T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_54b8c60ac3e6c45d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-07T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.47115539336829454,
+        "prob_draw": 0.23643724700616603,
+        "prob_away": 0.2924073596255394,
+        "prob_over_2_5": 0.5529253714288194,
+        "prob_btts_yes": 0.5658524928817057
+      }
+    }
+  ]
+}

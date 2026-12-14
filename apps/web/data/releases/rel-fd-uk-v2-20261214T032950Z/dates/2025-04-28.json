@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2025-04-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1e2432dd5176",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 34,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_f0c0b8f641f6",
+      "home_team_name": "Juventus",
+      "away_team_name": "Monza",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-27T17:00:00+00:00",
+      "kickoff_bangkok": "2025-04-28T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2025-04-27T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0162d74fd7e0e6c3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-27T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7356529363217144,
+        "prob_draw": 0.17490912420664892,
+        "prob_away": 0.08943793947163674,
+        "prob_over_2_5": 0.5373045980246112,
+        "prob_btts_yes": 0.42802698816356133
+      }
+    },
+    {
+      "fixture_id": "fx_86b430182fc7",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 34,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-27T19:45:00+00:00",
+      "kickoff_bangkok": "2025-04-28T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-04-27T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b83776e99c42b042",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-27T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7518670774457498,
+        "prob_draw": 0.16340145301674636,
+        "prob_away": 0.08473146953750388,
+        "prob_over_2_5": 0.5612239304625052,
+        "prob_btts_yes": 0.4434527509450209
+      }
+    },
+    {
+      "fixture_id": "fx_fe1a933192f3",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 34,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Napoli",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-27T19:45:00+00:00",
+      "kickoff_bangkok": "2025-04-28T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2025-04-27T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_07bd8bc2d2a417ef",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-27T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.59223334491694,
+        "prob_draw": 0.24231502312089712,
+        "prob_away": 0.16545163196216298,
+        "prob_over_2_5": 0.47260367463227015,
+        "prob_btts_yes": 0.4418132666456705
+      }
+    }
+  ]
+}

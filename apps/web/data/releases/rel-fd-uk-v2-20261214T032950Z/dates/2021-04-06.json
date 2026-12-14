@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-04-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6593bc07338d",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 30,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Everton",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-05T18:00:00+00:00",
+      "kickoff_bangkok": "2021-04-06T01:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-04-05T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_87e7c6450c50746f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-05T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5118233990216975,
+        "prob_draw": 0.2623120341029993,
+        "prob_away": 0.2258645668753033,
+        "prob_over_2_5": 0.4756366016424839,
+        "prob_btts_yes": 0.5039462326982778
+      }
+    },
+    {
+      "fixture_id": "fx_e28688522255",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 30,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Wolves",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-05T20:15:00+00:00",
+      "kickoff_bangkok": "2021-04-06T03:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2021-04-05T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6ad6a90ba7f94e70",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-05T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.38224273295866745,
+        "prob_draw": 0.2806752266419864,
+        "prob_away": 0.3370820403993461,
+        "prob_over_2_5": 0.46326451430006627,
+        "prob_btts_yes": 0.520438214149912
+      }
+    }
+  ]
+}

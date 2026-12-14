@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-01-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8e4256ead282",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 20,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Man United",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-03T17:30:00+00:00",
+      "kickoff_bangkok": "2022-01-04T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-01-03T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_faef58560adcd4a9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-03T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5451358582061979,
+        "prob_draw": 0.25100260545300124,
+        "prob_away": 0.20386153634080076,
+        "prob_over_2_5": 0.4952420037207617,
+        "prob_btts_yes": 0.507690830764765
+      }
+    }
+  ]
+}

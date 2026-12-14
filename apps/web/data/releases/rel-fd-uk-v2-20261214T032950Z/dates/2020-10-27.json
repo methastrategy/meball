@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-10-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a50bd65f762e",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 6,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_b3bb26b97911",
+      "home_team_name": "Brighton",
+      "away_team_name": "West Brom",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-26T17:30:00+00:00",
+      "kickoff_bangkok": "2020-10-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-10-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f81014c0cdebd59e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.49346623806100265,
+        "prob_draw": 0.24959305141728858,
+        "prob_away": 0.25694071052170875,
+        "prob_over_2_5": 0.5524075050180247,
+        "prob_btts_yes": 0.5732699351425651
+      }
+    },
+    {
+      "fixture_id": "fx_384524a1ae88",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 5,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_664a898d5188",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "Augsburg",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-26T19:30:00+00:00",
+      "kickoff_bangkok": "2020-10-27T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2020-10-26T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7bde032f8f3cbd87",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-26T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5821765946823609,
+        "prob_draw": 0.2153502770844769,
+        "prob_away": 0.20247312823316213,
+        "prob_over_2_5": 0.6314567635906363,
+        "prob_btts_yes": 0.6068317118689548
+      }
+    },
+    {
+      "fixture_id": "fx_95e26b00f805",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 5,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Milan",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-26T19:45:00+00:00",
+      "kickoff_bangkok": "2020-10-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2020-10-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1db144d2f166f4d5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5148672650159944,
+        "prob_draw": 0.2249344159111471,
+        "prob_away": 0.26019831907285856,
+        "prob_over_2_5": 0.6791676207797126,
+        "prob_btts_yes": 0.671586338890857
+      }
+    },
+    {
+      "fixture_id": "fx_f8f3ffda3947",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 6,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Burnley",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-26T20:00:00+00:00",
+      "kickoff_bangkok": "2020-10-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2020-10-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_855362192ab09b25",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-26T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31840413675753915,
+        "prob_draw": 0.2643656978780963,
+        "prob_away": 0.4172301653643646,
+        "prob_over_2_5": 0.5244610627309507,
+        "prob_btts_yes": 0.5658868183017013
+      }
+    }
+  ]
+}

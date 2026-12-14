@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-01-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5df4c7770066",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 17,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-10T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-11T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-01-10T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cae1cbb4e4af98e4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-10T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5275531866469113,
+        "prob_draw": 0.23442484758615914,
+        "prob_away": 0.23802196576692952,
+        "prob_over_2_5": 0.618947773175967,
+        "prob_btts_yes": 0.6187947892451889
+      }
+    },
+    {
+      "fixture_id": "fx_b3f176d0f6cf",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 14,
+      "home_team_id": "tm_e50624dc9ea9",
+      "away_team_id": "tm_a2ea6b47fb48",
+      "home_team_name": "Bielefeld",
+      "away_team_name": "Hertha",
+      "is_neutral_venue": false,
+      "venue": "Bielefeld Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-10T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-11T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-01-10T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_989b9a8646cc390d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-10T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31633559108236925,
+        "prob_draw": 0.24206650216265133,
+        "prob_away": 0.4415979067549794,
+        "prob_over_2_5": 0.6101498139734008,
+        "prob_btts_yes": 0.6290936390204959
+      }
+    },
+    {
+      "fixture_id": "fx_02f5456d94b0",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 17,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Juventus",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-10T19:45:00+00:00",
+      "kickoff_bangkok": "2021-01-11T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-01-10T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_788c15622ad5205e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-10T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5700214371617531,
+        "prob_draw": 0.20779932798459155,
+        "prob_away": 0.22217923485365532,
+        "prob_over_2_5": 0.7159716714751835,
+        "prob_btts_yes": 0.6850852043552219
+      }
+    }
+  ]
+}

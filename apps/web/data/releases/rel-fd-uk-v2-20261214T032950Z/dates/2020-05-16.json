@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-05-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_88bb22ca2944",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 23,
+      "home_team_id": "tm_a9e94a6f902a",
+      "away_team_id": "tm_c3a8dd48bdc3",
+      "home_team_name": "Fortuna Dusseldorf",
+      "away_team_name": "Paderborn",
+      "is_neutral_venue": false,
+      "venue": "Fortuna Dusseldorf Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-16T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-16T21:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-05-16T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_78d0ca90348d7779",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-16T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.47204067262772986,
+        "prob_draw": 0.21966415234032227,
+        "prob_away": 0.3082951750319478,
+        "prob_over_2_5": 0.7093619880366364,
+        "prob_btts_yes": 0.7028479639396175
+      }
+    },
+    {
+      "fixture_id": "fx_8af8b5b69497",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 23,
+      "home_team_id": "tm_eabc48596012",
+      "away_team_id": "tm_6bd3a9994fda",
+      "home_team_name": "RB Leipzig",
+      "away_team_name": "Freiburg",
+      "is_neutral_venue": false,
+      "venue": "RB Leipzig Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-16T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-16T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-05-16T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cdc208a3b924f6db",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-16T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6906794118720991,
+        "prob_draw": 0.1669373576931564,
+        "prob_away": 0.1423832304347444,
+        "prob_over_2_5": 0.7480080714142193,
+        "prob_btts_yes": 0.6541535842812606
+      }
+    },
+    {
+      "fixture_id": "fx_b341270f5af7",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 23,
+      "home_team_id": "tm_664a898d5188",
+      "away_team_id": "tm_b33a7b81f804",
+      "home_team_name": "Augsburg",
+      "away_team_name": "Wolfsburg",
+      "is_neutral_venue": false,
+      "venue": "Augsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-16T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-16T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-05-16T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f4207854d841d199",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-16T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35317254098752854,
+        "prob_draw": 0.22650038632167183,
+        "prob_away": 0.4203270726907996,
+        "prob_over_2_5": 0.6935881739056443,
+        "prob_btts_yes": 0.696313281061789
+      }
+    },
+    {
+      "fixture_id": "fx_c16170317034",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 23,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_a2ea6b47fb48",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Hertha",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-16T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-16T21:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-05-16T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c0ee3e1464424568",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-16T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5254079803257602,
+        "prob_draw": 0.21070414344545726,
+        "prob_away": 0.26388787622878246,
+        "prob_over_2_5": 0.720593144450163,
+        "prob_btts_yes": 0.7008960551155153
+      }
+    },
+    {
+      "fixture_id": "fx_ded0668ac647",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 23,
+      "home_team_id": "tm_4a5b121a1cb3",
+      "away_team_id": "tm_c6c9f4a186a3",
+      "home_team_name": "Dortmund",
+      "away_team_name": "Schalke 04",
+      "is_neutral_venue": false,
+      "venue": "Dortmund Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-16T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-16T21:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-05-16T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_345db81a3cf84f72",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-16T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6922263484099345,
+        "prob_draw": 0.16499466233017215,
+        "prob_away": 0.1427789892598934,
+        "prob_over_2_5": 0.7581383959947102,
+        "prob_btts_yes": 0.6630833830868076
+      }
+    }
+  ]
+}

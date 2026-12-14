@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2022-08-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_04b5ce50469b",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 3,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-28T17:30:00+00:00",
+      "kickoff_bangkok": "2022-08-29T00:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2022-08-28T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8cd91023e9265fad",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-28T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39196236884945157,
+        "prob_draw": 0.257131203953825,
+        "prob_away": 0.35090642719672344,
+        "prob_over_2_5": 0.5267202371243812,
+        "prob_btts_yes": 0.5499437085587147
+      }
+    },
+    {
+      "fixture_id": "fx_f80905cdab54",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 3,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Verona",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-28T17:30:00+00:00",
+      "kickoff_bangkok": "2022-08-29T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-08-28T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_af1a7a90ada4e7b6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-28T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32414786396289846,
+        "prob_draw": 0.2396384311753357,
+        "prob_away": 0.43621370486176586,
+        "prob_over_2_5": 0.5732367356988043,
+        "prob_btts_yes": 0.5944499985333166
+      }
+    },
+    {
+      "fixture_id": "fx_2a9707a7e0ee",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 3,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-28T19:45:00+00:00",
+      "kickoff_bangkok": "2022-08-29T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-08-28T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_280860726bf1f280",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-28T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.27932971745721863,
+        "prob_draw": 0.24040125191882303,
+        "prob_away": 0.48026903062395837,
+        "prob_over_2_5": 0.5564312733136697,
+        "prob_btts_yes": 0.5702962572128891
+      }
+    },
+    {
+      "fixture_id": "fx_978c8e10a35d",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 3,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_5bf353d09197",
+      "home_team_name": "Lecce",
+      "away_team_name": "Empoli",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-28T19:45:00+00:00",
+      "kickoff_bangkok": "2022-08-29T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-08-28T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_50a4e84cee001d1a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-28T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4366095250749584,
+        "prob_draw": 0.24571015575378732,
+        "prob_away": 0.3176803191712544,
+        "prob_over_2_5": 0.5538942693839872,
+        "prob_btts_yes": 0.5744549786770206
+      }
+    }
+  ]
+}

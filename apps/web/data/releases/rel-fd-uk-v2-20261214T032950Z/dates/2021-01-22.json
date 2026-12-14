@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-01-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2e3e20b6320f",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 19,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-21T20:00:00+00:00",
+      "kickoff_bangkok": "2021-01-22T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-01-21T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2dbd3527955b764a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-21T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.692421158539001,
+        "prob_draw": 0.19624237327391952,
+        "prob_away": 0.11133646818707947,
+        "prob_over_2_5": 0.5469442554185634,
+        "prob_btts_yes": 0.46338018853000895
+      }
+    }
+  ]
+}

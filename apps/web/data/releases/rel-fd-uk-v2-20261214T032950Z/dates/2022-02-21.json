@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-02-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_58f6f501ca43",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 26,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Inter",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-20T17:00:00+00:00",
+      "kickoff_bangkok": "2022-02-21T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2022-02-20T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9b6b869738fdcc0a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-20T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7129490411771419,
+        "prob_draw": 0.16261996382076657,
+        "prob_away": 0.12443099500209152,
+        "prob_over_2_5": 0.7487418970975487,
+        "prob_btts_yes": 0.6402305847840429
+      }
+    },
+    {
+      "fixture_id": "fx_966f2a1f1572",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 21,
+      "home_team_id": "tm_a2ea6b47fb48",
+      "away_team_id": "tm_eabc48596012",
+      "home_team_name": "Hertha",
+      "away_team_name": "RB Leipzig",
+      "is_neutral_venue": false,
+      "venue": "Hertha Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-20T18:30:00+00:00",
+      "kickoff_bangkok": "2022-02-21T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 6,
+        "observed_at": "2022-02-20T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e7d3dc1cd47340a8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-20T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.25223071393866114,
+        "prob_draw": 0.21992257484198768,
+        "prob_away": 0.5278467112193512,
+        "prob_over_2_5": 0.668088621147649,
+        "prob_btts_yes": 0.6569893994748239
+      }
+    },
+    {
+      "fixture_id": "fx_6cc9be525e54",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 26,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Udinese",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-20T19:45:00+00:00",
+      "kickoff_bangkok": "2022-02-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-02-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_64ef530c5e63f48a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.30022551727008956,
+        "prob_draw": 0.23691551034161754,
+        "prob_away": 0.462858972388293,
+        "prob_over_2_5": 0.6537713564707032,
+        "prob_btts_yes": 0.6626068075807092
+      }
+    }
+  ]
+}

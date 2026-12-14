@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-02-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a16126be8828",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 22,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-04T20:00:00+00:00",
+      "kickoff_bangkok": "2021-02-05T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-02-04T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_efb5306fa2073c40",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-04T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3917872468367765,
+        "prob_draw": 0.26658298514921774,
+        "prob_away": 0.34162976801400574,
+        "prob_over_2_5": 0.5206560474957629,
+        "prob_btts_yes": 0.5651635165482569
+      }
+    }
+  ]
+}

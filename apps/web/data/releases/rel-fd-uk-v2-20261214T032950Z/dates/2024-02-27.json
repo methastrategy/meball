@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-02-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_21abbd3e684f",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 26,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Roma",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-26T17:30:00+00:00",
+      "kickoff_bangkok": "2024-02-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2024-02-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d137536e6c129b6a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5009394075455313,
+        "prob_draw": 0.26561993993651917,
+        "prob_away": 0.23344065251794954,
+        "prob_over_2_5": 0.4680479642721843,
+        "prob_btts_yes": 0.47023576457431593
+      }
+    },
+    {
+      "fixture_id": "fx_cd760eee09f4",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 26,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-26T19:45:00+00:00",
+      "kickoff_bangkok": "2024-02-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-02-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6412534901a16a36",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4232690131526406,
+        "prob_draw": 0.2709424035787951,
+        "prob_away": 0.3057885832685644,
+        "prob_over_2_5": 0.48274758041974497,
+        "prob_btts_yes": 0.5015287084356537
+      }
+    },
+    {
+      "fixture_id": "fx_3e623c6398f8",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 26,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "West Ham",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-26T20:00:00+00:00",
+      "kickoff_bangkok": "2024-02-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2024-02-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8514efd222993f3a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-26T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4438500662224959,
+        "prob_draw": 0.23757715695070683,
+        "prob_away": 0.31857277682679724,
+        "prob_over_2_5": 0.5647762916222044,
+        "prob_btts_yes": 0.5830950178684352
+      }
+    }
+  ]
+}

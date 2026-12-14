@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-01-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cc9b7a3e477b",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 19,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Verona",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-12T17:00:00+00:00",
+      "kickoff_bangkok": "2020-01-13T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-01-12T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fe46471fb314a70a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-12T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5147191185383777,
+        "prob_draw": 0.2444892843162818,
+        "prob_away": 0.24079159714534046,
+        "prob_over_2_5": 0.5796695552891552,
+        "prob_btts_yes": 0.5907632732587061
+      }
+    },
+    {
+      "fixture_id": "fx_684df8c667b6",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 19,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Roma",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-12T19:45:00+00:00",
+      "kickoff_bangkok": "2020-01-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-01-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_af34a0a223dc45c1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4019608832572588,
+        "prob_draw": 0.2514728886557725,
+        "prob_away": 0.3465662280869687,
+        "prob_over_2_5": 0.6062208337602968,
+        "prob_btts_yes": 0.6328760148704218
+      }
+    }
+  ]
+}

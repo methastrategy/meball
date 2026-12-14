@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-03-09",
+  "fixtures": [
+    {
+      "fixture_id": "fx_abecda4cb728",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 28,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-08T18:00:00+00:00",
+      "kickoff_bangkok": "2021-03-09T01:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-03-08T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_723e2e030f6f89e6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-08T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5398446673461097,
+        "prob_draw": 0.2528695523274438,
+        "prob_away": 0.20728578032644643,
+        "prob_over_2_5": 0.49206234173703006,
+        "prob_btts_yes": 0.5071848211097888
+      }
+    },
+    {
+      "fixture_id": "fx_0ba31fd752fc",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 26,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Inter",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-08T19:45:00+00:00",
+      "kickoff_bangkok": "2021-03-09T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-03-08T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9c303ce71bd4bca3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-08T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5119252574000593,
+        "prob_draw": 0.22020738013208174,
+        "prob_away": 0.26786736246785897,
+        "prob_over_2_5": 0.705515890016182,
+        "prob_btts_yes": 0.6937469024659128
+      }
+    },
+    {
+      "fixture_id": "fx_1270893248ad",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 28,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_a3c54299658a",
+      "home_team_name": "West Ham",
+      "away_team_name": "Leeds",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-08T20:00:00+00:00",
+      "kickoff_bangkok": "2021-03-09T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-03-08T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a73f6e8512277871",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-08T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.48078801488579936,
+        "prob_draw": 0.2450100427063789,
+        "prob_away": 0.2742019424078217,
+        "prob_over_2_5": 0.5843566717427159,
+        "prob_btts_yes": 0.6022789098410913
+      }
+    }
+  ]
+}

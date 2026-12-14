@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-04-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_81e9077511d3",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 25,
+      "home_team_id": "tm_13fc87cd21fd",
+      "away_team_id": "tm_a2ea6b47fb48",
+      "home_team_name": "Union Berlin",
+      "away_team_name": "Hertha",
+      "is_neutral_venue": false,
+      "venue": "Union Berlin Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-04T17:00:00+00:00",
+      "kickoff_bangkok": "2021-04-05T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-04-04T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_033d1c3cda82f4e8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-04T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5168673019275682,
+        "prob_draw": 0.2272103266309531,
+        "prob_away": 0.2559223714414786,
+        "prob_over_2_5": 0.6384672627571776,
+        "prob_btts_yes": 0.6359045551218918
+      }
+    },
+    {
+      "fixture_id": "fx_3a63f4e8e735",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 30,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Man United",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-04T19:30:00+00:00",
+      "kickoff_bangkok": "2021-04-05T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-04-04T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_96bbeb5f1600635d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-04T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6071800375252301,
+        "prob_draw": 0.23031199877482564,
+        "prob_away": 0.1625079636999443,
+        "prob_over_2_5": 0.5171008871741963,
+        "prob_btts_yes": 0.4958436699196185
+      }
+    }
+  ]
+}

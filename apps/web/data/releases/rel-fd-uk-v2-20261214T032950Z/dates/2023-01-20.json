@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-01-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_186a2f9c6b56",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 19,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Man City",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-19T20:00:00+00:00",
+      "kickoff_bangkok": "2023-01-20T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2023-01-19T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a31f288bfcce5ed2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-19T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6547927456512201,
+        "prob_draw": 0.19310464569899938,
+        "prob_away": 0.15210260864978042,
+        "prob_over_2_5": 0.5773951662190281,
+        "prob_btts_yes": 0.5297525878312473
+      }
+    }
+  ]
+}

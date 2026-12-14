@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-10-09",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a1b7be9ccaa5",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 8,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-10-08T17:00:00+00:00",
+      "kickoff_bangkok": "2023-10-09T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2023-10-08T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6962fbbf71be43fc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-10-08T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22858400397112605,
+        "prob_draw": 0.2549592835498075,
+        "prob_away": 0.5164567124790664,
+        "prob_over_2_5": 0.4913107479949296,
+        "prob_btts_yes": 0.4913514499630775
+      }
+    },
+    {
+      "fixture_id": "fx_4ee8eafcc98f",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 7,
+      "home_team_id": "tm_cbdf17dcbdbf",
+      "away_team_id": "tm_6728fbd4bf94",
+      "home_team_name": "Ein Frankfurt",
+      "away_team_name": "Heidenheim",
+      "is_neutral_venue": false,
+      "venue": "Ein Frankfurt Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-10-08T18:30:00+00:00",
+      "kickoff_bangkok": "2023-10-09T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-10-08T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_364e1ce78a69708e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-10-08T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5587818387173418,
+        "prob_draw": 0.20504901141019907,
+        "prob_away": 0.23616914987245907,
+        "prob_over_2_5": 0.6205725851464254,
+        "prob_btts_yes": 0.6166779604021041
+      }
+    },
+    {
+      "fixture_id": "fx_1c52d51a118e",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 8,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Napoli",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-10-08T19:45:00+00:00",
+      "kickoff_bangkok": "2023-10-09T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2023-10-08T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1689005b8dc2bba8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-10-08T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.59448453118995,
+        "prob_draw": 0.22278453916344407,
+        "prob_away": 0.18273092964660587,
+        "prob_over_2_5": 0.5398024816815857,
+        "prob_btts_yes": 0.5170413919138129
+      }
+    }
+  ]
+}

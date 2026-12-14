@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-12-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_442f8d055ee4",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 16,
+      "home_team_id": "tm_5bf353d09197",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Empoli",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Empoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-06T17:30:00+00:00",
+      "kickoff_bangkok": "2021-12-07T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-12-06T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e35c7b74e86c1127",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-06T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4747954552313467,
+        "prob_draw": 0.232792218326269,
+        "prob_away": 0.2924123264423843,
+        "prob_over_2_5": 0.66741970802088,
+        "prob_btts_yes": 0.6712296157454504
+      }
+    },
+    {
+      "fixture_id": "fx_ff8a9ca22414",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 16,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-06T19:45:00+00:00",
+      "kickoff_bangkok": "2021-12-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-12-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2d5c1088bb3121db",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36323879769099787,
+        "prob_draw": 0.2542097346133764,
+        "prob_away": 0.3825514676956258,
+        "prob_over_2_5": 0.596191490423503,
+        "prob_btts_yes": 0.6260216110766155
+      }
+    },
+    {
+      "fixture_id": "fx_12fb77eb734e",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 15,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Everton",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-06T20:00:00+00:00",
+      "kickoff_bangkok": "2021-12-07T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-12-06T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4543fe3430a46371",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-06T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32546587234625307,
+        "prob_draw": 0.27130560305303253,
+        "prob_away": 0.40322852460071446,
+        "prob_over_2_5": 0.49807699416368423,
+        "prob_btts_yes": 0.5465079731131759
+      }
+    }
+  ]
+}

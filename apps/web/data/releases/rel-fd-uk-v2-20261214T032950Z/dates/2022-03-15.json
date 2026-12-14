@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-03-15",
+  "fixtures": [
+    {
+      "fixture_id": "fx_aec2a5047b9f",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 29,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_f880204f8685",
+      "home_team_name": "Lazio",
+      "away_team_name": "Venezia",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-03-14T19:45:00+00:00",
+      "kickoff_bangkok": "2022-03-15T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-03-14T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c8db8382da0519a6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-03-14T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7001157442509984,
+        "prob_draw": 0.17325447746629813,
+        "prob_away": 0.12662977828270341,
+        "prob_over_2_5": 0.705888535195354,
+        "prob_btts_yes": 0.6074993032249516
+      }
+    },
+    {
+      "fixture_id": "fx_5609266ab5ae",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 29,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-03-14T20:00:00+00:00",
+      "kickoff_bangkok": "2022-03-15T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-03-14T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2b903b73cef145e6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-03-14T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.15380547470015526,
+        "prob_draw": 0.2161724100954129,
+        "prob_away": 0.6300221152044319,
+        "prob_over_2_5": 0.5586124840983214,
+        "prob_btts_yes": 0.5190133994907346
+      }
+    }
+  ]
+}

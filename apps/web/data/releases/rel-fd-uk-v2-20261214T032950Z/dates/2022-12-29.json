@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-12-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_19d30ca86c61",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Leeds",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-28T20:00:00+00:00",
+      "kickoff_bangkok": "2022-12-29T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2022-12-28T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4e1b06f17ce9d1f2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-28T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1263737601855561,
+        "prob_draw": 0.17251069004871084,
+        "prob_away": 0.7011155497657331,
+        "prob_over_2_5": 0.6037520200249092,
+        "prob_btts_yes": 0.5327822140560988
+      }
+    }
+  ]
+}

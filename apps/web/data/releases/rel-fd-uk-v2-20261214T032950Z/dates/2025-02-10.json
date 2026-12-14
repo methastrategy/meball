@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-02-10",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d5b9cdabfc8c",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 24,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Lecce",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-09T17:00:00+00:00",
+      "kickoff_bangkok": "2025-02-10T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2025-02-09T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a03f4334502d4cb6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-09T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22263875965136495,
+        "prob_draw": 0.2516927263112971,
+        "prob_away": 0.525668514037338,
+        "prob_over_2_5": 0.495800330923184,
+        "prob_btts_yes": 0.4934992925173775
+      }
+    },
+    {
+      "fixture_id": "fx_12111c276ed5",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 24,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Napoli",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-09T19:45:00+00:00",
+      "kickoff_bangkok": "2025-02-10T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-02-09T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_59c617d5d625cf4d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-09T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6673526703703538,
+        "prob_draw": 0.20483211313119623,
+        "prob_away": 0.12781521649845,
+        "prob_over_2_5": 0.5221238415083018,
+        "prob_btts_yes": 0.45893303237770366
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-02-24",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ce11f9f9e33c",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 25,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Leeds",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-23T18:00:00+00:00",
+      "kickoff_bangkok": "2021-02-24T01:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-02-23T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b0350d0b4d8e6a74",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-23T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4694938818627887,
+        "prob_draw": 0.24259458754951896,
+        "prob_away": 0.2879115305876924,
+        "prob_over_2_5": 0.6035226338219379,
+        "prob_btts_yes": 0.6200220951632287
+      }
+    }
+  ]
+}

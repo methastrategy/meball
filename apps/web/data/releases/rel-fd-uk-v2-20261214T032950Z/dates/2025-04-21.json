@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2025-04-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1b8504c5cfdf",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 33,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Bologna",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-20T17:00:00+00:00",
+      "kickoff_bangkok": "2025-04-21T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2025-04-20T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_41d130b26c30ecd1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-20T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3227402441280815,
+        "prob_draw": 0.2656578071185302,
+        "prob_away": 0.41160194875338835,
+        "prob_over_2_5": 0.49984102919668605,
+        "prob_btts_yes": 0.5207425639863253
+      }
+    },
+    {
+      "fixture_id": "fx_c09ff7f0f3a8",
+      "competition_code": "BUNDESLIGA",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_01bbe1a5cacc",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "St Pauli",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "St Pauli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-20T18:30:00+00:00",
+      "kickoff_bangkok": "2025-04-21T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-04-20T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cd6e85fab33421e9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-20T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.21345823467629535,
+        "prob_draw": 0.2198769175160497,
+        "prob_away": 0.5666648478076549,
+        "prob_over_2_5": 0.5554780083477804,
+        "prob_btts_yes": 0.543673694377152
+      }
+    },
+    {
+      "fixture_id": "fx_cb45608f0210",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 33,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Milan",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-20T19:45:00+00:00",
+      "kickoff_bangkok": "2025-04-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2025-04-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3edf3e83c35480e0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3849436536118063,
+        "prob_draw": 0.25628543894334005,
+        "prob_away": 0.3587709074448536,
+        "prob_over_2_5": 0.5296242141560429,
+        "prob_btts_yes": 0.5531649514867002
+      }
+    }
+  ]
+}

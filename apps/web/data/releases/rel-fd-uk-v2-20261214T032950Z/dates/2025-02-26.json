@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2025-02-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0d14083ef915",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Wolves",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-25T19:30:00+00:00",
+      "kickoff_bangkok": "2025-02-26T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2025-02-25T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cd4fce43c6700558",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-25T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34984003177382156,
+        "prob_draw": 0.2405027557284251,
+        "prob_away": 0.40965721249775333,
+        "prob_over_2_5": 0.5618671794728554,
+        "prob_btts_yes": 0.5831618043788062
+      }
+    },
+    {
+      "fixture_id": "fx_2598a9a030a6",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_9ee1ab15d277",
+      "home_team_name": "Brighton",
+      "away_team_name": "Bournemouth",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-25T19:30:00+00:00",
+      "kickoff_bangkok": "2025-02-26T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2025-02-25T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_aa0582c751be9dc7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-25T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44651071587409086,
+        "prob_draw": 0.23325505873388835,
+        "prob_away": 0.3202342253920208,
+        "prob_over_2_5": 0.5784987805404743,
+        "prob_btts_yes": 0.5969626840851882
+      }
+    },
+    {
+      "fixture_id": "fx_64b02f254212",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-25T19:30:00+00:00",
+      "kickoff_bangkok": "2025-02-26T02:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2025-02-25T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_60c52b8320af5c36",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-25T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.47461878049097544,
+        "prob_draw": 0.24001715395481693,
+        "prob_away": 0.2853640655542077,
+        "prob_over_2_5": 0.5465188642189502,
+        "prob_btts_yes": 0.5592927966265181
+      }
+    },
+    {
+      "fixture_id": "fx_7aec64156758",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-25T20:15:00+00:00",
+      "kickoff_bangkok": "2025-02-26T03:15:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2025-02-25T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7a1513580300e373",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-25T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8064348317126848,
+        "prob_draw": 0.12062744187033209,
+        "prob_away": 0.07293772641698301,
+        "prob_over_2_5": 0.6703846470461587,
+        "prob_btts_yes": 0.5270102419484998
+      }
+    }
+  ]
+}

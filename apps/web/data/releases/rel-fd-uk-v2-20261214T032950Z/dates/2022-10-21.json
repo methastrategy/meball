@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-10-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_23b30621ae70",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Fulham",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-20T19:30:00+00:00",
+      "kickoff_bangkok": "2022-10-21T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-10-20T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_987c8a96b431acdc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-20T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39176159364091756,
+        "prob_draw": 0.2592616153853869,
+        "prob_away": 0.3489767909736955,
+        "prob_over_2_5": 0.5068971090579765,
+        "prob_btts_yes": 0.5273512549191763
+      }
+    },
+    {
+      "fixture_id": "fx_e4d9a535a976",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_a3c54299658a",
+      "home_team_name": "Leicester",
+      "away_team_name": "Leeds",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-20T20:15:00+00:00",
+      "kickoff_bangkok": "2022-10-21T03:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-10-20T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5c2882e4de75744f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-20T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5268201028211749,
+        "prob_draw": 0.22613307630787155,
+        "prob_away": 0.24704682087095364,
+        "prob_over_2_5": 0.5679928722531388,
+        "prob_btts_yes": 0.5702730244956631
+      }
+    }
+  ]
+}

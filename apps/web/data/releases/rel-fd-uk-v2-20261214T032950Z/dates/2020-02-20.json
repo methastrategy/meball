@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-02-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6a5e839b4d35",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 26,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Man City",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-02-19T19:30:00+00:00",
+      "kickoff_bangkok": "2020-02-20T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-02-19T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3aa7183163a950d2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-02-19T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7178134073885124,
+        "prob_draw": 0.1678976929838106,
+        "prob_away": 0.11428889962767703,
+        "prob_over_2_5": 0.681508315574886,
+        "prob_btts_yes": 0.5698130768011456
+      }
+    }
+  ]
+}

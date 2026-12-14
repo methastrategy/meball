@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-01-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_99afe1cc8c70",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 20,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-28T20:00:00+00:00",
+      "kickoff_bangkok": "2021-01-29T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-01-28T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2f6efd26efb661d5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-28T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3490362230412089,
+        "prob_draw": 0.2655434308509177,
+        "prob_away": 0.3854203461078735,
+        "prob_over_2_5": 0.5260217533990963,
+        "prob_btts_yes": 0.5696819026058632
+      }
+    }
+  ]
+}

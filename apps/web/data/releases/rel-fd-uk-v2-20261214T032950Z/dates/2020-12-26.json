@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-12-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_27ee3dfaaaff",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 14,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Leicester",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-26T12:30:00+00:00",
+      "kickoff_bangkok": "2020-12-26T19:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2020-12-26T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1c8aef31ee3a4ce8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-26T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3806946821060209,
+        "prob_draw": 0.2579336745862567,
+        "prob_away": 0.36137164330772237,
+        "prob_over_2_5": 0.5599130066378449,
+        "prob_btts_yes": 0.59607589236645
+      }
+    },
+    {
+      "fixture_id": "fx_09331ab745bf",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 14,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2020-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2020-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_da6671538f6bc691",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5369722879047392,
+        "prob_draw": 0.24416372910883177,
+        "prob_away": 0.21886398298642903,
+        "prob_over_2_5": 0.5390286613607633,
+        "prob_btts_yes": 0.547998160125854
+      }
+    },
+    {
+      "fixture_id": "fx_9b90c75c3130",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 14,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Fulham",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2020-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_755a3f9ed0d9057b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32190951807015433,
+        "prob_draw": 0.2642088702305399,
+        "prob_away": 0.41388161169930576,
+        "prob_over_2_5": 0.5261611262264693,
+        "prob_btts_yes": 0.5676071853770892
+      }
+    }
+  ]
+}

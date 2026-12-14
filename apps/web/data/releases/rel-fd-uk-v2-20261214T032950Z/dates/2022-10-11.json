@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-10-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_be80d0e9a8ac",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 9,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-10T19:45:00+00:00",
+      "kickoff_bangkok": "2022-10-11T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2022-10-10T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_476522e7e14080fd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-10T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36328825544370286,
+        "prob_draw": 0.2523495664812847,
+        "prob_away": 0.38436217807501255,
+        "prob_over_2_5": 0.5411316582748287,
+        "prob_btts_yes": 0.564954828379309
+      }
+    },
+    {
+      "fixture_id": "fx_445e47ec210d",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 9,
+      "home_team_id": "tm_21da871ce3be",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Nott'm Forest",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Nott'm Forest Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-10T20:00:00+00:00",
+      "kickoff_bangkok": "2022-10-11T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-10-10T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a14c5e226ba121f5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-10T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32263833916278506,
+        "prob_draw": 0.2546723864256801,
+        "prob_away": 0.4226892744115349,
+        "prob_over_2_5": 0.5159226171250401,
+        "prob_btts_yes": 0.5345206903970209
+      }
+    }
+  ]
+}

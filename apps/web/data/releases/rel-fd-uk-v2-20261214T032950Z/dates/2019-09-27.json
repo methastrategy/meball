@@ -1,0 +1,43 @@
+{
+  "date_bangkok": "2019-09-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d1518b534b8b",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Torino",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-26T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-09-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a951b8987be7b6da",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-26T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

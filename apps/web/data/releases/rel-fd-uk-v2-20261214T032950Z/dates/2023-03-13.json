@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-03-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9233bf60bc35",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 26,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Roma",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-12T17:00:00+00:00",
+      "kickoff_bangkok": "2023-03-13T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 4,
+        "observed_at": "2023-03-12T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e7db7183f9bb8ac9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-12T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5611253655096688,
+        "prob_draw": 0.23157684085092697,
+        "prob_away": 0.20729779363940426,
+        "prob_over_2_5": 0.5375608249139103,
+        "prob_btts_yes": 0.5276580513419135
+      }
+    },
+    {
+      "fixture_id": "fx_7263941e2a5b",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 22,
+      "home_team_id": "tm_b33a7b81f804",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "Wolfsburg",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "Wolfsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-12T18:30:00+00:00",
+      "kickoff_bangkok": "2023-03-13T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-03-12T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4287bb49f65ad0d1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-12T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.46707355682308205,
+        "prob_draw": 0.22936563906376034,
+        "prob_away": 0.3035608041131578,
+        "prob_over_2_5": 0.57874609259619,
+        "prob_btts_yes": 0.5935620116918813
+      }
+    },
+    {
+      "fixture_id": "fx_00b75d9857e1",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 26,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Juventus",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-12T19:45:00+00:00",
+      "kickoff_bangkok": "2023-03-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2023-03-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e7801d3de44cf9c0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7395425639372744,
+        "prob_draw": 0.1695425302304995,
+        "prob_away": 0.09091490583222636,
+        "prob_over_2_5": 0.5564967723912935,
+        "prob_btts_yes": 0.4482041708378325
+      }
+    }
+  ]
+}

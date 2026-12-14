@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2022-05-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2ab69ebc3965",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 36,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Leeds",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-11T19:30:00+00:00",
+      "kickoff_bangkok": "2022-05-12T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2022-05-11T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8addec4b74329fea",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-11T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2098109147278304,
+        "prob_draw": 0.22672192288379242,
+        "prob_away": 0.5634671623883772,
+        "prob_over_2_5": 0.6011533030010018,
+        "prob_btts_yes": 0.5896245801192019
+      }
+    },
+    {
+      "fixture_id": "fx_ce9d52503d31",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 36,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_84437d36dfcc",
+      "home_team_name": "Leicester",
+      "away_team_name": "Norwich",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-11T19:45:00+00:00",
+      "kickoff_bangkok": "2022-05-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-05-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2346259588d416ac",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6684584074699501,
+        "prob_draw": 0.1964298359880546,
+        "prob_away": 0.13511175654199525,
+        "prob_over_2_5": 0.6040472801852796,
+        "prob_btts_yes": 0.5345951329411622
+      }
+    },
+    {
+      "fixture_id": "fx_e410dabe601c",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 36,
+      "home_team_id": "tm_ac39dd82fb72",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Watford",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Watford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-11T19:45:00+00:00",
+      "kickoff_bangkok": "2022-05-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-05-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e06c75b1fe077a38",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32720950489258716,
+        "prob_draw": 0.2708137171133128,
+        "prob_away": 0.4019767779941,
+        "prob_over_2_5": 0.5004715539356467,
+        "prob_btts_yes": 0.5485197410900661
+      }
+    },
+    {
+      "fixture_id": "fx_9e6413191b86",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 36,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Wolves",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-11T20:15:00+00:00",
+      "kickoff_bangkok": "2022-05-12T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 5,
+        "observed_at": "2022-05-11T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b8a6985746ce0f35",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-11T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1433415584704754,
+        "prob_draw": 0.21934402980471107,
+        "prob_away": 0.6373144117248135,
+        "prob_over_2_5": 0.5256889194708912,
+        "prob_btts_yes": 0.48494147187109876
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2023-01-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_856ac74d0638",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Juventus",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-07T17:00:00+00:00",
+      "kickoff_bangkok": "2023-01-08T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-01-07T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3e1bc3686e47e38a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-07T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.574067656931204,
+        "prob_draw": 0.22987521636386007,
+        "prob_away": 0.19605712670493602,
+        "prob_over_2_5": 0.5327698894057026,
+        "prob_btts_yes": 0.517511338598768
+      }
+    },
+    {
+      "fixture_id": "fx_3b1602362bef",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Monza",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-07T19:45:00+00:00",
+      "kickoff_bangkok": "2023-01-08T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2023-01-07T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4c0c8bae45ba7420",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-07T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22328877950077985,
+        "prob_draw": 0.23161331384451975,
+        "prob_away": 0.5450979066547005,
+        "prob_over_2_5": 0.5496180510415094,
+        "prob_btts_yes": 0.5463199053635656
+      }
+    },
+    {
+      "fixture_id": "fx_346eba03639d",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-08T11:30:00+00:00",
+      "kickoff_bangkok": "2023-01-08T18:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-01-08T13:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_298208e7d0b42e06",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-08T10:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32751324956039013,
+        "prob_draw": 0.26001441883035675,
+        "prob_away": 0.4124723316092532,
+        "prob_over_2_5": 0.5158001961509089,
+        "prob_btts_yes": 0.537325900158919
+      }
+    },
+    {
+      "fixture_id": "fx_64aabab7ed2b",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_59d1372acb77",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Spezia",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Spezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-08T14:00:00+00:00",
+      "kickoff_bangkok": "2023-01-08T21:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2023-01-08T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a872d479fbff5fd8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-08T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3787253927457892,
+        "prob_draw": 0.2640511590618887,
+        "prob_away": 0.357223448192322,
+        "prob_over_2_5": 0.5079025691071697,
+        "prob_btts_yes": 0.5309836766434163
+      }
+    },
+    {
+      "fixture_id": "fx_69e29dcabdd9",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_5bf353d09197",
+      "home_team_name": "Lazio",
+      "away_team_name": "Empoli",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-08T14:00:00+00:00",
+      "kickoff_bangkok": "2023-01-08T21:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2023-01-08T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_26255004d6c3668c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-08T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.654914047671499,
+        "prob_draw": 0.19643149808924312,
+        "prob_away": 0.148654454239258,
+        "prob_over_2_5": 0.5757945994927337,
+        "prob_btts_yes": 0.5284923803735238
+      }
+    }
+  ]
+}

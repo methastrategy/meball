@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2019-12-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_fbbdc815d536",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 19,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Man United",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-26T17:30:00+00:00",
+      "kickoff_bangkok": "2019-12-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2019-12-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8b1f4c3b805f5177",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5178194050749946,
+        "prob_draw": 0.2476151542679024,
+        "prob_away": 0.2345654406571031,
+        "prob_over_2_5": 0.5411027719620346,
+        "prob_btts_yes": 0.556576186062903
+      }
+    },
+    {
+      "fixture_id": "fx_12f4eb9be628",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 19,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Leicester",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-26T20:00:00+00:00",
+      "kickoff_bangkok": "2019-12-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2019-12-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9cdea4166a0af69b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-26T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.392777121058072,
+        "prob_draw": 0.2555613297719763,
+        "prob_away": 0.35166154916995174,
+        "prob_over_2_5": 0.5694255529713778,
+        "prob_btts_yes": 0.6029845863387964
+      }
+    }
+  ]
+}

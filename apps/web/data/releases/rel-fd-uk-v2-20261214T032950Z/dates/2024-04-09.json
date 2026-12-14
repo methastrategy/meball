@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-04-09",
+  "fixtures": [
+    {
+      "fixture_id": "fx_064ea639f38c",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 31,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Udinese",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-08T19:45:00+00:00",
+      "kickoff_bangkok": "2024-04-09T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-04-08T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fb2b7fb4e3074169",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-08T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.14452517989657265,
+        "prob_draw": 0.21012029992146355,
+        "prob_away": 0.6453545201819638,
+        "prob_over_2_5": 0.5310233272072536,
+        "prob_btts_yes": 0.4821779441591939
+      }
+    }
+  ]
+}

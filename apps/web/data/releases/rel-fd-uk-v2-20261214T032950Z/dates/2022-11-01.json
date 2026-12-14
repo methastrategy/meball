@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-11-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2487dfcf9dbb",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 12,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Verona",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-31T17:30:00+00:00",
+      "kickoff_bangkok": "2022-11-01T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2022-10-31T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9ed569c180afbf66",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-31T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2843497232167111,
+        "prob_draw": 0.2467866492383604,
+        "prob_away": 0.46886362754492855,
+        "prob_over_2_5": 0.5404432112998558,
+        "prob_btts_yes": 0.5555854012169557
+      }
+    },
+    {
+      "fixture_id": "fx_caf4c8463625",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 12,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Monza",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-31T19:45:00+00:00",
+      "kickoff_bangkok": "2022-11-01T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-10-31T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_32fe508831053a84",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-31T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.45122933158060596,
+        "prob_draw": 0.2535761689428288,
+        "prob_away": 0.2951944994765653,
+        "prob_over_2_5": 0.5255161296740282,
+        "prob_btts_yes": 0.5428136740600764
+      }
+    }
+  ]
+}

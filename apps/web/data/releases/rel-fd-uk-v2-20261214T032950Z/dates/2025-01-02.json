@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-01-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_00c127941a62",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 19,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Brentford",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-01T17:30:00+00:00",
+      "kickoff_bangkok": "2025-01-02T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2025-01-01T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_adb708b3710953a8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-01T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.19569458637439371,
+        "prob_draw": 0.20670097393645695,
+        "prob_away": 0.5976044396891494,
+        "prob_over_2_5": 0.5862510121497079,
+        "prob_btts_yes": 0.5664481308161202
+      }
+    }
+  ]
+}

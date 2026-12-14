@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-02-09",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9644533b19ad",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 22,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-08T19:45:00+00:00",
+      "kickoff_bangkok": "2022-02-09T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2022-02-08T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9a8ddf70f6b00fa6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-08T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39407876506338796,
+        "prob_draw": 0.26572128246678794,
+        "prob_away": 0.34019995246982404,
+        "prob_over_2_5": 0.5240290865245505,
+        "prob_btts_yes": 0.567657671950187
+      }
+    },
+    {
+      "fixture_id": "fx_e9ef569e8752",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 22,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_ac39dd82fb72",
+      "home_team_name": "West Ham",
+      "away_team_name": "Watford",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-08T19:45:00+00:00",
+      "kickoff_bangkok": "2022-02-09T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-02-08T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_77386597f110a44c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-08T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6148570572714064,
+        "prob_draw": 0.2123168609415642,
+        "prob_away": 0.17282608178702943,
+        "prob_over_2_5": 0.6089695553421163,
+        "prob_btts_yes": 0.572100691940663
+      }
+    },
+    {
+      "fixture_id": "fx_b79553cf106a",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 22,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Burnley",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-08T20:00:00+00:00",
+      "kickoff_bangkok": "2022-02-09T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-02-08T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_afc23ec93fbc9354",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-08T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.25224218588601754,
+        "prob_draw": 0.2562252215634333,
+        "prob_away": 0.4915325925505492,
+        "prob_over_2_5": 0.5217252139724535,
+        "prob_btts_yes": 0.5487587170217041
+      }
+    }
+  ]
+}

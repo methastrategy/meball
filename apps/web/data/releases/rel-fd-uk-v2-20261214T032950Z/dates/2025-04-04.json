@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-04-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ad191f00572d",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 30,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-03T20:00:00+00:00",
+      "kickoff_bangkok": "2025-04-04T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2025-04-03T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c92dd263903896c9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-03T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5229937483542242,
+        "prob_draw": 0.21265164444411394,
+        "prob_away": 0.2643546072016619,
+        "prob_over_2_5": 0.6208111572928908,
+        "prob_btts_yes": 0.6271494992198463
+      }
+    }
+  ]
+}

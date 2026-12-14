@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-02-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c0b4351b71bc",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_cbdf17dcbdbf",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "Ein Frankfurt",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "Ein Frankfurt Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-02-24T19:30:00+00:00",
+      "kickoff_bangkok": "2020-02-25T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-02-24T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_aef3b3e38ff94dae",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-02-24T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5310936321986485,
+        "prob_draw": 0.2075923426838144,
+        "prob_away": 0.2613140251175371,
+        "prob_over_2_5": 0.7326318856933461,
+        "prob_btts_yes": 0.709428026384241
+      }
+    },
+    {
+      "fixture_id": "fx_16e61db423b8",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Liverpool",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-02-24T20:00:00+00:00",
+      "kickoff_bangkok": "2020-02-25T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2020-02-24T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_84eb9d7002e79178",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-02-24T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7850021587691327,
+        "prob_draw": 0.14350176147338117,
+        "prob_away": 0.07149607975748604,
+        "prob_over_2_5": 0.6530212706562791,
+        "prob_btts_yes": 0.47357876320966213
+      }
+    }
+  ]
+}

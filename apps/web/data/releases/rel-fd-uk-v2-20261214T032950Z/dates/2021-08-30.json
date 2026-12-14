@@ -1,0 +1,147 @@
+{
+  "date_bangkok": "2021-08-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_64a2a7aa211a",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 2,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-08-29T17:30:00+00:00",
+      "kickoff_bangkok": "2021-08-30T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-08-29T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6a0821158be19555",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-08-29T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5314995173679569,
+        "prob_draw": 0.22071594289005272,
+        "prob_away": 0.24778453974199044,
+        "prob_over_2_5": 0.6866179001010988,
+        "prob_btts_yes": 0.673044759115639
+      }
+    },
+    {
+      "fixture_id": "fx_d6e9bf1cd423",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 2,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Genoa",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-08-29T17:30:00+00:00",
+      "kickoff_bangkok": "2021-08-30T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-08-29T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_553db3609dbedbda",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-08-29T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.20394260888593188,
+        "prob_draw": 0.21025037592677492,
+        "prob_away": 0.5858070151872933,
+        "prob_over_2_5": 0.6831048959335075,
+        "prob_btts_yes": 0.6509361638797098
+      }
+    },
+    {
+      "fixture_id": "fx_c966b98f07b7",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 2,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Milan",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-08-29T19:45:00+00:00",
+      "kickoff_bangkok": "2021-08-30T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2021-08-29T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_03d7837a33b7cd75",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-08-29T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.683975700782356,
+        "prob_draw": 0.18098509292861537,
+        "prob_away": 0.13503920628902866,
+        "prob_over_2_5": 0.6908636189135265,
+        "prob_btts_yes": 0.6046274355332522
+      }
+    },
+    {
+      "fixture_id": "fx_e2f32cc98524",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 2,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-08-29T19:45:00+00:00",
+      "kickoff_bangkok": "2021-08-30T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2021-08-29T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7fe1fa07f8d8ac4b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-08-29T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

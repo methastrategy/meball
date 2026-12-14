@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-04-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1098bddb0966",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 30,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Lecce",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-01T17:00:00+00:00",
+      "kickoff_bangkok": "2024-04-02T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2024-04-01T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_829417242fd62e35",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-01T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.24607057934061094,
+        "prob_draw": 0.254006530758114,
+        "prob_away": 0.4999228899012752,
+        "prob_over_2_5": 0.5036555354810511,
+        "prob_btts_yes": 0.5093990038023811
+      }
+    },
+    {
+      "fixture_id": "fx_fc71fd5ea8c3",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 30,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_5bf353d09197",
+      "home_team_name": "Inter",
+      "away_team_name": "Empoli",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-01T19:45:00+00:00",
+      "kickoff_bangkok": "2024-04-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-04-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_95776c21e0afafd0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8155404477466659,
+        "prob_draw": 0.12816440897652948,
+        "prob_away": 0.05629514327680457,
+        "prob_over_2_5": 0.5967356585428014,
+        "prob_btts_yes": 0.4228356164147691
+      }
+    }
+  ]
+}

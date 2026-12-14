@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-02-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_749956f3c679",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 27,
+      "home_team_id": "tm_59d1372acb77",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Spezia",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Spezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-27T17:00:00+00:00",
+      "kickoff_bangkok": "2022-02-28T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-02-27T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e41df3ba1d01c88c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-27T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.26421907915961246,
+        "prob_draw": 0.23015393073143123,
+        "prob_away": 0.5056269901089564,
+        "prob_over_2_5": 0.6599260627467403,
+        "prob_btts_yes": 0.658408744269913
+      }
+    },
+    {
+      "fixture_id": "fx_1432d86f37a3",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 27,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Lazio",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-27T19:45:00+00:00",
+      "kickoff_bangkok": "2022-02-28T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-02-27T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ca1be312f6e7080d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-27T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3287225468324722,
+        "prob_draw": 0.2436884137402054,
+        "prob_away": 0.42758903942732246,
+        "prob_over_2_5": 0.6359125777054794,
+        "prob_btts_yes": 0.653582345514238
+      }
+    }
+  ]
+}

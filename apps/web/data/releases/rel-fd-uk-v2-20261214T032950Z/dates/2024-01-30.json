@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-01-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3a8245e23e76",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 22,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-01-29T19:45:00+00:00",
+      "kickoff_bangkok": "2024-01-30T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-01-29T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b728237ceae0f994",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-01-29T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2357354434523717,
+        "prob_draw": 0.24816580002972555,
+        "prob_away": 0.5160987565179027,
+        "prob_over_2_5": 0.5129983325732157,
+        "prob_btts_yes": 0.5151817466193638
+      }
+    }
+  ]
+}

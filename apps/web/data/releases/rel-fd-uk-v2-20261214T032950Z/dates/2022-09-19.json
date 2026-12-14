@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-09-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c500249f7f78",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 7,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Roma",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-18T17:00:00+00:00",
+      "kickoff_bangkok": "2022-09-19T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-09-18T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a7ec1743d6833b83",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-18T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.41835070659824775,
+        "prob_draw": 0.24885595561015167,
+        "prob_away": 0.3327933377916007,
+        "prob_over_2_5": 0.5479674109881891,
+        "prob_btts_yes": 0.5701636302600708
+      }
+    },
+    {
+      "fixture_id": "fx_cb5207516ef3",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 7,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_6bd3a9994fda",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Freiburg",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-18T18:30:00+00:00",
+      "kickoff_bangkok": "2022-09-19T01:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-09-18T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9a07b95daff9ab37",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-18T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43933911348218685,
+        "prob_draw": 0.21774028014457023,
+        "prob_away": 0.3429206063732428,
+        "prob_over_2_5": 0.6283146153254868,
+        "prob_btts_yes": 0.647643468725414
+      }
+    },
+    {
+      "fixture_id": "fx_b96e72263e0a",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 7,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Milan",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-18T19:45:00+00:00",
+      "kickoff_bangkok": "2022-09-19T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-09-18T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7f18993a4f1e6291",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-18T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44629090011928463,
+        "prob_draw": 0.24940278603481195,
+        "prob_away": 0.30430631384590345,
+        "prob_over_2_5": 0.5398266471974262,
+        "prob_btts_yes": 0.55856928140966
+      }
+    }
+  ]
+}

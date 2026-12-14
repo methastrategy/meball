@@ -1,0 +1,149 @@
+{
+  "date_bangkok": "2020-09-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6e554a07b000",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_a3c54299658a",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Leeds",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-12T17:30:00+00:00",
+      "kickoff_bangkok": "2020-09-13T00:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "observed_at": "2020-09-12T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_19c1b1fcbb8c8872",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-12T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_f213fa2fd57a",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "West Ham",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-12T20:00:00+00:00",
+      "kickoff_bangkok": "2020-09-13T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-09-12T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f52544e89bba33b7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-12T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.504476179289562,
+        "prob_draw": 0.2515294651212188,
+        "prob_away": 0.2439943555892192,
+        "prob_over_2_5": 0.53380905564333,
+        "prob_btts_yes": 0.5548493105508301
+      }
+    },
+    {
+      "fixture_id": "fx_4501c6c1998c",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_b3bb26b97911",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "West Brom",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "West Brom Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-13T14:00:00+00:00",
+      "kickoff_bangkok": "2020-09-13T21:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-09-13T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ec04578526f574bf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-13T13:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_8d690241e4da",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-13T16:30:00+00:00",
+      "kickoff_bangkok": "2020-09-13T23:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2020-09-13T18:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_46ba75f9343e8bd4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-13T15:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5290553992600785,
+        "prob_draw": 0.2516553225694567,
+        "prob_away": 0.2192892781704648,
+        "prob_over_2_5": 0.5097316558559324,
+        "prob_btts_yes": 0.5264063040979472
+      }
+    }
+  ]
+}

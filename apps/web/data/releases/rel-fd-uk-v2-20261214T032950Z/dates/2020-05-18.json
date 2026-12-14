@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-05-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0a06feb80931",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_13fc87cd21fd",
+      "away_team_id": "tm_83a8166a7a51",
+      "home_team_name": "Union Berlin",
+      "away_team_name": "Bayern Munich",
+      "is_neutral_venue": false,
+      "venue": "Union Berlin Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-17T17:00:00+00:00",
+      "kickoff_bangkok": "2020-05-18T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-05-17T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2f15fdd26468480d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-17T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1898771440535676,
+        "prob_draw": 0.18322706989988052,
+        "prob_away": 0.6268957860465519,
+        "prob_over_2_5": 0.7598665358877472,
+        "prob_btts_yes": 0.6996971500550185
+      }
+    }
+  ]
+}

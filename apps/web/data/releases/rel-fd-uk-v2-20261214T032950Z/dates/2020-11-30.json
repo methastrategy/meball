@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-11-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0841ed86227e",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-29T17:00:00+00:00",
+      "kickoff_bangkok": "2020-11-30T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2020-11-29T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f20babd3a15ac2a2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-29T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4093935103770204,
+        "prob_draw": 0.24352580323774212,
+        "prob_away": 0.34708068638523754,
+        "prob_over_2_5": 0.6411923744965666,
+        "prob_btts_yes": 0.6592307741229618
+      }
+    },
+    {
+      "fixture_id": "fx_c6c5cc9fb362",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_5656d18fc786",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "Mainz",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "Mainz Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-29T17:00:00+00:00",
+      "kickoff_bangkok": "2020-11-30T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-11-29T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1d6a8ca00782aa02",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-29T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3240817995828049,
+        "prob_draw": 0.21525386528610396,
+        "prob_away": 0.4606643351310911,
+        "prob_over_2_5": 0.7370733227534191,
+        "prob_btts_yes": 0.726641463549738
+      }
+    },
+    {
+      "fixture_id": "fx_1fe4c1c90e43",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 10,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-29T19:15:00+00:00",
+      "kickoff_bangkok": "2020-11-30T02:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-11-29T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2566c02604c8d03d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-29T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3966151402273606,
+        "prob_draw": 0.28696478830395933,
+        "prob_away": 0.31642007146868006,
+        "prob_over_2_5": 0.4358048519597163,
+        "prob_btts_yes": 0.4971883296185437
+      }
+    },
+    {
+      "fixture_id": "fx_fba018a6a16b",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Napoli",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-29T19:45:00+00:00",
+      "kickoff_bangkok": "2020-11-30T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-11-29T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d6907c206c043528",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-29T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4256250479638968,
+        "prob_draw": 0.23515825909612217,
+        "prob_away": 0.3392166929399811,
+        "prob_over_2_5": 0.6763575692611986,
+        "prob_btts_yes": 0.6850481489708798
+      }
+    }
+  ]
+}

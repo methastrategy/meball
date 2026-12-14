@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-06-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0a3bb391c2f6",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 26,
+      "home_team_id": "tm_c3a8dd48bdc3",
+      "away_team_id": "tm_4a5b121a1cb3",
+      "home_team_name": "Paderborn",
+      "away_team_name": "Dortmund",
+      "is_neutral_venue": false,
+      "venue": "Paderborn Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-31T17:00:00+00:00",
+      "kickoff_bangkok": "2020-06-01T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 6,
+        "observed_at": "2020-05-31T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a00556e633aa77b2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-31T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.18214303245458394,
+        "prob_draw": 0.18933310735022482,
+        "prob_away": 0.6285238601951914,
+        "prob_over_2_5": 0.7193031710256342,
+        "prob_btts_yes": 0.6621463425707796
+      }
+    }
+  ]
+}

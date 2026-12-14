@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-09-15",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5372faefbae7",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_3a6cd26c1357",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Sheffield United",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Sheffield United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-14T18:00:00+00:00",
+      "kickoff_bangkok": "2020-09-15T01:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-09-14T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fb835dabc630a0a2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-14T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3639044859129888,
+        "prob_draw": 0.30131936653669444,
+        "prob_away": 0.3347761475503167,
+        "prob_over_2_5": 0.3882066640470261,
+        "prob_btts_yes": 0.46047237004992986
+      }
+    },
+    {
+      "fixture_id": "fx_e9de55f5de26",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Brighton",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-14T20:15:00+00:00",
+      "kickoff_bangkok": "2020-09-15T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2020-09-14T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b987f10ff96d047d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-14T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31048632492273165,
+        "prob_draw": 0.2650379897082132,
+        "prob_away": 0.42447568536905533,
+        "prob_over_2_5": 0.5190486150011596,
+        "prob_btts_yes": 0.5606857958588205
+      }
+    }
+  ]
+}

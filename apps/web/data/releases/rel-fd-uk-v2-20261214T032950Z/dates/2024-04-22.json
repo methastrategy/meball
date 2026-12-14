@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-04-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1e92db7a371b",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 33,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-21T17:00:00+00:00",
+      "kickoff_bangkok": "2024-04-22T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2024-04-21T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_14fd19d6d94e7637",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-21T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.21496509710990264,
+        "prob_draw": 0.240821185293792,
+        "prob_away": 0.5442137175963053,
+        "prob_over_2_5": 0.518582083044359,
+        "prob_btts_yes": 0.5126042431983721
+      }
+    },
+    {
+      "fixture_id": "fx_df7e5920f401",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 27,
+      "home_team_id": "tm_6bd3a9994fda",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Freiburg",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Freiburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-21T18:30:00+00:00",
+      "kickoff_bangkok": "2024-04-22T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-04-21T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e1c7b2cb87a860c1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-21T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.514492216702299,
+        "prob_draw": 0.21332878185621876,
+        "prob_away": 0.27217900144148216,
+        "prob_over_2_5": 0.6165998182995469,
+        "prob_btts_yes": 0.6240544666347928
+      }
+    },
+    {
+      "fixture_id": "fx_4007e6ab8518",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 33,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Monza",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-21T19:45:00+00:00",
+      "kickoff_bangkok": "2024-04-22T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-04-21T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5698657b5430face",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-21T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3063788688862874,
+        "prob_draw": 0.2532769499520366,
+        "prob_away": 0.44034418116167595,
+        "prob_over_2_5": 0.5296342140430269,
+        "prob_btts_yes": 0.5487147880397943
+      }
+    }
+  ]
+}

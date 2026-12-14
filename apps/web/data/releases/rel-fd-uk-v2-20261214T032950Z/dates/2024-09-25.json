@@ -1,0 +1,42 @@
+{
+  "date_bangkok": "2024-09-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_03bf567ac511",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 5,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_2d63531ba97d",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Como",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-09-24T19:45:00+00:00",
+      "kickoff_bangkok": "2024-09-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2024-09-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a137aefa3f638c4b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2024-09-24T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

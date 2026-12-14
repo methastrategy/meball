@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-02-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8a84fa48b8f8",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 26,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Lecce",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-25T17:00:00+00:00",
+      "kickoff_bangkok": "2024-02-26T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2024-02-25T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9fe347b6d57771ab",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-25T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.12775877611024825,
+        "prob_draw": 0.1977928253967996,
+        "prob_away": 0.674448398492952,
+        "prob_over_2_5": 0.5415095768654848,
+        "prob_btts_yes": 0.47729431332184713
+      }
+    },
+    {
+      "fixture_id": "fx_46c4aa6c9b23",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 21,
+      "home_team_id": "tm_664a898d5188",
+      "away_team_id": "tm_6bd3a9994fda",
+      "home_team_name": "Augsburg",
+      "away_team_name": "Freiburg",
+      "is_neutral_venue": false,
+      "venue": "Augsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-25T18:30:00+00:00",
+      "kickoff_bangkok": "2024-02-26T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-02-25T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_109c1d488d1af367",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-25T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42571008066180493,
+        "prob_draw": 0.22289907478279747,
+        "prob_away": 0.3513908445553975,
+        "prob_over_2_5": 0.6122013724015634,
+        "prob_btts_yes": 0.6324615370578964
+      }
+    },
+    {
+      "fixture_id": "fx_4e7b92a6068d",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 26,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Milan",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-25T19:45:00+00:00",
+      "kickoff_bangkok": "2024-02-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-02-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a2a9e5d5f66cdc9c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-25T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4493522643620876,
+        "prob_draw": 0.24228564614356227,
+        "prob_away": 0.3083620894943501,
+        "prob_over_2_5": 0.5613269749715957,
+        "prob_btts_yes": 0.5805487788249406
+      }
+    }
+  ]
+}

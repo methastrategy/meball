@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-03-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a04f939d4527",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Juventus",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-03T19:45:00+00:00",
+      "kickoff_bangkok": "2025-03-04T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2025-03-03T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_dbef6ca25469344f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-03T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7196877422211064,
+        "prob_draw": 0.17957812133117756,
+        "prob_away": 0.10073413644771605,
+        "prob_over_2_5": 0.5469740596340736,
+        "prob_btts_yes": 0.45249195839281964
+      }
+    }
+  ]
+}

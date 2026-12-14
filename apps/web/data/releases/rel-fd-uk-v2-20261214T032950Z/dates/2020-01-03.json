@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-01-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d49b9a409b03",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-02T20:00:00+00:00",
+      "kickoff_bangkok": "2020-01-03T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-01-02T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a40b7c1ef56d9ba0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-02T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6274836207877384,
+        "prob_draw": 0.222445332483019,
+        "prob_away": 0.1500710467292425,
+        "prob_over_2_5": 0.5262078812538424,
+        "prob_btts_yes": 0.4917303735773524
+      }
+    }
+  ]
+}

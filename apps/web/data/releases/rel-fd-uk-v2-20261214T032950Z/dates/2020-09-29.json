@@ -1,0 +1,112 @@
+{
+  "date_bangkok": "2020-09-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_fb8ec9d2e485",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Fulham",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-28T17:45:00+00:00",
+      "kickoff_bangkok": "2020-09-29T00:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-09-28T19:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b5618d7106a5b02e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-28T16:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_a91fd6e681c2",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Bologna",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-28T19:45:00+00:00",
+      "kickoff_bangkok": "2020-09-29T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2020-09-28T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_51d918dadca9de9b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-28T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43012721451294145,
+        "prob_draw": 0.236541168061834,
+        "prob_away": 0.3333316174252246,
+        "prob_over_2_5": 0.6686312794705641,
+        "prob_btts_yes": 0.6786422244108435
+      }
+    },
+    {
+      "fixture_id": "fx_67fa91760de1",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-28T20:00:00+00:00",
+      "kickoff_bangkok": "2020-09-29T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2020-09-28T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_376fd0acc297eb4c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-28T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6180297384091649,
+        "prob_draw": 0.21454293241518088,
+        "prob_away": 0.1674273291756542,
+        "prob_over_2_5": 0.5901153718927544,
+        "prob_btts_yes": 0.5538555732469842
+      }
+    }
+  ]
+}

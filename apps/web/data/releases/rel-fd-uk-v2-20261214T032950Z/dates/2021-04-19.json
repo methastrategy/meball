@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-04-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d2734ae7fd42",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 31,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Torino",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-18T17:00:00+00:00",
+      "kickoff_bangkok": "2021-04-19T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-04-18T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a70aa46ca56e3ad3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-18T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2984035699622015,
+        "prob_draw": 0.2297125695006582,
+        "prob_away": 0.47188386053714027,
+        "prob_over_2_5": 0.6840608518473997,
+        "prob_btts_yes": 0.6849378165651453
+      }
+    },
+    {
+      "fixture_id": "fx_3771f28485c4",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 31,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Napoli",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-18T19:45:00+00:00",
+      "kickoff_bangkok": "2021-04-19T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-04-18T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bd495d58cb0af91a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-18T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3532803806488735,
+        "prob_draw": 0.24084918085063445,
+        "prob_away": 0.40587043850049204,
+        "prob_over_2_5": 0.6541307461294065,
+        "prob_btts_yes": 0.6693714947214027
+      }
+    }
+  ]
+}

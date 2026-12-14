@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-01-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b42f868134cc",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 21,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Brighton",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-18T20:00:00+00:00",
+      "kickoff_bangkok": "2022-01-19T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-01-18T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9b42b3f810f367f5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-18T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2736138844369105,
+        "prob_draw": 0.2749535251580858,
+        "prob_away": 0.45143259040500366,
+        "prob_over_2_5": 0.4635386856436726,
+        "prob_btts_yes": 0.5110862875659034
+      }
+    }
+  ]
+}

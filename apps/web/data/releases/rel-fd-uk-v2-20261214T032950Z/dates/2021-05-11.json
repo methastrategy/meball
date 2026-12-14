@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-05-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e69d612e5bff",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 35,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Fulham",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-10T20:00:00+00:00",
+      "kickoff_bangkok": "2021-05-11T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-05-10T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9ad5550857c475c8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-10T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39884207644057157,
+        "prob_draw": 0.2913932410823467,
+        "prob_away": 0.3097646824770817,
+        "prob_over_2_5": 0.41830653494754216,
+        "prob_btts_yes": 0.48262553016331283
+      }
+    }
+  ]
+}

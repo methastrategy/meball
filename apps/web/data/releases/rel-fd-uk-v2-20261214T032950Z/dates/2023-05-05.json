@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-05-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_39eabbd96cd5",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 33,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Udinese",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-04T19:45:00+00:00",
+      "kickoff_bangkok": "2023-05-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-05-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f2b4f4dc3dd21a70",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2197365994952803,
+        "prob_draw": 0.2390288538728223,
+        "prob_away": 0.5412345466318974,
+        "prob_over_2_5": 0.5267671265280846,
+        "prob_btts_yes": 0.5225851411011384
+      }
+    },
+    {
+      "fixture_id": "fx_4e25f07012eb",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 33,
+      "home_team_id": "tm_5bf353d09197",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Empoli",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Empoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-04T19:45:00+00:00",
+      "kickoff_bangkok": "2023-05-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2023-05-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_16e915c403e87a8a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33067867216900293,
+        "prob_draw": 0.26609199863128963,
+        "prob_away": 0.4032293291997074,
+        "prob_over_2_5": 0.4999541228986181,
+        "prob_btts_yes": 0.5215551119062889
+      }
+    },
+    {
+      "fixture_id": "fx_8f5a64ec7f34",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 34,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Brighton",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-04T20:00:00+00:00",
+      "kickoff_bangkok": "2023-05-05T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-05-04T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c31a7f39cbc8459e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-04T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.47896066686297606,
+        "prob_draw": 0.24099242983666203,
+        "prob_away": 0.28004690330036197,
+        "prob_over_2_5": 0.5415321366109873,
+        "prob_btts_yes": 0.5531914062897757
+      }
+    }
+  ]
+}

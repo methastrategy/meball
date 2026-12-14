@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-07-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a8759e19723d",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 37,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Parma",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-28T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-29T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-07-28T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7ccd36f809854208",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-28T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2166903930895232,
+        "prob_draw": 0.20661644149157812,
+        "prob_away": 0.5766931654188986,
+        "prob_over_2_5": 0.7146959373542635,
+        "prob_btts_yes": 0.6815689749038883
+      }
+    },
+    {
+      "fixture_id": "fx_ccdc93628b02",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 37,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Inter",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-28T20:45:00+00:00",
+      "kickoff_bangkok": "2020-07-29T03:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-07-28T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0b2010aaff72750e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-28T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5242120009838496,
+        "prob_draw": 0.22760895528332598,
+        "prob_away": 0.2481790437328245,
+        "prob_over_2_5": 0.6574074114385839,
+        "prob_btts_yes": 0.6512640320515265
+      }
+    }
+  ]
+}

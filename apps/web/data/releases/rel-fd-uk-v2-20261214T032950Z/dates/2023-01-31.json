@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-01-31",
+  "fixtures": [
+    {
+      "fixture_id": "fx_522a62e18bb9",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 20,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Udinese",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-30T19:45:00+00:00",
+      "kickoff_bangkok": "2023-01-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-01-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_da9f42c11c136862",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5609677559825603,
+        "prob_draw": 0.2299492731274197,
+        "prob_away": 0.20908297089001995,
+        "prob_over_2_5": 0.5434599992238921,
+        "prob_btts_yes": 0.5342146119560156
+      }
+    }
+  ]
+}

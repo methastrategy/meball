@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-01-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1da8e134abff",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 22,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Bologna",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-17T17:30:00+00:00",
+      "kickoff_bangkok": "2022-01-18T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2022-01-17T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_571caf8246ae645c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-17T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22390579783281378,
+        "prob_draw": 0.22128706167644469,
+        "prob_away": 0.5548071404907415,
+        "prob_over_2_5": 0.6600026771638297,
+        "prob_btts_yes": 0.6434115560991523
+      }
+    },
+    {
+      "fixture_id": "fx_87536ef4eb68",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 22,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Milan",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-17T17:30:00+00:00",
+      "kickoff_bangkok": "2022-01-18T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-01-17T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e6a2fab425bc43b0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-17T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7451552198293694,
+        "prob_draw": 0.15205981452870404,
+        "prob_away": 0.1027849656419266,
+        "prob_over_2_5": 0.7395251962109063,
+        "prob_btts_yes": 0.6049335345580475
+      }
+    },
+    {
+      "fixture_id": "fx_34bf6de74da6",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 22,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-17T19:45:00+00:00",
+      "kickoff_bangkok": "2022-01-18T02:45:00+07:00",
+      "result": {
+        "home_goals": 6,
+        "away_goals": 0,
+        "observed_at": "2022-01-17T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c88d0a1a0b822805",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-17T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5992743742649813,
+        "prob_draw": 0.21496387127095518,
+        "prob_away": 0.18576175446406357,
+        "prob_over_2_5": 0.637224646098758,
+        "prob_btts_yes": 0.605473163384564
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "date_bangkok": "2019-08-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_46b08872bddb",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 2,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Wolves",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-19T20:00:00+00:00",
+      "kickoff_bangkok": "2019-08-20T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-08-19T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ded1ecacb23441ed",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-19T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-10-31",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e1a804b12e15",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 12,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Lazio",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-30T17:00:00+00:00",
+      "kickoff_bangkok": "2022-10-31T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2022-10-30T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4729413d165b65f0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-30T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7260140444409517,
+        "prob_draw": 0.1638903292779901,
+        "prob_away": 0.11009562628105814,
+        "prob_over_2_5": 0.6149698078452083,
+        "prob_btts_yes": 0.5291660292770082
+      }
+    },
+    {
+      "fixture_id": "fx_cdd4c6211a88",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_5c6cd52a1650",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "FC Koln",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "FC Koln Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-30T18:30:00+00:00",
+      "kickoff_bangkok": "2022-10-31T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-10-30T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8a4e93764ad830a3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-30T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.469622612134543,
+        "prob_draw": 0.21668779085707313,
+        "prob_away": 0.31368959700838395,
+        "prob_over_2_5": 0.6238148247247187,
+        "prob_btts_yes": 0.6396312782883324
+      }
+    },
+    {
+      "fixture_id": "fx_a20a49542672",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 12,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Torino",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-30T19:45:00+00:00",
+      "kickoff_bangkok": "2022-10-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-10-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c1bdba8d721611f2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2267238698415814,
+        "prob_draw": 0.24069427543138813,
+        "prob_away": 0.5325818547270306,
+        "prob_over_2_5": 0.5271152111128985,
+        "prob_btts_yes": 0.5257114037066181
+      }
+    }
+  ]
+}

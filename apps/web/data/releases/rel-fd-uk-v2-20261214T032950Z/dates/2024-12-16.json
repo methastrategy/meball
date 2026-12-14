@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2024-12-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b99092b03b9a",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 16,
+      "home_team_id": "tm_2d63531ba97d",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Como",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Como Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-15T17:00:00+00:00",
+      "kickoff_bangkok": "2024-12-16T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-12-15T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3045a0c820a9215a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-15T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34857871961489917,
+        "prob_draw": 0.26129851861540365,
+        "prob_away": 0.3901227617696973,
+        "prob_over_2_5": 0.5149262659521749,
+        "prob_btts_yes": 0.5378608610458646
+      }
+    },
+    {
+      "fixture_id": "fx_e3f1e25dea42",
+      "competition_code": "BUNDESLIGA",
+      "season": "2024/25",
+      "matchday": 13,
+      "home_team_id": "tm_eabc48596012",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "RB Leipzig",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "RB Leipzig Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-15T18:30:00+00:00",
+      "kickoff_bangkok": "2024-12-16T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-12-15T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_eb45404b25694cb8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-15T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5640413822114095,
+        "prob_draw": 0.1976157728117461,
+        "prob_away": 0.23834284497684444,
+        "prob_over_2_5": 0.6477538139248096,
+        "prob_btts_yes": 0.6438837639996763
+      }
+    },
+    {
+      "fixture_id": "fx_b67953473983",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 16,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-15T19:00:00+00:00",
+      "kickoff_bangkok": "2024-12-16T02:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-12-15T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bac9802a0ca5e0ef",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-15T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6467011792068317,
+        "prob_draw": 0.17741829451528746,
+        "prob_away": 0.1758805262778809,
+        "prob_over_2_5": 0.6615677773118774,
+        "prob_btts_yes": 0.6283391053573567
+      }
+    },
+    {
+      "fixture_id": "fx_fc089e9b3674",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 16,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Southampton",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-15T19:00:00+00:00",
+      "kickoff_bangkok": "2024-12-16T02:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 5,
+        "observed_at": "2024-12-15T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_569ed6be968d7324",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-15T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1875792659655278,
+        "prob_draw": 0.20104615120827868,
+        "prob_away": 0.6113745828261935,
+        "prob_over_2_5": 0.5956376164762711,
+        "prob_btts_yes": 0.5711422076664018
+      }
+    },
+    {
+      "fixture_id": "fx_ff4346f57820",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 16,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Milan",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-15T19:45:00+00:00",
+      "kickoff_bangkok": "2024-12-16T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2024-12-15T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a09248e798ef5dc1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-15T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6244648733671304,
+        "prob_draw": 0.21462132893658262,
+        "prob_away": 0.1609137976962869,
+        "prob_over_2_5": 0.5389375424909568,
+        "prob_btts_yes": 0.5022273853470467
+      }
+    }
+  ]
+}

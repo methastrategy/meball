@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-11-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2046c7e7cd97",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 11,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Bologna",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-01T19:45:00+00:00",
+      "kickoff_bangkok": "2021-11-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-11-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d63163ffb8f88039",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5037931226714282,
+        "prob_draw": 0.2264765642848296,
+        "prob_away": 0.2697303130437422,
+        "prob_over_2_5": 0.6799031452121527,
+        "prob_btts_yes": 0.6749727648341882
+      }
+    },
+    {
+      "fixture_id": "fx_7ae1b49ea3b1",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 10,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Wolves",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-01T20:00:00+00:00",
+      "kickoff_bangkok": "2021-11-02T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-11-01T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_066439fa6d54c716",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-01T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4149173977272173,
+        "prob_draw": 0.2783296229352821,
+        "prob_away": 0.30675297933750073,
+        "prob_over_2_5": 0.46526700903740276,
+        "prob_btts_yes": 0.5189280965296834
+      }
+    }
+  ]
+}

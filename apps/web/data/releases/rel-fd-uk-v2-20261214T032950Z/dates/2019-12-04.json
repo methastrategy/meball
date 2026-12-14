@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2019-12-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c87175e1bebe",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 15,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_9ee1ab15d277",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Bournemouth",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-03T19:30:00+00:00",
+      "kickoff_bangkok": "2019-12-04T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-12-03T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d37910e564cfe034",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-03T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4260005998677819,
+        "prob_draw": 0.2640022305292169,
+        "prob_away": 0.30999716960300117,
+        "prob_over_2_5": 0.5231196363853174,
+        "prob_btts_yes": 0.5637068790015846
+      }
+    },
+    {
+      "fixture_id": "fx_ff77c3648ecf",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 15,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Burnley",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-03T20:15:00+00:00",
+      "kickoff_bangkok": "2019-12-04T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2019-12-03T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bb93ed3f6f4f6ccb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-03T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28354527620606174,
+        "prob_draw": 0.23561422219160874,
+        "prob_away": 0.48084050160232955,
+        "prob_over_2_5": 0.631539513952167,
+        "prob_btts_yes": 0.6399660416128053
+      }
+    }
+  ]
+}

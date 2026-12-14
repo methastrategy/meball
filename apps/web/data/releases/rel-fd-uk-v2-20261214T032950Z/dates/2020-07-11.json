@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-07-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9577f6696210",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 35,
+      "home_team_id": "tm_ac39dd82fb72",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Watford",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Watford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-11T12:30:00+00:00",
+      "kickoff_bangkok": "2020-07-11T19:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-07-11T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3a1f730c16a2cfde",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-11T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42716187871776873,
+        "prob_draw": 0.2745044558750087,
+        "prob_away": 0.2983336654072226,
+        "prob_over_2_5": 0.47686259018069455,
+        "prob_btts_yes": 0.5265172697000559
+      }
+    },
+    {
+      "fixture_id": "fx_dae97bb36230",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 35,
+      "home_team_id": "tm_84437d36dfcc",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Norwich",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Norwich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-11T12:30:00+00:00",
+      "kickoff_bangkok": "2020-07-11T19:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2020-07-11T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_64bb1dda30a58302",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-11T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3743931396473799,
+        "prob_draw": 0.27359997430922667,
+        "prob_away": 0.35200688604339336,
+        "prob_over_2_5": 0.4928717863824202,
+        "prob_btts_yes": 0.5441760091822027
+      }
+    },
+    {
+      "fixture_id": "fx_5efdbaf61880",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 35,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-11T15:00:00+00:00",
+      "kickoff_bangkok": "2020-07-11T22:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-07-11T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_44c891934afc8e72",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-11T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6844884451785074,
+        "prob_draw": 0.1989341706411116,
+        "prob_away": 0.11657738418038104,
+        "prob_over_2_5": 0.5491633812407962,
+        "prob_btts_yes": 0.4719632628121296
+      }
+    },
+    {
+      "fixture_id": "fx_29eb1bd04dd7",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 32,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Lazio",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-11T16:15:00+00:00",
+      "kickoff_bangkok": "2020-07-11T23:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-07-11T18:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_49f14822839b88f7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-11T15:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.559752569957123,
+        "prob_draw": 0.20782939674645576,
+        "prob_away": 0.23241803329642124,
+        "prob_over_2_5": 0.7269508771205424,
+        "prob_btts_yes": 0.697914092642159
+      }
+    }
+  ]
+}

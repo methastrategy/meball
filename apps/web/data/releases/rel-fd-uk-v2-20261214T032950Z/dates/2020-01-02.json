@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-01-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0b16a8ef7dc6",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_9ee1ab15d277",
+      "home_team_name": "West Ham",
+      "away_team_name": "Bournemouth",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T17:30:00+00:00",
+      "kickoff_bangkok": "2020-01-02T00:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-01-01T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c5c2222034cde930",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42776805049389843,
+        "prob_draw": 0.2658540173713671,
+        "prob_away": 0.30637793213473447,
+        "prob_over_2_5": 0.5142041558087223,
+        "prob_btts_yes": 0.5563733009259632
+      }
+    },
+    {
+      "fixture_id": "fx_a07a08128813",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Man City",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T17:30:00+00:00",
+      "kickoff_bangkok": "2020-01-02T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-01-01T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_697be93eabfd46e9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6401544002545815,
+        "prob_draw": 0.1989358121089272,
+        "prob_away": 0.1609097876364913,
+        "prob_over_2_5": 0.6465426968676805,
+        "prob_btts_yes": 0.591164625783457
+      }
+    },
+    {
+      "fixture_id": "fx_d5d67b9a5c85",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_84437d36dfcc",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Norwich",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Norwich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T17:30:00+00:00",
+      "kickoff_bangkok": "2020-01-02T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-01-01T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5b09c5839c163807",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3487351571858638,
+        "prob_draw": 0.27259977364070115,
+        "prob_away": 0.3786650691734352,
+        "prob_over_2_5": 0.49668610423423526,
+        "prob_btts_yes": 0.5470301577524674
+      }
+    },
+    {
+      "fixture_id": "fx_0ccba9cd5bab",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T20:00:00+00:00",
+      "kickoff_bangkok": "2020-01-02T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-01-01T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_606ec54daa755c8a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3097080474823508,
+        "prob_draw": 0.2529776152681028,
+        "prob_away": 0.43731433724954644,
+        "prob_over_2_5": 0.5694013060679493,
+        "prob_btts_yes": 0.5986434198253154
+      }
+    }
+  ]
+}

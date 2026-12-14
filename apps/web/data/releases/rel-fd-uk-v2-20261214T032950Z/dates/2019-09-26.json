@@ -1,0 +1,271 @@
+{
+  "date_bangkok": "2019-09-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_60140cba2bb6",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Roma",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-25T18:00:00+00:00",
+      "kickoff_bangkok": "2019-09-26T01:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2019-09-25T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1ff874f707c5b92e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-25T17:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_073536ebb277",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Genoa",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-25T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2019-09-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_62c2f5aa3dd2001f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-25T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_1fa50dc5a7ca",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_3285737d9acb",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Spal",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Spal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-25T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2019-09-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d727a48542e04e89",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-25T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_258df6071581",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Inter",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-25T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-09-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_314eb692a309812b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-25T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_9af2a7c5056b",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-25T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-09-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9269e88b11ec5015",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-25T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_afabd94004ee",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Parma",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-25T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-09-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_eacfd6d69eaa85a4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-25T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_efe10a2d2f5c",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Napoli",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-25T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2019-09-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4ec7c3ee637be812",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-25T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

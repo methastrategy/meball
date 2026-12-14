@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-04-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cf885f6c43f0",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 31,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-04T19:30:00+00:00",
+      "kickoff_bangkok": "2024-04-05T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2024-04-04T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_95ded572c133ef30",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-04T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.9022194477479232,
+        "prob_draw": 0.06788449144126371,
+        "prob_away": 0.02989606081081305,
+        "prob_over_2_5": 0.7303782630577468,
+        "prob_btts_yes": 0.47108009072981255
+      }
+    },
+    {
+      "fixture_id": "fx_45b98ff00fe7",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 31,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-04T20:15:00+00:00",
+      "kickoff_bangkok": "2024-04-05T03:15:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "observed_at": "2024-04-04T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0ed2e71b954aba94",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-04T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44080242119005075,
+        "prob_draw": 0.23268150868321086,
+        "prob_away": 0.3265160701267384,
+        "prob_over_2_5": 0.5818886021696814,
+        "prob_btts_yes": 0.6011030559135488
+      }
+    }
+  ]
+}

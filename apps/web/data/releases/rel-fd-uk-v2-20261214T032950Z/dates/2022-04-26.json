@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-04-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ae0b7ba434e9",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 34,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-25T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-04-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a2c8e9e9e9157d44",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-25T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3176672282816626,
+        "prob_draw": 0.24069861651415475,
+        "prob_away": 0.44163415520418264,
+        "prob_over_2_5": 0.6451236482469768,
+        "prob_btts_yes": 0.6590563941055944
+      }
+    },
+    {
+      "fixture_id": "fx_066d029f6bf5",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 34,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_a3c54299658a",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Leeds",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-25T20:00:00+00:00",
+      "kickoff_bangkok": "2022-04-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-04-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_018546f7c7543ea9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-25T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4887990966886174,
+        "prob_draw": 0.2464295874316227,
+        "prob_away": 0.2647713158797601,
+        "prob_over_2_5": 0.5716167298213866,
+        "prob_btts_yes": 0.5900719019644626
+      }
+    }
+  ]
+}

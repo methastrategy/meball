@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-04-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b6bb028c354c",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 31,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-03T17:00:00+00:00",
+      "kickoff_bangkok": "2022-04-04T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-04-03T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_359afe6e41b2eadb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-03T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28448588988535867,
+        "prob_draw": 0.23932593874680191,
+        "prob_away": 0.4761881713678395,
+        "prob_over_2_5": 0.6346050965775248,
+        "prob_btts_yes": 0.644956125065452
+      }
+    },
+    {
+      "fixture_id": "fx_f5f3f4617173",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 31,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Juventus",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-03T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-04T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-04-03T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_02d449d28eb1ae0a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-03T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3861802410564475,
+        "prob_draw": 0.25487157397974464,
+        "prob_away": 0.35894818496380776,
+        "prob_over_2_5": 0.5929852366335492,
+        "prob_btts_yes": 0.6234769102352331
+      }
+    }
+  ]
+}

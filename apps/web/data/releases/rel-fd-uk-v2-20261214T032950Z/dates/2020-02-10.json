@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-02-10",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b096e90b1f8c",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 19,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_eabc48596012",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "RB Leipzig",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-02-09T17:00:00+00:00",
+      "kickoff_bangkok": "2020-02-10T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-02-09T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c2f6b4ca4c6ab5b1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-02-09T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5588620819116714,
+        "prob_draw": 0.18969505723593164,
+        "prob_away": 0.2514428608523971,
+        "prob_over_2_5": 0.8043119371455333,
+        "prob_btts_yes": 0.7635151166254676
+      }
+    },
+    {
+      "fixture_id": "fx_c6ead3a7ef8f",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 23,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Parma",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-02-09T17:00:00+00:00",
+      "kickoff_bangkok": "2020-02-10T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2020-02-09T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b00907a550faa1b8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-02-09T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2576446998434869,
+        "prob_draw": 0.2313759152094595,
+        "prob_away": 0.5109793849470535,
+        "prob_over_2_5": 0.6494502807109265,
+        "prob_btts_yes": 0.6485395596245629
+      }
+    },
+    {
+      "fixture_id": "fx_534f532ead91",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 23,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Inter",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-02-09T19:45:00+00:00",
+      "kickoff_bangkok": "2020-02-10T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2020-02-09T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a69423585354fc6c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-02-09T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5932139379659211,
+        "prob_draw": 0.22505929454116494,
+        "prob_away": 0.18172676749291386,
+        "prob_over_2_5": 0.5887473881295857,
+        "prob_btts_yes": 0.5666787927919162
+      }
+    }
+  ]
+}

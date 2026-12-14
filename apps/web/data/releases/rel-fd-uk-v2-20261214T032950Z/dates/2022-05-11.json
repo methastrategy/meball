@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-05-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8aca6ac96325",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 36,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-10T20:00:00+00:00",
+      "kickoff_bangkok": "2022-05-11T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-05-10T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a9b89aa664ac152c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-10T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.19087029752842602,
+        "prob_draw": 0.2328875344622302,
+        "prob_away": 0.5762421680093438,
+        "prob_over_2_5": 0.5501426217387947,
+        "prob_btts_yes": 0.5407096320068578
+      }
+    }
+  ]
+}

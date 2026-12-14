@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-01-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6ad823ed5e59",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 13,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-03T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-04T00:00:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 2,
+        "observed_at": "2021-01-03T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_63100776afd93609",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-03T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8047538128652225,
+        "prob_draw": 0.11678027866350721,
+        "prob_away": 0.07846590847127022,
+        "prob_over_2_5": 0.8117818046927723,
+        "prob_btts_yes": 0.6273200100795295
+      }
+    },
+    {
+      "fixture_id": "fx_edc76e0dbbfc",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 15,
+      "home_team_id": "tm_c7221574be63",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Benevento",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Benevento Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-03T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-04T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-01-03T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2048b43a50d3a0a3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-03T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.24587843198809517,
+        "prob_draw": 0.2319695430091037,
+        "prob_away": 0.5221520250028012,
+        "prob_over_2_5": 0.6367257750184848,
+        "prob_btts_yes": 0.635007817164449
+      }
+    },
+    {
+      "fixture_id": "fx_9f231d151f3d",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 15,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Juventus",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-03T19:45:00+00:00",
+      "kickoff_bangkok": "2021-01-04T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2021-01-03T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_baeccfbff6cd3e5c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-03T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6040601668768772,
+        "prob_draw": 0.21745909235760164,
+        "prob_away": 0.17848074076552117,
+        "prob_over_2_5": 0.615414216393148,
+        "prob_btts_yes": 0.5842483671587667
+      }
+    }
+  ]
+}

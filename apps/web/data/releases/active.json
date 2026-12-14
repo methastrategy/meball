@@ -1,7 +1,7 @@
 {
-  "release_id": "rel-fd-uk-v1-20261206T071137Z",
+  "release_id": "rel-fd-uk-v2-20261214T032950Z",
   "schema_version": "2.0.0",
-  "dataset_version": "fd-uk-v1",
-  "experiment_id": "exp-fd-uk-v1",
-  "updated_at": "2026-12-06T07:11:37.178727+00:00"
+  "dataset_version": "fd-uk-v2",
+  "experiment_id": "exp-fd-uk-v2",
+  "updated_at": "2026-12-14T03:29:50.873182+00:00"
 }

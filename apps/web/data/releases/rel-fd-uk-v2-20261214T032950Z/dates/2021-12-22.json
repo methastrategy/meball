@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-12-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_15f87decec91",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Juventus",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-21T19:45:00+00:00",
+      "kickoff_bangkok": "2021-12-22T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-12-21T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_adafc0397e43a3b2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-21T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7468609575224076,
+        "prob_draw": 0.1577325865117211,
+        "prob_away": 0.09540645596587133,
+        "prob_over_2_5": 0.6901596746843965,
+        "prob_btts_yes": 0.5527924590979004
+      }
+    },
+    {
+      "fixture_id": "fx_33db3ab8c58a",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Genoa",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-21T19:45:00+00:00",
+      "kickoff_bangkok": "2021-12-22T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-12-21T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8e0ac88bfe98af5f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-21T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1708595006245162,
+        "prob_draw": 0.19373677656340277,
+        "prob_away": 0.6354037228120811,
+        "prob_over_2_5": 0.7049979484591209,
+        "prob_btts_yes": 0.6469306120234547
+      }
+    },
+    {
+      "fixture_id": "fx_205cb08bee58",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_f880204f8685",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Venezia",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Venezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-22T15:30:00+00:00",
+      "kickoff_bangkok": "2021-12-22T22:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-12-22T17:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3e0b523e0b1250ac",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-22T14:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2894830579664615,
+        "prob_draw": 0.23454616452394494,
+        "prob_away": 0.47597077750959355,
+        "prob_over_2_5": 0.6581506078467532,
+        "prob_btts_yes": 0.6636606647584503
+      }
+    },
+    {
+      "fixture_id": "fx_841bb314a008",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-22T15:30:00+00:00",
+      "kickoff_bangkok": "2021-12-22T22:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2021-12-22T17:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b65103f3aee5a773",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-22T14:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5638759031031843,
+        "prob_draw": 0.20906661530063386,
+        "prob_away": 0.227057481596182,
+        "prob_over_2_5": 0.7159463235524273,
+        "prob_btts_yes": 0.6872107819308675
+      }
+    }
+  ]
+}

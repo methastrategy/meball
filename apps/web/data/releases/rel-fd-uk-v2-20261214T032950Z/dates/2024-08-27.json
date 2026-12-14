@@ -1,0 +1,77 @@
+{
+  "date_bangkok": "2024-08-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_f421aa6f1db8",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 2,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_2d63531ba97d",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Como",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-26T17:30:00+00:00",
+      "kickoff_bangkok": "2024-08-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-08-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f54df97805fe91d9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2024-08-26T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_3df8b83d6974",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 2,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Verona",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-26T19:45:00+00:00",
+      "kickoff_bangkok": "2024-08-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2024-08-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bc1ba49d5edc1910",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.27273633146214915,
+        "prob_draw": 0.26985112449771614,
+        "prob_away": 0.4574125440401348,
+        "prob_over_2_5": 0.4756556773512412,
+        "prob_btts_yes": 0.48866061671593625
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-10-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9851fdf7db39",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 7,
+      "home_team_id": "tm_20f7a14cb8ad",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Luton",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Luton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-10-03T19:30:00+00:00",
+      "kickoff_bangkok": "2023-10-04T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2023-10-03T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_07dc6030497160d5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-10-03T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5141678927996363,
+        "prob_draw": 0.24551803199866842,
+        "prob_away": 0.2403140752016952,
+        "prob_over_2_5": 0.5090641975509069,
+        "prob_btts_yes": 0.5099863911201864
+      }
+    }
+  ]
+}

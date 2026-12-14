@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-01-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c14770e5d5d1",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 18,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-17T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-18T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-01-17T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8f44308df31c78ff",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-17T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7551047778429941,
+        "prob_draw": 0.14660572898575097,
+        "prob_away": 0.0982894931712549,
+        "prob_over_2_5": 0.7516404630940223,
+        "prob_btts_yes": 0.6087228107171744
+      }
+    },
+    {
+      "fixture_id": "fx_f2cd7b5a9806",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 15,
+      "home_team_id": "tm_cbdf17dcbdbf",
+      "away_team_id": "tm_c6c9f4a186a3",
+      "home_team_name": "Ein Frankfurt",
+      "away_team_name": "Schalke 04",
+      "is_neutral_venue": false,
+      "venue": "Ein Frankfurt Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-17T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-18T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-01-17T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6d00f45d321cf1b7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-17T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6734789397682839,
+        "prob_draw": 0.17359388728194877,
+        "prob_away": 0.15292717294976735,
+        "prob_over_2_5": 0.7389839437564707,
+        "prob_btts_yes": 0.6561035390589173
+      }
+    },
+    {
+      "fixture_id": "fx_df536a795876",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 18,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Man City",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-17T19:15:00+00:00",
+      "kickoff_bangkok": "2021-01-18T02:15:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2021-01-17T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_882789d6a2484e6b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-17T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7274031397499682,
+        "prob_draw": 0.1776499739964693,
+        "prob_away": 0.09494688625356255,
+        "prob_over_2_5": 0.5793468967876709,
+        "prob_btts_yes": 0.4626362435032766
+      }
+    },
+    {
+      "fixture_id": "fx_3572343f2e33",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 18,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Inter",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-17T19:45:00+00:00",
+      "kickoff_bangkok": "2021-01-18T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-01-17T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_da0af034945479e9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-17T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.48731552288524516,
+        "prob_draw": 0.22585276667974727,
+        "prob_away": 0.28683171043500766,
+        "prob_over_2_5": 0.6941468040317865,
+        "prob_btts_yes": 0.6900501652026545
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-03-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_82bddd07e4f3",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 27,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-03-07T20:00:00+00:00",
+      "kickoff_bangkok": "2022-03-08T03:00:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 0,
+        "observed_at": "2022-03-07T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9c4ad662de2c75a2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-03-07T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.567720568647528,
+        "prob_draw": 0.23198871987684747,
+        "prob_away": 0.20029071147562463,
+        "prob_over_2_5": 0.5666148110671958,
+        "prob_btts_yes": 0.5586342070899413
+      }
+    }
+  ]
+}

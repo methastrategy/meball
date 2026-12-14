@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-11-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cd01df6567a6",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 12,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Lazio",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-11-12T17:00:00+00:00",
+      "kickoff_bangkok": "2023-11-13T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2023-11-12T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1bca53435756cbdd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-11-12T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.45084385217745104,
+        "prob_draw": 0.2621898378970789,
+        "prob_away": 0.28696630992546995,
+        "prob_over_2_5": 0.4999592920027803,
+        "prob_btts_yes": 0.5158170730782318
+      }
+    },
+    {
+      "fixture_id": "fx_94f2f28c8b76",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 10,
+      "home_team_id": "tm_eabc48596012",
+      "away_team_id": "tm_6bd3a9994fda",
+      "home_team_name": "RB Leipzig",
+      "away_team_name": "Freiburg",
+      "is_neutral_venue": false,
+      "venue": "RB Leipzig Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-11-12T18:30:00+00:00",
+      "kickoff_bangkok": "2023-11-13T01:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2023-11-12T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f6578f5bb973afe5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-11-12T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7005111992549831,
+        "prob_draw": 0.16343131675209213,
+        "prob_away": 0.1360574839929249,
+        "prob_over_2_5": 0.646305397811834,
+        "prob_btts_yes": 0.5823608168575348
+      }
+    },
+    {
+      "fixture_id": "fx_4953b3e8311e",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 12,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_f72ae70fcd5e",
+      "home_team_name": "Inter",
+      "away_team_name": "Frosinone",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-11-12T19:45:00+00:00",
+      "kickoff_bangkok": "2023-11-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-11-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_09ac669471776c9b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-11-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7313001413818958,
+        "prob_draw": 0.16352631435561077,
+        "prob_away": 0.10517354426249353,
+        "prob_over_2_5": 0.6061599924486152,
+        "prob_btts_yes": 0.5147333144470032
+      }
+    }
+  ]
+}

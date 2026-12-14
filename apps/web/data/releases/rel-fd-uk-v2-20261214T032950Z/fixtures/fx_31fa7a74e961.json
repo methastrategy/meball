@@ -1,0 +1,102 @@
+{
+  "fixture": {
+    "fixture_id": "fx_31fa7a74e961",
+    "provider_fixture_id": "2122_I1_0044_20210922_Salernitana_Verona",
+    "source_id": "football_data_uk",
+    "competition_code": "SERIE_A",
+    "season": "2021/22",
+    "matchday": 5,
+    "home_team_id": "tm_e351b22bb936",
+    "away_team_id": "tm_22e4fe5e3871",
+    "home_team_name": "Salernitana",
+    "away_team_name": "Verona",
+    "is_neutral_venue": false,
+    "created_at": "2021-09-15T17:30:00Z"
+  },
+  "latest_schedule": {
+    "revision_id": "frev_54c0d6c682a5",
+    "fixture_id": "fx_31fa7a74e961",
+    "kickoff_utc": "2021-09-22T17:30:00Z",
+    "status": "FINISHED",
+    "venue": "Salernitana Stadium",
+    "is_neutral_venue": false,
+    "observed_at": "2021-09-15T17:30:00Z",
+    "effective_from": "2021-09-15T17:30:00Z",
+    "revision_seq": 1,
+    "reason": "football_data_uk_csv"
+  },
+  "kickoff_bangkok": "2021-09-23T00:30:00+07:00",
+  "latest_result": {
+    "revision_id": "rrev_be151779784f",
+    "fixture_id": "fx_31fa7a74e961",
+    "home_goals": 2,
+    "away_goals": 2,
+    "home_shots": 15,
+    "away_shots": 10,
+    "home_sot": 4,
+    "away_sot": 5,
+    "observed_at": "2021-09-22T19:30:00Z",
+    "effective_from": "2021-09-22T19:30:00Z",
+    "revision_seq": 1,
+    "is_regulation_time": true,
+    "reason": "football_data_uk_ft"
+  },
+  "fixture_revisions": [
+    {
+      "revision_id": "frev_54c0d6c682a5",
+      "fixture_id": "fx_31fa7a74e961",
+      "kickoff_utc": "2021-09-22T17:30:00Z",
+      "status": "FINISHED",
+      "venue": "Salernitana Stadium",
+      "is_neutral_venue": false,
+      "observed_at": "2021-09-15T17:30:00Z",
+      "effective_from": "2021-09-15T17:30:00Z",
+      "revision_seq": 1,
+      "reason": "football_data_uk_csv"
+    }
+  ],
+  "result_revisions": [
+    {
+      "revision_id": "rrev_be151779784f",
+      "fixture_id": "fx_31fa7a74e961",
+      "home_goals": 2,
+      "away_goals": 2,
+      "home_shots": null,
+      "away_shots": null,
+      "home_sot": null,
+      "away_sot": null,
+      "observed_at": "2021-09-22T19:30:00Z",
+      "effective_from": "2021-09-22T19:30:00Z",
+      "revision_seq": 1,
+      "is_regulation_time": true,
+      "reason": "football_data_uk_ft"
+    }
+  ],
+  "forecast": {
+    "forecast_id": "fc_11053ab5e85b4b92",
+    "fixture_id": "fx_31fa7a74e961",
+    "dataset_version": "fd-uk-v2",
+    "model_id": "D03",
+    "issuance_mode": "HISTORICAL_REPLAY",
+    "disposition": "ABSTAIN",
+    "calibration_status": "UNVALIDATED_RESEARCH",
+    "data_cutoff_at": "2021-09-22T16:30:00Z",
+    "observed_at": "2021-09-22T16:30:00Z",
+    "effective_from": "2021-09-22T16:30:00Z",
+    "input_manifest_hash": "a8ffb17618dd9015db2a413aa3afaf394a96e35e6fa15990d57105338e34ac25",
+    "home_elo": 1439.27,
+    "away_elo": 1442.27,
+    "lambda_home": null,
+    "lambda_away": null,
+    "home_history_count": 4,
+    "away_history_count": 80,
+    "coverage": 0.9,
+    "confidence_tier": "ABSTAIN",
+    "recommended_pick": "ABSTAIN",
+    "market_anchor_used": false,
+    "reason_codes": [
+      "COLD_START_HOME"
+    ],
+    "probabilities": null
+  }
+}

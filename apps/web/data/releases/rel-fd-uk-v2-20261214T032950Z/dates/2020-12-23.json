@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-12-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a35d8d711acb",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 13,
+      "home_team_id": "tm_a61853813c21",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Crotone",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Crotone Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-22T17:30:00+00:00",
+      "kickoff_bangkok": "2020-12-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-12-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_25b6cc7ef516ff29",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.38393953388100693,
+        "prob_draw": 0.25487826578536765,
+        "prob_away": 0.3611822003336254,
+        "prob_over_2_5": 0.5931297520762299,
+        "prob_btts_yes": 0.6236513711287915
+      }
+    },
+    {
+      "fixture_id": "fx_5590cdc1cedf",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 13,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Juventus",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-22T19:45:00+00:00",
+      "kickoff_bangkok": "2020-12-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-12-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ba8c19ae7710ca11",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6247800761668991,
+        "prob_draw": 0.20688363886688024,
+        "prob_away": 0.16833628496622055,
+        "prob_over_2_5": 0.6436049933917515,
+        "prob_btts_yes": 0.5979692707697657
+      }
+    }
+  ]
+}

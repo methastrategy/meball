@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-05-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e6b0ea576a74",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 37,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-20T17:30:00+00:00",
+      "kickoff_bangkok": "2024-05-21T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-05-20T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b2020ae891e30c7a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-20T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3219578257884027,
+        "prob_draw": 0.2696820900961156,
+        "prob_away": 0.4083600841154816,
+        "prob_over_2_5": 0.48918739152163293,
+        "prob_btts_yes": 0.5098748087639304
+      }
+    },
+    {
+      "fixture_id": "fx_a4c18d3f64f3",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 37,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Bologna",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-20T19:45:00+00:00",
+      "kickoff_bangkok": "2024-05-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2024-05-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ebe20c209be12250",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43933201892840484,
+        "prob_draw": 0.2803503334401442,
+        "prob_away": 0.2803176476314509,
+        "prob_over_2_5": 0.4529067446779486,
+        "prob_btts_yes": 0.46743112621273447
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-07-24",
+  "fixtures": [
+    {
+      "fixture_id": "fx_be59594bb9b6",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 35,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Udinese",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-23T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-24T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-07-23T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a51c476dd5ddd204",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-23T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2337594168492703,
+        "prob_draw": 0.22701956939651602,
+        "prob_away": 0.5392210137542137,
+        "prob_over_2_5": 0.6460689892758218,
+        "prob_btts_yes": 0.6372530202974144
+      }
+    },
+    {
+      "fixture_id": "fx_5ade842cbca4",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 35,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Lazio",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-23T20:45:00+00:00",
+      "kickoff_bangkok": "2020-07-24T03:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-07-23T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1fb630f4ba307069",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-23T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5838279235574246,
+        "prob_draw": 0.21547056058147493,
+        "prob_away": 0.20070151586110035,
+        "prob_over_2_5": 0.6563655124788995,
+        "prob_btts_yes": 0.6289173676111878
+      }
+    }
+  ]
+}

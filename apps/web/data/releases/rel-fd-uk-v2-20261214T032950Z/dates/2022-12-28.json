@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-12-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_de61f901b845",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_9ee1ab15d277",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Bournemouth",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-27T17:30:00+00:00",
+      "kickoff_bangkok": "2022-12-28T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-12-27T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a46e9c3598e2b0f7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-27T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6642128069135875,
+        "prob_draw": 0.19591949370621695,
+        "prob_away": 0.1398676993801956,
+        "prob_over_2_5": 0.5515876285589633,
+        "prob_btts_yes": 0.49472362743536363
+      }
+    },
+    {
+      "fixture_id": "fx_4b24c3baa27b",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_21da871ce3be",
+      "home_team_name": "Man United",
+      "away_team_name": "Nott'm Forest",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-27T20:00:00+00:00",
+      "kickoff_bangkok": "2022-12-28T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-12-27T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a24fd8749281fca8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-27T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6367794263361447,
+        "prob_draw": 0.2063241255997716,
+        "prob_away": 0.1568964480640838,
+        "prob_over_2_5": 0.5440528360794311,
+        "prob_btts_yes": 0.501085903866637
+      }
+    }
+  ]
+}

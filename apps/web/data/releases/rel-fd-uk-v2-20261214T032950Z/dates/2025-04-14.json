@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-04-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_068d0b180a7e",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 32,
+      "home_team_id": "tm_2d63531ba97d",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Como",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Como Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-13T17:00:00+00:00",
+      "kickoff_bangkok": "2025-04-14T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2025-04-13T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c05c522db0ba1633",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-13T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4353799703930443,
+        "prob_draw": 0.2719933045057813,
+        "prob_away": 0.2926267251011744,
+        "prob_over_2_5": 0.4767559245258671,
+        "prob_btts_yes": 0.493548975652437
+      }
+    },
+    {
+      "fixture_id": "fx_6563ceeed206",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 32,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Lazio",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-13T19:45:00+00:00",
+      "kickoff_bangkok": "2025-04-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-04-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1505ff8f01e33759",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42757945941055325,
+        "prob_draw": 0.2647528060438508,
+        "prob_away": 0.30766773454559593,
+        "prob_over_2_5": 0.49911982870758764,
+        "prob_btts_yes": 0.5182832491317375
+      }
+    }
+  ]
+}

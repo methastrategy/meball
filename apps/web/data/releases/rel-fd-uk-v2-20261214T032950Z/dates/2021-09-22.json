@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-09-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5705d58d5291",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 5,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Bologna",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-21T17:30:00+00:00",
+      "kickoff_bangkok": "2021-09-22T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2021-09-21T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c77f4a376ed2995f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-21T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.47173887730674324,
+        "prob_draw": 0.2310746371218749,
+        "prob_away": 0.29718648557138194,
+        "prob_over_2_5": 0.6775002992913683,
+        "prob_btts_yes": 0.6797712573644937
+      }
+    },
+    {
+      "fixture_id": "fx_0328be4f5083",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 5,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-21T19:45:00+00:00",
+      "kickoff_bangkok": "2021-09-22T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-09-21T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7e40ff97d38e3312",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-21T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6334554530369755,
+        "prob_draw": 0.19133638258127128,
+        "prob_away": 0.1752081643817533,
+        "prob_over_2_5": 0.7227223176249489,
+        "prob_btts_yes": 0.663925942230903
+      }
+    },
+    {
+      "fixture_id": "fx_58306cea1034",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 5,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-21T19:45:00+00:00",
+      "kickoff_bangkok": "2021-09-22T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-09-21T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c5786e070e9ab38c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-21T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.20400696664183124,
+        "prob_draw": 0.21742564673913636,
+        "prob_away": 0.5785673866190324,
+        "prob_over_2_5": 0.6523974194170018,
+        "prob_btts_yes": 0.627771195439839
+      }
+    }
+  ]
+}

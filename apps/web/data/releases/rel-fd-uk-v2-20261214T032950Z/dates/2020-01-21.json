@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-01-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9736565fc5e2",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 20,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_3285737d9acb",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Spal",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-20T19:45:00+00:00",
+      "kickoff_bangkok": "2020-01-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-01-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b1e8f131bad72874",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7484496637542716,
+        "prob_draw": 0.15618301933454234,
+        "prob_away": 0.09536731691118601,
+        "prob_over_2_5": 0.6972968192261966,
+        "prob_btts_yes": 0.558514006754635
+      }
+    }
+  ]
+}

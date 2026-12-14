@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-10-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3ec62bf166bf",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 8,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_f0c0b8f641f6",
+      "home_team_name": "Verona",
+      "away_team_name": "Monza",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-21T19:45:00+00:00",
+      "kickoff_bangkok": "2024-10-22T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2024-10-21T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7717c5e81dc31cd7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-21T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4605222356069659,
+        "prob_draw": 0.26709570808268956,
+        "prob_away": 0.27238205631034457,
+        "prob_over_2_5": 0.4823398286811616,
+        "prob_btts_yes": 0.49524605669078414
+      }
+    },
+    {
+      "fixture_id": "fx_64716219071b",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 8,
+      "home_team_id": "tm_21da871ce3be",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Nott'm Forest",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Nott'm Forest Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-21T20:00:00+00:00",
+      "kickoff_bangkok": "2024-10-22T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-10-21T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_69fd405e10b68b72",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-21T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4165755402683674,
+        "prob_draw": 0.2529667832804377,
+        "prob_away": 0.33045767645119495,
+        "prob_over_2_5": 0.5221814603229994,
+        "prob_btts_yes": 0.5416310906199174
+      }
+    }
+  ]
+}

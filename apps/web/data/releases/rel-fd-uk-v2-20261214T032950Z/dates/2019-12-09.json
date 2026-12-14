@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2019-12-09",
+  "fixtures": [
+    {
+      "fixture_id": "fx_4a45f1700cf1",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 15,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-08T17:00:00+00:00",
+      "kickoff_bangkok": "2019-12-09T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2019-12-08T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b5ac2efd53010ab9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-08T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.37096468773412405,
+        "prob_draw": 0.267069373939372,
+        "prob_away": 0.361965938326504,
+        "prob_over_2_5": 0.5407179843082082,
+        "prob_btts_yes": 0.5837570966388337
+      }
+    },
+    {
+      "fixture_id": "fx_b0c3030aa352",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 13,
+      "home_team_id": "tm_2fbaed05372d",
+      "away_team_id": "tm_c3a8dd48bdc3",
+      "home_team_name": "Werder Bremen",
+      "away_team_name": "Paderborn",
+      "is_neutral_venue": false,
+      "venue": "Werder Bremen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-08T17:00:00+00:00",
+      "kickoff_bangkok": "2019-12-09T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2019-12-08T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_14f58a5ca831f466",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-08T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6038956066791801,
+        "prob_draw": 0.1839304895422595,
+        "prob_away": 0.21217390377856035,
+        "prob_over_2_5": 0.7877202845479224,
+        "prob_btts_yes": 0.7344576703850962
+      }
+    },
+    {
+      "fixture_id": "fx_9a4abc21c61b",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 15,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Bologna",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-08T19:45:00+00:00",
+      "kickoff_bangkok": "2019-12-09T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2019-12-08T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_773eb5a8764daee8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-08T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42398027732490184,
+        "prob_draw": 0.26365145051700073,
+        "prob_away": 0.3123682721580974,
+        "prob_over_2_5": 0.5456127114724252,
+        "prob_btts_yes": 0.5837621511481859
+      }
+    }
+  ]
+}

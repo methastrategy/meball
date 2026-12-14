@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-10-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_64c3f9091954",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 9,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Inter",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-27T17:00:00+00:00",
+      "kickoff_bangkok": "2024-10-28T00:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 4,
+        "observed_at": "2024-10-27T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_eb83569deb364d44",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-27T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.531241037659582,
+        "prob_draw": 0.25404857811466036,
+        "prob_away": 0.2147103842257577,
+        "prob_over_2_5": 0.4846941145335609,
+        "prob_btts_yes": 0.4794453319477058
+      }
+    },
+    {
+      "fixture_id": "fx_21e3c1c54396",
+      "competition_code": "BUNDESLIGA",
+      "season": "2024/25",
+      "matchday": 8,
+      "home_team_id": "tm_6728fbd4bf94",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "Heidenheim",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "Heidenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-27T18:30:00+00:00",
+      "kickoff_bangkok": "2024-10-28T01:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2024-10-27T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_16d75f6b6c3acd53",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-27T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5364913541065933,
+        "prob_draw": 0.1963657393259513,
+        "prob_away": 0.2671429065674555,
+        "prob_over_2_5": 0.6726546255173493,
+        "prob_btts_yes": 0.676992449209185
+      }
+    },
+    {
+      "fixture_id": "fx_055e4757a190",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 9,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-27T19:45:00+00:00",
+      "kickoff_bangkok": "2024-10-28T02:45:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 1,
+        "observed_at": "2024-10-27T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1da51946b4366691",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-27T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4825884357468423,
+        "prob_draw": 0.2543420033365192,
+        "prob_away": 0.2630695609166385,
+        "prob_over_2_5": 0.511123286101773,
+        "prob_btts_yes": 0.5216019641035341
+      }
+    }
+  ]
+}

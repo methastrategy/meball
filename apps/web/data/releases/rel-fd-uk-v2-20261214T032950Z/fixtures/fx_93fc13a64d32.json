@@ -1,0 +1,102 @@
+{
+  "fixture": {
+    "fixture_id": "fx_93fc13a64d32",
+    "provider_fixture_id": "2021_D1_0023_20201003_Stuttgart_Leverkusen",
+    "source_id": "football_data_uk",
+    "competition_code": "BUNDESLIGA",
+    "season": "2020/21",
+    "matchday": 3,
+    "home_team_id": "tm_ebf7edc560ea",
+    "away_team_id": "tm_e0787f10e930",
+    "home_team_name": "Stuttgart",
+    "away_team_name": "Leverkusen",
+    "is_neutral_venue": false,
+    "created_at": "2020-09-26T14:30:00Z"
+  },
+  "latest_schedule": {
+    "revision_id": "frev_6fddb86a2cb8",
+    "fixture_id": "fx_93fc13a64d32",
+    "kickoff_utc": "2020-10-03T14:30:00Z",
+    "status": "FINISHED",
+    "venue": "Stuttgart Stadium",
+    "is_neutral_venue": false,
+    "observed_at": "2020-09-26T14:30:00Z",
+    "effective_from": "2020-09-26T14:30:00Z",
+    "revision_seq": 1,
+    "reason": "football_data_uk_csv"
+  },
+  "kickoff_bangkok": "2020-10-03T21:30:00+07:00",
+  "latest_result": {
+    "revision_id": "rrev_563bf225a9b1",
+    "fixture_id": "fx_93fc13a64d32",
+    "home_goals": 1,
+    "away_goals": 1,
+    "home_shots": 11,
+    "away_shots": 15,
+    "home_sot": 2,
+    "away_sot": 7,
+    "observed_at": "2020-10-03T16:30:00Z",
+    "effective_from": "2020-10-03T16:30:00Z",
+    "revision_seq": 1,
+    "is_regulation_time": true,
+    "reason": "football_data_uk_ft"
+  },
+  "fixture_revisions": [
+    {
+      "revision_id": "frev_6fddb86a2cb8",
+      "fixture_id": "fx_93fc13a64d32",
+      "kickoff_utc": "2020-10-03T14:30:00Z",
+      "status": "FINISHED",
+      "venue": "Stuttgart Stadium",
+      "is_neutral_venue": false,
+      "observed_at": "2020-09-26T14:30:00Z",
+      "effective_from": "2020-09-26T14:30:00Z",
+      "revision_seq": 1,
+      "reason": "football_data_uk_csv"
+    }
+  ],
+  "result_revisions": [
+    {
+      "revision_id": "rrev_563bf225a9b1",
+      "fixture_id": "fx_93fc13a64d32",
+      "home_goals": 1,
+      "away_goals": 1,
+      "home_shots": null,
+      "away_shots": null,
+      "home_sot": null,
+      "away_sot": null,
+      "observed_at": "2020-10-03T16:30:00Z",
+      "effective_from": "2020-10-03T16:30:00Z",
+      "revision_seq": 1,
+      "is_regulation_time": true,
+      "reason": "football_data_uk_ft"
+    }
+  ],
+  "forecast": {
+    "forecast_id": "fc_ddf010ac2ee0ffd9",
+    "fixture_id": "fx_93fc13a64d32",
+    "dataset_version": "fd-uk-v2",
+    "model_id": "D03",
+    "issuance_mode": "HISTORICAL_REPLAY",
+    "disposition": "ABSTAIN",
+    "calibration_status": "UNVALIDATED_RESEARCH",
+    "data_cutoff_at": "2020-10-03T13:30:00Z",
+    "observed_at": "2020-10-03T13:30:00Z",
+    "effective_from": "2020-10-03T13:30:00Z",
+    "input_manifest_hash": "a8ffb17618dd9015db2a413aa3afaf394a96e35e6fa15990d57105338e34ac25",
+    "home_elo": 1508.8,
+    "away_elo": 1580.12,
+    "lambda_home": null,
+    "lambda_away": null,
+    "home_history_count": 2,
+    "away_history_count": 36,
+    "coverage": 0.7,
+    "confidence_tier": "ABSTAIN",
+    "recommended_pick": "ABSTAIN",
+    "market_anchor_used": false,
+    "reason_codes": [
+      "COLD_START_HOME"
+    ],
+    "probabilities": null
+  }
+}

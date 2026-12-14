@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-09-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_31ce858f1f77",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 4,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Udinese",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-20T19:45:00+00:00",
+      "kickoff_bangkok": "2021-09-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2021-09-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_798a8e336bf498f1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2287741949237746,
+        "prob_draw": 0.22459228088280242,
+        "prob_away": 0.5466335241934229,
+        "prob_over_2_5": 0.6512048272608719,
+        "prob_btts_yes": 0.6389802172718216
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-01-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9273100e8645",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 22,
+      "home_team_id": "tm_f880204f8685",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Venezia",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Venezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-27T17:30:00+00:00",
+      "kickoff_bangkok": "2025-01-28T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-01-27T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4191a103f1205d71",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-27T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43022655884336325,
+        "prob_draw": 0.26285343256746696,
+        "prob_away": 0.30692000858916985,
+        "prob_over_2_5": 0.5039430212072112,
+        "prob_btts_yes": 0.5230373535915411
+      }
+    },
+    {
+      "fixture_id": "fx_5a00224ca965",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 22,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_f0c0b8f641f6",
+      "home_team_name": "Genoa",
+      "away_team_name": "Monza",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-27T19:45:00+00:00",
+      "kickoff_bangkok": "2025-01-28T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2025-01-27T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_16277916d46f319a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-27T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4790236353592105,
+        "prob_draw": 0.2703080998795212,
+        "prob_away": 0.2506682647612683,
+        "prob_over_2_5": 0.46547660146208897,
+        "prob_btts_yes": 0.47304352935688976
+      }
+    }
+  ]
+}

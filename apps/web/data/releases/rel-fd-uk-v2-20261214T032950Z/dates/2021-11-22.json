@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-11-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2d3766acfd23",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 13,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Inter",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-21T17:00:00+00:00",
+      "kickoff_bangkok": "2021-11-22T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2021-11-21T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_22d56e207b233634",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-21T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4482918941763853,
+        "prob_draw": 0.24070427696185104,
+        "prob_away": 0.3110038288617637,
+        "prob_over_2_5": 0.6423936407560428,
+        "prob_btts_yes": 0.6560015974266784
+      }
+    },
+    {
+      "fixture_id": "fx_49e9155c6ab8",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 13,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Genoa",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-21T19:45:00+00:00",
+      "kickoff_bangkok": "2021-11-22T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-11-21T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a2748a47721c4c81",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-21T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.30443340781748335,
+        "prob_draw": 0.2313824396536118,
+        "prob_away": 0.46418415252890494,
+        "prob_over_2_5": 0.6798843926409558,
+        "prob_btts_yes": 0.682943624985982
+      }
+    }
+  ]
+}

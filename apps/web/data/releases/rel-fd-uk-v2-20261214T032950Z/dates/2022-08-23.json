@@ -1,0 +1,112 @@
+{
+  "date_bangkok": "2022-08-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a321c21fa76a",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 2,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_fcd13d020559",
+      "home_team_name": "Roma",
+      "away_team_name": "Cremonese",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-22T17:30:00+00:00",
+      "kickoff_bangkok": "2022-08-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-08-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_875c67d5417f0dfd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-08-22T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_ac83e274ce8b",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 2,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-22T19:45:00+00:00",
+      "kickoff_bangkok": "2022-08-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-08-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c66a5da5bc0a8653",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-08-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2349498886868412,
+        "prob_draw": 0.2412297426107027,
+        "prob_away": 0.5238203687024562,
+        "prob_over_2_5": 0.5875779109644347,
+        "prob_btts_yes": 0.5943006594744794
+      }
+    },
+    {
+      "fixture_id": "fx_e43205f2cf82",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 3,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Man United",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-22T20:00:00+00:00",
+      "kickoff_bangkok": "2022-08-23T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-08-22T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_84e3f3b600e7dda6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-08-22T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.20550413731817746,
+        "prob_draw": 0.22791079453658317,
+        "prob_away": 0.5665850681452393,
+        "prob_over_2_5": 0.5905773755903083,
+        "prob_btts_yes": 0.5794091604850143
+      }
+    }
+  ]
+}

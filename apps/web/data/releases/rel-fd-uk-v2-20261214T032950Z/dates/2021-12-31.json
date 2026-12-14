@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-12-31",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5e102c6eec8b",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Man United",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-30T20:15:00+00:00",
+      "kickoff_bangkok": "2021-12-31T03:15:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-12-30T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f1facefba8f25732",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-30T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6095516961679676,
+        "prob_draw": 0.2214704191632109,
+        "prob_away": 0.1689778846688215,
+        "prob_over_2_5": 0.5635985235366984,
+        "prob_btts_yes": 0.5353392096473263
+      }
+    }
+  ]
+}

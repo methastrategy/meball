@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-07-15",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9f2ed90027c3",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 36,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_84437d36dfcc",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Norwich",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-14T20:15:00+00:00",
+      "kickoff_bangkok": "2020-07-15T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2020-07-14T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a575f630fc81f6cf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-14T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7415782638571063,
+        "prob_draw": 0.16575615114991582,
+        "prob_away": 0.09266558499297796,
+        "prob_over_2_5": 0.6256242996685119,
+        "prob_btts_yes": 0.4936975080477476
+      }
+    },
+    {
+      "fixture_id": "fx_6ab22e1cfabe",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 33,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_e59716d4b3a9",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Brescia",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-14T20:45:00+00:00",
+      "kickoff_bangkok": "2020-07-15T03:45:00+07:00",
+      "result": {
+        "home_goals": 6,
+        "away_goals": 2,
+        "observed_at": "2020-07-14T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ffbdf58d4d1e042b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-14T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8305375065593771,
+        "prob_draw": 0.10847243908215343,
+        "prob_away": 0.060990054358469575,
+        "prob_over_2_5": 0.8019039601226873,
+        "prob_btts_yes": 0.5830960203663749
+      }
+    }
+  ]
+}

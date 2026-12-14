@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-11-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_18a7e049d32b",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 6,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Roma",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-01T17:00:00+00:00",
+      "kickoff_bangkok": "2020-11-02T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-11-01T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b5bdc4b2552a8006",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-01T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5481579188401162,
+        "prob_draw": 0.21545867487570194,
+        "prob_away": 0.2363834062841819,
+        "prob_over_2_5": 0.6982658788529882,
+        "prob_btts_yes": 0.6775705054513803
+      }
+    },
+    {
+      "fixture_id": "fx_6040b70545b1",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 6,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Napoli",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-01T17:00:00+00:00",
+      "kickoff_bangkok": "2020-11-02T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-11-01T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5e453816ada78104",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-01T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5782991952467136,
+        "prob_draw": 0.20119447177684052,
+        "prob_away": 0.2205063329764458,
+        "prob_over_2_5": 0.7423790437723033,
+        "prob_btts_yes": 0.7048039717589665
+      }
+    },
+    {
+      "fixture_id": "fx_f24c988a768a",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 6,
+      "home_team_id": "tm_a2ea6b47fb48",
+      "away_team_id": "tm_b33a7b81f804",
+      "home_team_name": "Hertha",
+      "away_team_name": "Wolfsburg",
+      "is_neutral_venue": false,
+      "venue": "Hertha Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-01T17:00:00+00:00",
+      "kickoff_bangkok": "2020-11-02T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-11-01T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c17b474ec0c72190",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-01T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34801129156109933,
+        "prob_draw": 0.23682267812946275,
+        "prob_away": 0.4151660303094379,
+        "prob_over_2_5": 0.6440166001371916,
+        "prob_btts_yes": 0.6582208005259739
+      }
+    },
+    {
+      "fixture_id": "fx_dfa478337ad1",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 7,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-01T19:15:00+00:00",
+      "kickoff_bangkok": "2020-11-02T02:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-11-01T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9ba7d99ad41d9b2d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-01T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5852711540071527,
+        "prob_draw": 0.22729875765440444,
+        "prob_away": 0.18743008833844285,
+        "prob_over_2_5": 0.5682843455213465,
+        "prob_btts_yes": 0.5519583552240542
+      }
+    },
+    {
+      "fixture_id": "fx_432d2307d9c2",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 6,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-01T19:45:00+00:00",
+      "kickoff_bangkok": "2020-11-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-11-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c7df50df99c2164b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5621177535344273,
+        "prob_draw": 0.21452285245139205,
+        "prob_away": 0.22335939401418067,
+        "prob_over_2_5": 0.6884005183388082,
+        "prob_btts_yes": 0.6645747534945489
+      }
+    }
+  ]
+}

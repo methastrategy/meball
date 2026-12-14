@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-12-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_145f09fb5451",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 18,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "West Ham",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2021-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2021-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6aa11cf15a7c2fe1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5643883965439954,
+        "prob_draw": 0.2328956840848286,
+        "prob_away": 0.202715919371176,
+        "prob_over_2_5": 0.5660060809062777,
+        "prob_btts_yes": 0.5595711422568139
+      }
+    },
+    {
+      "fixture_id": "fx_324a53263c1a",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 18,
+      "home_team_id": "tm_84437d36dfcc",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Norwich",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Norwich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2021-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 5,
+        "observed_at": "2021-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d2d9d62bf53b182a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.17452038470628403,
+        "prob_draw": 0.23266091796256028,
+        "prob_away": 0.5928186973311558,
+        "prob_over_2_5": 0.5270859837822907,
+        "prob_btts_yes": 0.5125128040371647
+      }
+    },
+    {
+      "fixture_id": "fx_cd6771f695e2",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 17,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Man City",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2021-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 6,
+        "away_goals": 3,
+        "observed_at": "2021-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f667c8c8ddba0971",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7140218939275222,
+        "prob_draw": 0.17545052568163536,
+        "prob_away": 0.11052758039084233,
+        "prob_over_2_5": 0.6356853819113273,
+        "prob_btts_yes": 0.5287970129394214
+      }
+    },
+    {
+      "fixture_id": "fx_e5ea6b1b7585",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 18,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2021-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a242b28cacdf8e32",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5283443136700322,
+        "prob_draw": 0.24666329229567116,
+        "prob_away": 0.22499239403429677,
+        "prob_over_2_5": 0.5354478929923971,
+        "prob_btts_yes": 0.5482102393788592
+      }
+    }
+  ]
+}

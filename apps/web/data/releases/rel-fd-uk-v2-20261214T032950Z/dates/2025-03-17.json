@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2025-03-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_4ce80fd4de2f",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 29,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-16T17:00:00+00:00",
+      "kickoff_bangkok": "2025-03-17T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2025-03-16T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_15242695c9ac8061",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-16T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36179323732393237,
+        "prob_draw": 0.27328222775034433,
+        "prob_away": 0.3649245349257233,
+        "prob_over_2_5": 0.48325581679432017,
+        "prob_btts_yes": 0.5057365058764562
+      }
+    },
+    {
+      "fixture_id": "fx_de98cff9e095",
+      "competition_code": "BUNDESLIGA",
+      "season": "2024/25",
+      "matchday": 24,
+      "home_team_id": "tm_ebf7edc560ea",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Stuttgart",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Stuttgart Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-16T18:30:00+00:00",
+      "kickoff_bangkok": "2025-03-17T01:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 4,
+        "observed_at": "2025-03-16T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_38b2148d6797b2a9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-16T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3346222574480464,
+        "prob_draw": 0.21960856656176678,
+        "prob_away": 0.4457691759901869,
+        "prob_over_2_5": 0.620010326169578,
+        "prob_btts_yes": 0.6386533539515342
+      }
+    },
+    {
+      "fixture_id": "fx_30138779d9b4",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 29,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Leicester",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-16T19:00:00+00:00",
+      "kickoff_bangkok": "2025-03-17T02:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2025-03-16T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e229da67809683c8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-16T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.26037610918508114,
+        "prob_draw": 0.23487384535213057,
+        "prob_away": 0.5047500454627883,
+        "prob_over_2_5": 0.5498823623613182,
+        "prob_btts_yes": 0.5564992774603279
+      }
+    },
+    {
+      "fixture_id": "fx_47fe03dec299",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 29,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-16T19:45:00+00:00",
+      "kickoff_bangkok": "2025-03-17T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2025-03-16T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a38564ec0ed57d1f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-16T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.401140708768933,
+        "prob_draw": 0.2546971846487623,
+        "prob_away": 0.3441621065823048,
+        "prob_over_2_5": 0.5329210334683809,
+        "prob_btts_yes": 0.5558737908628089
+      }
+    }
+  ]
+}

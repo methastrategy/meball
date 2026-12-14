@@ -1,0 +1,44 @@
+{
+  "date_bangkok": "2019-08-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_82a356a75c58",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Inter",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-26T19:45:00+00:00",
+      "kickoff_bangkok": "2019-08-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2019-08-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_19c66a3538921870",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-26T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

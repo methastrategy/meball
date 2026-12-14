@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-10-24",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8c3409cb1955",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-23T17:00:00+00:00",
+      "kickoff_bangkok": "2022-10-24T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2022-10-23T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7ce0f484ad920319",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-23T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44869794553907916,
+        "prob_draw": 0.2432090760187114,
+        "prob_away": 0.3080929784422095,
+        "prob_over_2_5": 0.5585719846366698,
+        "prob_btts_yes": 0.5777768181225215
+      }
+    },
+    {
+      "fixture_id": "fx_73862cc81e49",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Roma",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-23T19:45:00+00:00",
+      "kickoff_bangkok": "2022-10-24T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-10-23T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_56d8ac78433bab23",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-23T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32707732936821177,
+        "prob_draw": 0.24796839553819783,
+        "prob_away": 0.42495427509359035,
+        "prob_over_2_5": 0.5494574712252016,
+        "prob_btts_yes": 0.5711034043698323
+      }
+    }
+  ]
+}

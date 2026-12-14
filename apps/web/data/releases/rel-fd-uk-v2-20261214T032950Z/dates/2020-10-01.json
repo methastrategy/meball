@@ -1,0 +1,114 @@
+{
+  "date_bangkok": "2020-10-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_04fa6a30d502",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_c7221574be63",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Benevento",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Benevento Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-30T17:00:00+00:00",
+      "kickoff_bangkok": "2020-10-01T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 5,
+        "observed_at": "2020-09-30T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e8db4a97d73d646b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-30T16:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_18e2d7593f05",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Udinese",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-30T17:00:00+00:00",
+      "kickoff_bangkok": "2020-10-01T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-09-30T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2c799ecc95273b57",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-30T16:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_dc4de0ec4817",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Lazio",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-30T19:45:00+00:00",
+      "kickoff_bangkok": "2020-10-01T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2020-09-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7de01e8814e8ec62",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3865429639617833,
+        "prob_draw": 0.23201800314023144,
+        "prob_away": 0.38143903289798525,
+        "prob_over_2_5": 0.6961421165531377,
+        "prob_btts_yes": 0.7020895620845108
+      }
+    }
+  ]
+}

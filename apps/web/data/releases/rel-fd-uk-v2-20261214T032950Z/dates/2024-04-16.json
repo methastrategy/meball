@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-04-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_aa59aaf56017",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 32,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-15T17:30:00+00:00",
+      "kickoff_bangkok": "2024-04-16T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-04-15T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a80b4db0f517f6bc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-15T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.538241267352072,
+        "prob_draw": 0.25109769417189975,
+        "prob_away": 0.21066103847602832,
+        "prob_over_2_5": 0.4891811723505893,
+        "prob_btts_yes": 0.48208756709221884
+      }
+    },
+    {
+      "fixture_id": "fx_597c83a9b38f",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 32,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-15T19:45:00+00:00",
+      "kickoff_bangkok": "2024-04-16T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2024-04-15T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e8028c47fee0906c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-15T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6586890490944756,
+        "prob_draw": 0.20025625616218218,
+        "prob_away": 0.14105469474334228,
+        "prob_over_2_5": 0.5540206280977675,
+        "prob_btts_yes": 0.5013019957209424
+      }
+    },
+    {
+      "fixture_id": "fx_125fc58cdb1f",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 33,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-15T20:00:00+00:00",
+      "kickoff_bangkok": "2024-04-16T03:00:00+07:00",
+      "result": {
+        "home_goals": 6,
+        "away_goals": 0,
+        "observed_at": "2024-04-15T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_18b8080f47f5d4bf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-15T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5552316985016817,
+        "prob_draw": 0.2205388397535017,
+        "prob_away": 0.22422946174481656,
+        "prob_over_2_5": 0.5689373410583511,
+        "prob_btts_yes": 0.5628398254853412
+      }
+    }
+  ]
+}

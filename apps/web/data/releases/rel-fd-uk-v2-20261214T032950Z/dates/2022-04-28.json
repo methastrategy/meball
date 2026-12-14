@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-04-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3032d28cbe03",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 34,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-27T17:00:00+00:00",
+      "kickoff_bangkok": "2022-04-28T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2022-04-27T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e928733b824a1cce",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-27T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5117922398168451,
+        "prob_draw": 0.2383767077375451,
+        "prob_away": 0.2498310524456097,
+        "prob_over_2_5": 0.613149919097407,
+        "prob_btts_yes": 0.6189066954355127
+      }
+    },
+    {
+      "fixture_id": "fx_7608ef4a370b",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 34,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-27T19:15:00+00:00",
+      "kickoff_bangkok": "2022-04-28T02:15:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 4,
+        "observed_at": "2022-04-27T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_845bf43451a0c586",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-27T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5627884972993749,
+        "prob_draw": 0.23154673362557496,
+        "prob_away": 0.20566476907505027,
+        "prob_over_2_5": 0.5950454516407027,
+        "prob_btts_yes": 0.5859422117528741
+      }
+    },
+    {
+      "fixture_id": "fx_9b1078420f4e",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 34,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Bologna",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-27T19:15:00+00:00",
+      "kickoff_bangkok": "2022-04-28T02:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-04-27T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ce1bcdab30c5435f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-27T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.17462077903211284,
+        "prob_draw": 0.21248152998830852,
+        "prob_away": 0.6128976909795786,
+        "prob_over_2_5": 0.6302681167281783,
+        "prob_btts_yes": 0.5926084208405716
+      }
+    }
+  ]
+}

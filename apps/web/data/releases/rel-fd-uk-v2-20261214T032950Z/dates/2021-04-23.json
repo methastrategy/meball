@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-04-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2dfb178d3a02",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 32,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Roma",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-22T17:30:00+00:00",
+      "kickoff_bangkok": "2021-04-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-04-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cc25146944e76707",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31420520783419964,
+        "prob_draw": 0.22682867405807133,
+        "prob_away": 0.458966118107729,
+        "prob_over_2_5": 0.7042096119322111,
+        "prob_btts_yes": 0.7029121161937499
+      }
+    },
+    {
+      "fixture_id": "fx_27685adbaff9",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 32,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Napoli",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-22T19:45:00+00:00",
+      "kickoff_bangkok": "2021-04-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 2,
+        "observed_at": "2021-04-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_94109f75d0229a8d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5063042756694799,
+        "prob_draw": 0.2248009644128982,
+        "prob_away": 0.26889475991762196,
+        "prob_over_2_5": 0.6865025597324654,
+        "prob_btts_yes": 0.6796946285851985
+      }
+    },
+    {
+      "fixture_id": "fx_50484633d6ba",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 32,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_b3bb26b97911",
+      "home_team_name": "Leicester",
+      "away_team_name": "West Brom",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-22T20:00:00+00:00",
+      "kickoff_bangkok": "2021-04-23T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-04-22T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8c26db6d28a96884",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-22T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6505347946455576,
+        "prob_draw": 0.20808932741454642,
+        "prob_away": 0.14137587793989592,
+        "prob_over_2_5": 0.5676795320896099,
+        "prob_btts_yes": 0.5139383296553396
+      }
+    }
+  ]
+}

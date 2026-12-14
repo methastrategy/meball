@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2023-08-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_4f4eade7c4e8",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 1,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Roma",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-08-20T17:30:00+00:00",
+      "kickoff_bangkok": "2023-08-21T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2023-08-20T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_72b5da2d597f96ee",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-08-20T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6081626023890998,
+        "prob_draw": 0.22013819313940564,
+        "prob_away": 0.1716992044714946,
+        "prob_over_2_5": 0.5357673125691491,
+        "prob_btts_yes": 0.5064201250874256
+      }
+    },
+    {
+      "fixture_id": "fx_8186805348d7",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 1,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-08-20T17:30:00+00:00",
+      "kickoff_bangkok": "2023-08-21T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2023-08-20T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c025680d1d03a4a9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-08-20T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33830188474296874,
+        "prob_draw": 0.24225053370191285,
+        "prob_away": 0.41944758155511846,
+        "prob_over_2_5": 0.5682446436421545,
+        "prob_btts_yes": 0.5908983139691051
+      }
+    },
+    {
+      "fixture_id": "fx_8288a25cc396",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 1,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Lecce",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-08-20T19:45:00+00:00",
+      "kickoff_bangkok": "2023-08-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2023-08-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f6462e55c0af8dd2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-08-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.23871837241661625,
+        "prob_draw": 0.26139084636151505,
+        "prob_away": 0.49989078122186875,
+        "prob_over_2_5": 0.48115355501831353,
+        "prob_btts_yes": 0.48488743476924817
+      }
+    },
+    {
+      "fixture_id": "fx_ac8d9723d35e",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 1,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Udinese",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-08-20T19:45:00+00:00",
+      "kickoff_bangkok": "2023-08-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2023-08-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_94b599c3e38ca4f1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-08-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3158439777073246,
+        "prob_draw": 0.2646092568759313,
+        "prob_away": 0.4195467654167443,
+        "prob_over_2_5": 0.5013153189580611,
+        "prob_btts_yes": 0.521508432297417
+      }
+    }
+  ]
+}

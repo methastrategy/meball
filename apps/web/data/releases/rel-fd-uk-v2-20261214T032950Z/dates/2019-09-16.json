@@ -1,0 +1,121 @@
+{
+  "date_bangkok": "2019-09-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_53baaa5fa2f0",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 3,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Roma",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-15T17:00:00+00:00",
+      "kickoff_bangkok": "2019-09-16T00:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2019-09-15T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_087b01db61e7fa14",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-15T16:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_b6281c798db1",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 4,
+      "home_team_id": "tm_c3a8dd48bdc3",
+      "away_team_id": "tm_c6c9f4a186a3",
+      "home_team_name": "Paderborn",
+      "away_team_name": "Schalke 04",
+      "is_neutral_venue": false,
+      "venue": "Paderborn Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-15T17:00:00+00:00",
+      "kickoff_bangkok": "2019-09-16T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 5,
+        "observed_at": "2019-09-15T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0f6890ce4658ade6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-15T16:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_d3e136440247",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 3,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Verona",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-15T19:45:00+00:00",
+      "kickoff_bangkok": "2019-09-16T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2019-09-15T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_86414639c1aa6bd4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-15T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

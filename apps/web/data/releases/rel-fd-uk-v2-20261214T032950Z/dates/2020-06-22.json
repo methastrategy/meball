@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-06-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2b22e0cd4bc4",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 26,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-21T18:30:00+00:00",
+      "kickoff_bangkok": "2020-06-22T01:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2020-06-21T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9b31f253a34558d9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-21T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.640502299900234,
+        "prob_draw": 0.18722870893981775,
+        "prob_away": 0.1722689911599482,
+        "prob_over_2_5": 0.735774057349446,
+        "prob_btts_yes": 0.6722354852220613
+      }
+    },
+    {
+      "fixture_id": "fx_0d0e1580dd3b",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 30,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Everton",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-21T19:00:00+00:00",
+      "kickoff_bangkok": "2020-06-22T02:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-06-21T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_029d61e809bd9dd5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-21T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.24605028798186757,
+        "prob_draw": 0.2500355116684385,
+        "prob_away": 0.5039142003496939,
+        "prob_over_2_5": 0.5416516979249797,
+        "prob_btts_yes": 0.5614649508840953
+      }
+    },
+    {
+      "fixture_id": "fx_1d5bcf2c23b7",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 26,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Inter",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-21T20:45:00+00:00",
+      "kickoff_bangkok": "2020-06-22T03:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-06-21T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6c7dbe3bf8a5e32e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-21T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6209433595553709,
+        "prob_draw": 0.20779464964552485,
+        "prob_away": 0.17126199079910415,
+        "prob_over_2_5": 0.6446999990631495,
+        "prob_btts_yes": 0.6010013978628117
+      }
+    }
+  ]
+}

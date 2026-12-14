@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-01-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_411a5836a49b",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 18,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-05T20:00:00+00:00",
+      "kickoff_bangkok": "2023-01-06T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2023-01-05T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_895247d68bddccbf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-05T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2527779614891427,
+        "prob_draw": 0.24685021369637472,
+        "prob_away": 0.5003718248144826,
+        "prob_over_2_5": 0.5123640267467615,
+        "prob_btts_yes": 0.5171852372375648
+      }
+    }
+  ]
+}

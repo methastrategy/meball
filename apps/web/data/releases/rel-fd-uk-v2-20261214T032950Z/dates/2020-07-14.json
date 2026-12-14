@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-07-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e89673a1881c",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 35,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Man United",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-13T20:00:00+00:00",
+      "kickoff_bangkok": "2020-07-14T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2020-07-13T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_97ff9543d8f996d2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-13T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6249629546050144,
+        "prob_draw": 0.21601717576753596,
+        "prob_away": 0.15901986962744963,
+        "prob_over_2_5": 0.5689024307718458,
+        "prob_btts_yes": 0.5311873787445023
+      }
+    },
+    {
+      "fixture_id": "fx_0dba9a713b67",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 32,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Inter",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-13T20:45:00+00:00",
+      "kickoff_bangkok": "2020-07-14T03:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2020-07-13T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7bf26d605db5e5ff",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-13T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6976117441767384,
+        "prob_draw": 0.17222359217643254,
+        "prob_away": 0.13016466364682908,
+        "prob_over_2_5": 0.718957266286133,
+        "prob_btts_yes": 0.6219276907928594
+      }
+    }
+  ]
+}

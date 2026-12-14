@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-10-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_84d455cb10b2",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 10,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Napoli",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-16T17:00:00+00:00",
+      "kickoff_bangkok": "2022-10-17T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2022-10-16T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f23c27afebc6c0ff",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-16T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7618917179628937,
+        "prob_draw": 0.149547089950932,
+        "prob_away": 0.08856119208617425,
+        "prob_over_2_5": 0.6161538530803297,
+        "prob_btts_yes": 0.5019665202016713
+      }
+    },
+    {
+      "fixture_id": "fx_f741487601cd",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 9,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_6bd3a9994fda",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "Freiburg",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-16T18:30:00+00:00",
+      "kickoff_bangkok": "2022-10-17T01:30:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 0,
+        "observed_at": "2022-10-16T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4e3ce32fb1aa2cbc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-16T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7227167098781456,
+        "prob_draw": 0.14910459637579482,
+        "prob_away": 0.12817869374605956,
+        "prob_over_2_5": 0.6868011855691215,
+        "prob_btts_yes": 0.61526836494126
+      }
+    },
+    {
+      "fixture_id": "fx_e2113bcda5c5",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 10,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Verona",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-16T19:45:00+00:00",
+      "kickoff_bangkok": "2022-10-17T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-10-16T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d041e51fc91183f9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-16T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.19489919838075334,
+        "prob_draw": 0.2193950244857192,
+        "prob_away": 0.5857057771335273,
+        "prob_over_2_5": 0.5609412052885597,
+        "prob_btts_yes": 0.544220975893647
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2023-05-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3497719ea11c",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 34,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Napoli",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-07T17:00:00+00:00",
+      "kickoff_bangkok": "2023-05-08T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-05-07T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_16954e16426842af",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-07T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6222066124450917,
+        "prob_draw": 0.21477912350413816,
+        "prob_away": 0.16301426405077027,
+        "prob_over_2_5": 0.5409329017101167,
+        "prob_btts_yes": 0.5056166568659491
+      }
+    },
+    {
+      "fixture_id": "fx_e15e21a4de07",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 35,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "West Ham",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-07T19:00:00+00:00",
+      "kickoff_bangkok": "2023-05-08T02:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-05-07T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a25f6ff8526bbf73",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-07T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3299734134987448,
+        "prob_draw": 0.25342737783864333,
+        "prob_away": 0.41659920866261196,
+        "prob_over_2_5": 0.5207994646237165,
+        "prob_btts_yes": 0.5401892095796604
+      }
+    },
+    {
+      "fixture_id": "fx_16dc4c810114",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 34,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Lecce",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-07T19:45:00+00:00",
+      "kickoff_bangkok": "2023-05-08T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2023-05-07T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e8ed3ceb3a174eea",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-07T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4279143903539238,
+        "prob_draw": 0.2761639251618717,
+        "prob_away": 0.2959216844842045,
+        "prob_over_2_5": 0.4673356703097888,
+        "prob_btts_yes": 0.4845813058160493
+      }
+    },
+    {
+      "fixture_id": "fx_54393c7be360",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 35,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Fulham",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-08T15:00:00+00:00",
+      "kickoff_bangkok": "2023-05-08T22:00:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 3,
+        "observed_at": "2023-05-08T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2465e47b4733630d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-08T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.46510423265844747,
+        "prob_draw": 0.2500582255018194,
+        "prob_away": 0.2848375418397332,
+        "prob_over_2_5": 0.5179261383168382,
+        "prob_btts_yes": 0.5306938990643643
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-07-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5b5d782b5f60",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 36,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Verona",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-26T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-27T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 5,
+        "observed_at": "2020-07-26T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_12468e3e452dd757",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-26T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3351310364167761,
+        "prob_draw": 0.2456765521802759,
+        "prob_away": 0.419192411402948,
+        "prob_over_2_5": 0.629047438551755,
+        "prob_btts_yes": 0.6491102681751262
+      }
+    },
+    {
+      "fixture_id": "fx_860729d7eb10",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 36,
+      "home_team_id": "tm_3285737d9acb",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Spal",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Spal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-26T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-27T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-07-26T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5fbf29ee2fc59948",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-26T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.312048581213517,
+        "prob_draw": 0.24719630245415136,
+        "prob_away": 0.44075511633233166,
+        "prob_over_2_5": 0.6147964069377277,
+        "prob_btts_yes": 0.6355512168361525
+      }
+    },
+    {
+      "fixture_id": "fx_9bc649f07809",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 36,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-26T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-27T01:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2020-07-26T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_86ab3b502eb792b2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-26T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44035243148331243,
+        "prob_draw": 0.25367762817027173,
+        "prob_away": 0.3059699403464159,
+        "prob_over_2_5": 0.5846734179264029,
+        "prob_btts_yes": 0.6120687752859291
+      }
+    },
+    {
+      "fixture_id": "fx_ead17306d9f1",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 36,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Roma",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-26T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-27T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-07-26T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cc4409e2e9e61fe9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-26T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5184983223156799,
+        "prob_draw": 0.23183349067342557,
+        "prob_away": 0.24966818701089455,
+        "prob_over_2_5": 0.6407046002130226,
+        "prob_btts_yes": 0.639330676885623
+      }
+    },
+    {
+      "fixture_id": "fx_d173bf71a51b",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 36,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Juventus",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-26T20:45:00+00:00",
+      "kickoff_bangkok": "2020-07-27T03:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-07-26T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_826d23a2b70099e9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-26T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6225382921371079,
+        "prob_draw": 0.1956955554630548,
+        "prob_away": 0.1817661523998373,
+        "prob_over_2_5": 0.7142254084852515,
+        "prob_btts_yes": 0.6616672903144695
+      }
+    }
+  ]
+}

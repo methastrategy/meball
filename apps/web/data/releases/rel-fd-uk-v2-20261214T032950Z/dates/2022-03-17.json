@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-03-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9bba6c9272bd",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 24,
+      "home_team_id": "tm_5656d18fc786",
+      "away_team_id": "tm_4a5b121a1cb3",
+      "home_team_name": "Mainz",
+      "away_team_name": "Dortmund",
+      "is_neutral_venue": false,
+      "venue": "Mainz Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-03-16T17:30:00+00:00",
+      "kickoff_bangkok": "2022-03-17T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-03-16T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_eabf12090a5b5fb8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-03-16T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31713206663412424,
+        "prob_draw": 0.22228927344693197,
+        "prob_away": 0.46057865991894387,
+        "prob_over_2_5": 0.7014500317288266,
+        "prob_btts_yes": 0.6982760464741814
+      }
+    },
+    {
+      "fixture_id": "fx_162779bb195e",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 29,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Brighton",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-03-16T19:30:00+00:00",
+      "kickoff_bangkok": "2022-03-17T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2022-03-16T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ae0f027bd8c2246b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-03-16T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32030211591191826,
+        "prob_draw": 0.27068986473635864,
+        "prob_away": 0.40900801935172315,
+        "prob_over_2_5": 0.49922613908297875,
+        "prob_btts_yes": 0.5468353974940753
+      }
+    },
+    {
+      "fixture_id": "fx_1e9e50bd6ca8",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 29,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-03-16T20:15:00+00:00",
+      "kickoff_bangkok": "2022-03-17T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2022-03-16T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2617ee8382112b2b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-03-16T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.29058697758972724,
+        "prob_draw": 0.2566088105165182,
+        "prob_away": 0.45280421189375464,
+        "prob_over_2_5": 0.5451304104642756,
+        "prob_btts_yes": 0.5768316916958929
+      }
+    }
+  ]
+}

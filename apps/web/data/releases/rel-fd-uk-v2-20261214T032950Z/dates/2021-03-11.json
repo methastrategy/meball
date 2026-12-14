@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-03-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_56f1c0e69ac9",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 22,
+      "home_team_id": "tm_e50624dc9ea9",
+      "away_team_id": "tm_2fbaed05372d",
+      "home_team_name": "Bielefeld",
+      "away_team_name": "Werder Bremen",
+      "is_neutral_venue": false,
+      "venue": "Bielefeld Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-10T17:30:00+00:00",
+      "kickoff_bangkok": "2021-03-11T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-03-10T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3fc1749c70746ac6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-10T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.340032371396707,
+        "prob_draw": 0.24886029284712366,
+        "prob_away": 0.41110733575616926,
+        "prob_over_2_5": 0.5870364537254025,
+        "prob_btts_yes": 0.6143970395510139
+      }
+    },
+    {
+      "fixture_id": "fx_92040f849a1d",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 28,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Man City",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-10T18:00:00+00:00",
+      "kickoff_bangkok": "2021-03-11T01:00:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 2,
+        "observed_at": "2021-03-10T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d7901df2cf551df9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-10T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7365740113302892,
+        "prob_draw": 0.17202499591114268,
+        "prob_away": 0.09140099275856806,
+        "prob_over_2_5": 0.5929084408091269,
+        "prob_btts_yes": 0.4667513044636982
+      }
+    }
+  ]
+}

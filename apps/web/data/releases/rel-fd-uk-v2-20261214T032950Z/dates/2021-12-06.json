@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-12-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b1762b5a416e",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 16,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-05T17:00:00+00:00",
+      "kickoff_bangkok": "2021-12-06T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-12-05T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_91899e0c5491eb7c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-05T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36250736851363935,
+        "prob_draw": 0.23436626634075483,
+        "prob_away": 0.40312636514560596,
+        "prob_over_2_5": 0.684313716087657,
+        "prob_btts_yes": 0.6926446839573192
+      }
+    },
+    {
+      "fixture_id": "fx_aaf3c2b7f695",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 16,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Juventus",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-05T19:45:00+00:00",
+      "kickoff_bangkok": "2021-12-06T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-12-05T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_babc216c3ab4a356",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-05T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6940697702261562,
+        "prob_draw": 0.17931798008387712,
+        "prob_away": 0.12661224968996665,
+        "prob_over_2_5": 0.678559220133673,
+        "prob_btts_yes": 0.5858010945777464
+      }
+    }
+  ]
+}

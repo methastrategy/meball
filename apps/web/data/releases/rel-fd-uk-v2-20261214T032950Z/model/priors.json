@@ -1,0 +1,44 @@
+{
+  "dataset_version": "fd-uk-v2",
+  "global_avg": {
+    "home": 1.5824,
+    "away": 1.3405
+  },
+  "league_avgs": {
+    "BUNDESLIGA": {
+      "home": 1.732,
+      "away": 1.4156
+    },
+    "EPL": {
+      "home": 1.5548,
+      "away": 1.3285
+    },
+    "SERIE_A": {
+      "home": 1.4895,
+      "away": 1.2921
+    }
+  },
+  "league_rho": {
+    "SERIE_A": -0.07,
+    "EPL": -0.05,
+    "BUNDESLIGA": -0.04,
+    "LA_LIGA": -0.055,
+    "LIGUE_1": -0.06,
+    "UCL": -0.055,
+    "UEL": -0.055
+  },
+  "calibration": {
+    "temperature_1x2": 0.95062,
+    "binary_params": {
+      "OU_2_5": [
+        0.6732,
+        -0.07856
+      ],
+      "BTTS": [
+        0.89049,
+        -0.17111
+      ]
+    },
+    "artifact_hash": "ce76555a4375650f"
+  }
+}

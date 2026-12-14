@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-05-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b15e7542ee7a",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 37,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Everton",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-19T19:45:00+00:00",
+      "kickoff_bangkok": "2022-05-20T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2022-05-19T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_35f390f03fc3af32",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-19T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3486997819035093,
+        "prob_draw": 0.27833570460212953,
+        "prob_away": 0.37296451349436116,
+        "prob_over_2_5": 0.47362719076525545,
+        "prob_btts_yes": 0.5290671096372567
+      }
+    },
+    {
+      "fixture_id": "fx_891e6ebd6fa2",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 37,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-19T20:00:00+00:00",
+      "kickoff_bangkok": "2022-05-20T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-05-19T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_58ea142d6d7ca08f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-19T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5936075083852278,
+        "prob_draw": 0.2212258504538707,
+        "prob_away": 0.18516664116090148,
+        "prob_over_2_5": 0.5904941448536905,
+        "prob_btts_yes": 0.5669907728746959
+      }
+    },
+    {
+      "fixture_id": "fx_ef1acabefe25",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 37,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-19T20:00:00+00:00",
+      "kickoff_bangkok": "2022-05-20T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-05-19T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f890bbe430dd2b0e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-19T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5249954263112523,
+        "prob_draw": 0.2534134780369462,
+        "prob_away": 0.22159109565180157,
+        "prob_over_2_5": 0.505267931381399,
+        "prob_btts_yes": 0.524165926799424
+      }
+    }
+  ]
+}

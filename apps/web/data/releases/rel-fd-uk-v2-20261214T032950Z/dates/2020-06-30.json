@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-06-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ef07169594a4",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 32,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-29T20:00:00+00:00",
+      "kickoff_bangkok": "2020-06-30T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2020-06-29T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4b8e1d87f1d9a4bf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-29T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44699671012780207,
+        "prob_draw": 0.2818543838474302,
+        "prob_away": 0.27114890602476766,
+        "prob_over_2_5": 0.43710461104314924,
+        "prob_btts_yes": 0.4901648017829729
+      }
+    }
+  ]
+}

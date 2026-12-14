@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-04-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c1c97aaf0421",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 27,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_eabc48596012",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "RB Leipzig",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-17T18:30:00+00:00",
+      "kickoff_bangkok": "2022-04-18T01:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-04-17T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e4efcab32f276442",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-17T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3903847719637017,
+        "prob_draw": 0.22722336635594104,
+        "prob_away": 0.3823918616803573,
+        "prob_over_2_5": 0.6935539584027964,
+        "prob_btts_yes": 0.6974233077283059
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-06-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_05843d3c728b",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Udinese",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-28T18:30:00+00:00",
+      "kickoff_bangkok": "2020-06-29T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2020-06-28T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2b5c99cffd9ad08e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-28T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.19584218636862136,
+        "prob_draw": 0.21228029001667825,
+        "prob_away": 0.5918775236147004,
+        "prob_over_2_5": 0.6633644987758118,
+        "prob_btts_yes": 0.6313949855270471
+      }
+    },
+    {
+      "fixture_id": "fx_2fc81cbf2216",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-28T18:30:00+00:00",
+      "kickoff_bangkok": "2020-06-29T01:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2020-06-28T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cb7f655ad4ed23aa",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-28T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4174037233679944,
+        "prob_draw": 0.24836603732310675,
+        "prob_away": 0.33423023930889884,
+        "prob_over_2_5": 0.617089135301292,
+        "prob_btts_yes": 0.6400504196176386
+      }
+    },
+    {
+      "fixture_id": "fx_37b598740614",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-28T18:30:00+00:00",
+      "kickoff_bangkok": "2020-06-29T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-06-28T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cdbcad94b9e8a82e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-28T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4010824159608482,
+        "prob_draw": 0.24706858711813517,
+        "prob_away": 0.3518489969210166,
+        "prob_over_2_5": 0.6263868864090815,
+        "prob_btts_yes": 0.6483845680142585
+      }
+    },
+    {
+      "fixture_id": "fx_a395fc75b7e6",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_3285737d9acb",
+      "home_team_name": "Napoli",
+      "away_team_name": "Spal",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-28T18:30:00+00:00",
+      "kickoff_bangkok": "2020-06-29T01:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2020-06-28T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c7d6dfd5a0b5175f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-28T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6432643147128487,
+        "prob_draw": 0.20307487295827906,
+        "prob_away": 0.1536608123288722,
+        "prob_over_2_5": 0.6330997201495507,
+        "prob_btts_yes": 0.5779956083316172
+      }
+    },
+    {
+      "fixture_id": "fx_da8492a1dcc3",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Parma",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-28T20:45:00+00:00",
+      "kickoff_bangkok": "2020-06-29T03:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-06-28T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_17fadfc4885606f0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-28T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3165440810659659,
+        "prob_draw": 0.24664716885156449,
+        "prob_away": 0.4368087500824698,
+        "prob_over_2_5": 0.6189161257803963,
+        "prob_btts_yes": 0.6392989152927411
+      }
+    }
+  ]
+}

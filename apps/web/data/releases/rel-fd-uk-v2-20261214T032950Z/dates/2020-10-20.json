@@ -1,0 +1,114 @@
+{
+  "date_bangkok": "2020-10-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1ca0b396c0c0",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 5,
+      "home_team_id": "tm_b3bb26b97911",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "West Brom",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "West Brom Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-19T17:30:00+00:00",
+      "kickoff_bangkok": "2020-10-20T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-10-19T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c8d31f71b89152c4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-19T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_63cd6af7d2ac",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 4,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Verona",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-19T19:45:00+00:00",
+      "kickoff_bangkok": "2020-10-20T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-10-19T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f39ebfce1369da83",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-19T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5113246417863787,
+        "prob_draw": 0.23278627467733315,
+        "prob_away": 0.2558890835362882,
+        "prob_over_2_5": 0.6419776729955049,
+        "prob_btts_yes": 0.642397503529418
+      }
+    },
+    {
+      "fixture_id": "fx_29c0c0064b6c",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 5,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Leeds",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-19T20:00:00+00:00",
+      "kickoff_bangkok": "2020-10-20T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2020-10-19T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_50e6a2dd8c419653",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-19T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

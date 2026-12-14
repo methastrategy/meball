@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-05-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a07423c3a70f",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 34,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Udinese",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-02T17:00:00+00:00",
+      "kickoff_bangkok": "2021-05-03T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-05-02T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_67a7661b5d56e7e0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-02T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2554174838037586,
+        "prob_draw": 0.2386327514887058,
+        "prob_away": 0.5059497647075356,
+        "prob_over_2_5": 0.6167854819981249,
+        "prob_btts_yes": 0.6235108250919081
+      }
+    },
+    {
+      "fixture_id": "fx_1500618fcbdd",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 34,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-02T19:15:00+00:00",
+      "kickoff_bangkok": "2021-05-03T02:15:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2021-05-02T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_98d84a99dc863d00",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-02T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.64824980109085,
+        "prob_draw": 0.2174682822292133,
+        "prob_away": 0.1342819166799367,
+        "prob_over_2_5": 0.5148608013019453,
+        "prob_btts_yes": 0.4677191293799107
+      }
+    },
+    {
+      "fixture_id": "fx_0eebd44db977",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 34,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-02T19:45:00+00:00",
+      "kickoff_bangkok": "2021-05-03T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-05-02T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_da98e21fc70b2737",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-02T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3436652289780271,
+        "prob_draw": 0.23791972114934845,
+        "prob_away": 0.41841504987262446,
+        "prob_over_2_5": 0.6652454256571657,
+        "prob_btts_yes": 0.6770717198312339
+      }
+    }
+  ]
+}

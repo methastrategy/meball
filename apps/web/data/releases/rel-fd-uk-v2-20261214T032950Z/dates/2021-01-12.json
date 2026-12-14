@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-01-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_700c0e889a22",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 17,
+      "home_team_id": "tm_59d1372acb77",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Spezia",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Spezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-11T19:45:00+00:00",
+      "kickoff_bangkok": "2021-01-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-01-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ba2040b7e9e81e01",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40327718189889705,
+        "prob_draw": 0.24268190052777094,
+        "prob_away": 0.3540409175733321,
+        "prob_over_2_5": 0.6461169527529478,
+        "prob_btts_yes": 0.663373233947007
+      }
+    }
+  ]
+}

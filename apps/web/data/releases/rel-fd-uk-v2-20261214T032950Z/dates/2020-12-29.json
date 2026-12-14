@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-12-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7894c618c9e2",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 15,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-28T17:30:00+00:00",
+      "kickoff_bangkok": "2020-12-29T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-12-28T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_46fdebc01e69dfb5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-28T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5343695857788514,
+        "prob_draw": 0.23759430145243784,
+        "prob_away": 0.2280361127687107,
+        "prob_over_2_5": 0.5760134506588448,
+        "prob_btts_yes": 0.5797593590850858
+      }
+    }
+  ]
+}

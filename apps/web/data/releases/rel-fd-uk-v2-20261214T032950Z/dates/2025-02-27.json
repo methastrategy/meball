@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2025-02-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1fd39801c8a5",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_1b60c3b2b06b",
+      "home_team_name": "Man United",
+      "away_team_name": "Ipswich",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-26T19:30:00+00:00",
+      "kickoff_bangkok": "2025-02-27T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2025-02-26T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3048934280904f66",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-26T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6161231270289793,
+        "prob_draw": 0.20585356139988525,
+        "prob_away": 0.17802331157113535,
+        "prob_over_2_5": 0.5703073878688243,
+        "prob_btts_yes": 0.5408346112472621
+      }
+    },
+    {
+      "fixture_id": "fx_3c03ddafa995",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_21da871ce3be",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Nott'm Forest",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Nott'm Forest Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-26T19:30:00+00:00",
+      "kickoff_bangkok": "2025-02-27T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2025-02-26T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0cdfa05fb6732dc5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-26T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.24385343666089243,
+        "prob_draw": 0.229950534501995,
+        "prob_away": 0.5261960288371125,
+        "prob_over_2_5": 0.5546838242966139,
+        "prob_btts_yes": 0.556132342729519
+      }
+    },
+    {
+      "fixture_id": "fx_a4d2e65eba69",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Brentford",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-26T19:30:00+00:00",
+      "kickoff_bangkok": "2025-02-27T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-02-26T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_43bc7bd3f3469ae8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-26T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.47648671539933973,
+        "prob_draw": 0.23806182765072453,
+        "prob_away": 0.28545145694993557,
+        "prob_over_2_5": 0.5522852180371938,
+        "prob_btts_yes": 0.5650407296272493
+      }
+    },
+    {
+      "fixture_id": "fx_c35a4f4cafc2",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-26T19:30:00+00:00",
+      "kickoff_bangkok": "2025-02-27T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2025-02-26T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2edcaf1e945a16cd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-26T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32034559436680715,
+        "prob_draw": 0.22101334405388043,
+        "prob_away": 0.4586410615793124,
+        "prob_over_2_5": 0.6178035806134222,
+        "prob_btts_yes": 0.6357310088649119
+      }
+    },
+    {
+      "fixture_id": "fx_be1b69b75f37",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 27,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-26T20:15:00+00:00",
+      "kickoff_bangkok": "2025-02-27T03:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2025-02-26T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9e8b504432ec14c8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-26T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6736147613749307,
+        "prob_draw": 0.17262321988183923,
+        "prob_away": 0.15376201874323003,
+        "prob_over_2_5": 0.6480058667815599,
+        "prob_btts_yes": 0.5999047005489662
+      }
+    }
+  ]
+}

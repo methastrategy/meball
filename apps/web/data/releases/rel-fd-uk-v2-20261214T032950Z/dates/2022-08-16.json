@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-08-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7d21aae53b0c",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 1,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Verona",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-15T17:30:00+00:00",
+      "kickoff_bangkok": "2022-08-16T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 5,
+        "observed_at": "2022-08-15T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4e347fe02c98b51c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-08-15T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.26432753433383355,
+        "prob_draw": 0.23768335654627284,
+        "prob_away": 0.49798910911989364,
+        "prob_over_2_5": 0.6278434221142023,
+        "prob_btts_yes": 0.6345365622290574
+      }
+    },
+    {
+      "fixture_id": "fx_28fe8b1acac9",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 1,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Juventus",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-15T19:45:00+00:00",
+      "kickoff_bangkok": "2022-08-16T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-08-15T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_06f6e0896a374b05",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-08-15T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5639361565152243,
+        "prob_draw": 0.21666383579613388,
+        "prob_away": 0.21940000768864176,
+        "prob_over_2_5": 0.6746765816333982,
+        "prob_btts_yes": 0.6523696747508818
+      }
+    },
+    {
+      "fixture_id": "fx_5a043059556a",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 2,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-15T20:00:00+00:00",
+      "kickoff_bangkok": "2022-08-16T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-08-15T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e1fd5268cd19d50e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-08-15T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7099028561770201,
+        "prob_draw": 0.18317968229592657,
+        "prob_away": 0.10691746152705332,
+        "prob_over_2_5": 0.5906727886354377,
+        "prob_btts_yes": 0.4895245033244171
+      }
+    }
+  ]
+}

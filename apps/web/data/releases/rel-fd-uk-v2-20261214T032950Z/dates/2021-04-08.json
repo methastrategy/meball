@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-04-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a7b42cbb8b12",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 29,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Juventus",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-07T17:45:00+00:00",
+      "kickoff_bangkok": "2021-04-08T00:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-04-07T19:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2c48aaf995ff0845",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-07T16:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.46735198156257385,
+        "prob_draw": 0.2307821283732335,
+        "prob_away": 0.3018658900641927,
+        "prob_over_2_5": 0.6812148200245105,
+        "prob_btts_yes": 0.6834683120257512
+      }
+    },
+    {
+      "fixture_id": "fx_be30342b79e0",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 29,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Inter",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-07T17:45:00+00:00",
+      "kickoff_bangkok": "2021-04-08T00:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-04-07T19:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cb30d16dd4c8e8ce",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-07T16:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7218096820258373,
+        "prob_draw": 0.15845580116681893,
+        "prob_away": 0.11973451680734375,
+        "prob_over_2_5": 0.7561012299161752,
+        "prob_btts_yes": 0.6410913258878723
+      }
+    }
+  ]
+}

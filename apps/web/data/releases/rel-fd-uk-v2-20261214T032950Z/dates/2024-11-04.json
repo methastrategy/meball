@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-11-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_825f4f827c36",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 11,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Verona",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-03T17:00:00+00:00",
+      "kickoff_bangkok": "2024-11-04T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2024-11-03T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0b6840c90838573d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-03T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.29694053375884016,
+        "prob_draw": 0.26116517637927283,
+        "prob_away": 0.4418942898618871,
+        "prob_over_2_5": 0.5057040704055017,
+        "prob_btts_yes": 0.5233069239860995
+      }
+    },
+    {
+      "fixture_id": "fx_b48ffcdc8b1c",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 11,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_f880204f8685",
+      "home_team_name": "Inter",
+      "away_team_name": "Venezia",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-03T19:45:00+00:00",
+      "kickoff_bangkok": "2024-11-04T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-11-03T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b9e1224abdba7edd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-03T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8081389608321455,
+        "prob_draw": 0.1264904434983031,
+        "prob_away": 0.06537059566955143,
+        "prob_over_2_5": 0.6341366505823529,
+        "prob_btts_yes": 0.4790805534345155
+      }
+    }
+  ]
+}

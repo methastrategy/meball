@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-02-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_93b87c367dec",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 23,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Roma",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-05T19:45:00+00:00",
+      "kickoff_bangkok": "2024-02-06T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2024-02-05T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_921b495d0e78f054",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-05T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6423307811231561,
+        "prob_draw": 0.21108018452048138,
+        "prob_away": 0.14658903435636253,
+        "prob_over_2_5": 0.5310750506126058,
+        "prob_btts_yes": 0.4839004060223832
+      }
+    },
+    {
+      "fixture_id": "fx_e5a1315894b3",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 23,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Brentford",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-05T20:00:00+00:00",
+      "kickoff_bangkok": "2024-02-06T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2024-02-05T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4f025393c3a6eeff",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-05T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.19260277422102176,
+        "prob_draw": 0.20907093437015692,
+        "prob_away": 0.5983262914088213,
+        "prob_over_2_5": 0.5758669053738369,
+        "prob_btts_yes": 0.5546715623490975
+      }
+    }
+  ]
+}

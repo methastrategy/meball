@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-06-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_33cc6322dbf9",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_5ee67d653e53",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "M'gladbach",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-13T17:30:00+00:00",
+      "kickoff_bangkok": "2020-06-14T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-06-13T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e5af7a04c7ae4fcd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-13T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6620464777744666,
+        "prob_draw": 0.1700138888076648,
+        "prob_away": 0.1679396334178687,
+        "prob_over_2_5": 0.7844741393530212,
+        "prob_btts_yes": 0.7060252870897222
+      }
+    },
+    {
+      "fixture_id": "fx_c5694b11b1d2",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_5656d18fc786",
+      "away_team_id": "tm_664a898d5188",
+      "home_team_name": "Mainz",
+      "away_team_name": "Augsburg",
+      "is_neutral_venue": false,
+      "venue": "Mainz Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-14T14:30:00+00:00",
+      "kickoff_bangkok": "2020-06-14T21:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2020-06-14T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f01265ba37be7859",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-14T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4165056794498769,
+        "prob_draw": 0.22633827989736321,
+        "prob_away": 0.35715604065275985,
+        "prob_over_2_5": 0.6951358253988845,
+        "prob_btts_yes": 0.6977598156705496
+      }
+    }
+  ]
+}

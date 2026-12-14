@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2023-12-24",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2d5b5d1fb6ad",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 17,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Verona",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-23T17:00:00+00:00",
+      "kickoff_bangkok": "2023-12-24T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-12-23T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0de52d5c29cd58bb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-23T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4382334398445871,
+        "prob_draw": 0.2639493680256859,
+        "prob_away": 0.29781719212972707,
+        "prob_over_2_5": 0.49868147977191246,
+        "prob_btts_yes": 0.5164093683346311
+      }
+    },
+    {
+      "fixture_id": "fx_a37454c99626",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 17,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Inter",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-23T17:00:00+00:00",
+      "kickoff_bangkok": "2023-12-24T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-12-23T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_55167a042655987d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-23T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7530009920813092,
+        "prob_draw": 0.16122170702319052,
+        "prob_away": 0.08577730089550031,
+        "prob_over_2_5": 0.5705330634134232,
+        "prob_btts_yes": 0.45386641715797504
+      }
+    },
+    {
+      "fixture_id": "fx_ac976911a221",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 18,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-23T17:30:00+00:00",
+      "kickoff_bangkok": "2023-12-24T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-12-23T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bec94c3274ac80cb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-23T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4700878577748701,
+        "prob_draw": 0.24024446809997416,
+        "prob_away": 0.2896676741251558,
+        "prob_over_2_5": 0.5475418513240229,
+        "prob_btts_yes": 0.5611899684409448
+      }
+    },
+    {
+      "fixture_id": "fx_4358f56c8c0d",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 17,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Roma",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-23T19:45:00+00:00",
+      "kickoff_bangkok": "2023-12-24T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-12-23T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_19b5a88487787088",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-23T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3497717621051259,
+        "prob_draw": 0.2656932057286455,
+        "prob_away": 0.3845350321662286,
+        "prob_over_2_5": 0.5030334806997392,
+        "prob_btts_yes": 0.5257881244145148
+      }
+    },
+    {
+      "fixture_id": "fx_5c19d2ed836f",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 18,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Wolves",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-24T13:00:00+00:00",
+      "kickoff_bangkok": "2023-12-24T20:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2023-12-24T15:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_dccddfe352159e57",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-24T12:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3542676513655194,
+        "prob_draw": 0.2558610357969969,
+        "prob_away": 0.3898713128374838,
+        "prob_over_2_5": 0.516881730165315,
+        "prob_btts_yes": 0.5377710374734332
+      }
+    }
+  ]
+}

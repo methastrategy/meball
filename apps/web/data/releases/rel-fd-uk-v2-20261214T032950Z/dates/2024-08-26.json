@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2024-08-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9345c386991f",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 2,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_f880204f8685",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Venezia",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-25T17:30:00+00:00",
+      "kickoff_bangkok": "2024-08-26T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2024-08-25T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_082e4b8b3b7bcc23",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-25T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6532547765240349,
+        "prob_draw": 0.2002973733177714,
+        "prob_away": 0.1464478501581938,
+        "prob_over_2_5": 0.5613590468411692,
+        "prob_btts_yes": 0.5128302207419713
+      }
+    },
+    {
+      "fixture_id": "fx_bf4d3253f0ef",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 2,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Torino",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-25T17:30:00+00:00",
+      "kickoff_bangkok": "2024-08-26T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-08-25T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_52b047f90dbf2bb4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-25T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3215835213620305,
+        "prob_draw": 0.26928175970406754,
+        "prob_away": 0.4091347189339019,
+        "prob_over_2_5": 0.4901594763304449,
+        "prob_btts_yes": 0.5108248760420225
+      }
+    },
+    {
+      "fixture_id": "fx_c0f94586b58e",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 2,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_5bf353d09197",
+      "home_team_name": "Roma",
+      "away_team_name": "Empoli",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-25T19:45:00+00:00",
+      "kickoff_bangkok": "2024-08-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-08-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_527a6e0753e62d36",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-25T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5978720717025242,
+        "prob_draw": 0.23317600735837768,
+        "prob_away": 0.16895192093909808,
+        "prob_over_2_5": 0.4985741855671292,
+        "prob_btts_yes": 0.4689022502243334
+      }
+    },
+    {
+      "fixture_id": "fx_c8193f0226b8",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 2,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Napoli",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-25T19:45:00+00:00",
+      "kickoff_bangkok": "2024-08-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2024-08-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_52ec9aefe5859909",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-25T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4160802173206217,
+        "prob_draw": 0.26798453018493623,
+        "prob_away": 0.3159352524944421,
+        "prob_over_2_5": 0.49248774231012277,
+        "prob_btts_yes": 0.5125973893872597
+      }
+    }
+  ]
+}

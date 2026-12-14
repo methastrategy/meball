@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-09-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_78406e677cb2",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 4,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Lazio",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-19T17:00:00+00:00",
+      "kickoff_bangkok": "2021-09-20T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2021-09-19T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0d523f249028c5a5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-19T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6331495597992682,
+        "prob_draw": 0.19581924256564492,
+        "prob_away": 0.17103119763508684,
+        "prob_over_2_5": 0.6962003872192822,
+        "prob_btts_yes": 0.6402086192827325
+      }
+    },
+    {
+      "fixture_id": "fx_cd1c5122b450",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 4,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Verona",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-19T17:00:00+00:00",
+      "kickoff_bangkok": "2021-09-20T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2021-09-19T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2866a5da7af3b1ea",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-19T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2844106754583067,
+        "prob_draw": 0.23481118080855445,
+        "prob_away": 0.480778143733139,
+        "prob_over_2_5": 0.6539540898555013,
+        "prob_btts_yes": 0.6593634875673196
+      }
+    },
+    {
+      "fixture_id": "fx_eb44ab15043a",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 5,
+      "home_team_id": "tm_b33a7b81f804",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Wolfsburg",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Wolfsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-19T18:30:00+00:00",
+      "kickoff_bangkok": "2021-09-20T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-09-19T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2ba83455019689cc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-19T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5538818123651741,
+        "prob_draw": 0.21093754027125491,
+        "prob_away": 0.23518064736357103,
+        "prob_over_2_5": 0.6918759646401764,
+        "prob_btts_yes": 0.6686497793115297
+      }
+    },
+    {
+      "fixture_id": "fx_6a4551296668",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 4,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Juventus",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-19T19:45:00+00:00",
+      "kickoff_bangkok": "2021-09-20T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-09-19T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_79ce3a51f258719b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-19T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4160321364128544,
+        "prob_draw": 0.23859169113334897,
+        "prob_away": 0.3453761724537966,
+        "prob_over_2_5": 0.6626517109406345,
+        "prob_btts_yes": 0.6752554242462344
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2022-04-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b3d58de3a946",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 33,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Udinese",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-20T17:45:00+00:00",
+      "kickoff_bangkok": "2022-04-21T00:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-04-20T19:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d1acb7e56686edf8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-20T16:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6346946018628256,
+        "prob_draw": 0.20118688239717394,
+        "prob_away": 0.16411851574000055,
+        "prob_over_2_5": 0.6607507900436721,
+        "prob_btts_yes": 0.6076945832978385
+      }
+    },
+    {
+      "fixture_id": "fx_73dfd66e8d30",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 32,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-20T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-04-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b9cc0e4e8cdfb4fa",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3975308834204554,
+        "prob_draw": 0.26914378310702175,
+        "prob_away": 0.3333253334725229,
+        "prob_over_2_5": 0.50858332078968,
+        "prob_btts_yes": 0.5552955077158039
+      }
+    },
+    {
+      "fixture_id": "fx_c31986d2e2fc",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 32,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-20T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 4,
+        "observed_at": "2022-04-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4e130e12fabda62b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.540467410198244,
+        "prob_draw": 0.24469902667074012,
+        "prob_away": 0.21483356313101598,
+        "prob_over_2_5": 0.5324109371622947,
+        "prob_btts_yes": 0.541093386207606
+      }
+    },
+    {
+      "fixture_id": "fx_c56cdabed9b1",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 32,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Everton",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-20T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-04-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e64efb455a13fddf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33299494274090985,
+        "prob_draw": 0.25854310970530103,
+        "prob_away": 0.4084619475537891,
+        "prob_over_2_5": 0.5530168197071461,
+        "prob_btts_yes": 0.5891896966705864
+      }
+    },
+    {
+      "fixture_id": "fx_52277afc8551",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 32,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Man City",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-20T20:00:00+00:00",
+      "kickoff_bangkok": "2022-04-21T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-04-20T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_67808ed398cd38d9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-20T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7378573536339793,
+        "prob_draw": 0.17374854643533158,
+        "prob_away": 0.08839409993068924,
+        "prob_over_2_5": 0.5754079323309972,
+        "prob_btts_yes": 0.44847510716475597
+      }
+    }
+  ]
+}

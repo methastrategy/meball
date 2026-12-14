@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-05-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_31ab64e465ea",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 34,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-02T20:00:00+00:00",
+      "kickoff_bangkok": "2023-05-03T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2023-05-02T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2b75411aeb9db3b0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-02T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6066018562022618,
+        "prob_draw": 0.21642940426198634,
+        "prob_away": 0.17696873953575196,
+        "prob_over_2_5": 0.5381759524558797,
+        "prob_btts_yes": 0.5089545489855692
+      }
+    }
+  ]
+}

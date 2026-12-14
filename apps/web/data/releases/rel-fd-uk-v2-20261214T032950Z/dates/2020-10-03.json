@@ -1,0 +1,361 @@
+{
+  "date_bangkok": "2020-10-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_071263bb0728",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_13fc87cd21fd",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Union Berlin",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Union Berlin Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-02T19:30:00+00:00",
+      "kickoff_bangkok": "2020-10-03T02:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-10-02T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1a0b4f333d2030bb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-02T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4446325157521387,
+        "prob_draw": 0.228461563013236,
+        "prob_away": 0.32690592123462536,
+        "prob_over_2_5": 0.6767774585872408,
+        "prob_btts_yes": 0.6809027379523034
+      }
+    },
+    {
+      "fixture_id": "fx_5f852f49cfa9",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-02T19:45:00+00:00",
+      "kickoff_bangkok": "2020-10-03T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-10-02T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7de352eacbc9a7fb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-02T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5561680935979791,
+        "prob_draw": 0.22210274215548007,
+        "prob_away": 0.2217291642465407,
+        "prob_over_2_5": 0.6540683255817482,
+        "prob_btts_yes": 0.6379656051763689
+      }
+    },
+    {
+      "fixture_id": "fx_2c1cedd1eff9",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-03T12:30:00+00:00",
+      "kickoff_bangkok": "2020-10-03T19:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-10-03T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ffa06985e54d1a26",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-03T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6081476868755242,
+        "prob_draw": 0.2226601467090714,
+        "prob_away": 0.16919216641540438,
+        "prob_over_2_5": 0.5590316561612098,
+        "prob_btts_yes": 0.532119543373627
+      }
+    },
+    {
+      "fixture_id": "fx_5cf619c61478",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_a61853813c21",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Crotone",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-03T14:00:00+00:00",
+      "kickoff_bangkok": "2020-10-03T21:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2020-10-03T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ff86e5f06e19b5cb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-03T13:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_24698733fb8c",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_2fbaed05372d",
+      "away_team_id": "tm_e50624dc9ea9",
+      "home_team_name": "Werder Bremen",
+      "away_team_name": "Bielefeld",
+      "is_neutral_venue": false,
+      "venue": "Werder Bremen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-03T14:30:00+00:00",
+      "kickoff_bangkok": "2020-10-03T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2020-10-03T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d0063a010c065bd7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-03T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_93fc13a64d32",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_ebf7edc560ea",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Stuttgart",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Stuttgart Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-03T14:30:00+00:00",
+      "kickoff_bangkok": "2020-10-03T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-10-03T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ddf010ac2ee0ffd9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-03T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_9f7dbce9ad3e",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_5c6cd52a1650",
+      "away_team_id": "tm_5ee67d653e53",
+      "home_team_name": "FC Koln",
+      "away_team_name": "M'gladbach",
+      "is_neutral_venue": false,
+      "venue": "FC Koln Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-03T14:30:00+00:00",
+      "kickoff_bangkok": "2020-10-03T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2020-10-03T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_eb3fc03ae527f93d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-03T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28995988335121675,
+        "prob_draw": 0.2159488188807531,
+        "prob_away": 0.49409129776803024,
+        "prob_over_2_5": 0.7158943577633637,
+        "prob_btts_yes": 0.7041546944514088
+      }
+    },
+    {
+      "fixture_id": "fx_cd614640638c",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_cbdf17dcbdbf",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "Ein Frankfurt",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "Ein Frankfurt Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-03T14:30:00+00:00",
+      "kickoff_bangkok": "2020-10-03T21:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-10-03T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0e39f0219915c833",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-03T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3961362701872199,
+        "prob_draw": 0.21633030829399683,
+        "prob_away": 0.3875334215187833,
+        "prob_over_2_5": 0.7457695137574367,
+        "prob_btts_yes": 0.7379209515715233
+      }
+    },
+    {
+      "fixture_id": "fx_d3b99921fda9",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_4a5b121a1cb3",
+      "away_team_id": "tm_6bd3a9994fda",
+      "home_team_name": "Dortmund",
+      "away_team_name": "Freiburg",
+      "is_neutral_venue": false,
+      "venue": "Dortmund Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-03T14:30:00+00:00",
+      "kickoff_bangkok": "2020-10-03T21:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-10-03T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_88c6280684e32ed1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-03T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6050058485475075,
+        "prob_draw": 0.1960945573512211,
+        "prob_away": 0.1988995941012714,
+        "prob_over_2_5": 0.7140499910656081,
+        "prob_btts_yes": 0.6682468441903445
+      }
+    },
+    {
+      "fixture_id": "fx_0799a0e9f82b",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 3,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Everton",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-10-03T15:00:00+00:00",
+      "kickoff_bangkok": "2020-10-03T22:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2020-10-03T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_024217b66016f563",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-10-03T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5060158548893299,
+        "prob_draw": 0.2562520595649207,
+        "prob_away": 0.23773208554574932,
+        "prob_over_2_5": 0.5095273326922859,
+        "prob_btts_yes": 0.5342945929462775
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-12-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_16707de2f0c8",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 16,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-18T19:45:00+00:00",
+      "kickoff_bangkok": "2023-12-19T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2023-12-18T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0df9c460d492da68",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-18T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6842339457429875,
+        "prob_draw": 0.18620087443894842,
+        "prob_away": 0.12956517981806415,
+        "prob_over_2_5": 0.5784589375974124,
+        "prob_btts_yes": 0.5144121919847082
+      }
+    }
+  ]
+}

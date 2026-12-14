@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2025-04-24",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1f5ab8be92ef",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 33,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Parma",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-23T17:30:00+00:00",
+      "kickoff_bangkok": "2025-04-24T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2025-04-23T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5f3a0c1c2e9b0f07",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-23T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22574977558417617,
+        "prob_draw": 0.2532129771478401,
+        "prob_away": 0.5210372472679837,
+        "prob_over_2_5": 0.49395730579283065,
+        "prob_btts_yes": 0.4928914540961767
+      }
+    },
+    {
+      "fixture_id": "fx_2eb91e4475a5",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 33,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Torino",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-23T17:30:00+00:00",
+      "kickoff_bangkok": "2025-04-24T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2025-04-23T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0b9ed1b010491c71",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-23T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.479411898244807,
+        "prob_draw": 0.27029045954734593,
+        "prob_away": 0.25029764220784706,
+        "prob_over_2_5": 0.4653593485190253,
+        "prob_btts_yes": 0.47282624956204594
+      }
+    },
+    {
+      "fixture_id": "fx_b7481a753412",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 33,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Genoa",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-23T17:30:00+00:00",
+      "kickoff_bangkok": "2025-04-24T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2025-04-23T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a68a0e74448fe8ec",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-23T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32406179417786646,
+        "prob_draw": 0.2826083761421069,
+        "prob_away": 0.39332982968002667,
+        "prob_over_2_5": 0.4570245967109252,
+        "prob_btts_yes": 0.47731884655376344
+      }
+    },
+    {
+      "fixture_id": "fx_d43b1524ef4d",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 33,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-23T17:30:00+00:00",
+      "kickoff_bangkok": "2025-04-24T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2025-04-23T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_427dc630539df789",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-23T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2750139215554379,
+        "prob_draw": 0.26876435866049464,
+        "prob_away": 0.4562217197840674,
+        "prob_over_2_5": 0.4791446468662582,
+        "prob_btts_yes": 0.4926277988479776
+      }
+    },
+    {
+      "fixture_id": "fx_6b09d60192c1",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 34,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-23T20:00:00+00:00",
+      "kickoff_bangkok": "2025-04-24T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2025-04-23T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_df50a0ce724e0bfb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-23T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6761466325176136,
+        "prob_draw": 0.19120423038504514,
+        "prob_away": 0.13264913709734127,
+        "prob_over_2_5": 0.5548432267097287,
+        "prob_btts_yes": 0.49137883702237795
+      }
+    }
+  ]
+}

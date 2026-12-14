@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-02-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1625187e2bda",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 24,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Everton",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-12T19:30:00+00:00",
+      "kickoff_bangkok": "2025-02-13T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2025-02-12T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_07c6a573a979e9d7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-12T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.18286815612795196,
+        "prob_draw": 0.21178548918208995,
+        "prob_away": 0.6053463546899581,
+        "prob_over_2_5": 0.5577903954725708,
+        "prob_btts_yes": 0.531576404791317
+      }
+    }
+  ]
+}

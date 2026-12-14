@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2022-10-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d01e187deda0",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Liverpool",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-19T19:30:00+00:00",
+      "kickoff_bangkok": "2022-10-20T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-10-19T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_569bede8916821a1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-19T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6967211529209638,
+        "prob_draw": 0.1823892222743938,
+        "prob_away": 0.1208896248046424,
+        "prob_over_2_5": 0.5624045715384476,
+        "prob_btts_yes": 0.4870877919427887
+      }
+    },
+    {
+      "fixture_id": "fx_df873de7e3e7",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Brentford",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-19T19:30:00+00:00",
+      "kickoff_bangkok": "2022-10-20T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-10-19T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fdd30c0573312e8c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-19T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2822519135504363,
+        "prob_draw": 0.2472143052189421,
+        "prob_away": 0.4705337812306217,
+        "prob_over_2_5": 0.5248244123880705,
+        "prob_btts_yes": 0.5370433288275936
+      }
+    },
+    {
+      "fixture_id": "fx_e6019fe58bd9",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 10,
+      "home_team_id": "tm_9ee1ab15d277",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Bournemouth",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Bournemouth Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-19T19:30:00+00:00",
+      "kickoff_bangkok": "2022-10-20T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-10-19T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9998ac9d24a6d94f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-19T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4329953531143341,
+        "prob_draw": 0.25305427462658253,
+        "prob_away": 0.3139503722590834,
+        "prob_over_2_5": 0.5185100611727982,
+        "prob_btts_yes": 0.536103865709818
+      }
+    },
+    {
+      "fixture_id": "fx_f219d59244a7",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-19T19:30:00+00:00",
+      "kickoff_bangkok": "2022-10-20T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-10-19T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8bedb652dafdcdc4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-19T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5670699971867253,
+        "prob_draw": 0.23295996844083042,
+        "prob_away": 0.19997003437244418,
+        "prob_over_2_5": 0.514236618531965,
+        "prob_btts_yes": 0.49842344179384135
+      }
+    },
+    {
+      "fixture_id": "fx_b45701623cfa",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 11,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Man United",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-19T20:15:00+00:00",
+      "kickoff_bangkok": "2022-10-20T03:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-10-19T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cd49c60e95dc1533",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-19T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.327678561994778,
+        "prob_draw": 0.24537505572747506,
+        "prob_away": 0.4269463822777469,
+        "prob_over_2_5": 0.54357911210163,
+        "prob_btts_yes": 0.5629450870266731
+      }
+    }
+  ]
+}

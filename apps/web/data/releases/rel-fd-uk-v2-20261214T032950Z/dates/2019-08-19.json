@@ -1,0 +1,44 @@
+{
+  "date_bangkok": "2019-08-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ffc5c2b05fe3",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_13fc87cd21fd",
+      "away_team_id": "tm_eabc48596012",
+      "home_team_name": "Union Berlin",
+      "away_team_name": "RB Leipzig",
+      "is_neutral_venue": false,
+      "venue": "Union Berlin Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-18T17:00:00+00:00",
+      "kickoff_bangkok": "2019-08-19T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2019-08-18T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0472d4551e2f1a56",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-18T16:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

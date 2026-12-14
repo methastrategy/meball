@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-02-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b151e543d30f",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 24,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Burnley",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-17T18:00:00+00:00",
+      "kickoff_bangkok": "2021-02-18T01:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-02-17T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bbcfd96a136362b6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-17T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4187937825334666,
+        "prob_draw": 0.289230800197339,
+        "prob_away": 0.29197541726919446,
+        "prob_over_2_5": 0.4203638299470578,
+        "prob_btts_yes": 0.48159558697416566
+      }
+    },
+    {
+      "fixture_id": "fx_73c9f97c397d",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 24,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Everton",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-17T20:15:00+00:00",
+      "kickoff_bangkok": "2021-02-18T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-02-17T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_10b39c6933b6ac54",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-17T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.17949160643744655,
+        "prob_draw": 0.23727367133448382,
+        "prob_away": 0.5832347222280696,
+        "prob_over_2_5": 0.5163715570716327,
+        "prob_btts_yes": 0.5081597163495329
+      }
+    }
+  ]
+}

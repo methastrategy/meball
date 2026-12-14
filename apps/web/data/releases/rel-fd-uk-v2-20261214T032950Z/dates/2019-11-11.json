@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2019-11-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9e978eda9f84",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 10,
+      "home_team_id": "tm_6bd3a9994fda",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Freiburg",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Freiburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-10T17:00:00+00:00",
+      "kickoff_bangkok": "2019-11-11T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-11-10T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1382475637ea5694",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-10T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.46054733193794206,
+        "prob_draw": 0.21504651979539274,
+        "prob_away": 0.32440614826666525,
+        "prob_over_2_5": 0.738165454314904,
+        "prob_btts_yes": 0.7275309038321734
+      }
+    },
+    {
+      "fixture_id": "fx_f12cddf57c24",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 12,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Parma",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-10T17:00:00+00:00",
+      "kickoff_bangkok": "2019-11-11T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2019-11-10T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5000982afec5897d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-10T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3367413441652552,
+        "prob_draw": 0.2568588676131167,
+        "prob_away": 0.4063997882216282,
+        "prob_over_2_5": 0.5810410680943889,
+        "prob_btts_yes": 0.6131818386042902
+      }
+    },
+    {
+      "fixture_id": "fx_27c846ee322f",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 12,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Juventus",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-10T19:45:00+00:00",
+      "kickoff_bangkok": "2019-11-11T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-11-10T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2013e9759036ba12",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-10T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5749717359148897,
+        "prob_draw": 0.2345351845764276,
+        "prob_away": 0.1904930795086828,
+        "prob_over_2_5": 0.5627972452203928,
+        "prob_btts_yes": 0.5532352155309879
+      }
+    }
+  ]
+}

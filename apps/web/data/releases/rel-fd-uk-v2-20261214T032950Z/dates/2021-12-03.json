@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-12-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9656f6a13922",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 15,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_5bf353d09197",
+      "home_team_name": "Torino",
+      "away_team_name": "Empoli",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-02T17:30:00+00:00",
+      "kickoff_bangkok": "2021-12-03T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2021-12-02T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_947b6059e2c90158",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-02T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4652400248116824,
+        "prob_draw": 0.23654631968713952,
+        "prob_away": 0.298213655501178,
+        "prob_over_2_5": 0.6543343884220055,
+        "prob_btts_yes": 0.662637184981447
+      }
+    },
+    {
+      "fixture_id": "fx_cb29ce5b3104",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 14,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-02T19:30:00+00:00",
+      "kickoff_bangkok": "2021-12-03T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-12-02T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9c688d2b2d238c00",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-02T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4581801029038635,
+        "prob_draw": 0.26012830214865856,
+        "prob_away": 0.28169159494747803,
+        "prob_over_2_5": 0.5258090468653298,
+        "prob_btts_yes": 0.560287521989872
+      }
+    },
+    {
+      "fixture_id": "fx_004eaa6ad8a7",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 15,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Lazio",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-02T19:45:00+00:00",
+      "kickoff_bangkok": "2021-12-03T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 4,
+        "observed_at": "2021-12-02T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_df8cb417bee47dce",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-02T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.55620310180703,
+        "prob_draw": 0.22257347812795414,
+        "prob_away": 0.22122342006501577,
+        "prob_over_2_5": 0.6514849350302583,
+        "prob_btts_yes": 0.6357960928882612
+      }
+    },
+    {
+      "fixture_id": "fx_62ecbbe5e600",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 14,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Man United",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-02T20:15:00+00:00",
+      "kickoff_bangkok": "2021-12-03T03:15:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2021-12-02T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a27a369fea0cf2e8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-02T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.448993645241689,
+        "prob_draw": 0.2571566313862514,
+        "prob_away": 0.29384972337205956,
+        "prob_over_2_5": 0.5445088368023027,
+        "prob_btts_yes": 0.5770397399110667
+      }
+    }
+  ]
+}

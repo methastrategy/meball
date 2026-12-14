@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-06-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_698ab348fdd3",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Lecce",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-22T18:30:00+00:00",
+      "kickoff_bangkok": "2020-06-23T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2020-06-22T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_edcdd62a14b6f382",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-22T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35056711220830733,
+        "prob_draw": 0.24589817254377708,
+        "prob_away": 0.4035347152479157,
+        "prob_over_2_5": 0.6313448055478404,
+        "prob_btts_yes": 0.6520448338118527
+      }
+    },
+    {
+      "fixture_id": "fx_8c3ea249917f",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_e59716d4b3a9",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Brescia",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-22T18:30:00+00:00",
+      "kickoff_bangkok": "2020-06-23T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-06-22T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b353db2096cdd16a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-22T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5893422582320107,
+        "prob_draw": 0.22406511420232345,
+        "prob_away": 0.1865926275656658,
+        "prob_over_2_5": 0.6001299047280452,
+        "prob_btts_yes": 0.5783523711330565
+      }
+    },
+    {
+      "fixture_id": "fx_3bfac2b4b452",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 30,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Man City",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-22T20:00:00+00:00",
+      "kickoff_bangkok": "2020-06-23T03:00:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 0,
+        "observed_at": "2020-06-22T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_dd5a7cd61e147269",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-22T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6695146927241031,
+        "prob_draw": 0.19843326673725342,
+        "prob_away": 0.1320520405386435,
+        "prob_over_2_5": 0.5883620382139434,
+        "prob_btts_yes": 0.5195009658044049
+      }
+    },
+    {
+      "fixture_id": "fx_60e7a4ae1df4",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Bologna",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-22T20:45:00+00:00",
+      "kickoff_bangkok": "2020-06-23T03:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-06-22T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_00986a1c94850516",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-22T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2941583064893836,
+        "prob_draw": 0.2421086804116192,
+        "prob_away": 0.46373301309899717,
+        "prob_over_2_5": 0.6282211598108881,
+        "prob_btts_yes": 0.6423385399100473
+      }
+    }
+  ]
+}

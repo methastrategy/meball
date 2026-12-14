@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-03-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_67a2a8a6a9b0",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 28,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Lazio",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-11T19:45:00+00:00",
+      "kickoff_bangkok": "2024-03-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-03-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1cdf24904660601d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5569935533318792,
+        "prob_draw": 0.24358216459155532,
+        "prob_away": 0.19942428207656548,
+        "prob_over_2_5": 0.4996328506842453,
+        "prob_btts_yes": 0.48706477108812357
+      }
+    },
+    {
+      "fixture_id": "fx_514c675c6eb6",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 28,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-11T20:00:00+00:00",
+      "kickoff_bangkok": "2024-03-12T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2024-03-11T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e22ae82be4e2743c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-11T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.41512083594248406,
+        "prob_draw": 0.22913826482242172,
+        "prob_away": 0.35574089923509433,
+        "prob_over_2_5": 0.5985930690303617,
+        "prob_btts_yes": 0.6202375600656288
+      }
+    }
+  ]
+}

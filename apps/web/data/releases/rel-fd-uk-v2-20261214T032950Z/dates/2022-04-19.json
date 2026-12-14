@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-04-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_deebca74d62f",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 33,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Napoli",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-18T18:00:00+00:00",
+      "kickoff_bangkok": "2022-04-19T01:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-04-18T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cac265ebacebabcc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-18T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5249824002666355,
+        "prob_draw": 0.23291752130194393,
+        "prob_away": 0.24210007843142073,
+        "prob_over_2_5": 0.6292059094209687,
+        "prob_btts_yes": 0.6280025939214785
+      }
+    },
+    {
+      "fixture_id": "fx_219722af35b2",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 33,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-18T20:00:00+00:00",
+      "kickoff_bangkok": "2022-04-19T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-04-18T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6c2caac0ff9661f3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-18T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5683431507252766,
+        "prob_draw": 0.2220169902662848,
+        "prob_away": 0.20963985900843868,
+        "prob_over_2_5": 0.6400403478892941,
+        "prob_btts_yes": 0.6215233801813911
+      }
+    }
+  ]
+}

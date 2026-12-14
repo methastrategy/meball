@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-05-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8eb4c7d345b9",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 38,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_f0c0b8f641f6",
+      "home_team_name": "Juventus",
+      "away_team_name": "Monza",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-25T17:00:00+00:00",
+      "kickoff_bangkok": "2024-05-26T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-05-25T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_70f6b09decc2d859",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-25T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6111383802679593,
+        "prob_draw": 0.2277477868813747,
+        "prob_away": 0.161113832850666,
+        "prob_over_2_5": 0.5041673275605969,
+        "prob_btts_yes": 0.4690186466126888
+      }
+    },
+    {
+      "fixture_id": "fx_0dcc7cb5496d",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 38,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Milan",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-25T19:45:00+00:00",
+      "kickoff_bangkok": "2024-05-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2024-05-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9810f3ee2847de1b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-25T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7953995095996635,
+        "prob_draw": 0.13284839870657777,
+        "prob_away": 0.0717520916937587,
+        "prob_over_2_5": 0.6303325943126609,
+        "prob_btts_yes": 0.4878256879661367
+      }
+    }
+  ]
+}

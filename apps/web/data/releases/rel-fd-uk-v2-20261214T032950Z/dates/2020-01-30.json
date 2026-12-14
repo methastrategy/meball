@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-01-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_61d3c2738d9c",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "West Ham",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-29T19:45:00+00:00",
+      "kickoff_bangkok": "2020-01-30T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-01-29T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1aa6b7bdd6b60550",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-29T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.16562852957902327,
+        "prob_draw": 0.21689321322762237,
+        "prob_away": 0.6174782571933544,
+        "prob_over_2_5": 0.5770105016553158,
+        "prob_btts_yes": 0.5426640518495188
+      }
+    }
+  ]
+}

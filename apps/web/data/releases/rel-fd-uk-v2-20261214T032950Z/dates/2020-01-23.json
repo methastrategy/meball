@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-01-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7968ea3d2767",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_84437d36dfcc",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Norwich",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-22T19:30:00+00:00",
+      "kickoff_bangkok": "2020-01-23T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-01-22T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_90158fd29a734ce0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-22T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5723895581173021,
+        "prob_draw": 0.22600107089554952,
+        "prob_away": 0.2016093709871484,
+        "prob_over_2_5": 0.5935926016941959,
+        "prob_btts_yes": 0.579467759124247
+      }
+    },
+    {
+      "fixture_id": "fx_abe3b0c6759b",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Leicester",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-22T19:30:00+00:00",
+      "kickoff_bangkok": "2020-01-23T02:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2020-01-22T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f24c872c0ca38dbc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-22T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6161752018299728,
+        "prob_draw": 0.212792525874494,
+        "prob_away": 0.1710322722955334,
+        "prob_over_2_5": 0.6038562775127332,
+        "prob_btts_yes": 0.5669167675244804
+      }
+    },
+    {
+      "fixture_id": "fx_fa36d87382f4",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Man United",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-22T20:15:00+00:00",
+      "kickoff_bangkok": "2020-01-23T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-01-22T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_316f144fd00820bf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-22T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5951533801126002,
+        "prob_draw": 0.22488009461724043,
+        "prob_away": 0.17996652527015936,
+        "prob_over_2_5": 0.5671349420639961,
+        "prob_btts_yes": 0.5460583742411101
+      }
+    }
+  ]
+}

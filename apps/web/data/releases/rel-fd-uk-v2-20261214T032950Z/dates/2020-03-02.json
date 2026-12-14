@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-03-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_da1809655c7e",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 25,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-03-01T17:00:00+00:00",
+      "kickoff_bangkok": "2020-03-02T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 4,
+        "observed_at": "2020-03-01T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_145de3ea81b3d27e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-03-01T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.346537450975121,
+        "prob_draw": 0.24270560660355653,
+        "prob_away": 0.4107569424213225,
+        "prob_over_2_5": 0.6447070159228009,
+        "prob_btts_yes": 0.6618366557584314
+      }
+    }
+  ]
+}

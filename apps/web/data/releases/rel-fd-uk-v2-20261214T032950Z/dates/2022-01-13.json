@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-01-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e341e24121a4",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 20,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_84437d36dfcc",
+      "home_team_name": "West Ham",
+      "away_team_name": "Norwich",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-12T19:45:00+00:00",
+      "kickoff_bangkok": "2022-01-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-01-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bc9761e74b59a610",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7335274544510592,
+        "prob_draw": 0.16936813477562826,
+        "prob_away": 0.09710441077331261,
+        "prob_over_2_5": 0.6233468031461703,
+        "prob_btts_yes": 0.4992983499590253
+      }
+    }
+  ]
+}

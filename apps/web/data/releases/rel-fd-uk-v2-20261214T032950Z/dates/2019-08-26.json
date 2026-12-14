@@ -1,0 +1,317 @@
+{
+  "date_bangkok": "2019-08-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0942b6c7d058",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 2,
+      "home_team_id": "tm_a2ea6b47fb48",
+      "away_team_id": "tm_b33a7b81f804",
+      "home_team_name": "Hertha",
+      "away_team_name": "Wolfsburg",
+      "is_neutral_venue": false,
+      "venue": "Hertha Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-25T17:00:00+00:00",
+      "kickoff_bangkok": "2019-08-26T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2019-08-25T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8d17b139c58268d1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-25T16:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_49fed8074688",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Udinese",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-25T17:00:00+00:00",
+      "kickoff_bangkok": "2019-08-26T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-08-25T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_af31f8f9b164fa60",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-25T16:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_118f3af0a1cd",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Roma",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-25T19:45:00+00:00",
+      "kickoff_bangkok": "2019-08-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2019-08-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_15a7d289f4470b67",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-25T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_2b2e9fc6ca23",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Verona",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-25T19:45:00+00:00",
+      "kickoff_bangkok": "2019-08-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-08-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_09579b729e83af12",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-25T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_73b3bdb4d707",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_e59716d4b3a9",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Brescia",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-25T19:45:00+00:00",
+      "kickoff_bangkok": "2019-08-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2019-08-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fc01ae2667af0f0c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-25T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_90a1943ad5c3",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Torino",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-25T19:45:00+00:00",
+      "kickoff_bangkok": "2019-08-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-08-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d901b509e1d4d940",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-25T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_e0ab06f88915",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_3285737d9acb",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Spal",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Spal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-25T19:45:00+00:00",
+      "kickoff_bangkok": "2019-08-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2019-08-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7f98d23388bbd769",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-25T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_eb6c979bbeb6",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-25T19:45:00+00:00",
+      "kickoff_bangkok": "2019-08-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2019-08-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a42a73e9533e11e9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-25T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

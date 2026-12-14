@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-01-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9596e165948f",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 19,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Torino",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-05T17:00:00+00:00",
+      "kickoff_bangkok": "2025-01-06T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2025-01-05T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4c7710685629a227",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-05T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5409869926647796,
+        "prob_draw": 0.24086987641183777,
+        "prob_away": 0.21814313092338267,
+        "prob_over_2_5": 0.5207287014284097,
+        "prob_btts_yes": 0.5160325383129586
+      }
+    },
+    {
+      "fixture_id": "fx_6a86f31edd8d",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 19,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Roma",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-05T19:45:00+00:00",
+      "kickoff_bangkok": "2025-01-06T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2025-01-05T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0a7e9ced1a1c17d6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-05T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3740139915690535,
+        "prob_draw": 0.2628520920391865,
+        "prob_away": 0.36313391639175996,
+        "prob_over_2_5": 0.5114003963277419,
+        "prob_btts_yes": 0.5346647008670268
+      }
+    }
+  ]
+}

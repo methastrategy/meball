@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-03-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b6a9a8a053b3",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 28,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Juventus",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-10T17:00:00+00:00",
+      "kickoff_bangkok": "2024-03-11T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2024-03-10T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b4681d3ab3fb8273",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-10T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4806377640634486,
+        "prob_draw": 0.25176114268228905,
+        "prob_away": 0.2676010932542623,
+        "prob_over_2_5": 0.5199814483131162,
+        "prob_btts_yes": 0.5315191344345578
+      }
+    },
+    {
+      "fixture_id": "fx_121c532af360",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 23,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_b33a7b81f804",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "Wolfsburg",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-10T18:30:00+00:00",
+      "kickoff_bangkok": "2024-03-11T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-03-10T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e1efac0a2dd55447",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-10T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7726483901497221,
+        "prob_draw": 0.13511404055079407,
+        "prob_away": 0.09223756929948378,
+        "prob_over_2_5": 0.6609311665500928,
+        "prob_btts_yes": 0.5472977122589895
+      }
+    },
+    {
+      "fixture_id": "fx_9235de3c96df",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 28,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-10T19:45:00+00:00",
+      "kickoff_bangkok": "2024-03-11T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2024-03-10T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f5e6ac742f5cc31a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-10T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4214666413221976,
+        "prob_draw": 0.26367113772927825,
+        "prob_away": 0.3148622209485241,
+        "prob_over_2_5": 0.5035813115486973,
+        "prob_btts_yes": 0.523678912999514
+      }
+    }
+  ]
+}

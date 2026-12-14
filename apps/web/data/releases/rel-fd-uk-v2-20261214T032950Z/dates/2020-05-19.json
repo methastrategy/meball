@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-05-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_fb5b5dd56237",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_2fbaed05372d",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Werder Bremen",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Werder Bremen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-18T19:30:00+00:00",
+      "kickoff_bangkok": "2020-05-19T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2020-05-18T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e03437c9defdce96",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-18T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.21825039214748077,
+        "prob_draw": 0.19902745056955842,
+        "prob_away": 0.5827221572829608,
+        "prob_over_2_5": 0.7266683521114906,
+        "prob_btts_yes": 0.6881681101831008
+      }
+    }
+  ]
+}

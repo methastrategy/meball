@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-11-24",
+  "fixtures": [
+    {
+      "fixture_id": "fx_24021354547b",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Burnley",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-23T17:30:00+00:00",
+      "kickoff_bangkok": "2020-11-24T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2020-11-23T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cdab41d54634151f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-23T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.41957730402024335,
+        "prob_draw": 0.2829193469262536,
+        "prob_away": 0.29750334905350306,
+        "prob_over_2_5": 0.44495184177274816,
+        "prob_btts_yes": 0.5017399451379108
+      }
+    },
+    {
+      "fixture_id": "fx_ae74d91675e3",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Wolves",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-23T20:00:00+00:00",
+      "kickoff_bangkok": "2020-11-24T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-11-23T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9c22e42bddd7d8a3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-23T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42154102032938184,
+        "prob_draw": 0.2742259018732501,
+        "prob_away": 0.30423307779736797,
+        "prob_over_2_5": 0.48016410624570816,
+        "prob_btts_yes": 0.5300261057986204
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2023-04-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_794fdd864b14",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 32,
+      "home_team_id": "tm_21da871ce3be",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Nott'm Forest",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Nott'm Forest Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-26T19:30:00+00:00",
+      "kickoff_bangkok": "2023-04-27T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2023-04-26T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ef45401bd23adf7b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-26T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2204894612202848,
+        "prob_draw": 0.23917837856778448,
+        "prob_away": 0.5403321602119308,
+        "prob_over_2_5": 0.5132958476974628,
+        "prob_btts_yes": 0.5067696640044272
+      }
+    },
+    {
+      "fixture_id": "fx_690b2d2482f0",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 32,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "West Ham",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-26T19:45:00+00:00",
+      "kickoff_bangkok": "2023-04-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2023-04-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ddc37d172618e183",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2667318148625929,
+        "prob_draw": 0.24402662181305626,
+        "prob_away": 0.4892415633243509,
+        "prob_over_2_5": 0.5270163890944047,
+        "prob_btts_yes": 0.5355758400980541
+      }
+    },
+    {
+      "fixture_id": "fx_ead3c83ea8e4",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 32,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-26T19:45:00+00:00",
+      "kickoff_bangkok": "2023-04-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2023-04-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_43a32115fbfd4dce",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.49503947791131775,
+        "prob_draw": 0.2542696783766353,
+        "prob_away": 0.250690843712047,
+        "prob_over_2_5": 0.49175562988125354,
+        "prob_btts_yes": 0.4961484561131972
+      }
+    },
+    {
+      "fixture_id": "fx_d9713a5ecc18",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 33,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Man City",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-26T20:00:00+00:00",
+      "kickoff_bangkok": "2023-04-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2023-04-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c0942d232788374c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-26T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5930395648963435,
+        "prob_draw": 0.21459775951381369,
+        "prob_away": 0.19236267558984282,
+        "prob_over_2_5": 0.5590571401112912,
+        "prob_btts_yes": 0.5381694731293322
+      }
+    }
+  ]
+}

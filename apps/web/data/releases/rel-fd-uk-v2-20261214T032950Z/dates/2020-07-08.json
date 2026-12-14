@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-07-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2c90aa3f88f1",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 34,
+      "home_team_id": "tm_ac39dd82fb72",
+      "away_team_id": "tm_84437d36dfcc",
+      "home_team_name": "Watford",
+      "away_team_name": "Norwich",
+      "is_neutral_venue": false,
+      "venue": "Watford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-07T18:00:00+00:00",
+      "kickoff_bangkok": "2020-07-08T01:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-07-07T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6da566d9fa2fc678",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-07T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.529746705476674,
+        "prob_draw": 0.25960927492108565,
+        "prob_away": 0.21064401960224033,
+        "prob_over_2_5": 0.47057791323842896,
+        "prob_btts_yes": 0.49291904902475037
+      }
+    },
+    {
+      "fixture_id": "fx_3b0da66424e6",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 34,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-07T18:00:00+00:00",
+      "kickoff_bangkok": "2020-07-08T01:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2020-07-07T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2064a1ccae40d9ec",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-07T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.29772331889881376,
+        "prob_draw": 0.27351354228057234,
+        "prob_away": 0.4287631388206139,
+        "prob_over_2_5": 0.4804416076930443,
+        "prob_btts_yes": 0.529154992323681
+      }
+    },
+    {
+      "fixture_id": "fx_a0909957cd7d",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 31,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Lecce",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-07T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-08T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-07-07T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b338c771fe0813e5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-07T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.18382040494985843,
+        "prob_draw": 0.19189415476799987,
+        "prob_away": 0.6242854402821418,
+        "prob_over_2_5": 0.7338880835590483,
+        "prob_btts_yes": 0.6784541338135471
+      }
+    },
+    {
+      "fixture_id": "fx_8fa3be4f7289",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 34,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-07T20:15:00+00:00",
+      "kickoff_bangkok": "2020-07-08T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-07-07T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3926cd0998b026d4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-07T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3980832140054539,
+        "prob_draw": 0.27097456256512564,
+        "prob_away": 0.33094222342942053,
+        "prob_over_2_5": 0.5006381544189787,
+        "prob_btts_yes": 0.5489872231907311
+      }
+    },
+    {
+      "fixture_id": "fx_99a4d07bf7fe",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 31,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Milan",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-07T20:45:00+00:00",
+      "kickoff_bangkok": "2020-07-08T03:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2020-07-07T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_672c047414f5303d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-07T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31628151956615486,
+        "prob_draw": 0.24751295586773406,
+        "prob_away": 0.436205524566111,
+        "prob_over_2_5": 0.6150863636167019,
+        "prob_btts_yes": 0.636398357922229
+      }
+    }
+  ]
+}

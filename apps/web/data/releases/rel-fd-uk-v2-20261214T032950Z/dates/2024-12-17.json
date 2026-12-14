@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-12-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_14712eeafc76",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 16,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Lazio",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-16T19:45:00+00:00",
+      "kickoff_bangkok": "2024-12-17T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 6,
+        "observed_at": "2024-12-16T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_199ee48ced8a4dc2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-16T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3085071160255133,
+        "prob_draw": 0.25923665858525535,
+        "prob_away": 0.4322562253892314,
+        "prob_over_2_5": 0.5139616763521736,
+        "prob_btts_yes": 0.533319655342343
+      }
+    },
+    {
+      "fixture_id": "fx_9327623fac8e",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 16,
+      "home_team_id": "tm_9ee1ab15d277",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Bournemouth",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Bournemouth Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-16T20:00:00+00:00",
+      "kickoff_bangkok": "2024-12-17T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-12-16T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4070cf9b7638254d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-16T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5571073608224347,
+        "prob_draw": 0.2089236076257276,
+        "prob_away": 0.23396903155183774,
+        "prob_over_2_5": 0.6125842029519868,
+        "prob_btts_yes": 0.6092446817970557
+      }
+    }
+  ]
+}

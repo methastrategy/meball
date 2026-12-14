@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-05-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8acb8a224eae",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 36,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-13T18:00:00+00:00",
+      "kickoff_bangkok": "2021-05-14T01:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-05-13T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8b90f0062ee82d5e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-13T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4129040454613231,
+        "prob_draw": 0.27239910140603446,
+        "prob_away": 0.3146968531326424,
+        "prob_over_2_5": 0.4907902052670739,
+        "prob_btts_yes": 0.5396781408546224
+      }
+    },
+    {
+      "fixture_id": "fx_6462f5151871",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 36,
+      "home_team_id": "tm_a61853813c21",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Crotone",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Crotone Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-13T19:45:00+00:00",
+      "kickoff_bangkok": "2021-05-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-05-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1ec66e47a9d7d736",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.29755286107933315,
+        "prob_draw": 0.2347576260805976,
+        "prob_away": 0.46768951284006915,
+        "prob_over_2_5": 0.6617304031757423,
+        "prob_btts_yes": 0.6680347689526743
+      }
+    },
+    {
+      "fixture_id": "fx_c361ff9d84ac",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 36,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Man United",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-13T20:15:00+00:00",
+      "kickoff_bangkok": "2021-05-14T03:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 4,
+        "observed_at": "2021-05-13T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_56ece59befde0f75",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-13T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.46684786445112103,
+        "prob_draw": 0.2584972757728892,
+        "prob_away": 0.2746548597759897,
+        "prob_over_2_5": 0.5282701779230725,
+        "prob_btts_yes": 0.5603875836426369
+      }
+    }
+  ]
+}

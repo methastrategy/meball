@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-07-10",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8d7dc3fd1e46",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 34,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Everton",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-09T18:00:00+00:00",
+      "kickoff_bangkok": "2020-07-10T01:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-07-09T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ff5e3b0c97ee4e09",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-09T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4709688886548914,
+        "prob_draw": 0.26093116050639326,
+        "prob_away": 0.2680999508387155,
+        "prob_over_2_5": 0.5143073481683869,
+        "prob_btts_yes": 0.5481083411197705
+      }
+    },
+    {
+      "fixture_id": "fx_db58f7c88d91",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 34,
+      "home_team_id": "tm_9ee1ab15d277",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Bournemouth",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Bournemouth Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-09T18:00:00+00:00",
+      "kickoff_bangkok": "2020-07-10T01:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-07-09T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cd24dec879d3e22a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-09T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.30409675505440203,
+        "prob_draw": 0.26551551823928415,
+        "prob_away": 0.43038772670631376,
+        "prob_over_2_5": 0.514690892616016,
+        "prob_btts_yes": 0.5563740137966705
+      }
+    },
+    {
+      "fixture_id": "fx_3e2c9ac4b9d4",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 31,
+      "home_team_id": "tm_3285737d9acb",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Spal",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Spal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-09T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-10T01:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-07-09T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5e709c03fcd11f12",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-09T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33360824389991856,
+        "prob_draw": 0.2621652342849039,
+        "prob_away": 0.4042265218151776,
+        "prob_over_2_5": 0.5578567183086821,
+        "prob_btts_yes": 0.5954205227411694
+      }
+    },
+    {
+      "fixture_id": "fx_87332d83ea97",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 34,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-09T20:15:00+00:00",
+      "kickoff_bangkok": "2020-07-10T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-07-09T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_64bca1376d72a8a8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-09T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2321227631153011,
+        "prob_draw": 0.24891823570375748,
+        "prob_away": 0.5189590011809415,
+        "prob_over_2_5": 0.5334814561410217,
+        "prob_btts_yes": 0.5498759596821136
+      }
+    },
+    {
+      "fixture_id": "fx_abeec646e61c",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 31,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Verona",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-09T20:45:00+00:00",
+      "kickoff_bangkok": "2020-07-10T03:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2020-07-09T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_af8a7f273953d99d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-09T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.29295994930299263,
+        "prob_draw": 0.24078048092259463,
+        "prob_away": 0.4662595697744128,
+        "prob_over_2_5": 0.63327054591415,
+        "prob_btts_yes": 0.6458514746622711
+      }
+    }
+  ]
+}

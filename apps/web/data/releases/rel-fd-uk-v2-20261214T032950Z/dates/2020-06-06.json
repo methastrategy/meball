@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-06-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_25732004a240",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_6bd3a9994fda",
+      "away_team_id": "tm_5ee67d653e53",
+      "home_team_name": "Freiburg",
+      "away_team_name": "M'gladbach",
+      "is_neutral_venue": false,
+      "venue": "Freiburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-05T19:30:00+00:00",
+      "kickoff_bangkok": "2020-06-06T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2020-06-05T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_33d920e13a539464",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-05T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.29256582137413933,
+        "prob_draw": 0.21609122165370698,
+        "prob_away": 0.49134295697215374,
+        "prob_over_2_5": 0.7168946611593302,
+        "prob_btts_yes": 0.7055018152076761
+      }
+    },
+    {
+      "fixture_id": "fx_5b6a12cdbf2f",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_83a8166a7a51",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "Bayern Munich",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-06T14:30:00+00:00",
+      "kickoff_bangkok": "2020-06-06T21:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 4,
+        "observed_at": "2020-06-06T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c28a8b1f9904e60c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-06T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.27832658517299874,
+        "prob_draw": 0.20749380917171278,
+        "prob_away": 0.5141796056552884,
+        "prob_over_2_5": 0.7466238790121804,
+        "prob_btts_yes": 0.7251102474271247
+      }
+    },
+    {
+      "fixture_id": "fx_80df07bee524",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_a9e94a6f902a",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "Fortuna Dusseldorf",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "Fortuna Dusseldorf Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-06T14:30:00+00:00",
+      "kickoff_bangkok": "2020-06-06T21:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2020-06-06T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a6c878eb3842774b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-06T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35783716993655734,
+        "prob_draw": 0.2268286666820228,
+        "prob_away": 0.4153341633814199,
+        "prob_over_2_5": 0.6929409383539464,
+        "prob_btts_yes": 0.6961224911179402
+      }
+    },
+    {
+      "fixture_id": "fx_a4fd1d6701ee",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_cbdf17dcbdbf",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Ein Frankfurt",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Ein Frankfurt Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-06T14:30:00+00:00",
+      "kickoff_bangkok": "2020-06-06T21:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-06-06T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5ae2a4412a3201a8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-06T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5503126496477816,
+        "prob_draw": 0.19693332203974157,
+        "prob_away": 0.2527540283124769,
+        "prob_over_2_5": 0.7733568540205373,
+        "prob_btts_yes": 0.7387939425994465
+      }
+    },
+    {
+      "fixture_id": "fx_b5e3a0471b2d",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_eabc48596012",
+      "away_team_id": "tm_c3a8dd48bdc3",
+      "home_team_name": "RB Leipzig",
+      "away_team_name": "Paderborn",
+      "is_neutral_venue": false,
+      "venue": "RB Leipzig Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-06T14:30:00+00:00",
+      "kickoff_bangkok": "2020-06-06T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-06-06T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9616cdac4a1fb486",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-06T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7808010411552805,
+        "prob_draw": 0.1288072896429962,
+        "prob_away": 0.09039166920172344,
+        "prob_over_2_5": 0.7924589602128029,
+        "prob_btts_yes": 0.629315909995378
+      }
+    }
+  ]
+}

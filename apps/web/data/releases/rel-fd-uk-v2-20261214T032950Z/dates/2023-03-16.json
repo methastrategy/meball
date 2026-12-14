@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-03-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_413f5d5dc5c1",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 27,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Brighton",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-15T19:30:00+00:00",
+      "kickoff_bangkok": "2023-03-16T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-03-15T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9ed2dac7aa170dca",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-15T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5922909006863438,
+        "prob_draw": 0.23355599185228856,
+        "prob_away": 0.17415310746136758,
+        "prob_over_2_5": 0.48939676466761267,
+        "prob_btts_yes": 0.460022653919495
+      }
+    },
+    {
+      "fixture_id": "fx_f78b2c6a22fa",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 27,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Southampton",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-15T19:30:00+00:00",
+      "kickoff_bangkok": "2023-03-16T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2023-03-15T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ebbe66bee19a6135",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-15T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3320185878175505,
+        "prob_draw": 0.26176659687341375,
+        "prob_away": 0.40621481530903575,
+        "prob_over_2_5": 0.49805524398137707,
+        "prob_btts_yes": 0.5172724220327465
+      }
+    }
+  ]
+}

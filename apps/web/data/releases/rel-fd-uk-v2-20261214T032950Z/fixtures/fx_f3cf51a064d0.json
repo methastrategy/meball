@@ -1,0 +1,103 @@
+{
+  "fixture": {
+    "fixture_id": "fx_f3cf51a064d0",
+    "provider_fixture_id": "1920_E0_0039_20190901_Everton_Wolves",
+    "source_id": "football_data_uk",
+    "competition_code": "EPL",
+    "season": "2019/20",
+    "matchday": 4,
+    "home_team_id": "tm_2fe47ea2c48c",
+    "away_team_id": "tm_70f12b0b3f78",
+    "home_team_name": "Everton",
+    "away_team_name": "Wolves",
+    "is_neutral_venue": false,
+    "created_at": "2019-08-25T14:00:00Z"
+  },
+  "latest_schedule": {
+    "revision_id": "frev_5c6bb1363d9f",
+    "fixture_id": "fx_f3cf51a064d0",
+    "kickoff_utc": "2019-09-01T14:00:00Z",
+    "status": "FINISHED",
+    "venue": "Everton Stadium",
+    "is_neutral_venue": false,
+    "observed_at": "2019-08-25T14:00:00Z",
+    "effective_from": "2019-08-25T14:00:00Z",
+    "revision_seq": 1,
+    "reason": "football_data_uk_csv"
+  },
+  "kickoff_bangkok": "2019-09-01T21:00:00+07:00",
+  "latest_result": {
+    "revision_id": "rrev_b522bebf9e1a",
+    "fixture_id": "fx_f3cf51a064d0",
+    "home_goals": 3,
+    "away_goals": 2,
+    "home_shots": 15,
+    "away_shots": 8,
+    "home_sot": 6,
+    "away_sot": 5,
+    "observed_at": "2019-09-01T16:00:00Z",
+    "effective_from": "2019-09-01T16:00:00Z",
+    "revision_seq": 1,
+    "is_regulation_time": true,
+    "reason": "football_data_uk_ft"
+  },
+  "fixture_revisions": [
+    {
+      "revision_id": "frev_5c6bb1363d9f",
+      "fixture_id": "fx_f3cf51a064d0",
+      "kickoff_utc": "2019-09-01T14:00:00Z",
+      "status": "FINISHED",
+      "venue": "Everton Stadium",
+      "is_neutral_venue": false,
+      "observed_at": "2019-08-25T14:00:00Z",
+      "effective_from": "2019-08-25T14:00:00Z",
+      "revision_seq": 1,
+      "reason": "football_data_uk_csv"
+    }
+  ],
+  "result_revisions": [
+    {
+      "revision_id": "rrev_b522bebf9e1a",
+      "fixture_id": "fx_f3cf51a064d0",
+      "home_goals": 3,
+      "away_goals": 2,
+      "home_shots": null,
+      "away_shots": null,
+      "home_sot": null,
+      "away_sot": null,
+      "observed_at": "2019-09-01T16:00:00Z",
+      "effective_from": "2019-09-01T16:00:00Z",
+      "revision_seq": 1,
+      "is_regulation_time": true,
+      "reason": "football_data_uk_ft"
+    }
+  ],
+  "forecast": {
+    "forecast_id": "fc_aa19e1b2c87f4a87",
+    "fixture_id": "fx_f3cf51a064d0",
+    "dataset_version": "fd-uk-v2",
+    "model_id": "D03",
+    "issuance_mode": "HISTORICAL_REPLAY",
+    "disposition": "ABSTAIN",
+    "calibration_status": "UNVALIDATED_RESEARCH",
+    "data_cutoff_at": "2019-09-01T13:00:00Z",
+    "observed_at": "2019-09-01T13:00:00Z",
+    "effective_from": "2019-09-01T13:00:00Z",
+    "input_manifest_hash": "a8ffb17618dd9015db2a413aa3afaf394a96e35e6fa15990d57105338e34ac25",
+    "home_elo": 1494.42,
+    "away_elo": 1498.55,
+    "lambda_home": null,
+    "lambda_away": null,
+    "home_history_count": 3,
+    "away_history_count": 3,
+    "coverage": 0.6,
+    "confidence_tier": "ABSTAIN",
+    "recommended_pick": "ABSTAIN",
+    "market_anchor_used": false,
+    "reason_codes": [
+      "COLD_START_HOME",
+      "COLD_START_AWAY"
+    ],
+    "probabilities": null
+  }
+}

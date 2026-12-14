@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-09-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a8ba2ae1e904",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 4,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-09-15T17:00:00+00:00",
+      "kickoff_bangkok": "2024-09-16T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2024-09-15T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6bfa796e1c9d7568",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-09-15T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.26587986274814673,
+        "prob_draw": 0.2541573582686843,
+        "prob_away": 0.4799627789831691,
+        "prob_over_2_5": 0.512876867589985,
+        "prob_btts_yes": 0.5240592001290068
+      }
+    },
+    {
+      "fixture_id": "fx_7475aad8b2dd",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 4,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Monza",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-09-15T19:45:00+00:00",
+      "kickoff_bangkok": "2024-09-16T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-09-15T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a30fd3e47e5fd588",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-09-15T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.156940842415197,
+        "prob_draw": 0.21894066835007225,
+        "prob_away": 0.6241184892347308,
+        "prob_over_2_5": 0.5225384203957862,
+        "prob_btts_yes": 0.48364173412893613
+      }
+    }
+  ]
+}

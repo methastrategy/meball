@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-01-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_eac9b3e66441",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Brentford",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-02T17:30:00+00:00",
+      "kickoff_bangkok": "2023-01-03T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2023-01-02T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_63f3da0e4b39fc49",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-02T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2151933332510671,
+        "prob_draw": 0.22116337095653132,
+        "prob_away": 0.5636432957924016,
+        "prob_over_2_5": 0.5599670155178029,
+        "prob_btts_yes": 0.5502294764369919
+      }
+    }
+  ]
+}

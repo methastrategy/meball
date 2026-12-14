@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-01-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_322f7325483f",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 20,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "West Ham",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-01-02T19:30:00+00:00",
+      "kickoff_bangkok": "2024-01-03T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2024-01-02T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cb4c9b5b337c087d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-01-02T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.383689087085511,
+        "prob_draw": 0.23425165697491263,
+        "prob_away": 0.38205925593957624,
+        "prob_over_2_5": 0.5836428472279019,
+        "prob_btts_yes": 0.6060643271707604
+      }
+    }
+  ]
+}

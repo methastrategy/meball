@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2024-11-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_574f39453140",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 11,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Parma",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-04T17:30:00+00:00",
+      "kickoff_bangkok": "2024-11-05T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2024-11-04T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_af2538a01032de6d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-04T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44191308329196355,
+        "prob_draw": 0.25874282444803004,
+        "prob_away": 0.2993440922600064,
+        "prob_over_2_5": 0.51283245589861,
+        "prob_btts_yes": 0.5308344140540527
+      }
+    },
+    {
+      "fixture_id": "fx_94bdf71fede4",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 11,
+      "home_team_id": "tm_5bf353d09197",
+      "away_team_id": "tm_2d63531ba97d",
+      "home_team_name": "Empoli",
+      "away_team_name": "Como",
+      "is_neutral_venue": false,
+      "venue": "Empoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-04T17:30:00+00:00",
+      "kickoff_bangkok": "2024-11-05T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-11-04T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_313bcf9ceced6d41",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-04T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.41973800376588316,
+        "prob_draw": 0.2704626550422525,
+        "prob_away": 0.30979934119186436,
+        "prob_over_2_5": 0.48484348738739524,
+        "prob_btts_yes": 0.5041529195359544
+      }
+    },
+    {
+      "fixture_id": "fx_72a6897907e2",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 11,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Lazio",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-04T19:45:00+00:00",
+      "kickoff_bangkok": "2024-11-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-11-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_154e8261374f0ad4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6737212927151152,
+        "prob_draw": 0.19574273071549952,
+        "prob_away": 0.13053597656938534,
+        "prob_over_2_5": 0.5516277325711951,
+        "prob_btts_yes": 0.4895914004083865
+      }
+    },
+    {
+      "fixture_id": "fx_73b008cc8cba",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 10,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Fulham",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-04T20:00:00+00:00",
+      "kickoff_bangkok": "2024-11-05T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-11-04T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ad834f4f69ddbaf0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-04T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5007071732683172,
+        "prob_draw": 0.22256610345473335,
+        "prob_away": 0.27672672327694947,
+        "prob_over_2_5": 0.5955545549880126,
+        "prob_btts_yes": 0.6057316737369095
+      }
+    }
+  ]
+}

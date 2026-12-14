@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-02-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b3403f9ae751",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 23,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_a61853813c21",
+      "home_team_name": "Juventus",
+      "away_team_name": "Crotone",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-22T19:45:00+00:00",
+      "kickoff_bangkok": "2021-02-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-02-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3344b49492673bf2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.774912826720867,
+        "prob_draw": 0.13944292111722287,
+        "prob_away": 0.08564425216191007,
+        "prob_over_2_5": 0.7445324287082735,
+        "prob_btts_yes": 0.5817624390035289
+      }
+    },
+    {
+      "fixture_id": "fx_191281b2e05d",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 25,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Brighton",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-22T20:00:00+00:00",
+      "kickoff_bangkok": "2021-02-23T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-02-22T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f6e59fc927919160",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-22T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5006595205331065,
+        "prob_draw": 0.26851574637419245,
+        "prob_away": 0.230824733092701,
+        "prob_over_2_5": 0.457319046972766,
+        "prob_btts_yes": 0.4922821103272921
+      }
+    }
+  ]
+}

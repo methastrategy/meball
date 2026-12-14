@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-02-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e33fe8c49b69",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 23,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-04T17:00:00+00:00",
+      "kickoff_bangkok": "2024-02-05T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2024-02-04T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1c0d6b1062fceae7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-04T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4609918109558071,
+        "prob_draw": 0.26152521140024926,
+        "prob_away": 0.2774829776439436,
+        "prob_over_2_5": 0.49836384621281227,
+        "prob_btts_yes": 0.5123284895258264
+      }
+    },
+    {
+      "fixture_id": "fx_c9e1775ec7c4",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 23,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Inter",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-04T19:45:00+00:00",
+      "kickoff_bangkok": "2024-02-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-02-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f8706281a2e2dfd5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.533806691156588,
+        "prob_draw": 0.250049547612176,
+        "prob_away": 0.21614376123123605,
+        "prob_over_2_5": 0.49561237468632263,
+        "prob_btts_yes": 0.49069175463509496
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-09-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2c898e1372ec",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 4,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Parma",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-09-16T17:30:00+00:00",
+      "kickoff_bangkok": "2024-09-17T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2024-09-16T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e322380e47e02bf4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-09-16T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3691411495672288,
+        "prob_draw": 0.2676270891261047,
+        "prob_away": 0.3632317613066665,
+        "prob_over_2_5": 0.4983311641295795,
+        "prob_btts_yes": 0.5212585887227087
+      }
+    },
+    {
+      "fixture_id": "fx_3ce14c3e8b52",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 4,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Lazio",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-09-16T19:45:00+00:00",
+      "kickoff_bangkok": "2024-09-17T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-09-16T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d4ab425b673bd4a9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-09-16T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5593798335424481,
+        "prob_draw": 0.24259054630294496,
+        "prob_away": 0.19802962015460696,
+        "prob_over_2_5": 0.5010260843696648,
+        "prob_btts_yes": 0.48772598833642405
+      }
+    }
+  ]
+}

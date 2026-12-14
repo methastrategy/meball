@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2019-10-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_bb606273cc45",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 6,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Parma",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-30T19:45:00+00:00",
+      "kickoff_bangkok": "2019-10-01T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2019-09-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_81ca9f88c8a034d8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35948633115385237,
+        "prob_draw": 0.26444268126896203,
+        "prob_away": 0.3760709875771856,
+        "prob_over_2_5": 0.5517501845278686,
+        "prob_btts_yes": 0.5921554132250542
+      }
+    },
+    {
+      "fixture_id": "fx_eb70ec8e1fb2",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 7,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Man United",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-30T20:00:00+00:00",
+      "kickoff_bangkok": "2019-10-01T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-09-30T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5e45b9b02f793da7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-30T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5283646306114161,
+        "prob_draw": 0.2325998069255259,
+        "prob_away": 0.23903556246305796,
+        "prob_over_2_5": 0.6085883114275654,
+        "prob_btts_yes": 0.6086732904132591
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-03-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_47361fd8f63b",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 29,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Everton",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-03-17T19:45:00+00:00",
+      "kickoff_bangkok": "2022-03-18T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-03-17T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fb5cb0ac39f51ce1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-03-17T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.37458006024344276,
+        "prob_draw": 0.26834213976510424,
+        "prob_away": 0.35707779999145295,
+        "prob_over_2_5": 0.5149156782287382,
+        "prob_btts_yes": 0.5613912890857615
+      }
+    }
+  ]
+}

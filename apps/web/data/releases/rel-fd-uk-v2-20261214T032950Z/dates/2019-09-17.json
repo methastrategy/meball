@@ -1,0 +1,82 @@
+{
+  "date_bangkok": "2019-09-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ba52e3c9a7fa",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 3,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Torino",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-16T19:45:00+00:00",
+      "kickoff_bangkok": "2019-09-17T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2019-09-16T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_10b547390cc3b77f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-16T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_21acc9d92676",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-16T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-17T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2019-09-16T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_acc9c442fa13f387",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-16T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

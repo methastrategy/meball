@@ -1,0 +1,112 @@
+{
+  "date_bangkok": "2022-09-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_304467978b44",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Monza",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-05T17:30:00+00:00",
+      "kickoff_bangkok": "2022-09-06T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2022-09-05T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_087dd047b43d67f6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-09-05T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_687fa0641f6d",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_5bf353d09197",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Empoli",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-05T17:30:00+00:00",
+      "kickoff_bangkok": "2022-09-06T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2022-09-05T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_64dff3e6b4705a5c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-05T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44035716480410036,
+        "prob_draw": 0.2448888971344713,
+        "prob_away": 0.3147539380614283,
+        "prob_over_2_5": 0.5555306221985323,
+        "prob_btts_yes": 0.5757017863004689
+      }
+    },
+    {
+      "fixture_id": "fx_7d03cc6821ef",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Torino",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-05T19:45:00+00:00",
+      "kickoff_bangkok": "2022-09-06T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-09-05T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4c2fdc6261b31a25",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-05T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5486355887604063,
+        "prob_draw": 0.23673753484741994,
+        "prob_away": 0.21462687639217382,
+        "prob_over_2_5": 0.5292256327679146,
+        "prob_btts_yes": 0.5228306282959165
+      }
+    }
+  ]
+}

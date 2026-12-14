@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-09-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7602e47509eb",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Verona",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-04T17:00:00+00:00",
+      "kickoff_bangkok": "2022-09-05T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-09-04T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c8ab4673a17b96e4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-04T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5304629362219011,
+        "prob_draw": 0.23357076780948094,
+        "prob_away": 0.23596629596861807,
+        "prob_over_2_5": 0.5527800332699414,
+        "prob_btts_yes": 0.5542238484359369
+      }
+    },
+    {
+      "fixture_id": "fx_49b21af02b43",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Udinese",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-04T19:45:00+00:00",
+      "kickoff_bangkok": "2022-09-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2022-09-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cde7a4a41d698f49",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33848391740926065,
+        "prob_draw": 0.246986936424781,
+        "prob_away": 0.4145291461659584,
+        "prob_over_2_5": 0.5543094426687375,
+        "prob_btts_yes": 0.5769923558144414
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2021-12-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_4a6afaf01716",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Inter",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-22T17:30:00+00:00",
+      "kickoff_bangkok": "2021-12-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-12-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_79d236997237f3e3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7437523875494566,
+        "prob_draw": 0.15618494139265923,
+        "prob_away": 0.10006267105788419,
+        "prob_over_2_5": 0.7120136300617809,
+        "prob_btts_yes": 0.5778842147055444
+      }
+    },
+    {
+      "fixture_id": "fx_a0367d405780",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Roma",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-22T17:30:00+00:00",
+      "kickoff_bangkok": "2021-12-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-12-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e2ffc57aa4164b95",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5983053481057693,
+        "prob_draw": 0.20628313562537787,
+        "prob_away": 0.19541151626885273,
+        "prob_over_2_5": 0.6885922328948603,
+        "prob_btts_yes": 0.6503146911298567
+      }
+    },
+    {
+      "fixture_id": "fx_d2eb0a848317",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Verona",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-22T17:30:00+00:00",
+      "kickoff_bangkok": "2021-12-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-12-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8865b2f0eb2195c0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3883788654183226,
+        "prob_draw": 0.2470453107014945,
+        "prob_away": 0.36457582388018284,
+        "prob_over_2_5": 0.6279242023498866,
+        "prob_btts_yes": 0.6500695328829929
+      }
+    },
+    {
+      "fixture_id": "fx_10356798fa96",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Napoli",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-22T19:45:00+00:00",
+      "kickoff_bangkok": "2021-12-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-12-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cae18f340f9e7863",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7793815603032408,
+        "prob_draw": 0.1371221890190644,
+        "prob_away": 0.08349625067769478,
+        "prob_over_2_5": 0.7482082244035432,
+        "prob_btts_yes": 0.581091430141281
+      }
+    },
+    {
+      "fixture_id": "fx_1a10803bd2bf",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_5bf353d09197",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Empoli",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Empoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-22T19:45:00+00:00",
+      "kickoff_bangkok": "2021-12-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 4,
+        "observed_at": "2021-12-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2fab95f8bf6e60ce",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2928192742118648,
+        "prob_draw": 0.22845069173075017,
+        "prob_away": 0.478730034057385,
+        "prob_over_2_5": 0.6864534140903206,
+        "prob_btts_yes": 0.685588860878572
+      }
+    }
+  ]
+}

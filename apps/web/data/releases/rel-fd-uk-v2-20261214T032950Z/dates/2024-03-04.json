@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-03-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_518284186682",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 27,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-03T17:00:00+00:00",
+      "kickoff_bangkok": "2024-03-04T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-03-03T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b3cb9f1e947f6dba",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-03T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.48111207153334484,
+        "prob_draw": 0.248147521774901,
+        "prob_away": 0.2707404066917541,
+        "prob_over_2_5": 0.5311236404634146,
+        "prob_btts_yes": 0.543313395202916
+      }
+    },
+    {
+      "fixture_id": "fx_8a7ee623fe19",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 27,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Napoli",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-03T19:45:00+00:00",
+      "kickoff_bangkok": "2024-03-04T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-03-03T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_62ab889084ec9d17",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-03T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43249157082392004,
+        "prob_draw": 0.2684378775711053,
+        "prob_away": 0.29907055160497475,
+        "prob_over_2_5": 0.4874573725677771,
+        "prob_btts_yes": 0.5053234653076798
+      }
+    }
+  ]
+}

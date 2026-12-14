@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-12-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3e7636381531",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-26T17:30:00+00:00",
+      "kickoff_bangkok": "2022-12-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2022-12-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cd89470dd4b93f40",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22622226906885443,
+        "prob_draw": 0.2355209354645928,
+        "prob_away": 0.5382567954665528,
+        "prob_over_2_5": 0.5272369233782542,
+        "prob_btts_yes": 0.5227482861390547
+      }
+    },
+    {
+      "fixture_id": "fx_8ec0f6a4dca1",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Arsenal",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-26T20:00:00+00:00",
+      "kickoff_bangkok": "2022-12-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2022-12-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f7383b4e802c2d67",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-26T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.651685476251443,
+        "prob_draw": 0.2039831054018182,
+        "prob_away": 0.14433141834673882,
+        "prob_over_2_5": 0.534447095865897,
+        "prob_btts_yes": 0.48199304035877133
+      }
+    }
+  ]
+}

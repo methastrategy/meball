@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-02-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_41b967d97026",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 25,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Man City",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-20T19:30:00+00:00",
+      "kickoff_bangkok": "2024-02-21T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-02-20T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a39a96ee733eb198",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-20T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7779287762782862,
+        "prob_draw": 0.1374449676557723,
+        "prob_away": 0.0846262560659416,
+        "prob_over_2_5": 0.6374576305698745,
+        "prob_btts_yes": 0.5137987036608193
+      }
+    }
+  ]
+}

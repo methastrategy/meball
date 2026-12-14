@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-01-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0069d51e273a",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 16,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Napoli",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-06T17:00:00+00:00",
+      "kickoff_bangkok": "2021-01-07T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-01-06T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6a2061b5f59e2823",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-06T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6819685380639627,
+        "prob_draw": 0.18302964519924558,
+        "prob_away": 0.13500181673679162,
+        "prob_over_2_5": 0.6816645440279955,
+        "prob_btts_yes": 0.5973642565018737
+      }
+    },
+    {
+      "fixture_id": "fx_4cde901d279c",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 16,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Milan",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-06T19:45:00+00:00",
+      "kickoff_bangkok": "2021-01-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-01-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_938f2bf818a8c606",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4766766248019114,
+        "prob_draw": 0.2298782976640595,
+        "prob_away": 0.29344507753402904,
+        "prob_over_2_5": 0.6806234771445319,
+        "prob_btts_yes": 0.6813435976412622
+      }
+    }
+  ]
+}

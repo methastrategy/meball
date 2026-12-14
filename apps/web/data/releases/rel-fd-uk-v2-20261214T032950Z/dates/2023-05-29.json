@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-05-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_be887423d64e",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 37,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_fcd13d020559",
+      "home_team_name": "Lazio",
+      "away_team_name": "Cremonese",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-28T17:00:00+00:00",
+      "kickoff_bangkok": "2023-05-29T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2023-05-28T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_15f25e5ae262f737",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-28T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7160455233104654,
+        "prob_draw": 0.17562774272247822,
+        "prob_away": 0.10832673396705643,
+        "prob_over_2_5": 0.5736491967308325,
+        "prob_btts_yes": 0.487222823329291
+      }
+    },
+    {
+      "fixture_id": "fx_88f472f8f145",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 37,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Juventus",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-28T19:45:00+00:00",
+      "kickoff_bangkok": "2023-05-29T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2023-05-28T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_222fd736821484ab",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-28T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42294955609865714,
+        "prob_draw": 0.2608452715263135,
+        "prob_away": 0.3162051723750294,
+        "prob_over_2_5": 0.5114064932634611,
+        "prob_btts_yes": 0.5317221484208854
+      }
+    }
+  ]
+}

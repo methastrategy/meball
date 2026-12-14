@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2024-12-31",
+  "fixtures": [
+    {
+      "fixture_id": "fx_64bf6833979c",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 18,
+      "home_team_id": "tm_2d63531ba97d",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Como",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Como Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-30T17:30:00+00:00",
+      "kickoff_bangkok": "2024-12-31T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-12-30T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_29ec026e97e8d901",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-30T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5089797961472834,
+        "prob_draw": 0.25472222763915164,
+        "prob_away": 0.23629797621356502,
+        "prob_over_2_5": 0.4964558309574299,
+        "prob_btts_yes": 0.49913373328292393
+      }
+    },
+    {
+      "fixture_id": "fx_2172b04743af",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 18,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Bologna",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-30T19:45:00+00:00",
+      "kickoff_bangkok": "2024-12-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2024-12-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e1f421cbaea766b1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6799820800610833,
+        "prob_draw": 0.19513335358706366,
+        "prob_away": 0.12488456635185297,
+        "prob_over_2_5": 0.54459527975904,
+        "prob_btts_yes": 0.47742522768305035
+      }
+    },
+    {
+      "fixture_id": "fx_3fd49ddfd95a",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 19,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-30T19:45:00+00:00",
+      "kickoff_bangkok": "2024-12-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2024-12-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_40e84a9a5dde1518",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.47539889509697736,
+        "prob_draw": 0.23162305031887628,
+        "prob_away": 0.29297805458414644,
+        "prob_over_2_5": 0.5745887541984606,
+        "prob_btts_yes": 0.5886628524811516
+      }
+    },
+    {
+      "fixture_id": "fx_e0381ea6dbb1",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 19,
+      "home_team_id": "tm_1b60c3b2b06b",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Ipswich",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Ipswich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-30T19:45:00+00:00",
+      "kickoff_bangkok": "2024-12-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-12-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f3b8feb26b828679",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.21334278410012747,
+        "prob_draw": 0.21456371948852884,
+        "prob_away": 0.5720934964113438,
+        "prob_over_2_5": 0.5782389627449251,
+        "prob_btts_yes": 0.567256502918564
+      }
+    },
+    {
+      "fixture_id": "fx_41e6b09c8450",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 19,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Man United",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-30T20:00:00+00:00",
+      "kickoff_bangkok": "2024-12-31T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2024-12-30T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_22193ae10756d611",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-30T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.38281544555600105,
+        "prob_draw": 0.23556005473911928,
+        "prob_away": 0.3816244997048796,
+        "prob_over_2_5": 0.5794156353234868,
+        "prob_btts_yes": 0.6018037199365656
+      }
+    }
+  ]
+}

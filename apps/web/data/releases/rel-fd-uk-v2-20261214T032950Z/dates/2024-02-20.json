@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-02-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_02ad33191408",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 25,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Everton",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-19T20:00:00+00:00",
+      "kickoff_bangkok": "2024-02-20T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-02-19T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_459d8b353881659e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-19T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.479667178866756,
+        "prob_draw": 0.2496373664980949,
+        "prob_away": 0.27069545463514905,
+        "prob_over_2_5": 0.513399449375658,
+        "prob_btts_yes": 0.5230330176163275
+      }
+    }
+  ]
+}

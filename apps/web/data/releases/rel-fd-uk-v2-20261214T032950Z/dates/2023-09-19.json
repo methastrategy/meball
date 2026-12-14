@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-09-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d4c10c329353",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 4,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-09-18T17:30:00+00:00",
+      "kickoff_bangkok": "2023-09-19T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2023-09-18T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fc9c017fa8fddad2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-09-18T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34159385502284423,
+        "prob_draw": 0.27086114051306437,
+        "prob_away": 0.38754500446409135,
+        "prob_over_2_5": 0.488642790645873,
+        "prob_btts_yes": 0.5107339883654493
+      }
+    },
+    {
+      "fixture_id": "fx_6b8d8cf44f79",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 4,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Verona",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-09-18T19:45:00+00:00",
+      "kickoff_bangkok": "2023-09-19T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2023-09-18T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6bb0b63c40b4beb3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-09-18T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3304218512016177,
+        "prob_draw": 0.2630199034151084,
+        "prob_away": 0.40655824538327384,
+        "prob_over_2_5": 0.5081275785192236,
+        "prob_btts_yes": 0.5298196444820003
+      }
+    },
+    {
+      "fixture_id": "fx_949e49115edb",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 5,
+      "home_team_id": "tm_21da871ce3be",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Nott'm Forest",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Nott'm Forest Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-09-18T19:45:00+00:00",
+      "kickoff_bangkok": "2023-09-19T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-09-18T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4faf26d1d4ee1afc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-09-18T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5155484629530529,
+        "prob_draw": 0.23912246132193507,
+        "prob_away": 0.24532907572501214,
+        "prob_over_2_5": 0.5294242754719755,
+        "prob_btts_yes": 0.5317397827048473
+      }
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "date_bangkok": "2024-08-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a3e36b3192f5",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Man United",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-16T20:00:00+00:00",
+      "kickoff_bangkok": "2024-08-17T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-08-16T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b0f118718b29a489",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-16T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5219806352245138,
+        "prob_draw": 0.2189553477897719,
+        "prob_away": 0.25906401698571446,
+        "prob_over_2_5": 0.5973780042981729,
+        "prob_btts_yes": 0.6027890530241944
+      }
+    },
+    {
+      "fixture_id": "fx_864c0c354e0a",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_1b60c3b2b06b",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Ipswich",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Ipswich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-17T12:30:00+00:00",
+      "kickoff_bangkok": "2024-08-17T19:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2024-08-17T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b71142b278bd539f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2024-08-17T11:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_354e5b94da1e",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_21da871ce3be",
+      "away_team_id": "tm_9ee1ab15d277",
+      "home_team_name": "Nott'm Forest",
+      "away_team_name": "Bournemouth",
+      "is_neutral_venue": false,
+      "venue": "Nott'm Forest Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-17T15:00:00+00:00",
+      "kickoff_bangkok": "2024-08-17T22:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-08-17T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_94d44301db1c16d0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-17T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4363383659446408,
+        "prob_draw": 0.2379988923531479,
+        "prob_away": 0.3256627417022113,
+        "prob_over_2_5": 0.5652412567933708,
+        "prob_btts_yes": 0.5844288094836779
+      }
+    },
+    {
+      "fixture_id": "fx_37dccc368b65",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Everton",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-17T15:00:00+00:00",
+      "kickoff_bangkok": "2024-08-17T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2024-08-17T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fb5654b22f4e1e43",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-17T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.41867322596746875,
+        "prob_draw": 0.24928783956656897,
+        "prob_away": 0.3320389344659623,
+        "prob_over_2_5": 0.5329845653647801,
+        "prob_btts_yes": 0.5526954279532532
+      }
+    },
+    {
+      "fixture_id": "fx_a25b57e7f902",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-17T15:00:00+00:00",
+      "kickoff_bangkok": "2024-08-17T22:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-08-17T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f398bb18283d2c74",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-17T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6895871634366914,
+        "prob_draw": 0.17097125190466422,
+        "prob_away": 0.1394415846586446,
+        "prob_over_2_5": 0.6313255469630409,
+        "prob_btts_yes": 0.5719107880508615
+      }
+    },
+    {
+      "fixture_id": "fx_a66668b1eac5",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-17T15:00:00+00:00",
+      "kickoff_bangkok": "2024-08-17T22:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-08-17T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ab1b42faa2a30a45",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-17T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8142832091304282,
+        "prob_draw": 0.12188096311398484,
+        "prob_away": 0.06383582775558695,
+        "prob_over_2_5": 0.6343763320004925,
+        "prob_btts_yes": 0.47283857492413206
+      }
+    }
+  ]
+}

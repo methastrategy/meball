@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-01-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9834117826bb",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 17,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Southampton",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-04T20:00:00+00:00",
+      "kickoff_bangkok": "2021-01-05T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-01-04T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7484465f857d4dbf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-04T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2941561226361812,
+        "prob_draw": 0.25752761894204323,
+        "prob_away": 0.44831625842177564,
+        "prob_over_2_5": 0.5431145399150412,
+        "prob_btts_yes": 0.5760514429170909
+      }
+    }
+  ]
+}

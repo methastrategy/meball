@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-06-15",
+  "fixtures": [
+    {
+      "fixture_id": "fx_067d7f8af4b7",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_c6c9f4a186a3",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Schalke 04",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Schalke 04 Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-14T17:00:00+00:00",
+      "kickoff_bangkok": "2020-06-15T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-06-14T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_73a6db5426a3a533",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-14T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.245203120546006,
+        "prob_draw": 0.21323255630685173,
+        "prob_away": 0.5415643231471423,
+        "prob_over_2_5": 0.6918299718620053,
+        "prob_btts_yes": 0.672524252310968
+      }
+    }
+  ]
+}

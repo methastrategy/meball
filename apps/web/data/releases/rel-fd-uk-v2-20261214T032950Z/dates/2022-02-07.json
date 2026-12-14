@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-02-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_29381eddb0b3",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 24,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Udinese",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-06T17:00:00+00:00",
+      "kickoff_bangkok": "2022-02-07T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-02-06T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_93b486abaf7e2014",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-06T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36402256427677543,
+        "prob_draw": 0.254077153999849,
+        "prob_away": 0.3819002817233756,
+        "prob_over_2_5": 0.5968183989014029,
+        "prob_btts_yes": 0.626513617792056
+      }
+    },
+    {
+      "fixture_id": "fx_9b7e89e33092",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 24,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Juventus",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-06T19:45:00+00:00",
+      "kickoff_bangkok": "2022-02-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-02-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d3911b92ed592d37",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6049964047943671,
+        "prob_draw": 0.21126769495058675,
+        "prob_away": 0.18373590025504621,
+        "prob_over_2_5": 0.649929950610498,
+        "prob_btts_yes": 0.6136969529224758
+      }
+    }
+  ]
+}

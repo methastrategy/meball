@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-04-10",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5167e72d036b",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 25,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_c6c9f4a186a3",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Schalke 04",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-09T18:30:00+00:00",
+      "kickoff_bangkok": "2023-04-10T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-04-09T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2901e509ea507800",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-09T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.595882846086109,
+        "prob_draw": 0.20053334439900594,
+        "prob_away": 0.20358380951488503,
+        "prob_over_2_5": 0.6070915179145768,
+        "prob_btts_yes": 0.5895114484962657
+      }
+    }
+  ]
+}

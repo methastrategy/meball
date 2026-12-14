@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-02-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1fd0671e2672",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 23,
+      "home_team_id": "tm_59d1372acb77",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Spezia",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Spezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-19T17:00:00+00:00",
+      "kickoff_bangkok": "2023-02-20T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2023-02-19T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2161608886bc058c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-19T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1873759379999298,
+        "prob_draw": 0.2258138107125397,
+        "prob_away": 0.5868102512875305,
+        "prob_over_2_5": 0.5359618958026097,
+        "prob_btts_yes": 0.5159672976780186
+      }
+    },
+    {
+      "fixture_id": "fx_d51ac8c63f90",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 19,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-19T18:30:00+00:00",
+      "kickoff_bangkok": "2023-02-20T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2023-02-19T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_798926d01c0caa4d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-19T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5700667575518784,
+        "prob_draw": 0.2003065491214749,
+        "prob_away": 0.22962669332664676,
+        "prob_over_2_5": 0.6313907268571919,
+        "prob_btts_yes": 0.6247134400541607
+      }
+    },
+    {
+      "fixture_id": "fx_5c710683bd69",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 23,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Roma",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-19T19:45:00+00:00",
+      "kickoff_bangkok": "2023-02-20T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-02-19T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_944cc472b4bfae41",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-19T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6179390097629454,
+        "prob_draw": 0.21845577244942663,
+        "prob_away": 0.163605217787628,
+        "prob_over_2_5": 0.5314919811213968,
+        "prob_btts_yes": 0.4969414669626432
+      }
+    }
+  ]
+}

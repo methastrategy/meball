@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-11-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_69b32fe87c7b",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Milan",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-11-13T17:00:00+00:00",
+      "kickoff_bangkok": "2022-11-14T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-11-13T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_734c3e6e0233d5e7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-11-13T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6200225107492067,
+        "prob_draw": 0.21135471375742407,
+        "prob_away": 0.16862277549336924,
+        "prob_over_2_5": 0.5569888543453808,
+        "prob_btts_yes": 0.5248786091303217
+      }
+    },
+    {
+      "fixture_id": "fx_eface371bb9c",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Juventus",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-11-13T19:45:00+00:00",
+      "kickoff_bangkok": "2022-11-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-11-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f7fe25f59d580a70",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-11-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.45634961961800524,
+        "prob_draw": 0.25565556153154717,
+        "prob_away": 0.28799481885044753,
+        "prob_over_2_5": 0.5175279348361176,
+        "prob_btts_yes": 0.5335437329033956
+      }
+    }
+  ]
+}

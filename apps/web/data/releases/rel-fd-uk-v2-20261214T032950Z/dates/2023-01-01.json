@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-01-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ebb2d5890346",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Brighton",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-31T17:30:00+00:00",
+      "kickoff_bangkok": "2023-01-01T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 4,
+        "observed_at": "2022-12-31T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_eff72541efaebe52",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-31T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31397680167526076,
+        "prob_draw": 0.25795333995342784,
+        "prob_away": 0.4280698583713114,
+        "prob_over_2_5": 0.5050383762930676,
+        "prob_btts_yes": 0.5225141007516755
+      }
+    },
+    {
+      "fixture_id": "fx_f9d652d3e487",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-01T14:00:00+00:00",
+      "kickoff_bangkok": "2023-01-01T21:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2023-01-01T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1f0c5d2111b597a2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-01T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6133831764711414,
+        "prob_draw": 0.20854291607054967,
+        "prob_away": 0.17807390745830903,
+        "prob_over_2_5": 0.5622710762091606,
+        "prob_btts_yes": 0.5330441497642953
+      }
+    },
+    {
+      "fixture_id": "fx_f534499e30ff",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_21da871ce3be",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Nott'm Forest",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Nott'm Forest Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-01T16:30:00+00:00",
+      "kickoff_bangkok": "2023-01-01T23:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-01-01T18:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a7a6df2050a22374",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-01T15:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2184435999759663,
+        "prob_draw": 0.24369946739677906,
+        "prob_away": 0.5378569326272546,
+        "prob_over_2_5": 0.4999241808760868,
+        "prob_btts_yes": 0.49281428427359036
+      }
+    }
+  ]
+}

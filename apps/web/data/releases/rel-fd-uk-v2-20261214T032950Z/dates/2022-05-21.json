@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-05-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_762b9a876202",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 38,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Torino",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-20T19:45:00+00:00",
+      "kickoff_bangkok": "2022-05-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2022-05-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b321c58b8a55228d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3710399066750718,
+        "prob_draw": 0.2604122302863274,
+        "prob_away": 0.3685478630386007,
+        "prob_over_2_5": 0.5693244896945965,
+        "prob_btts_yes": 0.6056670364501808
+      }
+    },
+    {
+      "fixture_id": "fx_fd832f0d0c9e",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 38,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Genoa",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-21T16:15:00+00:00",
+      "kickoff_bangkok": "2022-05-21T23:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-05-21T18:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d89456f30f850065",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-21T15:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3706099594838669,
+        "prob_draw": 0.2642499903386259,
+        "prob_away": 0.36514005017750734,
+        "prob_over_2_5": 0.5527655458087988,
+        "prob_btts_yes": 0.593006091881006
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-04-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1f64954f3086",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 34,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Genoa",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-29T19:45:00+00:00",
+      "kickoff_bangkok": "2024-04-30T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2024-04-29T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d95ee9cf58f96ae9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-29T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4783547884514835,
+        "prob_draw": 0.26443514944929736,
+        "prob_away": 0.25721006209921915,
+        "prob_over_2_5": 0.48272614255426155,
+        "prob_btts_yes": 0.4919272977008067
+      }
+    }
+  ]
+}

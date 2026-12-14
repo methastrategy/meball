@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-05-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_744702995540",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 32,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-30T17:00:00+00:00",
+      "kickoff_bangkok": "2023-05-01T00:00:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 0,
+        "observed_at": "2023-04-30T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2e4ceb8fc3cea7a8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-30T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6606016108911109,
+        "prob_draw": 0.20279497724617623,
+        "prob_away": 0.13660341186271277,
+        "prob_over_2_5": 0.5405116820745213,
+        "prob_btts_yes": 0.4845100738205343
+      }
+    },
+    {
+      "fixture_id": "fx_07d5633c27bc",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 32,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Bologna",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-30T19:45:00+00:00",
+      "kickoff_bangkok": "2023-05-01T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-04-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_28a64dcb21b39a7d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31930510033125364,
+        "prob_draw": 0.2647255834826246,
+        "prob_away": 0.4159693161861219,
+        "prob_over_2_5": 0.5016796147246889,
+        "prob_btts_yes": 0.5222539805528509
+      }
+    }
+  ]
+}

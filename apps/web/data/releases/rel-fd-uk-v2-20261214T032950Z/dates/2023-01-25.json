@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2023-01-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a606c6993da3",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_c6c9f4a186a3",
+      "away_team_id": "tm_eabc48596012",
+      "home_team_name": "Schalke 04",
+      "away_team_name": "RB Leipzig",
+      "is_neutral_venue": false,
+      "venue": "Schalke 04 Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-24T17:30:00+00:00",
+      "kickoff_bangkok": "2023-01-25T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 6,
+        "observed_at": "2023-01-24T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_69fea77490408194",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-24T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.14809102682131567,
+        "prob_draw": 0.17674239434044298,
+        "prob_away": 0.6751665788382414,
+        "prob_over_2_5": 0.6185449324537836,
+        "prob_btts_yes": 0.5653173536605903
+      }
+    },
+    {
+      "fixture_id": "fx_1555bf0eacaa",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_ebf7edc560ea",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Stuttgart",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-24T19:30:00+00:00",
+      "kickoff_bangkok": "2023-01-25T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2023-01-24T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f40b13d07baef923",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-24T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5386618985813109,
+        "prob_draw": 0.20687497351197007,
+        "prob_away": 0.2544631279067192,
+        "prob_over_2_5": 0.6275384267060692,
+        "prob_btts_yes": 0.6296779634467379
+      }
+    },
+    {
+      "fixture_id": "fx_9c1535315def",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_a2ea6b47fb48",
+      "away_team_id": "tm_b33a7b81f804",
+      "home_team_name": "Hertha",
+      "away_team_name": "Wolfsburg",
+      "is_neutral_venue": false,
+      "venue": "Hertha Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-24T19:30:00+00:00",
+      "kickoff_bangkok": "2023-01-25T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 5,
+        "observed_at": "2023-01-24T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7b47594ee72be47a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-24T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3330202290330757,
+        "prob_draw": 0.22594376157774637,
+        "prob_away": 0.4410360093891778,
+        "prob_over_2_5": 0.5984131655306357,
+        "prob_btts_yes": 0.6171627918707064
+      }
+    },
+    {
+      "fixture_id": "fx_ce3a6ce21067",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_5c6cd52a1650",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "FC Koln",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-24T19:30:00+00:00",
+      "kickoff_bangkok": "2023-01-25T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-01-24T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_529461c1478ebf9f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-24T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.810471941241542,
+        "prob_draw": 0.11115489424120012,
+        "prob_away": 0.07837316451725802,
+        "prob_over_2_5": 0.7253746888853676,
+        "prob_btts_yes": 0.5923398175145519
+      }
+    },
+    {
+      "fixture_id": "fx_8a4af7d29ad2",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 19,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Lazio",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-24T19:45:00+00:00",
+      "kickoff_bangkok": "2023-01-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2023-01-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c4c2cb6e741674f4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36772703450402694,
+        "prob_draw": 0.25156514408859015,
+        "prob_away": 0.38070782140738296,
+        "prob_over_2_5": 0.5435795913560708,
+        "prob_btts_yes": 0.5675168727597438
+      }
+    }
+  ]
+}

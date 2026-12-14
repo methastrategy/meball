@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-01-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0d950c992410",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 20,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Monza",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-13T19:45:00+00:00",
+      "kickoff_bangkok": "2025-01-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2025-01-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a828f85df90d75d8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2488852666342816,
+        "prob_draw": 0.2592803061905083,
+        "prob_away": 0.49183442717521014,
+        "prob_over_2_5": 0.4916699458445546,
+        "prob_btts_yes": 0.4984301661226261
+      }
+    }
+  ]
+}

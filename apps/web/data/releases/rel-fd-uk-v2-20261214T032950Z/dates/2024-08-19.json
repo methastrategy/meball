@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2024-08-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7da310df430d",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Bologna",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-18T17:30:00+00:00",
+      "kickoff_bangkok": "2024-08-19T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-08-18T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c0c9933b475e6836",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-18T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5809169557253286,
+        "prob_draw": 0.2390266790727145,
+        "prob_away": 0.1800563652019568,
+        "prob_over_2_5": 0.4945582802315059,
+        "prob_btts_yes": 0.471838313622185
+      }
+    },
+    {
+      "fixture_id": "fx_cc5c669800bc",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Verona",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-18T17:30:00+00:00",
+      "kickoff_bangkok": "2024-08-19T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2024-08-18T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f143299abfd97a19",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-18T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2897781387422636,
+        "prob_draw": 0.26172844015791974,
+        "prob_away": 0.4484934210998165,
+        "prob_over_2_5": 0.5020693926864911,
+        "prob_btts_yes": 0.5184443676251261
+      }
+    },
+    {
+      "fixture_id": "fx_062af0d2174a",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_f880204f8685",
+      "home_team_name": "Lazio",
+      "away_team_name": "Venezia",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-18T19:45:00+00:00",
+      "kickoff_bangkok": "2024-08-19T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2024-08-18T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9e8d62777f91091e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-18T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6170351413168647,
+        "prob_draw": 0.21946337034681362,
+        "prob_away": 0.1635014883363218,
+        "prob_over_2_5": 0.5286513579095674,
+        "prob_btts_yes": 0.49414683838122053
+      }
+    },
+    {
+      "fixture_id": "fx_dbdc1db2063e",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-18T19:45:00+00:00",
+      "kickoff_bangkok": "2024-08-19T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2024-08-18T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cf0493aa3284ddd1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-18T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2907250504791673,
+        "prob_draw": 0.25451257796680044,
+        "prob_away": 0.45476237155403226,
+        "prob_over_2_5": 0.5215219700271758,
+        "prob_btts_yes": 0.5380342222211413
+      }
+    }
+  ]
+}

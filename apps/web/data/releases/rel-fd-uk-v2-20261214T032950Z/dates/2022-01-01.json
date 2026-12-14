@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-01-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e7bf6e502b12",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-01T12:30:00+00:00",
+      "kickoff_bangkok": "2022-01-01T19:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-01-01T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_52a33b3e5c075258",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-01T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.24619633593880796,
+        "prob_draw": 0.24899078441553962,
+        "prob_away": 0.5048128796456525,
+        "prob_over_2_5": 0.5460524981569432,
+        "prob_btts_yes": 0.5648021906215908
+      }
+    },
+    {
+      "fixture_id": "fx_b15ebcfcda4e",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_ac39dd82fb72",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Watford",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Watford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-01T15:00:00+00:00",
+      "kickoff_bangkok": "2022-01-01T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-01-01T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5486c63c21395d05",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-01T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.27743554369174495,
+        "prob_draw": 0.24870797755820087,
+        "prob_away": 0.47385647875005427,
+        "prob_over_2_5": 0.5707173678837867,
+        "prob_btts_yes": 0.5929335837642595
+      }
+    }
+  ]
+}

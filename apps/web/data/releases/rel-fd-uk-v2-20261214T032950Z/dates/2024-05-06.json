@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-05-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2f3603ea8101",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 35,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Milan",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-05T17:00:00+00:00",
+      "kickoff_bangkok": "2024-05-06T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2024-05-05T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_42806f8f3e00c1c5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-05T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6222096069326714,
+        "prob_draw": 0.21734877073005915,
+        "prob_away": 0.16044162233726958,
+        "prob_over_2_5": 0.530908768874463,
+        "prob_btts_yes": 0.4941793088356502
+      }
+    },
+    {
+      "fixture_id": "fx_1615657d79b0",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 29,
+      "home_team_id": "tm_6728fbd4bf94",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Heidenheim",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Heidenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-05T18:30:00+00:00",
+      "kickoff_bangkok": "2024-05-06T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-05-05T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_34d9990b45ffb573",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-05T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4831314907608195,
+        "prob_draw": 0.2244814326537326,
+        "prob_away": 0.29238707658544794,
+        "prob_over_2_5": 0.5899512752997677,
+        "prob_btts_yes": 0.6025562613314059
+      }
+    },
+    {
+      "fixture_id": "fx_1fe7bc3a1b54",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 35,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Roma",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-05T19:45:00+00:00",
+      "kickoff_bangkok": "2024-05-06T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-05-05T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b57e976b53f96a66",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-05T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4062092072027996,
+        "prob_draw": 0.2744836760408428,
+        "prob_away": 0.31930711675635765,
+        "prob_over_2_5": 0.4764702418183727,
+        "prob_btts_yes": 0.49671413921032675
+      }
+    }
+  ]
+}

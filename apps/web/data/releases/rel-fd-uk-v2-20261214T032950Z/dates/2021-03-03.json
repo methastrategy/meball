@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-03-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cd4bbe96d594",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 24,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Juventus",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-02T19:45:00+00:00",
+      "kickoff_bangkok": "2021-03-03T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-03-02T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a31f2578c22f0dbb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-02T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6737655053281464,
+        "prob_draw": 0.18531490362550612,
+        "prob_away": 0.14091959104634744,
+        "prob_over_2_5": 0.6845990702482515,
+        "prob_btts_yes": 0.605639962622782
+      }
+    },
+    {
+      "fixture_id": "fx_c4db10d1949a",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 26,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Man City",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-02T20:00:00+00:00",
+      "kickoff_bangkok": "2021-03-03T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2021-03-02T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e9c6a4243e95e842",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-02T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6912923644162571,
+        "prob_draw": 0.20020400546299746,
+        "prob_away": 0.10850363012074538,
+        "prob_over_2_5": 0.5234939197397057,
+        "prob_btts_yes": 0.44240036384374687
+      }
+    }
+  ]
+}

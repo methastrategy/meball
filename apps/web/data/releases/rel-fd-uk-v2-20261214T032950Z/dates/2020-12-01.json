@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-12-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2a42b3e0a5e8",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 10,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Leicester",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-30T17:30:00+00:00",
+      "kickoff_bangkok": "2020-12-01T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-11-30T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_73c35b13cbc0e910",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-30T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6021825289507063,
+        "prob_draw": 0.21928461534585506,
+        "prob_away": 0.17853285570343871,
+        "prob_over_2_5": 0.5884295521839159,
+        "prob_btts_yes": 0.5608900952217284
+      }
+    },
+    {
+      "fixture_id": "fx_5d37de1b3e19",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Torino",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-30T17:30:00+00:00",
+      "kickoff_bangkok": "2020-12-01T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2020-11-30T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b8e5ac365d074d5f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-30T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3819815198914791,
+        "prob_draw": 0.2369172189776154,
+        "prob_away": 0.3811012611309055,
+        "prob_over_2_5": 0.6740034561119717,
+        "prob_btts_yes": 0.685222631895354
+      }
+    },
+    {
+      "fixture_id": "fx_a276be186736",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Genoa",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-30T19:45:00+00:00",
+      "kickoff_bangkok": "2020-12-01T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-11-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_04b66279500e5a9a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3917536195795089,
+        "prob_draw": 0.24473339434789587,
+        "prob_away": 0.3635129860725952,
+        "prob_over_2_5": 0.6381246775914686,
+        "prob_btts_yes": 0.6577488482143927
+      }
+    },
+    {
+      "fixture_id": "fx_d233e2b95013",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 10,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "West Ham",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-11-30T20:00:00+00:00",
+      "kickoff_bangkok": "2020-12-01T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-11-30T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_24b2f96b2b859781",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-11-30T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.46875364952271553,
+        "prob_draw": 0.25262097385257687,
+        "prob_away": 0.27862537662470765,
+        "prob_over_2_5": 0.5549723146181051,
+        "prob_btts_yes": 0.5814471463533263
+      }
+    }
+  ]
+}

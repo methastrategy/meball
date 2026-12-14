@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-05-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_df815386d9ca",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 37,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Verona",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-17T19:45:00+00:00",
+      "kickoff_bangkok": "2021-05-18T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2021-05-17T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_070ae2bb47c4cb54",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-17T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4552530418201645,
+        "prob_draw": 0.241609594968995,
+        "prob_away": 0.3031373632108405,
+        "prob_over_2_5": 0.6349189411424982,
+        "prob_btts_yes": 0.6490739932636441
+      }
+    }
+  ]
+}

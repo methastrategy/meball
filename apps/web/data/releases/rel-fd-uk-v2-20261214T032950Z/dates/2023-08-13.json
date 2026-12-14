@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-08-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5ebfc7a6c8af",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 1,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-08-12T17:30:00+00:00",
+      "kickoff_bangkok": "2023-08-13T00:30:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 1,
+        "observed_at": "2023-08-12T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_666e1033ec02c421",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-08-12T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5218056258861312,
+        "prob_draw": 0.2454688409616033,
+        "prob_away": 0.23272553315226552,
+        "prob_over_2_5": 0.5046391580485499,
+        "prob_btts_yes": 0.5029749892617881
+      }
+    },
+    {
+      "fixture_id": "fx_040f2b38ffd6",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 1,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Brentford",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-08-13T14:00:00+00:00",
+      "kickoff_bangkok": "2023-08-13T21:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2023-08-13T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c1d11f740e3130cf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-08-13T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.45076709715578994,
+        "prob_draw": 0.23963912314311694,
+        "prob_away": 0.3095937797010931,
+        "prob_over_2_5": 0.5560601479540364,
+        "prob_btts_yes": 0.5731419434058049
+      }
+    },
+    {
+      "fixture_id": "fx_099745fa4ac1",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 1,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-08-13T16:30:00+00:00",
+      "kickoff_bangkok": "2023-08-13T23:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-08-13T18:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b40038ddba85788d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-08-13T15:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.29065905701880157,
+        "prob_draw": 0.25058035985683086,
+        "prob_away": 0.4587605831243676,
+        "prob_over_2_5": 0.5185785842068117,
+        "prob_btts_yes": 0.5324887874289534
+      }
+    }
+  ]
+}

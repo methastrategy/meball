@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-03-10",
+  "fixtures": [
+    {
+      "fixture_id": "fx_81514f8f9cf8",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 26,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_e59716d4b3a9",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Brescia",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-03-09T17:30:00+00:00",
+      "kickoff_bangkok": "2020-03-10T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2020-03-09T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_48c771ba8845d986",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-03-09T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5832610141133202,
+        "prob_draw": 0.2177503966223381,
+        "prob_away": 0.19898858926434163,
+        "prob_over_2_5": 0.6443089609555093,
+        "prob_btts_yes": 0.6188846693627625
+      }
+    },
+    {
+      "fixture_id": "fx_f425df41ccb6",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 29,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Leicester",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-03-09T20:00:00+00:00",
+      "kickoff_bangkok": "2020-03-10T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-03-09T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_49d57d3decd040ac",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-03-09T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6758403371466832,
+        "prob_draw": 0.1878032558704917,
+        "prob_away": 0.1363564069828251,
+        "prob_over_2_5": 0.6453458871890758,
+        "prob_btts_yes": 0.5673442768291229
+      }
+    }
+  ]
+}

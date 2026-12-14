@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-02-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_53a5e1e22918",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 24,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Juventus",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-12T19:45:00+00:00",
+      "kickoff_bangkok": "2024-02-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2024-02-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0152796a12d9e773",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6583839183797544,
+        "prob_draw": 0.2072959687871661,
+        "prob_away": 0.1343201128330796,
+        "prob_over_2_5": 0.5248392563328828,
+        "prob_btts_yes": 0.467537938899007
+      }
+    },
+    {
+      "fixture_id": "fx_88f1690e9f8e",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 24,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-12T20:00:00+00:00",
+      "kickoff_bangkok": "2024-02-13T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2024-02-12T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f7cfd22d9f5f823f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-12T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40564213867356597,
+        "prob_draw": 0.24833601335750768,
+        "prob_away": 0.3460218479689264,
+        "prob_over_2_5": 0.5378656541396079,
+        "prob_btts_yes": 0.5587039616799848
+      }
+    }
+  ]
+}

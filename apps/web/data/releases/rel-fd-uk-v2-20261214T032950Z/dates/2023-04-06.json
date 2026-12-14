@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-04-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_20f7f5cfa31c",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 29,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "West Ham",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-05T20:00:00+00:00",
+      "kickoff_bangkok": "2023-04-06T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 5,
+        "observed_at": "2023-04-05T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_846ba425d4e78c05",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-05T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3192410725105684,
+        "prob_draw": 0.2734023877069546,
+        "prob_away": 0.40735653978247716,
+        "prob_over_2_5": 0.46566424393406314,
+        "prob_btts_yes": 0.4831270418686869
+      }
+    },
+    {
+      "fixture_id": "fx_e29246855af3",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 29,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Man United",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-05T20:00:00+00:00",
+      "kickoff_bangkok": "2023-04-06T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-04-05T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_67f7ed67eb982530",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-05T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5032563185488604,
+        "prob_draw": 0.23605477798380498,
+        "prob_away": 0.26068890346733453,
+        "prob_over_2_5": 0.5466342884887831,
+        "prob_btts_yes": 0.553378727225209
+      }
+    }
+  ]
+}

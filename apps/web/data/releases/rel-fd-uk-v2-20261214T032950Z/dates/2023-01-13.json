@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-01-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_030191b4bb3a",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 18,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Fulham",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-12T20:00:00+00:00",
+      "kickoff_bangkok": "2023-01-13T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2023-01-12T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2407d39308115f25",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-12T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3425846616869727,
+        "prob_draw": 0.26095875872751784,
+        "prob_away": 0.39645657958550934,
+        "prob_over_2_5": 0.5015886679705944,
+        "prob_btts_yes": 0.5215985593475126
+      }
+    }
+  ]
+}

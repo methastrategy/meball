@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-12-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a7a51d6f981a",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 18,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Juventus",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-29T17:00:00+00:00",
+      "kickoff_bangkok": "2024-12-30T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2024-12-29T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_55f694a7187ae040",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-29T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.46202783314650825,
+        "prob_draw": 0.26716431833716187,
+        "prob_away": 0.27080784851632994,
+        "prob_over_2_5": 0.4815674835661057,
+        "prob_btts_yes": 0.4941238975828077
+      }
+    },
+    {
+      "fixture_id": "fx_217ddc7b6d6b",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 19,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "West Ham",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-29T17:15:00+00:00",
+      "kickoff_bangkok": "2024-12-30T00:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 5,
+        "observed_at": "2024-12-29T19:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b4c4bb24af8ff509",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-29T16:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.18537266538747144,
+        "prob_draw": 0.1901810270085205,
+        "prob_away": 0.6244463076040082,
+        "prob_over_2_5": 0.6287239935214708,
+        "prob_btts_yes": 0.6020756852627207
+      }
+    },
+    {
+      "fixture_id": "fx_7bd01eaa8684",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 18,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Milan",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-29T19:45:00+00:00",
+      "kickoff_bangkok": "2024-12-30T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-12-29T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_737f081dde69eb44",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-29T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5453999097235369,
+        "prob_draw": 0.23445399662730107,
+        "prob_away": 0.22014609364916213,
+        "prob_over_2_5": 0.5394699026099841,
+        "prob_btts_yes": 0.5351434609822353
+      }
+    }
+  ]
+}

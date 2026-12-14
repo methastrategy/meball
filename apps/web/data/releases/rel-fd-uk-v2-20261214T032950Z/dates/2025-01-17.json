@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-01-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2792ce48351c",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 21,
+      "home_team_id": "tm_1b60c3b2b06b",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Ipswich",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Ipswich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-16T19:30:00+00:00",
+      "kickoff_bangkok": "2025-01-17T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2025-01-16T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_13815a46f1feace4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-16T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3318140452420901,
+        "prob_draw": 0.2468913166551869,
+        "prob_away": 0.4212946381027229,
+        "prob_over_2_5": 0.5399281739872268,
+        "prob_btts_yes": 0.5596803364998936
+      }
+    },
+    {
+      "fixture_id": "fx_88743bf146f4",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 21,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Man United",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-16T20:00:00+00:00",
+      "kickoff_bangkok": "2025-01-17T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2025-01-16T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_85926875ef7607b1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-16T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.721963245048381,
+        "prob_draw": 0.16704401951901318,
+        "prob_away": 0.11099273543260581,
+        "prob_over_2_5": 0.5932075363296333,
+        "prob_btts_yes": 0.5059952666996792
+      }
+    }
+  ]
+}

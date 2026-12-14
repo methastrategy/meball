@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-12-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_89b2c66c0439",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 18,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Wolves",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-26T17:30:00+00:00",
+      "kickoff_bangkok": "2024-12-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-12-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_92998f92fb34030b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3400956301911539,
+        "prob_draw": 0.23359211903893595,
+        "prob_away": 0.42631225076991014,
+        "prob_over_2_5": 0.5818878020410893,
+        "prob_btts_yes": 0.602483744401557
+      }
+    },
+    {
+      "fixture_id": "fx_f71f79c76cc5",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 18,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-26T20:00:00+00:00",
+      "kickoff_bangkok": "2024-12-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2024-12-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_189b1cc901902e33",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-26T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8432572559010295,
+        "prob_draw": 0.10053015290967078,
+        "prob_away": 0.05621259118929973,
+        "prob_over_2_5": 0.6989651767621333,
+        "prob_btts_yes": 0.5215852130986771
+      }
+    }
+  ]
+}

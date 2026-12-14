@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-12-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_da99cff5361b",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 15,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Everton",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-07T19:30:00+00:00",
+      "kickoff_bangkok": "2023-12-08T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2023-12-07T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8a8cb4cf0ac296be",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-07T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.259566080316585,
+        "prob_draw": 0.24472885444976264,
+        "prob_away": 0.4957050652336523,
+        "prob_over_2_5": 0.521625322702885,
+        "prob_btts_yes": 0.5283161172722602
+      }
+    },
+    {
+      "fixture_id": "fx_599796d0e7f2",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 15,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Tottenham",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-07T20:15:00+00:00",
+      "kickoff_bangkok": "2023-12-08T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2023-12-07T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_647ded90c9cab1f8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-07T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5779632611008424,
+        "prob_draw": 0.208775777782665,
+        "prob_away": 0.2132609611164927,
+        "prob_over_2_5": 0.596144066001109,
+        "prob_btts_yes": 0.5846866731055252
+      }
+    }
+  ]
+}

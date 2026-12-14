@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-02-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6d4e2cc6e052",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 24,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-07T19:45:00+00:00",
+      "kickoff_bangkok": "2022-02-08T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2022-02-07T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_63ba1cb8e6a5def2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-07T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3182404804408543,
+        "prob_draw": 0.24621022517751062,
+        "prob_away": 0.4355492943816351,
+        "prob_over_2_5": 0.6214330895211148,
+        "prob_btts_yes": 0.6414199642070025
+      }
+    }
+  ]
+}

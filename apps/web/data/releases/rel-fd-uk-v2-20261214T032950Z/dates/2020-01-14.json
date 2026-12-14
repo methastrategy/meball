@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-01-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1acec640c6ac",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 19,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Parma",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-13T19:45:00+00:00",
+      "kickoff_bangkok": "2020-01-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-01-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b72d9b40e6743fd7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.504403268765355,
+        "prob_draw": 0.23436200045781677,
+        "prob_away": 0.2612347307768282,
+        "prob_over_2_5": 0.6395897695733005,
+        "prob_btts_yes": 0.6423303765173283
+      }
+    }
+  ]
+}

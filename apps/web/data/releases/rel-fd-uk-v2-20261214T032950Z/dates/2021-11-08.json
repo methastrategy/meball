@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-11-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_4a1ddf244ebe",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 12,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Lazio",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-07T17:00:00+00:00",
+      "kickoff_bangkok": "2021-11-08T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-11-07T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7135572413fe5036",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-07T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6420814978753837,
+        "prob_draw": 0.19273299242654487,
+        "prob_away": 0.16518550969807133,
+        "prob_over_2_5": 0.699518920946579,
+        "prob_btts_yes": 0.6384063757030548
+      }
+    },
+    {
+      "fixture_id": "fx_4f3de66461b0",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 12,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Napoli",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-07T17:00:00+00:00",
+      "kickoff_bangkok": "2021-11-08T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-11-07T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_57999b14f1ec902c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-07T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7067392638325808,
+        "prob_draw": 0.17228556857520774,
+        "prob_away": 0.1209751675922114,
+        "prob_over_2_5": 0.6962379493855981,
+        "prob_btts_yes": 0.5932100350220668
+      }
+    },
+    {
+      "fixture_id": "fx_cc559cadcb52",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 10,
+      "home_team_id": "tm_814229d42699",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Greuther Furth",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Greuther Furth Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-07T18:30:00+00:00",
+      "kickoff_bangkok": "2021-11-08T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-11-07T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5c1436bfa778216e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-07T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2840852808653362,
+        "prob_draw": 0.22173738540687893,
+        "prob_away": 0.4941773337277849,
+        "prob_over_2_5": 0.6853746660094346,
+        "prob_btts_yes": 0.6794865382448796
+      }
+    },
+    {
+      "fixture_id": "fx_a6aaeee54fca",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 12,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Milan",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-07T19:45:00+00:00",
+      "kickoff_bangkok": "2021-11-08T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-11-07T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b039f2c6626d32ca",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-07T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4105010449536322,
+        "prob_draw": 0.23832698345529457,
+        "prob_away": 0.3511719715910732,
+        "prob_over_2_5": 0.6649683327000013,
+        "prob_btts_yes": 0.6774135206474703
+      }
+    }
+  ]
+}

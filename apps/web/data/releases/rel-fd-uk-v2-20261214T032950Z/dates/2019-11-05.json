@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2019-11-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_59ee7a04006b",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 11,
+      "home_team_id": "tm_3285737d9acb",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Spal",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Spal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-04T19:45:00+00:00",
+      "kickoff_bangkok": "2019-11-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2019-11-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ffadb7d144a0abd2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4226456243906307,
+        "prob_draw": 0.27172947133304354,
+        "prob_away": 0.3056249042763258,
+        "prob_over_2_5": 0.5106051775395466,
+        "prob_btts_yes": 0.5563103920056687
+      }
+    }
+  ]
+}

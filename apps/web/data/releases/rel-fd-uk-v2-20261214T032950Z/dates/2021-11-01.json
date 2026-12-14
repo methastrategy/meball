@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-11-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_f6d0aba79665",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 11,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-10-31T17:00:00+00:00",
+      "kickoff_bangkok": "2021-11-01T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-10-31T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b01df0e4a402addb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-10-31T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1485838402842255,
+        "prob_draw": 0.18849663299302413,
+        "prob_away": 0.6629195267227505,
+        "prob_over_2_5": 0.6865720408419049,
+        "prob_btts_yes": 0.6144136044591357
+      }
+    },
+    {
+      "fixture_id": "fx_0fb8ded10de0",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 11,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Roma",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-10-31T19:45:00+00:00",
+      "kickoff_bangkok": "2021-11-01T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-10-31T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ccd136e76aac4aaf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-10-31T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35235011945092193,
+        "prob_draw": 0.2380543102031095,
+        "prob_away": 0.40959557034596855,
+        "prob_over_2_5": 0.6663871733934441,
+        "prob_btts_yes": 0.6785584648628737
+      }
+    }
+  ]
+}

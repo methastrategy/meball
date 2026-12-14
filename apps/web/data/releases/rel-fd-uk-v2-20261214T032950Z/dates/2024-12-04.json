@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-12-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_44c3665b3239",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 14,
+      "home_team_id": "tm_1b60c3b2b06b",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Ipswich",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Ipswich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-03T19:30:00+00:00",
+      "kickoff_bangkok": "2024-12-04T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2024-12-03T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_561db2f745d8baec",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-03T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36268742274632193,
+        "prob_draw": 0.2533884214420912,
+        "prob_away": 0.38392415581158695,
+        "prob_over_2_5": 0.5244718999463142,
+        "prob_btts_yes": 0.5457754053179665
+      }
+    },
+    {
+      "fixture_id": "fx_f5a70943f87e",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 14,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Leicester",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-03T20:15:00+00:00",
+      "kickoff_bangkok": "2024-12-04T03:15:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2024-12-03T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_71eec75be6495e2f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-03T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4088044889592377,
+        "prob_draw": 0.2327478764736695,
+        "prob_away": 0.3584476345670927,
+        "prob_over_2_5": 0.587203615741948,
+        "prob_btts_yes": 0.6090340703384615
+      }
+    }
+  ]
+}

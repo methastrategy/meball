@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-01-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_29c926d33c87",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 21,
+      "home_team_id": "tm_2d63531ba97d",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Como",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Como Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-20T19:45:00+00:00",
+      "kickoff_bangkok": "2025-01-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2025-01-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bda276a3f44a4e9a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44399252818524043,
+        "prob_draw": 0.26638141463848675,
+        "prob_away": 0.2896260571762728,
+        "prob_over_2_5": 0.49001545446362393,
+        "prob_btts_yes": 0.5063466085442343
+      }
+    },
+    {
+      "fixture_id": "fx_8f4004d98463",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 22,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-01-20T20:00:00+00:00",
+      "kickoff_bangkok": "2025-01-21T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2025-01-20T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_149a598554039413",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-01-20T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6923714015611179,
+        "prob_draw": 0.16720174648978126,
+        "prob_away": 0.14042685194910096,
+        "prob_over_2_5": 0.6463080740739684,
+        "prob_btts_yes": 0.587453421678608
+      }
+    }
+  ]
+}

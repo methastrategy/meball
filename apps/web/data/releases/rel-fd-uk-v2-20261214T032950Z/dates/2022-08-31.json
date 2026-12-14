@@ -1,0 +1,254 @@
+{
+  "date_bangkok": "2022-08-31",
+  "fixtures": [
+    {
+      "fixture_id": "fx_256fb22f6a86",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 4,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-30T17:30:00+00:00",
+      "kickoff_bangkok": "2022-08-31T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-08-30T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_04b2557984129256",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-30T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.24718704634812835,
+        "prob_draw": 0.2237607408968951,
+        "prob_away": 0.5290522127549766,
+        "prob_over_2_5": 0.58838228753723,
+        "prob_btts_yes": 0.592757531222629
+      }
+    },
+    {
+      "fixture_id": "fx_794ed28a8959",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Fulham",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-30T19:30:00+00:00",
+      "kickoff_bangkok": "2022-08-31T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-08-30T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1072976716deed23",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-30T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33161583648083975,
+        "prob_draw": 0.2765517518786932,
+        "prob_away": 0.39183241164046706,
+        "prob_over_2_5": 0.4595119465423589,
+        "prob_btts_yes": 0.47784937279875533
+      }
+    },
+    {
+      "fixture_id": "fx_d90ee86ed535",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-30T19:30:00+00:00",
+      "kickoff_bangkok": "2022-08-31T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-08-30T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_409ce47bc141e653",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-30T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44503838451848793,
+        "prob_draw": 0.2545672924539425,
+        "prob_away": 0.30039432302756963,
+        "prob_over_2_5": 0.510727332187214,
+        "prob_btts_yes": 0.5263098942310771
+      }
+    },
+    {
+      "fixture_id": "fx_2ae5aa7d15b4",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Southampton",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-30T19:45:00+00:00",
+      "kickoff_bangkok": "2022-08-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-08-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2572cd0b2d9ceb29",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2235710213721263,
+        "prob_draw": 0.23339974058042978,
+        "prob_away": 0.5430292380474439,
+        "prob_over_2_5": 0.5312707713613141,
+        "prob_btts_yes": 0.5256608138044865
+      }
+    },
+    {
+      "fixture_id": "fx_afe221c421c7",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 4,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_f0c0b8f641f6",
+      "home_team_name": "Roma",
+      "away_team_name": "Monza",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-30T19:45:00+00:00",
+      "kickoff_bangkok": "2022-08-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-08-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ca188ee299b729ca",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-08-30T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_ea998e06c4a4",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 4,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_fcd13d020559",
+      "home_team_name": "Inter",
+      "away_team_name": "Cremonese",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-30T19:45:00+00:00",
+      "kickoff_bangkok": "2022-08-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2022-08-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_16c0c2e99ad5f6c8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-08-30T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_d85bc002fd9c",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Leeds",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-08-30T20:00:00+00:00",
+      "kickoff_bangkok": "2022-08-31T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-08-30T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_43fc992b2ccec2c6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-08-30T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4741306152672556,
+        "prob_draw": 0.24459817949659446,
+        "prob_away": 0.28127120523615,
+        "prob_over_2_5": 0.5317689760295015,
+        "prob_btts_yes": 0.5437506252216519
+      }
+    }
+  ]
+}

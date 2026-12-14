@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-04-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8487737abd0a",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 34,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Man City",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-22T20:00:00+00:00",
+      "kickoff_bangkok": "2025-04-23T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2025-04-22T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ec1978f8e8783652",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-22T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6104241053653304,
+        "prob_draw": 0.2011158797347962,
+        "prob_away": 0.18846001489987335,
+        "prob_over_2_5": 0.596356831891754,
+        "prob_btts_yes": 0.5723462699362768
+      }
+    }
+  ]
+}

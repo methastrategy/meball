@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-03-31",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8d46404bf802",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 30,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Inter",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-30T17:00:00+00:00",
+      "kickoff_bangkok": "2025-03-31T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2025-03-30T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_46dd4d9503e32a01",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-30T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.726108523555816,
+        "prob_draw": 0.17334397936363874,
+        "prob_away": 0.10054749708054539,
+        "prob_over_2_5": 0.5653015051933541,
+        "prob_btts_yes": 0.46964734669613767
+      }
+    },
+    {
+      "fixture_id": "fx_eb2229c0200a",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 30,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Napoli",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-30T19:45:00+00:00",
+      "kickoff_bangkok": "2025-03-31T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2025-03-30T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fdaddc6a6fc5cf4c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-30T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4938857093849993,
+        "prob_draw": 0.25479016013130495,
+        "prob_away": 0.25132413048369584,
+        "prob_over_2_5": 0.50433060569552,
+        "prob_btts_yes": 0.5116449873515247
+      }
+    }
+  ]
+}

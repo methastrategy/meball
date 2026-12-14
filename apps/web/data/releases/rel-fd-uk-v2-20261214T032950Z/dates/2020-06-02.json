@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-06-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9690cb6a04fa",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 26,
+      "home_team_id": "tm_5c6cd52a1650",
+      "away_team_id": "tm_eabc48596012",
+      "home_team_name": "FC Koln",
+      "away_team_name": "RB Leipzig",
+      "is_neutral_venue": false,
+      "venue": "FC Koln Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-01T19:30:00+00:00",
+      "kickoff_bangkok": "2020-06-02T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 4,
+        "observed_at": "2020-06-01T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5261015ba58f92f7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-01T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2556383296727693,
+        "prob_draw": 0.2030344407672499,
+        "prob_away": 0.5413272295599808,
+        "prob_over_2_5": 0.748392016938508,
+        "prob_btts_yes": 0.7199402203157818
+      }
+    }
+  ]
+}

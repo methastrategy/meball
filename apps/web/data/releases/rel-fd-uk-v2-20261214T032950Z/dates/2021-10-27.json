@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-10-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0a51dbbe3eca",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 10,
+      "home_team_id": "tm_59d1372acb77",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Spezia",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Spezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-10-26T17:30:00+00:00",
+      "kickoff_bangkok": "2021-10-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-10-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f35b52513d5f86da",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-10-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44280714448317443,
+        "prob_draw": 0.23137278911571477,
+        "prob_away": 0.3258200664011109,
+        "prob_over_2_5": 0.6889040348491909,
+        "prob_btts_yes": 0.693016417444994
+      }
+    },
+    {
+      "fixture_id": "fx_7e43cabe980e",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 10,
+      "home_team_id": "tm_f880204f8685",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Venezia",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Venezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-10-26T17:30:00+00:00",
+      "kickoff_bangkok": "2021-10-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-10-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f5f3fdc4a89d75ad",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-10-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4894175948993063,
+        "prob_draw": 0.2463906508683935,
+        "prob_away": 0.26419175423230024,
+        "prob_over_2_5": 0.5910857098224476,
+        "prob_btts_yes": 0.6071998736181737
+      }
+    },
+    {
+      "fixture_id": "fx_7fbba93d2769",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 10,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Milan",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-10-26T19:45:00+00:00",
+      "kickoff_bangkok": "2021-10-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-10-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1660f624a8756154",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-10-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6905511640019846,
+        "prob_draw": 0.17538262611855118,
+        "prob_away": 0.13406620987946422,
+        "prob_over_2_5": 0.713742501039199,
+        "prob_btts_yes": 0.6218323355586598
+      }
+    }
+  ]
+}

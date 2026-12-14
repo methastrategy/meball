@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-02-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8ab1807eb01f",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 21,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Parma",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-07T17:00:00+00:00",
+      "kickoff_bangkok": "2021-02-08T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2021-02-07T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7710395aff764257",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-07T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3689772562795893,
+        "prob_draw": 0.24509070316604462,
+        "prob_away": 0.3859320405543661,
+        "prob_over_2_5": 0.6369100318805881,
+        "prob_btts_yes": 0.6569671931661815
+      }
+    },
+    {
+      "fixture_id": "fx_9f259a966765",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 23,
+      "home_team_id": "tm_3a6cd26c1357",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Sheffield United",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Sheffield United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-07T19:15:00+00:00",
+      "kickoff_bangkok": "2021-02-08T02:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-02-07T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_88bbc40b35128527",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-07T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22915814272782034,
+        "prob_draw": 0.26653170871172754,
+        "prob_away": 0.5043101485604521,
+        "prob_over_2_5": 0.46307738908045926,
+        "prob_btts_yes": 0.49592693927086356
+      }
+    },
+    {
+      "fixture_id": "fx_12e613faff80",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 21,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Lazio",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-07T19:45:00+00:00",
+      "kickoff_bangkok": "2021-02-08T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-02-07T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3b4ca18bfaaafc03",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-07T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6767183055260921,
+        "prob_draw": 0.18198700122051273,
+        "prob_away": 0.1412946932533951,
+        "prob_over_2_5": 0.7001923720928562,
+        "prob_btts_yes": 0.618268040612903
+      }
+    }
+  ]
+}

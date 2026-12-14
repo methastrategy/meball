@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-03-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_26fece6ef6b5",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 25,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_fcd13d020559",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Cremonese",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-06T17:30:00+00:00",
+      "kickoff_bangkok": "2023-03-07T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2023-03-06T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_234b164988aa7bba",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-06T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6012908717080093,
+        "prob_draw": 0.21451976489702573,
+        "prob_away": 0.18418936339496483,
+        "prob_over_2_5": 0.5645743007806507,
+        "prob_btts_yes": 0.5418367146444292
+      }
+    },
+    {
+      "fixture_id": "fx_341720d963e1",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 25,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Torino",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-06T19:45:00+00:00",
+      "kickoff_bangkok": "2023-03-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-03-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ee43589a8841ed43",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44493745108040755,
+        "prob_draw": 0.2602137187719134,
+        "prob_away": 0.29484883014767904,
+        "prob_over_2_5": 0.5075921759795863,
+        "prob_btts_yes": 0.5248497535090301
+      }
+    },
+    {
+      "fixture_id": "fx_a62a6ab4900d",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 26,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Brentford",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-06T20:00:00+00:00",
+      "kickoff_bangkok": "2023-03-07T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2023-03-06T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_edf2b9f6b8b267b4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-06T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4684651343458436,
+        "prob_draw": 0.25305346196489326,
+        "prob_away": 0.2784814036892632,
+        "prob_over_2_5": 0.5073669396620974,
+        "prob_btts_yes": 0.5188074282095161
+      }
+    }
+  ]
+}

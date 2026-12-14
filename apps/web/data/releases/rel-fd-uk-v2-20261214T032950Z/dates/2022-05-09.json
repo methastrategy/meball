@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-05-09",
+  "fixtures": [
+    {
+      "fixture_id": "fx_f3311d738ed4",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 36,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-08T17:00:00+00:00",
+      "kickoff_bangkok": "2022-05-09T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-05-08T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0be31463c102156a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-08T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4393289538265789,
+        "prob_draw": 0.25353787103219916,
+        "prob_away": 0.30713317514122207,
+        "prob_over_2_5": 0.5857536212504437,
+        "prob_btts_yes": 0.6130688890039209
+      }
+    },
+    {
+      "fixture_id": "fx_f4cceb354422",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 30,
+      "home_team_id": "tm_eabc48596012",
+      "away_team_id": "tm_664a898d5188",
+      "home_team_name": "RB Leipzig",
+      "away_team_name": "Augsburg",
+      "is_neutral_venue": false,
+      "venue": "RB Leipzig Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-08T18:30:00+00:00",
+      "kickoff_bangkok": "2022-05-09T01:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2022-05-08T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3466ae729724cbe2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-08T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6969227453358723,
+        "prob_draw": 0.1718972854838256,
+        "prob_away": 0.13117996918030203,
+        "prob_over_2_5": 0.697978911881174,
+        "prob_btts_yes": 0.601620472352894
+      }
+    },
+    {
+      "fixture_id": "fx_a59f4c854425",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 36,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Verona",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-08T19:45:00+00:00",
+      "kickoff_bangkok": "2022-05-09T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2022-05-08T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5d7adc78475adfd7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-08T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28541845643171715,
+        "prob_draw": 0.2511099023681701,
+        "prob_away": 0.4634716412001127,
+        "prob_over_2_5": 0.5852288361912713,
+        "prob_btts_yes": 0.6084275428093439
+      }
+    }
+  ]
+}

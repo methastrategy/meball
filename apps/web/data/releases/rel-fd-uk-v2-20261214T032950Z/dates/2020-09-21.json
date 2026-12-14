@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-09-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2601c1c41aac",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-20T17:00:00+00:00",
+      "kickoff_bangkok": "2020-09-21T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-09-20T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0d0e51141a25748a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-20T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5465698567948513,
+        "prob_draw": 0.22044317926896212,
+        "prob_away": 0.23298696393618662,
+        "prob_over_2_5": 0.6733876820613381,
+        "prob_btts_yes": 0.6573994352896382
+      }
+    },
+    {
+      "fixture_id": "fx_740357780681",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_b33a7b81f804",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Wolfsburg",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Wolfsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-20T17:00:00+00:00",
+      "kickoff_bangkok": "2020-09-21T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-09-20T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_558bff879b24ef72",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-20T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.37526955417836044,
+        "prob_draw": 0.22975496281329252,
+        "prob_away": 0.394975483008347,
+        "prob_over_2_5": 0.6811311242146466,
+        "prob_btts_yes": 0.6877861959554487
+      }
+    },
+    {
+      "fixture_id": "fx_95559098518c",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Leicester",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-20T19:00:00+00:00",
+      "kickoff_bangkok": "2020-09-21T02:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2020-09-20T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4db9e287c1d05f6c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-20T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5483980462898115,
+        "prob_draw": 0.24870917146199895,
+        "prob_away": 0.20289278224818952,
+        "prob_over_2_5": 0.5028790433624345,
+        "prob_btts_yes": 0.5128265460351554
+      }
+    },
+    {
+      "fixture_id": "fx_6b633d898f4a",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Juventus",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-20T19:45:00+00:00",
+      "kickoff_bangkok": "2020-09-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2020-09-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1e263582af70f1a8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6202660876733483,
+        "prob_draw": 0.19666297612993594,
+        "prob_away": 0.18307093619671572,
+        "prob_over_2_5": 0.7120469512631654,
+        "prob_btts_yes": 0.6608163438120079
+      }
+    }
+  ]
+}

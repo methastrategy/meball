@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-01-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6c8702edf9db",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 17,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-01-24T19:30:00+00:00",
+      "kickoff_bangkok": "2024-01-25T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-01-24T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b73452eeb7e70b99",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-01-24T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8210850658963951,
+        "prob_draw": 0.11001507338712467,
+        "prob_away": 0.06889986071648029,
+        "prob_over_2_5": 0.6978094039516193,
+        "prob_btts_yes": 0.5463317480056263
+      }
+    }
+  ]
+}

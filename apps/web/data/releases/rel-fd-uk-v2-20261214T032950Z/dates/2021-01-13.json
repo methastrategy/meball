@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-01-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3e36d2f8d6a7",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 17,
+      "home_team_id": "tm_3a6cd26c1357",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Sheffield United",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Sheffield United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-12T18:00:00+00:00",
+      "kickoff_bangkok": "2021-01-13T01:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-01-12T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_622c0d1b978ca4db",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-12T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3728500946097999,
+        "prob_draw": 0.2877497625002901,
+        "prob_away": 0.33940014288991016,
+        "prob_over_2_5": 0.43672281874831465,
+        "prob_btts_yes": 0.4996479595143899
+      }
+    },
+    {
+      "fixture_id": "fx_61b5ae6bd89a",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 17,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Burnley",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-12T20:15:00+00:00",
+      "kickoff_bangkok": "2021-01-13T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-01-12T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_68ed923ac8597088",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-12T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.24292959676506012,
+        "prob_draw": 0.2596854641011648,
+        "prob_away": 0.49738493913377513,
+        "prob_over_2_5": 0.5005950093787281,
+        "prob_btts_yes": 0.5296025819147676
+      }
+    },
+    {
+      "fixture_id": "fx_a7fcc7d09b1f",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 17,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Wolves",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-01-12T20:15:00+00:00",
+      "kickoff_bangkok": "2021-01-13T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-01-12T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a66651eb0ba92d78",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-01-12T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43424910103547776,
+        "prob_draw": 0.27725601251525817,
+        "prob_away": 0.28849488644926397,
+        "prob_over_2_5": 0.4622945576462647,
+        "prob_btts_yes": 0.5134857660522086
+      }
+    }
+  ]
+}

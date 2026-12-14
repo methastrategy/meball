@@ -1,0 +1,239 @@
+{
+  "date_bangkok": "2019-08-10",
+  "fixtures": [
+    {
+      "fixture_id": "fx_35eb8419efae",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_84437d36dfcc",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Norwich",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-09T20:00:00+00:00",
+      "kickoff_bangkok": "2019-08-10T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2019-08-09T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5cb608abe660221e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-09T19:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_ce5d4bf82976",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "West Ham",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-10T12:30:00+00:00",
+      "kickoff_bangkok": "2019-08-10T19:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 5,
+        "observed_at": "2019-08-10T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b4eb301c221068c1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-10T11:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_10f057a8062f",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-10T15:00:00+00:00",
+      "kickoff_bangkok": "2019-08-10T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2019-08-10T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3e5ea1109b9feb9a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-10T14:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_64fbcf55d58b",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_9ee1ab15d277",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Bournemouth",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Bournemouth Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-10T15:00:00+00:00",
+      "kickoff_bangkok": "2019-08-10T22:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-08-10T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_26b61f6e79294906",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-10T14:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_c3e671e17d8c",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_ac39dd82fb72",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Watford",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Watford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-10T15:00:00+00:00",
+      "kickoff_bangkok": "2019-08-10T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2019-08-10T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_423cca50ed3c28fd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-10T14:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_d51f30455c57",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Burnley",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-10T15:00:00+00:00",
+      "kickoff_bangkok": "2019-08-10T22:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2019-08-10T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_78363e29db625d4b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-10T14:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

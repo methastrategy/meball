@@ -1,0 +1,102 @@
+{
+  "fixture": {
+    "fixture_id": "fx_24698733fb8c",
+    "provider_fixture_id": "2021_D1_0024_20201003_Werder Bremen_Bielefeld",
+    "source_id": "football_data_uk",
+    "competition_code": "BUNDESLIGA",
+    "season": "2020/21",
+    "matchday": 3,
+    "home_team_id": "tm_2fbaed05372d",
+    "away_team_id": "tm_e50624dc9ea9",
+    "home_team_name": "Werder Bremen",
+    "away_team_name": "Bielefeld",
+    "is_neutral_venue": false,
+    "created_at": "2020-09-26T14:30:00Z"
+  },
+  "latest_schedule": {
+    "revision_id": "frev_5a97e867fa55",
+    "fixture_id": "fx_24698733fb8c",
+    "kickoff_utc": "2020-10-03T14:30:00Z",
+    "status": "FINISHED",
+    "venue": "Werder Bremen Stadium",
+    "is_neutral_venue": false,
+    "observed_at": "2020-09-26T14:30:00Z",
+    "effective_from": "2020-09-26T14:30:00Z",
+    "revision_seq": 1,
+    "reason": "football_data_uk_csv"
+  },
+  "kickoff_bangkok": "2020-10-03T21:30:00+07:00",
+  "latest_result": {
+    "revision_id": "rrev_c22462bef634",
+    "fixture_id": "fx_24698733fb8c",
+    "home_goals": 1,
+    "away_goals": 0,
+    "home_shots": 7,
+    "away_shots": 10,
+    "home_sot": 2,
+    "away_sot": 5,
+    "observed_at": "2020-10-03T16:30:00Z",
+    "effective_from": "2020-10-03T16:30:00Z",
+    "revision_seq": 1,
+    "is_regulation_time": true,
+    "reason": "football_data_uk_ft"
+  },
+  "fixture_revisions": [
+    {
+      "revision_id": "frev_5a97e867fa55",
+      "fixture_id": "fx_24698733fb8c",
+      "kickoff_utc": "2020-10-03T14:30:00Z",
+      "status": "FINISHED",
+      "venue": "Werder Bremen Stadium",
+      "is_neutral_venue": false,
+      "observed_at": "2020-09-26T14:30:00Z",
+      "effective_from": "2020-09-26T14:30:00Z",
+      "revision_seq": 1,
+      "reason": "football_data_uk_csv"
+    }
+  ],
+  "result_revisions": [
+    {
+      "revision_id": "rrev_c22462bef634",
+      "fixture_id": "fx_24698733fb8c",
+      "home_goals": 1,
+      "away_goals": 0,
+      "home_shots": null,
+      "away_shots": null,
+      "home_sot": null,
+      "away_sot": null,
+      "observed_at": "2020-10-03T16:30:00Z",
+      "effective_from": "2020-10-03T16:30:00Z",
+      "revision_seq": 1,
+      "is_regulation_time": true,
+      "reason": "football_data_uk_ft"
+    }
+  ],
+  "forecast": {
+    "forecast_id": "fc_d0063a010c065bd7",
+    "fixture_id": "fx_24698733fb8c",
+    "dataset_version": "fd-uk-v2",
+    "model_id": "D03",
+    "issuance_mode": "HISTORICAL_REPLAY",
+    "disposition": "ABSTAIN",
+    "calibration_status": "UNVALIDATED_RESEARCH",
+    "data_cutoff_at": "2020-10-03T13:30:00Z",
+    "observed_at": "2020-10-03T13:30:00Z",
+    "effective_from": "2020-10-03T13:30:00Z",
+    "input_manifest_hash": "a8ffb17618dd9015db2a413aa3afaf394a96e35e6fa15990d57105338e34ac25",
+    "home_elo": 1400.03,
+    "away_elo": 1509.01,
+    "lambda_home": null,
+    "lambda_away": null,
+    "home_history_count": 36,
+    "away_history_count": 2,
+    "coverage": 0.7,
+    "confidence_tier": "ABSTAIN",
+    "recommended_pick": "ABSTAIN",
+    "market_anchor_used": false,
+    "reason_codes": [
+      "COLD_START_AWAY"
+    ],
+    "probabilities": null
+  }
+}

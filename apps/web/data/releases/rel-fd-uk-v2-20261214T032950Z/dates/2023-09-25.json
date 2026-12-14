@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-09-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ce118c9c7dc1",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 5,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Bologna",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-09-24T17:00:00+00:00",
+      "kickoff_bangkok": "2023-09-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2023-09-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9346bbb9d239d914",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-09-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.25681448889567016,
+        "prob_draw": 0.2511089062579601,
+        "prob_away": 0.4920766048463697,
+        "prob_over_2_5": 0.5166958002393366,
+        "prob_btts_yes": 0.5254250649299307
+      }
+    },
+    {
+      "fixture_id": "fx_30406e7a53ce",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 5,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Torino",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-09-24T19:45:00+00:00",
+      "kickoff_bangkok": "2023-09-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-09-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_758d9c9a32a9e1bb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-09-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.38149659615985587,
+        "prob_draw": 0.27399612088847636,
+        "prob_away": 0.34450728295166777,
+        "prob_over_2_5": 0.4807370206189597,
+        "prob_btts_yes": 0.5027778316980294
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-04-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cc5f14ff1afb",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 31,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-24T19:45:00+00:00",
+      "kickoff_bangkok": "2023-04-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2023-04-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_000abfce1472e66a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39795221076990234,
+        "prob_draw": 0.2606263845508694,
+        "prob_away": 0.3414214046792284,
+        "prob_over_2_5": 0.5160765702679599,
+        "prob_btts_yes": 0.5386566085331553
+      }
+    }
+  ]
+}

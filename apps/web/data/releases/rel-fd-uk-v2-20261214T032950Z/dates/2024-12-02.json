@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-12-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_af69d02f342b",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 14,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Lecce",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-12-01T19:45:00+00:00",
+      "kickoff_bangkok": "2024-12-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-12-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_dd675bc834e9fc6b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-12-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.19060826528394306,
+        "prob_draw": 0.2562333176067304,
+        "prob_away": 0.5531584171093266,
+        "prob_over_2_5": 0.46190639183473947,
+        "prob_btts_yes": 0.4461659437163919
+      }
+    }
+  ]
+}

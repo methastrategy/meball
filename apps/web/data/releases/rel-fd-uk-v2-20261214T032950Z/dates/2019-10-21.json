@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2019-10-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a237923ff5ba",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 8,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Parma",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-10-20T17:00:00+00:00",
+      "kickoff_bangkok": "2019-10-21T00:00:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 1,
+        "observed_at": "2019-10-20T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0c78e4d98bc2b9b5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-10-20T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4526674624141809,
+        "prob_draw": 0.2519403831897167,
+        "prob_away": 0.2953921543961025,
+        "prob_over_2_5": 0.587089826180622,
+        "prob_btts_yes": 0.6119409020685855
+      }
+    },
+    {
+      "fixture_id": "fx_aaa8d54cf136",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 8,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_c6c9f4a186a3",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Schalke 04",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-10-20T17:00:00+00:00",
+      "kickoff_bangkok": "2019-10-21T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2019-10-20T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9d840f1caa2f2915",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-10-20T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2764311696781424,
+        "prob_draw": 0.2310324027514118,
+        "prob_away": 0.49253642757044575,
+        "prob_over_2_5": 0.6376376511276276,
+        "prob_btts_yes": 0.6414759642615547
+      }
+    },
+    {
+      "fixture_id": "fx_8d3aa22399cb",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 8,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Milan",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-10-20T19:45:00+00:00",
+      "kickoff_bangkok": "2019-10-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2019-10-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_72bac90791817ac6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-10-20T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4773946127100706,
+        "prob_draw": 0.25527264585319964,
+        "prob_away": 0.26733274143672986,
+        "prob_over_2_5": 0.5567399647694814,
+        "prob_btts_yes": 0.582597969135553
+      }
+    }
+  ]
+}

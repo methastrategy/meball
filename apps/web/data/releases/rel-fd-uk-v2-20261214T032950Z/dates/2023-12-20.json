@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-12-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_00d46d3effd6",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 14,
+      "home_team_id": "tm_2fbaed05372d",
+      "away_team_id": "tm_eabc48596012",
+      "home_team_name": "Werder Bremen",
+      "away_team_name": "RB Leipzig",
+      "is_neutral_venue": false,
+      "venue": "Werder Bremen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-19T17:30:00+00:00",
+      "kickoff_bangkok": "2023-12-20T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-12-19T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b6a29a9bddc64310",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-19T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.21718931761228563,
+        "prob_draw": 0.195866791384147,
+        "prob_away": 0.5869438910035674,
+        "prob_over_2_5": 0.6357694689718173,
+        "prob_btts_yes": 0.6238129072328336
+      }
+    },
+    {
+      "fixture_id": "fx_52ff74047525",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 14,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_2c23c7c1e631",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Darmstadt",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-19T19:30:00+00:00",
+      "kickoff_bangkok": "2023-12-20T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2023-12-19T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c5dba94d4c0b2a2c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-19T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6557769379082632,
+        "prob_draw": 0.17006728422737025,
+        "prob_away": 0.17415577786436656,
+        "prob_over_2_5": 0.680524960553792,
+        "prob_btts_yes": 0.6446935998241491
+      }
+    },
+    {
+      "fixture_id": "fx_b8fb14fbaa84",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 14,
+      "home_team_id": "tm_4a5b121a1cb3",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Dortmund",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Dortmund Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-19T19:30:00+00:00",
+      "kickoff_bangkok": "2023-12-20T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-12-19T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c926e208695bbf66",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-19T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7189622741560608,
+        "prob_draw": 0.15054108513377598,
+        "prob_away": 0.13049664071016323,
+        "prob_over_2_5": 0.6855766517266529,
+        "prob_btts_yes": 0.61623442034342
+      }
+    }
+  ]
+}

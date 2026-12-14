@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-09-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_40d15a8117e9",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 6,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Monza",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-09-28T17:30:00+00:00",
+      "kickoff_bangkok": "2023-09-29T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2023-09-28T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_254326e37b174b79",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-09-28T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40500758624968636,
+        "prob_draw": 0.26554932483422916,
+        "prob_away": 0.3294430889160845,
+        "prob_over_2_5": 0.5012193703238006,
+        "prob_btts_yes": 0.5227395433408195
+      }
+    },
+    {
+      "fixture_id": "fx_757899b4417a",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 6,
+      "home_team_id": "tm_f72ae70fcd5e",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Frosinone",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Frosinone Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-09-28T17:30:00+00:00",
+      "kickoff_bangkok": "2023-09-29T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-09-28T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f65bb77ffb1610d6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-09-28T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33904536880340996,
+        "prob_draw": 0.25191654714466305,
+        "prob_away": 0.409038084051927,
+        "prob_over_2_5": 0.5401653642402336,
+        "prob_btts_yes": 0.5628366782333853
+      }
+    },
+    {
+      "fixture_id": "fx_e6f4c2f038ee",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 6,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Genoa",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-09-28T19:45:00+00:00",
+      "kickoff_bangkok": "2023-09-29T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2023-09-28T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f3c0869133c7ca3a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-09-28T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.25148776916581594,
+        "prob_draw": 0.2609494093917183,
+        "prob_away": 0.4875628214424657,
+        "prob_over_2_5": 0.48875468195095606,
+        "prob_btts_yes": 0.4963060629549389
+      }
+    }
+  ]
+}

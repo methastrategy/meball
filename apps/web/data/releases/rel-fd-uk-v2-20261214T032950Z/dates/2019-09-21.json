@@ -1,0 +1,446 @@
+{
+  "date_bangkok": "2019-09-21",
+  "fixtures": [
+    {
+      "fixture_id": "fx_31b24d3fe7e2",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 4,
+      "home_team_id": "tm_c6c9f4a186a3",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Schalke 04",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Schalke 04 Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-20T19:30:00+00:00",
+      "kickoff_bangkok": "2019-09-21T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-09-20T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1b1c68df176a5363",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-20T18:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_5172fc817b6f",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 4,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-20T19:45:00+00:00",
+      "kickoff_bangkok": "2019-09-21T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2019-09-20T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_84d1cfeb16773176",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-20T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_ca417b22b77b",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 6,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_9ee1ab15d277",
+      "home_team_name": "Southampton",
+      "away_team_name": "Bournemouth",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-20T20:00:00+00:00",
+      "kickoff_bangkok": "2019-09-21T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2019-09-20T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_29fb2c82e174cf50",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-20T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4565688681453833,
+        "prob_draw": 0.25335111605195865,
+        "prob_away": 0.2900800158026581,
+        "prob_over_2_5": 0.5585234702223331,
+        "prob_btts_yes": 0.5867885864948348
+      }
+    },
+    {
+      "fixture_id": "fx_42ffc65b2460",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 6,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Leicester",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T12:30:00+00:00",
+      "kickoff_bangkok": "2019-09-21T19:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-09-21T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fb9924b0cf45002a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42914897008629926,
+        "prob_draw": 0.2590214871014873,
+        "prob_away": 0.3118295428122134,
+        "prob_over_2_5": 0.5445149753071256,
+        "prob_btts_yes": 0.580194884298898
+      }
+    },
+    {
+      "fixture_id": "fx_316297751970",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 4,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_e59716d4b3a9",
+      "home_team_name": "Udinese",
+      "away_team_name": "Brescia",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T14:00:00+00:00",
+      "kickoff_bangkok": "2019-09-21T21:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2019-09-21T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bdb856cda92fe804",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T13:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_27cbe88dae2a",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 4,
+      "home_team_id": "tm_a2ea6b47fb48",
+      "away_team_id": "tm_c3a8dd48bdc3",
+      "home_team_name": "Hertha",
+      "away_team_name": "Paderborn",
+      "is_neutral_venue": false,
+      "venue": "Hertha Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T14:30:00+00:00",
+      "kickoff_bangkok": "2019-09-21T21:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-09-21T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_53329016850a71ac",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_6e21a2ee7ea3",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 4,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_5c6cd52a1650",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "FC Koln",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T14:30:00+00:00",
+      "kickoff_bangkok": "2019-09-21T21:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2019-09-21T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8a23d67288e9c2ec",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_a84b291e0e3f",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 5,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T14:30:00+00:00",
+      "kickoff_bangkok": "2019-09-21T21:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2019-09-21T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ca78cd4ecbbcfccd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_e5ac0a15c98a",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 4,
+      "home_team_id": "tm_6bd3a9994fda",
+      "away_team_id": "tm_664a898d5188",
+      "home_team_name": "Freiburg",
+      "away_team_name": "Augsburg",
+      "is_neutral_venue": false,
+      "venue": "Freiburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T14:30:00+00:00",
+      "kickoff_bangkok": "2019-09-21T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-09-21T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d2c21345d72ba7e9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_216d966de179",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 6,
+      "home_team_id": "tm_be98a7dea9e2",
+      "away_team_id": "tm_ac39dd82fb72",
+      "home_team_name": "Man City",
+      "away_team_name": "Watford",
+      "is_neutral_venue": false,
+      "venue": "Man City Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T15:00:00+00:00",
+      "kickoff_bangkok": "2019-09-21T22:00:00+07:00",
+      "result": {
+        "home_goals": 8,
+        "away_goals": 0,
+        "observed_at": "2019-09-21T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f3a11dc2c5078153",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6398166508500804,
+        "prob_draw": 0.19769454425772104,
+        "prob_away": 0.16248880489219858,
+        "prob_over_2_5": 0.655086184839895,
+        "prob_btts_yes": 0.599000096153804
+      }
+    },
+    {
+      "fixture_id": "fx_23e305d875e1",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 6,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Everton",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T15:00:00+00:00",
+      "kickoff_bangkok": "2019-09-21T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2019-09-21T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e1a3709d5b25454a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4395722723587083,
+        "prob_draw": 0.26921474423246144,
+        "prob_away": 0.29121298340883034,
+        "prob_over_2_5": 0.49437872892360296,
+        "prob_btts_yes": 0.5385734488981999
+      }
+    },
+    {
+      "fixture_id": "fx_4e299c186ee9",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 6,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_84437d36dfcc",
+      "home_team_name": "Burnley",
+      "away_team_name": "Norwich",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-09-21T15:00:00+00:00",
+      "kickoff_bangkok": "2019-09-21T22:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2019-09-21T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_74966cc50dde380c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-09-21T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.467232170715637,
+        "prob_draw": 0.24169659157480602,
+        "prob_away": 0.2910712377095571,
+        "prob_over_2_5": 0.6092936106767457,
+        "prob_btts_yes": 0.6250485318305796
+      }
+    }
+  ]
+}

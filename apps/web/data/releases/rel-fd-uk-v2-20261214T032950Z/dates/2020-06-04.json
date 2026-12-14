@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-06-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d22541af3c3f",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 27,
+      "home_team_id": "tm_2fbaed05372d",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Werder Bremen",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Werder Bremen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-03T19:30:00+00:00",
+      "kickoff_bangkok": "2020-06-04T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-06-03T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_571f4accca22cec7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-03T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35381716029181226,
+        "prob_draw": 0.2179675603855186,
+        "prob_away": 0.42821527932266923,
+        "prob_over_2_5": 0.7338889357983073,
+        "prob_btts_yes": 0.7273280554306424
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-03-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_013606d0e4ea",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 28,
+      "home_team_id": "tm_9ee1ab15d277",
+      "away_team_id": "tm_20f7a14cb8ad",
+      "home_team_name": "Bournemouth",
+      "away_team_name": "Luton",
+      "is_neutral_venue": false,
+      "venue": "Bournemouth Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-13T19:30:00+00:00",
+      "kickoff_bangkok": "2024-03-14T02:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "observed_at": "2024-03-13T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bb8cb8aaf26dd59c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-13T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5114353107871507,
+        "prob_draw": 0.21814560939334957,
+        "prob_away": 0.2704190798194997,
+        "prob_over_2_5": 0.6063756650157364,
+        "prob_btts_yes": 0.6147281570587847
+      }
+    }
+  ]
+}

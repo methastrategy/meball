@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-01-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_aeda619bd449",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 18,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_a9e94a6f902a",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "Fortuna Dusseldorf",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-26T17:00:00+00:00",
+      "kickoff_bangkok": "2020-01-27T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2020-01-26T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a828ba2a611108ea",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-26T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6810145197285752,
+        "prob_draw": 0.17318080513110967,
+        "prob_away": 0.145804675140315,
+        "prob_over_2_5": 0.7258387805203719,
+        "prob_btts_yes": 0.6389640335068187
+      }
+    },
+    {
+      "fixture_id": "fx_e2d6e3677362",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Roma",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-26T17:00:00+00:00",
+      "kickoff_bangkok": "2020-01-27T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-01-26T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2397d1e6207b22f4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-26T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3616775396861859,
+        "prob_draw": 0.2447763576194948,
+        "prob_away": 0.39354610269431944,
+        "prob_over_2_5": 0.637764096033323,
+        "prob_btts_yes": 0.6574150946751736
+      }
+    },
+    {
+      "fixture_id": "fx_86f335f78a0d",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Napoli",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-26T19:45:00+00:00",
+      "kickoff_bangkok": "2020-01-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-01-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0a4ca007026a2b94",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31408387073636307,
+        "prob_draw": 0.24658333090094547,
+        "prob_away": 0.43933279836269123,
+        "prob_over_2_5": 0.6182446165319682,
+        "prob_btts_yes": 0.6384369931349374
+      }
+    }
+  ]
+}

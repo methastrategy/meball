@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-06-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_deb55c96a0a6",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-27T18:30:00+00:00",
+      "kickoff_bangkok": "2020-06-28T01:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2020-06-27T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_eb909ebd501f539e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-27T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5140633500495402,
+        "prob_draw": 0.23692829263390028,
+        "prob_away": 0.24900835731655946,
+        "prob_over_2_5": 0.6185330087014721,
+        "prob_btts_yes": 0.6226121695885164
+      }
+    },
+    {
+      "fixture_id": "fx_0f458d9d0328",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Lazio",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-27T20:45:00+00:00",
+      "kickoff_bangkok": "2020-06-28T03:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-06-27T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8a1b03f6ec9f9d96",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-27T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5978535804947264,
+        "prob_draw": 0.21272924197133403,
+        "prob_away": 0.18941717753393958,
+        "prob_over_2_5": 0.6522119802922762,
+        "prob_btts_yes": 0.6190753194385217
+      }
+    },
+    {
+      "fixture_id": "fx_bb3c1fc0d87c",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 28,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Milan",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-28T16:15:00+00:00",
+      "kickoff_bangkok": "2020-06-28T23:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-06-28T18:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1252d06c6ba955ed",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-28T15:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.37614328454056134,
+        "prob_draw": 0.24323362618414363,
+        "prob_away": 0.38062308927529515,
+        "prob_over_2_5": 0.6454692454238461,
+        "prob_btts_yes": 0.6635370398091658
+      }
+    },
+    {
+      "fixture_id": "fx_18abec42606b",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 32,
+      "home_team_id": "tm_ac39dd82fb72",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Watford",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Watford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-28T16:30:00+00:00",
+      "kickoff_bangkok": "2020-06-28T23:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2020-06-28T18:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bdc4af5f991bd6cd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-28T15:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42989312396849816,
+        "prob_draw": 0.272032463012168,
+        "prob_away": 0.29807441301933385,
+        "prob_over_2_5": 0.4863351031499647,
+        "prob_btts_yes": 0.5337289606217986
+      }
+    }
+  ]
+}

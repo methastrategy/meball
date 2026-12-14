@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-04-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9bb68d231b28",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 32,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-16T19:30:00+00:00",
+      "kickoff_bangkok": "2025-04-17T02:30:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 0,
+        "observed_at": "2025-04-16T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_922bb2ce38a29a29",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-16T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5191227348852637,
+        "prob_draw": 0.22460514652853175,
+        "prob_away": 0.2562721185862046,
+        "prob_over_2_5": 0.5781826474067763,
+        "prob_btts_yes": 0.5831615604357346
+      }
+    }
+  ]
+}

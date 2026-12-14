@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-10-30",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3b3db12119a7",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 10,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Lecce",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-29T17:30:00+00:00",
+      "kickoff_bangkok": "2024-10-30T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-10-29T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_edce33716de5aa7c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-29T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3957816665006193,
+        "prob_draw": 0.26888450203470077,
+        "prob_away": 0.33533383146467993,
+        "prob_over_2_5": 0.49318410785203465,
+        "prob_btts_yes": 0.5150077765771058
+      }
+    },
+    {
+      "fixture_id": "fx_eb1333f66801",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 9,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-29T17:30:00+00:00",
+      "kickoff_bangkok": "2024-10-30T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2024-10-29T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5e786ac7c00469a9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-29T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2752238335632736,
+        "prob_draw": 0.26263178044118135,
+        "prob_away": 0.462144385995545,
+        "prob_over_2_5": 0.49467451103329574,
+        "prob_btts_yes": 0.5081634833149914
+      }
+    },
+    {
+      "fixture_id": "fx_17994294f886",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 10,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Milan",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-10-29T19:45:00+00:00",
+      "kickoff_bangkok": "2024-10-30T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2024-10-29T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_80419a1aede70b80",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-10-29T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.45019176452189724,
+        "prob_draw": 0.2511704060947837,
+        "prob_away": 0.29863782938331906,
+        "prob_over_2_5": 0.5332091435346081,
+        "prob_btts_yes": 0.5510691722584707
+      }
+    }
+  ]
+}

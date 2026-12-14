@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-04-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b32a5c04a046",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 30,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Verona",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-31T17:30:00+00:00",
+      "kickoff_bangkok": "2025-04-01T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2025-03-31T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2c2cd66940c96b76",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-31T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4336435064324854,
+        "prob_draw": 0.25965198643770715,
+        "prob_away": 0.3067045071298074,
+        "prob_over_2_5": 0.5123778076135169,
+        "prob_btts_yes": 0.5314771677596164
+      }
+    },
+    {
+      "fixture_id": "fx_fac9a73111e0",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 30,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Lazio",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-03-31T19:45:00+00:00",
+      "kickoff_bangkok": "2025-04-01T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-03-31T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7cf030b5430ef00d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-03-31T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5174594419099271,
+        "prob_draw": 0.2547741987776047,
+        "prob_away": 0.2277663593124682,
+        "prob_over_2_5": 0.49126968526441445,
+        "prob_btts_yes": 0.4910099099831985
+      }
+    }
+  ]
+}

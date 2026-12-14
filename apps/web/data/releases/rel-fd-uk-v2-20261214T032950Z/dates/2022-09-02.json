@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-09-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6b5501adabb2",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 4,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Bologna",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-01T19:45:00+00:00",
+      "kickoff_bangkok": "2022-09-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-09-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_93a67f8a8bf6d63f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4882530279002921,
+        "prob_draw": 0.24155184297685445,
+        "prob_away": 0.2701951291228535,
+        "prob_over_2_5": 0.549163822078636,
+        "prob_btts_yes": 0.5609839085279611
+      }
+    },
+    {
+      "fixture_id": "fx_6eaa84fecc6a",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 4,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-01T19:45:00+00:00",
+      "kickoff_bangkok": "2022-09-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2022-09-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a723f1ca9bbd12e5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5500242986363241,
+        "prob_draw": 0.23326148697105403,
+        "prob_away": 0.21671421439262192,
+        "prob_over_2_5": 0.5402189562606329,
+        "prob_btts_yes": 0.5344323466379436
+      }
+    },
+    {
+      "fixture_id": "fx_fc9e5705caf1",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 5,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Leicester",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-09-01T20:00:00+00:00",
+      "kickoff_bangkok": "2022-09-02T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-09-01T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b82fb0c8ec4e73f6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-09-01T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.430832582066405,
+        "prob_draw": 0.24274868044040038,
+        "prob_away": 0.32641873749319467,
+        "prob_over_2_5": 0.5510896219788318,
+        "prob_btts_yes": 0.5703522997184644
+      }
+    }
+  ]
+}

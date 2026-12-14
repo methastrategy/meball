@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-12-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cffff9aa9245",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 18,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Leicester",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-28T20:00:00+00:00",
+      "kickoff_bangkok": "2021-12-29T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-12-28T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8c63f20aa99d5a97",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-28T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2382632279897409,
+        "prob_draw": 0.22916103761628331,
+        "prob_away": 0.5325757343939758,
+        "prob_over_2_5": 0.6227631995980496,
+        "prob_btts_yes": 0.6189556709690615
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2025-05-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_29656b9d1e7b",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 36,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Torino",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-05-11T17:00:00+00:00",
+      "kickoff_bangkok": "2025-05-12T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2025-05-11T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bd980f385e7e30d1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-05-11T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22497226301275958,
+        "prob_draw": 0.2587039922951195,
+        "prob_away": 0.516323744692121,
+        "prob_over_2_5": 0.4798636562966598,
+        "prob_btts_yes": 0.47879807189092477
+      }
+    },
+    {
+      "fixture_id": "fx_1d99830b7320",
+      "competition_code": "BUNDESLIGA",
+      "season": "2024/25",
+      "matchday": 30,
+      "home_team_id": "tm_ebf7edc560ea",
+      "away_team_id": "tm_664a898d5188",
+      "home_team_name": "Stuttgart",
+      "away_team_name": "Augsburg",
+      "is_neutral_venue": false,
+      "venue": "Stuttgart Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-05-11T18:30:00+00:00",
+      "kickoff_bangkok": "2025-05-12T01:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2025-05-11T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8324e778a5a32db8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-05-11T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6140795359659278,
+        "prob_draw": 0.19613268675270318,
+        "prob_away": 0.18978777728136892,
+        "prob_over_2_5": 0.6073131284556267,
+        "prob_btts_yes": 0.5824684433187468
+      }
+    },
+    {
+      "fixture_id": "fx_51274f5f817b",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 36,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Napoli",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-05-11T19:45:00+00:00",
+      "kickoff_bangkok": "2025-05-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2025-05-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_17bc574a80146747",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-05-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.646764768822089,
+        "prob_draw": 0.22490703651400393,
+        "prob_away": 0.12832819466390719,
+        "prob_over_2_5": 0.4716955452244463,
+        "prob_btts_yes": 0.41204325081544985
+      }
+    }
+  ]
+}

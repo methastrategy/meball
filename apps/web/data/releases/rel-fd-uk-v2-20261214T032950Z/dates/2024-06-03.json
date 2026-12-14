@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-06-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_24b65e950ec1",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 38,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-06-02T17:00:00+00:00",
+      "kickoff_bangkok": "2024-06-03T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2024-06-02T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1e80c553f2a682e3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-06-02T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5185698707995221,
+        "prob_draw": 0.23881327198805574,
+        "prob_away": 0.24261685721242213,
+        "prob_over_2_5": 0.5422719087924379,
+        "prob_btts_yes": 0.54623249783703
+      }
+    }
+  ]
+}

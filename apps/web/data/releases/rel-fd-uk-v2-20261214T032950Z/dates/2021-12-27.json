@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-12-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_fddd524536a9",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 18,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-26T17:30:00+00:00",
+      "kickoff_bangkok": "2021-12-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-12-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7aa7e7ff6dd97ce2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.25241780676314496,
+        "prob_draw": 0.25667794482408274,
+        "prob_away": 0.4909042484127724,
+        "prob_over_2_5": 0.5200544860480577,
+        "prob_btts_yes": 0.5475668918457393
+      }
+    },
+    {
+      "fixture_id": "fx_e9d3e566de8e",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 18,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Brighton",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-26T20:00:00+00:00",
+      "kickoff_bangkok": "2021-12-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-12-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6e8a671be5cd9171",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-26T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.412710886293786,
+        "prob_draw": 0.2808439879773688,
+        "prob_away": 0.3064451257288452,
+        "prob_over_2_5": 0.4556802062181206,
+        "prob_btts_yes": 0.5114585765103092
+      }
+    }
+  ]
+}

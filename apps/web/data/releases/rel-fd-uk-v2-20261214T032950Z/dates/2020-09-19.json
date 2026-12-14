@@ -1,0 +1,295 @@
+{
+  "date_bangkok": "2020-09-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7aaa7cf8d2fd",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_83a8166a7a51",
+      "away_team_id": "tm_c6c9f4a186a3",
+      "home_team_name": "Bayern Munich",
+      "away_team_name": "Schalke 04",
+      "is_neutral_venue": false,
+      "venue": "Bayern Munich Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-18T19:30:00+00:00",
+      "kickoff_bangkok": "2020-09-19T02:30:00+07:00",
+      "result": {
+        "home_goals": 8,
+        "away_goals": 0,
+        "observed_at": "2020-09-18T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2ebdabfd74db5e69",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-18T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.8276199013100515,
+        "prob_draw": 0.10830623249910507,
+        "prob_away": 0.06407386619084346,
+        "prob_over_2_5": 0.7972350410746482,
+        "prob_btts_yes": 0.5815570847541223
+      }
+    },
+    {
+      "fixture_id": "fx_4a689359433d",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_b3bb26b97911",
+      "home_team_name": "Everton",
+      "away_team_name": "West Brom",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-19T12:30:00+00:00",
+      "kickoff_bangkok": "2020-09-19T19:30:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 2,
+        "observed_at": "2020-09-19T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5422d96dbae9bd47",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-19T11:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_09f708d809b7",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_13fc87cd21fd",
+      "away_team_id": "tm_664a898d5188",
+      "home_team_name": "Union Berlin",
+      "away_team_name": "Augsburg",
+      "is_neutral_venue": false,
+      "venue": "Union Berlin Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-19T14:30:00+00:00",
+      "kickoff_bangkok": "2020-09-19T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2020-09-19T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2aed9aa8955d65d1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-19T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44540075006563307,
+        "prob_draw": 0.23164397717995902,
+        "prob_away": 0.322955272754408,
+        "prob_over_2_5": 0.6604950146985329,
+        "prob_btts_yes": 0.6680376642645617
+      }
+    },
+    {
+      "fixture_id": "fx_45fb539d6648",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_cbdf17dcbdbf",
+      "away_team_id": "tm_e50624dc9ea9",
+      "home_team_name": "Ein Frankfurt",
+      "away_team_name": "Bielefeld",
+      "is_neutral_venue": false,
+      "venue": "Ein Frankfurt Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-19T14:30:00+00:00",
+      "kickoff_bangkok": "2020-09-19T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-09-19T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6022c0ec6e061f71",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-19T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_9231e1021046",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_ebf7edc560ea",
+      "away_team_id": "tm_6bd3a9994fda",
+      "home_team_name": "Stuttgart",
+      "away_team_name": "Freiburg",
+      "is_neutral_venue": false,
+      "venue": "Stuttgart Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-19T14:30:00+00:00",
+      "kickoff_bangkok": "2020-09-19T21:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2020-09-19T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c4a90020d8371ebc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-19T13:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_df1281324dee",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_2fbaed05372d",
+      "away_team_id": "tm_a2ea6b47fb48",
+      "home_team_name": "Werder Bremen",
+      "away_team_name": "Hertha",
+      "is_neutral_venue": false,
+      "venue": "Werder Bremen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-19T14:30:00+00:00",
+      "kickoff_bangkok": "2020-09-19T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2020-09-19T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5a674c2e0504a463",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-19T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3937372881425951,
+        "prob_draw": 0.22924305986379448,
+        "prob_away": 0.37701965199361037,
+        "prob_over_2_5": 0.6836760527296026,
+        "prob_btts_yes": 0.6897698203331805
+      }
+    },
+    {
+      "fixture_id": "fx_fe4c45b714c9",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_5c6cd52a1650",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "FC Koln",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "FC Koln Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-19T14:30:00+00:00",
+      "kickoff_bangkok": "2020-09-19T21:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2020-09-19T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0d7c632b2799ef01",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-19T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34489607057696525,
+        "prob_draw": 0.21762938731938172,
+        "prob_away": 0.43747454210365294,
+        "prob_over_2_5": 0.7332329949753261,
+        "prob_btts_yes": 0.726080444693056
+      }
+    },
+    {
+      "fixture_id": "fx_65664b613413",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Leeds",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-19T15:00:00+00:00",
+      "kickoff_bangkok": "2020-09-19T22:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 3,
+        "observed_at": "2020-09-19T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9a8789a44d8df42e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-19T14:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

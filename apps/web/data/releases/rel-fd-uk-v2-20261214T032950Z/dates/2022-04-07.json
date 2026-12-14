@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-04-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cd52940ba0a0",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 26,
+      "home_team_id": "tm_664a898d5188",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Augsburg",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Augsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-06T17:30:00+00:00",
+      "kickoff_bangkok": "2022-04-07T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-04-06T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_96581f5ff63c744a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-06T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.37610529418298866,
+        "prob_draw": 0.2399040582426361,
+        "prob_away": 0.38399064757437534,
+        "prob_over_2_5": 0.6329163480037742,
+        "prob_btts_yes": 0.6509410943362051
+      }
+    },
+    {
+      "fixture_id": "fx_b047bbc09020",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 30,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Burnley",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-06T19:30:00+00:00",
+      "kickoff_bangkok": "2022-04-07T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2022-04-06T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7531bc4214444935",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-06T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40475426335260445,
+        "prob_draw": 0.27949613361555453,
+        "prob_away": 0.3157496030318411,
+        "prob_over_2_5": 0.46349936613081255,
+        "prob_btts_yes": 0.518742527305001
+      }
+    }
+  ]
+}

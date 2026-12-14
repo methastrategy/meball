@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-11-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_43e0cb4e18ba",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 13,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Roma",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-11-06T17:00:00+00:00",
+      "kickoff_bangkok": "2022-11-07T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-11-06T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_81ce75115847da26",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-11-06T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4278527277912561,
+        "prob_draw": 0.24889347370288709,
+        "prob_away": 0.3232537985058568,
+        "prob_over_2_5": 0.5460236466280071,
+        "prob_btts_yes": 0.5672633950708124
+      }
+    },
+    {
+      "fixture_id": "fx_296055ee1262",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 13,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Juventus",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-11-06T19:45:00+00:00",
+      "kickoff_bangkok": "2022-11-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-11-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d4532c2e2dfcaa15",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-11-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3771923726935772,
+        "prob_draw": 0.2530551906906268,
+        "prob_away": 0.369752436615796,
+        "prob_over_2_5": 0.5392662356437667,
+        "prob_btts_yes": 0.5631548642063476
+      }
+    }
+  ]
+}

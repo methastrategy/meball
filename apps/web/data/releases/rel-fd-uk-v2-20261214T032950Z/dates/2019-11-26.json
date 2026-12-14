@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2019-11-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9855da74f7e5",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 13,
+      "home_team_id": "tm_3285737d9acb",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Spal",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Spal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-25T19:45:00+00:00",
+      "kickoff_bangkok": "2019-11-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-11-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_63c7ab80243fa7ad",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-25T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4051274571589534,
+        "prob_draw": 0.2674999225263651,
+        "prob_away": 0.32737262031468156,
+        "prob_over_2_5": 0.5342565453239334,
+        "prob_btts_yes": 0.5769757394505757
+      }
+    },
+    {
+      "fixture_id": "fx_6d1327c1adfe",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 13,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-25T20:00:00+00:00",
+      "kickoff_bangkok": "2019-11-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2019-11-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d675ac23f4f2a257",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-25T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4727469972311077,
+        "prob_draw": 0.24633909293215292,
+        "prob_away": 0.28091390983673936,
+        "prob_over_2_5": 0.5830385752217635,
+        "prob_btts_yes": 0.6030308543022883
+      }
+    }
+  ]
+}

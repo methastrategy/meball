@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-05-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c732fca75978",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 33,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Southampton",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-30T20:00:00+00:00",
+      "kickoff_bangkok": "2021-05-01T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-04-30T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b9f88228802e29df",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-30T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.27762133976136977,
+        "prob_draw": 0.2569066102350497,
+        "prob_away": 0.46547205000358044,
+        "prob_over_2_5": 0.5365867637317637,
+        "prob_btts_yes": 0.5673991842109329
+      }
+    },
+    {
+      "fixture_id": "fx_91e26e4903f0",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 33,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-01T12:30:00+00:00",
+      "kickoff_bangkok": "2021-05-01T19:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-05-01T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7ced11ece6abc525",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-01T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.11897084541681908,
+        "prob_draw": 0.20115616506180412,
+        "prob_away": 0.6798729895213769,
+        "prob_over_2_5": 0.5458986351048405,
+        "prob_btts_yes": 0.4726196460047311
+      }
+    },
+    {
+      "fixture_id": "fx_8a54d93a9dc3",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 33,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Verona",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-01T14:00:00+00:00",
+      "kickoff_bangkok": "2021-05-01T21:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-05-01T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3e05ee94e7ee7d9e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-01T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4883569292104797,
+        "prob_draw": 0.2430951499306286,
+        "prob_away": 0.2685479208588918,
+        "prob_over_2_5": 0.6080482850105001,
+        "prob_btts_yes": 0.6210643240504335
+      }
+    },
+    {
+      "fixture_id": "fx_ab8e43ad93e6",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 34,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_a3c54299658a",
+      "home_team_name": "Brighton",
+      "away_team_name": "Leeds",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-01T15:00:00+00:00",
+      "kickoff_bangkok": "2021-05-01T22:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-05-01T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e7970268e531b956",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-01T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39351749606541275,
+        "prob_draw": 0.2757395644751187,
+        "prob_away": 0.3307429394594684,
+        "prob_over_2_5": 0.48152671693186627,
+        "prob_btts_yes": 0.5342139882526977
+      }
+    }
+  ]
+}

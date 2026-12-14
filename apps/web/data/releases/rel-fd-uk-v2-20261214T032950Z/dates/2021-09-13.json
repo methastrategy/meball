@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-09-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a43a952581dc",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 3,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Milan",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-12T17:00:00+00:00",
+      "kickoff_bangkok": "2021-09-13T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-09-12T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0c784dd0ad451a34",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-12T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5319171255872606,
+        "prob_draw": 0.2198213956433167,
+        "prob_away": 0.24826147876942276,
+        "prob_over_2_5": 0.6908961276303449,
+        "prob_btts_yes": 0.6764415833041474
+      }
+    },
+    {
+      "fixture_id": "fx_5efb420f10d7",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 4,
+      "home_team_id": "tm_5ee67d653e53",
+      "away_team_id": "tm_e50624dc9ea9",
+      "home_team_name": "M'gladbach",
+      "away_team_name": "Bielefeld",
+      "is_neutral_venue": false,
+      "venue": "M'gladbach Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-12T18:30:00+00:00",
+      "kickoff_bangkok": "2021-09-13T01:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-09-12T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d89b396b685e2c0d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-12T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5756742174141074,
+        "prob_draw": 0.21414327012138284,
+        "prob_away": 0.21018251246450964,
+        "prob_over_2_5": 0.6472893109749197,
+        "prob_btts_yes": 0.6230258397334713
+      }
+    },
+    {
+      "fixture_id": "fx_3b1ef8baade6",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 3,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Roma",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-12T19:45:00+00:00",
+      "kickoff_bangkok": "2021-09-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-09-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_825b24384b50c7a4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5144749879975676,
+        "prob_draw": 0.21595016419505056,
+        "prob_away": 0.2695748478073817,
+        "prob_over_2_5": 0.7250880327989211,
+        "prob_btts_yes": 0.7091057781313642
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-07-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0d30edd26897",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 36,
+      "home_team_id": "tm_f5aac839431c",
+      "away_team_id": "tm_ac39dd82fb72",
+      "home_team_name": "West Ham",
+      "away_team_name": "Watford",
+      "is_neutral_venue": false,
+      "venue": "West Ham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-17T20:00:00+00:00",
+      "kickoff_bangkok": "2020-07-18T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2020-07-17T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c1f612f826d4ab2b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-17T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.48360800767725765,
+        "prob_draw": 0.2596310515227719,
+        "prob_away": 0.25676094079997036,
+        "prob_over_2_5": 0.5116122044814555,
+        "prob_btts_yes": 0.542669045862235
+      }
+    },
+    {
+      "fixture_id": "fx_76a932c61c85",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 34,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Verona",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-07-18T16:15:00+00:00",
+      "kickoff_bangkok": "2020-07-18T23:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-07-18T18:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_13cd97412caac83a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-07-18T15:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22899061820742508,
+        "prob_draw": 0.21286090546591463,
+        "prob_away": 0.5581484763266603,
+        "prob_over_2_5": 0.7017349899353622,
+        "prob_btts_yes": 0.677172768088252
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "dataset_version": "fd-uk-v2",
+  "release_id": "rel-fd-uk-v2-20261214T032950Z",
+  "season_policy_lock": "DATA_BLOCKED:SEASON_2025_26_FORBIDDEN",
+  "allowed_competitions": [
+    "EPL",
+    "SERIE_A",
+    "BUNDESLIGA",
+    "LA_LIGA",
+    "LIGUE_1",
+    "UCL",
+    "UEL"
+  ],
+  "sources": [
+    {
+      "source_id": "football_data_uk",
+      "dataset_version": "fd-uk-v2",
+      "license_name": "Football-Data.co.uk Public Historical Research CSV",
+      "license_approved": true,
+      "competitions": [
+        "BUNDESLIGA",
+        "EPL",
+        "SERIE_A"
+      ],
+      "seasons": [
+        "2019/20",
+        "2020/21",
+        "2021/22",
+        "2022/23",
+        "2023/24",
+        "2024/25"
+      ],
+      "source_hash": "b1e92ac8cc633d77446eb77e8e69acf0addc5e2b875c23e7ccd5dd10ff903aa8",
+      "ingested_at": "2026-12-14T03:18:26.107655Z",
+      "record_count": 6396,
+      "quarantined_count": 0,
+      "blocked_reason": null
+    }
+  ],
+  "quarantine_count": 0,
+  "quarantine_records": []
+}

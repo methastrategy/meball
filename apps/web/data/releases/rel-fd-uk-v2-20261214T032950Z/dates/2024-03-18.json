@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-03-18",
+  "fixtures": [
+    {
+      "fixture_id": "fx_824567d0434b",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 29,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Roma",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-17T17:00:00+00:00",
+      "kickoff_bangkok": "2024-03-18T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-03-17T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4f0d04c44d1532dd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-17T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6638490215573415,
+        "prob_draw": 0.1913898632665983,
+        "prob_away": 0.14476111517606033,
+        "prob_over_2_5": 0.5856214794026019,
+        "prob_btts_yes": 0.5348108868659693
+      }
+    },
+    {
+      "fixture_id": "fx_b531afeb2a86",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 29,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Inter",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-03-17T19:45:00+00:00",
+      "kickoff_bangkok": "2024-03-18T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-03-17T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9372cc12c6ed1fbb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-03-17T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6129940010349428,
+        "prob_draw": 0.21864852359502468,
+        "prob_away": 0.16835747537003254,
+        "prob_over_2_5": 0.5362526857258414,
+        "prob_btts_yes": 0.5047212412529053
+      }
+    }
+  ]
+}

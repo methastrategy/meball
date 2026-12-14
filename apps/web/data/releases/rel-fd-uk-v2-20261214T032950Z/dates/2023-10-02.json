@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-10-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2cc551def625",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 7,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-10-01T17:00:00+00:00",
+      "kickoff_bangkok": "2023-10-02T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2023-10-01T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2642c1a582a5bdee",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-10-01T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4218171776820357,
+        "prob_draw": 0.25517690911945823,
+        "prob_away": 0.3230059131985061,
+        "prob_over_2_5": 0.5282653687784995,
+        "prob_btts_yes": 0.5494358306133553
+      }
+    },
+    {
+      "fixture_id": "fx_102bffdfa6a7",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 7,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_f72ae70fcd5e",
+      "home_team_name": "Roma",
+      "away_team_name": "Frosinone",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-10-01T19:45:00+00:00",
+      "kickoff_bangkok": "2023-10-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-10-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7d42d53131b7f9c8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-10-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5422783502395643,
+        "prob_draw": 0.23469344548669163,
+        "prob_away": 0.223028204273744,
+        "prob_over_2_5": 0.5408827782964928,
+        "prob_btts_yes": 0.5376981142278472
+      }
+    }
+  ]
+}

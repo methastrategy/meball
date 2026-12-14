@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-11-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6f86cd6037a7",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 13,
+      "home_team_id": "tm_5bf353d09197",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Empoli",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Empoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-25T17:30:00+00:00",
+      "kickoff_bangkok": "2024-11-26T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-11-25T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0669d7152e38b47a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-25T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40770874043138067,
+        "prob_draw": 0.284195248859325,
+        "prob_away": 0.3080960107092944,
+        "prob_over_2_5": 0.4506557443083042,
+        "prob_btts_yes": 0.46931701869479897
+      }
+    },
+    {
+      "fixture_id": "fx_58e7e53c6d9d",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 13,
+      "home_team_id": "tm_f880204f8685",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Venezia",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Venezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-25T19:45:00+00:00",
+      "kickoff_bangkok": "2024-11-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2024-11-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_690a5b3ab0210529",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-25T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43889279869045805,
+        "prob_draw": 0.2688024124185369,
+        "prob_away": 0.29230478889100514,
+        "prob_over_2_5": 0.48467114178631804,
+        "prob_btts_yes": 0.5014481120830623
+      }
+    },
+    {
+      "fixture_id": "fx_fe0abe9af6a3",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 12,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Newcastle",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-25T20:00:00+00:00",
+      "kickoff_bangkok": "2024-11-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2024-11-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2c6c62ab1c0673f6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-25T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6290123398286022,
+        "prob_draw": 0.19140372807851203,
+        "prob_away": 0.1795839320928859,
+        "prob_over_2_5": 0.6179146505345577,
+        "prob_btts_yes": 0.5881352013504115
+      }
+    }
+  ]
+}

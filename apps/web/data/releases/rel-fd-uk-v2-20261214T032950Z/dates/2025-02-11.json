@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-02-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8bcafba6b3de",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 24,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Inter",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-10T19:45:00+00:00",
+      "kickoff_bangkok": "2025-02-11T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2025-02-10T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2952ec3acd6d2e8c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-10T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6000170994701093,
+        "prob_draw": 0.22028474924310393,
+        "prob_away": 0.17969815128678687,
+        "prob_over_2_5": 0.5436962632336945,
+        "prob_btts_yes": 0.5190224619608751
+      }
+    }
+  ]
+}

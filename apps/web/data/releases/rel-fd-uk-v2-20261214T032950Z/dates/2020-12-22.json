@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-12-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9a858820672c",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 14,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Burnley",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-21T17:30:00+00:00",
+      "kickoff_bangkok": "2020-12-22T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-12-21T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0231198ab0a4c6ea",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-21T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.320996513607986,
+        "prob_draw": 0.29167399081348583,
+        "prob_away": 0.38732949557852825,
+        "prob_over_2_5": 0.4198110254869378,
+        "prob_btts_yes": 0.48500171504412837
+      }
+    },
+    {
+      "fixture_id": "fx_d7a0e495f50d",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 14,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Chelsea",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-21T20:00:00+00:00",
+      "kickoff_bangkok": "2020-12-22T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2020-12-21T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a3fc074568ee0e4a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-21T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5588934784896531,
+        "prob_draw": 0.2325603284266114,
+        "prob_away": 0.2085461930837355,
+        "prob_over_2_5": 0.5747903015373185,
+        "prob_btts_yes": 0.569313522525977
+      }
+    }
+  ]
+}

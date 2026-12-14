@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-12-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6ec9a5fecd25",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 15,
+      "home_team_id": "tm_5bf353d09197",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Empoli",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Empoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-11T17:30:00+00:00",
+      "kickoff_bangkok": "2023-12-12T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-12-11T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a474e363413aa2e4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-11T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39074264739334075,
+        "prob_draw": 0.2722520607550273,
+        "prob_away": 0.33700529185163197,
+        "prob_over_2_5": 0.4845841316349762,
+        "prob_btts_yes": 0.5063428946121946
+      }
+    },
+    {
+      "fixture_id": "fx_66e483d435b0",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 15,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-11T19:45:00+00:00",
+      "kickoff_bangkok": "2023-12-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2023-12-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_20e30dee79cd3fec",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3637745482864143,
+        "prob_draw": 0.25122865247724985,
+        "prob_away": 0.38499679923633584,
+        "prob_over_2_5": 0.5444171847126635,
+        "prob_btts_yes": 0.5682955485575519
+      }
+    }
+  ]
+}

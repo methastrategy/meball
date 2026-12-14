@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-04-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_599cfe0b4107",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 31,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Verona",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-04T17:30:00+00:00",
+      "kickoff_bangkok": "2022-04-05T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2022-04-04T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e6883b629c80f0cb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-04T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5791238471107988,
+        "prob_draw": 0.2272288440627987,
+        "prob_away": 0.19364730882640266,
+        "prob_over_2_5": 0.5970609780391433,
+        "prob_btts_yes": 0.580514922949667
+      }
+    },
+    {
+      "fixture_id": "fx_a1bce02ad52b",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 31,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Milan",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-04T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-04-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_11c3762f46b02046",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6955396307617357,
+        "prob_draw": 0.18038587370644021,
+        "prob_away": 0.12407449553182393,
+        "prob_over_2_5": 0.6675529749490504,
+        "prob_btts_yes": 0.5742720437188983
+      }
+    },
+    {
+      "fixture_id": "fx_ea8973df23cf",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 30,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-04T20:00:00+00:00",
+      "kickoff_bangkok": "2022-04-05T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-04-04T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c8f3256e2ed32022",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-04T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2941222635980104,
+        "prob_draw": 0.26860588756388853,
+        "prob_away": 0.43727184883810105,
+        "prob_over_2_5": 0.4981015848793997,
+        "prob_btts_yes": 0.5419776338711709
+      }
+    }
+  ]
+}

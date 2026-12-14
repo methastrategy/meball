@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-12-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8ab32ad026f9",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 17,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-21T20:00:00+00:00",
+      "kickoff_bangkok": "2023-12-22T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-12-21T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c755ee6d169f7412",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-21T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.341884616770719,
+        "prob_draw": 0.25088426628522265,
+        "prob_away": 0.4072311169440584,
+        "prob_over_2_5": 0.5299001382550249,
+        "prob_btts_yes": 0.5503636392308715
+      }
+    }
+  ]
+}

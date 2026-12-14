@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-05-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_65fe3cf46af6",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 36,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Roma",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-22T17:30:00+00:00",
+      "kickoff_bangkok": "2023-05-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2023-05-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f3db0932c223fb3b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6185127218714003,
+        "prob_draw": 0.21872934783122638,
+        "prob_away": 0.16275793029737343,
+        "prob_over_2_5": 0.5297956564030483,
+        "prob_btts_yes": 0.4947303220122975
+      }
+    },
+    {
+      "fixture_id": "fx_4e9fbae87af4",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 36,
+      "home_team_id": "tm_5bf353d09197",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Empoli",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Empoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-22T19:45:00+00:00",
+      "kickoff_bangkok": "2023-05-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2023-05-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_48c71eaf9081d25b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.23554937525966393,
+        "prob_draw": 0.25229215277651784,
+        "prob_away": 0.5121584719638183,
+        "prob_over_2_5": 0.5022130815042551,
+        "prob_btts_yes": 0.5045338009362239
+      }
+    },
+    {
+      "fixture_id": "fx_2230070f26d8",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 37,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-22T20:00:00+00:00",
+      "kickoff_bangkok": "2023-05-23T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2023-05-22T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_765918d4b9104621",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-22T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6717898864877251,
+        "prob_draw": 0.18648499461527976,
+        "prob_away": 0.14172511889699513,
+        "prob_over_2_5": 0.5832404930528573,
+        "prob_btts_yes": 0.5269665800867724
+      }
+    }
+  ]
+}

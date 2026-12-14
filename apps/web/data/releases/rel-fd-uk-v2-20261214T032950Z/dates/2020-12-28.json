@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2020-12-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_111fdd12985d",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 15,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Wolves",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-27T19:15:00+00:00",
+      "kickoff_bangkok": "2020-12-28T02:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-12-27T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_baa38a755b87982e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-27T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3869856973370572,
+        "prob_draw": 0.2803984845000714,
+        "prob_away": 0.3326158181628715,
+        "prob_over_2_5": 0.46366777044066876,
+        "prob_btts_yes": 0.5204643554620916
+      }
+    },
+    {
+      "fixture_id": "fx_7495361eb9eb",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 15,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-28T15:00:00+00:00",
+      "kickoff_bangkok": "2020-12-28T22:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-12-28T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b071326772a1346f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-28T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28528668761774073,
+        "prob_draw": 0.2618349782573656,
+        "prob_away": 0.45287833412489364,
+        "prob_over_2_5": 0.5208618442162258,
+        "prob_btts_yes": 0.557386764335607
+      }
+    }
+  ]
+}

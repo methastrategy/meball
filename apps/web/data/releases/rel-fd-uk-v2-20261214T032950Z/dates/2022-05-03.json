@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2022-05-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cb9a05fa3d9e",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 29,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-02T19:30:00+00:00",
+      "kickoff_bangkok": "2022-05-03T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-05-02T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8a9a469aca273379",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-02T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5904504078400978,
+        "prob_draw": 0.19728674723235506,
+        "prob_away": 0.2122628449275471,
+        "prob_over_2_5": 0.7270091496073595,
+        "prob_btts_yes": 0.6855388933069455
+      }
+    },
+    {
+      "fixture_id": "fx_fed311d68ee4",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 29,
+      "home_team_id": "tm_5ee67d653e53",
+      "away_team_id": "tm_eabc48596012",
+      "home_team_name": "M'gladbach",
+      "away_team_name": "RB Leipzig",
+      "is_neutral_venue": false,
+      "venue": "M'gladbach Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-02T19:30:00+00:00",
+      "kickoff_bangkok": "2022-05-03T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2022-05-02T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_24496269aca28b70",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-02T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28061083517976915,
+        "prob_draw": 0.21556759513677531,
+        "prob_away": 0.5038215696834555,
+        "prob_over_2_5": 0.7113002792551011,
+        "prob_btts_yes": 0.6983940049969127
+      }
+    },
+    {
+      "fixture_id": "fx_df40379069f3",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 35,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-02T19:45:00+00:00",
+      "kickoff_bangkok": "2022-05-03T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-05-02T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_77eb5300937b2324",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-02T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7258226534915627,
+        "prob_draw": 0.16455399057214257,
+        "prob_away": 0.10962335593629452,
+        "prob_over_2_5": 0.7012031876494405,
+        "prob_btts_yes": 0.5827327181800083
+      }
+    },
+    {
+      "fixture_id": "fx_9f225299301e",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 35,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Man United",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-02T20:00:00+00:00",
+      "kickoff_bangkok": "2022-05-03T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-05-02T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0983aeda34ae9b51",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-02T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5193227745504365,
+        "prob_draw": 0.2409979294656671,
+        "prob_away": 0.23967929598389648,
+        "prob_over_2_5": 0.5733619517233056,
+        "prob_btts_yes": 0.5826704304835226
+      }
+    }
+  ]
+}

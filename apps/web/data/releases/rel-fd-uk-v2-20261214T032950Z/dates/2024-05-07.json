@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-05-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9b1f72f0585a",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 35,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-06T17:00:00+00:00",
+      "kickoff_bangkok": "2024-05-07T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-05-06T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_11c16f12ef0c13c2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-06T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1610458598258753,
+        "prob_draw": 0.20553683722285382,
+        "prob_away": 0.633417302951271,
+        "prob_over_2_5": 0.5648790681859991,
+        "prob_btts_yes": 0.5272942350656076
+      }
+    },
+    {
+      "fixture_id": "fx_ab9fd11eb02a",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 35,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Udinese",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-06T19:45:00+00:00",
+      "kickoff_bangkok": "2024-05-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-05-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8b1f1aeeb992ff2f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.26689471831124206,
+        "prob_draw": 0.25531319055764257,
+        "prob_away": 0.4777920911311154,
+        "prob_over_2_5": 0.510271636420248,
+        "prob_btts_yes": 0.5217299933347318
+      }
+    },
+    {
+      "fixture_id": "fx_82840fa0ab27",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 36,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-06T20:00:00+00:00",
+      "kickoff_bangkok": "2024-05-07T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2024-05-06T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_acf50c145b78a2bd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-06T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40037847234196094,
+        "prob_draw": 0.2398642134277117,
+        "prob_away": 0.3597573142303274,
+        "prob_over_2_5": 0.5648595715569273,
+        "prob_btts_yes": 0.586675242842078
+      }
+    }
+  ]
+}

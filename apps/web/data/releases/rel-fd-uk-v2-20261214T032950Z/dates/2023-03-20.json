@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-03-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d7e4469c389d",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 27,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Lazio",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-19T17:00:00+00:00",
+      "kickoff_bangkok": "2023-03-20T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-03-19T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_485e30137079144b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-19T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.464442320268264,
+        "prob_draw": 0.25779344199643883,
+        "prob_away": 0.2777642377352973,
+        "prob_over_2_5": 0.5081643599068386,
+        "prob_btts_yes": 0.5221450699341701
+      }
+    },
+    {
+      "fixture_id": "fx_4937b8aa04ba",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 23,
+      "home_team_id": "tm_5656d18fc786",
+      "away_team_id": "tm_6bd3a9994fda",
+      "home_team_name": "Mainz",
+      "away_team_name": "Freiburg",
+      "is_neutral_venue": false,
+      "venue": "Mainz Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-19T18:30:00+00:00",
+      "kickoff_bangkok": "2023-03-20T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-03-19T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_48739108ad1c0996",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-19T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4924525061026828,
+        "prob_draw": 0.21760912565579055,
+        "prob_away": 0.2899383682415266,
+        "prob_over_2_5": 0.6112690960590574,
+        "prob_btts_yes": 0.623008601746585
+      }
+    },
+    {
+      "fixture_id": "fx_87b3b892bc57",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 27,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Inter",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-19T19:45:00+00:00",
+      "kickoff_bangkok": "2023-03-20T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2023-03-19T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8f77dff85194ad3d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-19T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4791908340013967,
+        "prob_draw": 0.24744127391406479,
+        "prob_away": 0.2733678920845386,
+        "prob_over_2_5": 0.5342022766072727,
+        "prob_btts_yes": 0.5469880894814707
+      }
+    }
+  ]
+}

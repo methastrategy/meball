@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-04-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_adbf6e96d553",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 32,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Bologna",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-11T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-04-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a8aa64312ae49a97",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43389886139916584,
+        "prob_draw": 0.25242130489168874,
+        "prob_away": 0.3136798337091454,
+        "prob_over_2_5": 0.5930938777611542,
+        "prob_btts_yes": 0.6195758601067386
+      }
+    }
+  ]
+}

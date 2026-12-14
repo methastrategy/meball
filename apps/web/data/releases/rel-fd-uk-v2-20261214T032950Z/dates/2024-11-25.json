@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-11-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7c463410916c",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 13,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Napoli",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-24T17:00:00+00:00",
+      "kickoff_bangkok": "2024-11-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-11-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3bbed07d7f123937",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5382141452213642,
+        "prob_draw": 0.24364339890596085,
+        "prob_away": 0.2181424558726749,
+        "prob_over_2_5": 0.5134306033696688,
+        "prob_btts_yes": 0.508912684036559
+      }
+    },
+    {
+      "fixture_id": "fx_46c19111ea94",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 13,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Lazio",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-24T19:45:00+00:00",
+      "kickoff_bangkok": "2024-11-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2024-11-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b69c5c65035875f3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4665900825219319,
+        "prob_draw": 0.2638890424127056,
+        "prob_away": 0.2695208750653626,
+        "prob_over_2_5": 0.48928867884910276,
+        "prob_btts_yes": 0.5015191124302169
+      }
+    }
+  ]
+}

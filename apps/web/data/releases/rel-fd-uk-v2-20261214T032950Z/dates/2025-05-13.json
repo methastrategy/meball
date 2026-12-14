@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-05-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_fd078e2390c3",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 36,
+      "home_team_id": "tm_f880204f8685",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Venezia",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Venezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-05-12T17:30:00+00:00",
+      "kickoff_bangkok": "2025-05-13T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2025-05-12T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_852dbfbb5b677a0f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-05-12T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.236169484837936,
+        "prob_draw": 0.2671944096099956,
+        "prob_away": 0.49663610555206833,
+        "prob_over_2_5": 0.4657678772895658,
+        "prob_btts_yes": 0.4689107333911068
+      }
+    },
+    {
+      "fixture_id": "fx_8df399f649c8",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 36,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-05-12T19:45:00+00:00",
+      "kickoff_bangkok": "2025-05-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2025-05-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cdbdee0b654a5d41",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-05-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5000226702172665,
+        "prob_draw": 0.2561183910817557,
+        "prob_away": 0.24385893870097786,
+        "prob_over_2_5": 0.4970852557363553,
+        "prob_btts_yes": 0.502234632080768
+      }
+    }
+  ]
+}

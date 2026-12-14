@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-04-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5d2b4f3905bb",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 33,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_21da871ce3be",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Nott'm Forest",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-21T20:00:00+00:00",
+      "kickoff_bangkok": "2025-04-22T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2025-04-21T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_edf70174ed26726d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-21T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4697096429338784,
+        "prob_draw": 0.22722545043777706,
+        "prob_away": 0.30306490662834457,
+        "prob_over_2_5": 0.592040153276327,
+        "prob_btts_yes": 0.6077425004675748
+      }
+    }
+  ]
+}

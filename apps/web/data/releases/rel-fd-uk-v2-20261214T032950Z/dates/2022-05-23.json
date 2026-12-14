@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2022-05-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5622c2ee869f",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 38,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-22T17:00:00+00:00",
+      "kickoff_bangkok": "2022-05-23T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2022-05-22T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_eb5f506786a21d87",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-22T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.27872430197568066,
+        "prob_draw": 0.2331749537082067,
+        "prob_away": 0.48810074431611256,
+        "prob_over_2_5": 0.6573533889018249,
+        "prob_btts_yes": 0.6605056220514206
+      }
+    },
+    {
+      "fixture_id": "fx_c3ea7d853f37",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 38,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_0c08e28f910f",
+      "home_team_name": "Inter",
+      "away_team_name": "Sampdoria",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-22T17:00:00+00:00",
+      "kickoff_bangkok": "2022-05-23T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-05-22T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7e9ee1d5eb1583ab",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-22T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7523546462411534,
+        "prob_draw": 0.1541116183857886,
+        "prob_away": 0.093533735373058,
+        "prob_over_2_5": 0.701102228798594,
+        "prob_btts_yes": 0.558638312133624
+      }
+    },
+    {
+      "fixture_id": "fx_9f0ecc6e6396",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 38,
+      "home_team_id": "tm_f880204f8685",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Venezia",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Venezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-22T20:00:00+00:00",
+      "kickoff_bangkok": "2022-05-23T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-05-22T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_53a749a4118dcc94",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-22T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3996942744827231,
+        "prob_draw": 0.25701591906362753,
+        "prob_away": 0.3432898064536494,
+        "prob_over_2_5": 0.5816579819189743,
+        "prob_btts_yes": 0.6141415382959624
+      }
+    },
+    {
+      "fixture_id": "fx_ad3dde6cf1d9",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 38,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-05-22T20:00:00+00:00",
+      "kickoff_bangkok": "2022-05-23T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2022-05-22T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8d46531b1b2c4f90",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-05-22T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3191201323565062,
+        "prob_draw": 0.2454673622704938,
+        "prob_away": 0.43541250537299997,
+        "prob_over_2_5": 0.6249667318045525,
+        "prob_btts_yes": 0.6441839085404252
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-01-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8a1fa0a3fa4f",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 17,
+      "home_team_id": "tm_c3a8dd48bdc3",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Paderborn",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Paderborn Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-19T17:00:00+00:00",
+      "kickoff_bangkok": "2020-01-20T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2020-01-19T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8fa5bb05a7805b7f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-19T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31799226520614954,
+        "prob_draw": 0.2264718630521375,
+        "prob_away": 0.4555358717417129,
+        "prob_over_2_5": 0.6824158312954517,
+        "prob_btts_yes": 0.6839260446281638
+      }
+    },
+    {
+      "fixture_id": "fx_ac58d8cf3035",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 20,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Genoa",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-19T17:00:00+00:00",
+      "kickoff_bangkok": "2020-01-20T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2020-01-19T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cd106c1f2705a5c4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-19T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2495297333623944,
+        "prob_draw": 0.2392662644619822,
+        "prob_away": 0.5112040021756235,
+        "prob_over_2_5": 0.6091521994557432,
+        "prob_btts_yes": 0.6158344150119196
+      }
+    },
+    {
+      "fixture_id": "fx_12ce0ad56fe4",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 20,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Juventus",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-19T19:45:00+00:00",
+      "kickoff_bangkok": "2020-01-20T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-01-19T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_689272412d926cde",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-19T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6164091689386666,
+        "prob_draw": 0.20904577405531666,
+        "prob_away": 0.17454505700601677,
+        "prob_over_2_5": 0.6448173797978801,
+        "prob_btts_yes": 0.6034938701452406
+      }
+    }
+  ]
+}

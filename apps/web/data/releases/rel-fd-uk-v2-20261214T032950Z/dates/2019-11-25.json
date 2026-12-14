@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2019-11-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3820ef7ce08b",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 13,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-24T17:00:00+00:00",
+      "kickoff_bangkok": "2019-11-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-11-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4c5d53f5c8cc8bd6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39581102351578923,
+        "prob_draw": 0.2856308069443058,
+        "prob_away": 0.3185581695399049,
+        "prob_over_2_5": 0.46085320273435576,
+        "prob_btts_yes": 0.5198200435781977
+      }
+    },
+    {
+      "fixture_id": "fx_a89653a07889",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 11,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_5656d18fc786",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Mainz",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-24T17:00:00+00:00",
+      "kickoff_bangkok": "2019-11-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 5,
+        "observed_at": "2019-11-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_62793cde06708ad2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6420183548757319,
+        "prob_draw": 0.18205042881368022,
+        "prob_away": 0.175931216310588,
+        "prob_over_2_5": 0.7426596886130623,
+        "prob_btts_yes": 0.6767477782007539
+      }
+    },
+    {
+      "fixture_id": "fx_f19e78b37bca",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 13,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Lecce",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-25T14:00:00+00:00",
+      "kickoff_bangkok": "2019-11-25T21:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2019-11-25T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5d58af0484b122af",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-25T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28310205550021583,
+        "prob_draw": 0.24277228211750576,
+        "prob_away": 0.4741256623822784,
+        "prob_over_2_5": 0.6190452231190168,
+        "prob_btts_yes": 0.6330462276632455
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-02-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c6d4ab625a15",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 24,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Man United",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-15T20:15:00+00:00",
+      "kickoff_bangkok": "2022-02-16T03:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2022-02-15T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4afe3cee8bf4c6c3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-15T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5019255566999455,
+        "prob_draw": 0.2577074637768067,
+        "prob_away": 0.2403669795232478,
+        "prob_over_2_5": 0.5061302898042909,
+        "prob_btts_yes": 0.5327803720882538
+      }
+    }
+  ]
+}

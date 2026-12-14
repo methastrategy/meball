@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2022-01-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_56c4da771585",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-06T11:30:00+00:00",
+      "kickoff_bangkok": "2022-01-06T18:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-01-06T13:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_dc82104ba9143fc5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-06T10:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5602592725249395,
+        "prob_draw": 0.22331032592188868,
+        "prob_away": 0.21643040155317175,
+        "prob_over_2_5": 0.6427878139335064,
+        "prob_btts_yes": 0.6270041845186033
+      }
+    },
+    {
+      "fixture_id": "fx_8f783da1fcfa",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 20,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_5bf353d09197",
+      "home_team_name": "Lazio",
+      "away_team_name": "Empoli",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-06T13:30:00+00:00",
+      "kickoff_bangkok": "2022-01-06T20:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2022-01-06T15:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3c0d670600e058c5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-06T12:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5405401656777357,
+        "prob_draw": 0.21004628894330551,
+        "prob_away": 0.2494135453789589,
+        "prob_over_2_5": 0.7338712643971704,
+        "prob_btts_yes": 0.7095901568318127
+      }
+    },
+    {
+      "fixture_id": "fx_f2f0dba12801",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 20,
+      "home_team_id": "tm_59d1372acb77",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Spezia",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Spezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-06T13:30:00+00:00",
+      "kickoff_bangkok": "2022-01-06T20:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-01-06T15:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5532d2354b312c13",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-06T12:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33905594425166824,
+        "prob_draw": 0.24383700934523403,
+        "prob_away": 0.4171070464030977,
+        "prob_over_2_5": 0.6380882464403635,
+        "prob_btts_yes": 0.6562607894687398
+      }
+    },
+    {
+      "fixture_id": "fx_c7a7aa43363f",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 20,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-06T15:30:00+00:00",
+      "kickoff_bangkok": "2022-01-06T22:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-01-06T17:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1c5b5c861859fda1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-06T14:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6083743477091474,
+        "prob_draw": 0.20396366780380767,
+        "prob_away": 0.18766198448704494,
+        "prob_over_2_5": 0.6873683034060222,
+        "prob_btts_yes": 0.6446768206337404
+      }
+    }
+  ]
+}

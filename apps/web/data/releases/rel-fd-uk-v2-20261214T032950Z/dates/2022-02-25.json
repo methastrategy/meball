@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2022-02-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6a5b9f1b6e55",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 25,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-24T19:45:00+00:00",
+      "kickoff_bangkok": "2022-02-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-02-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_028a9d5b11cba5d8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5062354097461385,
+        "prob_draw": 0.26576458015654714,
+        "prob_away": 0.22800001009731435,
+        "prob_over_2_5": 0.46485398532404976,
+        "prob_btts_yes": 0.4967716741917051
+      }
+    }
+  ]
+}

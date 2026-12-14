@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2022-01-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ebb517e32412",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-01T17:30:00+00:00",
+      "kickoff_bangkok": "2022-01-02T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2022-01-01T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9b51f901f28edee9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-01T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32888240629963217,
+        "prob_draw": 0.2610186294483128,
+        "prob_away": 0.4100989642520551,
+        "prob_over_2_5": 0.5414422245217874,
+        "prob_btts_yes": 0.5799954474367235
+      }
+    },
+    {
+      "fixture_id": "fx_02b93ff04439",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Leeds",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-02T14:00:00+00:00",
+      "kickoff_bangkok": "2022-01-02T21:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2022-01-02T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_38fac552a7daf1dc",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-02T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4866913510806665,
+        "prob_draw": 0.25164804491949067,
+        "prob_away": 0.2616606039998429,
+        "prob_over_2_5": 0.5475017864796086,
+        "prob_btts_yes": 0.5711040358332049
+      }
+    },
+    {
+      "fixture_id": "fx_41f781a6f44d",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Everton",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-02T14:00:00+00:00",
+      "kickoff_bangkok": "2022-01-02T21:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2022-01-02T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9726ad4f0b2bde32",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-02T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.38507055448025623,
+        "prob_draw": 0.28320731415748884,
+        "prob_away": 0.3317221313622549,
+        "prob_over_2_5": 0.4527850581027676,
+        "prob_btts_yes": 0.5118821717731554
+      }
+    },
+    {
+      "fixture_id": "fx_70551f3d0924",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Brentford",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-02T14:00:00+00:00",
+      "kickoff_bangkok": "2022-01-02T21:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-01-02T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_096916b06dffd121",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-02T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4191425130479556,
+        "prob_draw": 0.2666164844988486,
+        "prob_away": 0.31424100245319586,
+        "prob_over_2_5": 0.5138893916088915,
+        "prob_btts_yes": 0.5572893183640245
+      }
+    },
+    {
+      "fixture_id": "fx_fec02e6f32af",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 19,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-02T16:30:00+00:00",
+      "kickoff_bangkok": "2022-01-02T23:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2022-01-02T18:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f620c126a1a0456d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-02T15:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3868269009736625,
+        "prob_draw": 0.2658387543085774,
+        "prob_away": 0.34733434471776015,
+        "prob_over_2_5": 0.5245749134326263,
+        "prob_btts_yes": 0.5684905749196204
+      }
+    }
+  ]
+}

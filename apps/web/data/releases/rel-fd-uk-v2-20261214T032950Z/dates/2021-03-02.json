@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-03-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_21e6d9535fb6",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 26,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Everton",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-01T20:00:00+00:00",
+      "kickoff_bangkok": "2021-03-02T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-03-01T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8713b14e1832730c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-01T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.47580980804215267,
+        "prob_draw": 0.2578871805553302,
+        "prob_away": 0.2663030114025171,
+        "prob_over_2_5": 0.5253212832279799,
+        "prob_btts_yes": 0.5558753655349018
+      }
+    }
+  ]
+}

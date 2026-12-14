@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-02-15",
+  "fixtures": [
+    {
+      "fixture_id": "fx_dac2d5f75b88",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 24,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Bologna",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-14T18:00:00+00:00",
+      "kickoff_bangkok": "2024-02-15T01:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-02-14T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_de7dc9d4abc3a10f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-14T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.42970829253096754,
+        "prob_draw": 0.2640534550835555,
+        "prob_away": 0.3062382523854771,
+        "prob_over_2_5": 0.5006008068442214,
+        "prob_btts_yes": 0.5195784301630572
+      }
+    }
+  ]
+}

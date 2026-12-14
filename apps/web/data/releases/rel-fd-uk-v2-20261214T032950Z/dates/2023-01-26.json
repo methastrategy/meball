@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2023-01-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_accc8efc32c3",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_5656d18fc786",
+      "away_team_id": "tm_4a5b121a1cb3",
+      "home_team_name": "Mainz",
+      "away_team_name": "Dortmund",
+      "is_neutral_venue": false,
+      "venue": "Mainz Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-25T17:30:00+00:00",
+      "kickoff_bangkok": "2023-01-26T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2023-01-25T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d702ba03e663609f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-25T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3623760572236342,
+        "prob_draw": 0.21911981235283273,
+        "prob_away": 0.4185041304235331,
+        "prob_over_2_5": 0.6267477987244491,
+        "prob_btts_yes": 0.6475117071588716
+      }
+    },
+    {
+      "fixture_id": "fx_2bffd7485c54",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_664a898d5188",
+      "away_team_id": "tm_5ee67d653e53",
+      "home_team_name": "Augsburg",
+      "away_team_name": "M'gladbach",
+      "is_neutral_venue": false,
+      "venue": "Augsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-25T19:30:00+00:00",
+      "kickoff_bangkok": "2023-01-26T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-01-25T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_27b01246c3790d59",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-25T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3664504921747072,
+        "prob_draw": 0.21103223529504447,
+        "prob_away": 0.42251727253024823,
+        "prob_over_2_5": 0.6560396671116051,
+        "prob_btts_yes": 0.6764132060057731
+      }
+    },
+    {
+      "fixture_id": "fx_43eaef2b9ace",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_e0787f10e930",
+      "away_team_id": "tm_2a8ba0566f1e",
+      "home_team_name": "Leverkusen",
+      "away_team_name": "Bochum",
+      "is_neutral_venue": false,
+      "venue": "Leverkusen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-25T19:30:00+00:00",
+      "kickoff_bangkok": "2023-01-26T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-01-25T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4f35132d84efc5aa",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-25T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6888162380171584,
+        "prob_draw": 0.1634827548869862,
+        "prob_away": 0.14770100709585546,
+        "prob_over_2_5": 0.665921220806965,
+        "prob_btts_yes": 0.6116062428410605
+      }
+    },
+    {
+      "fixture_id": "fx_a3d8af1d719a",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_6bd3a9994fda",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Freiburg",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Freiburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-25T19:30:00+00:00",
+      "kickoff_bangkok": "2023-01-26T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-01-25T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3c3b6733ed69cef2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-25T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.45538445946088973,
+        "prob_draw": 0.21565193530083873,
+        "prob_away": 0.3289636052382716,
+        "prob_over_2_5": 0.6321374634595202,
+        "prob_btts_yes": 0.6498892671206381
+      }
+    },
+    {
+      "fixture_id": "fx_c701af625c95",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_2fbaed05372d",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "Werder Bremen",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "Werder Bremen Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-25T19:30:00+00:00",
+      "kickoff_bangkok": "2023-01-26T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2023-01-25T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3cf947bd0bb639e5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-25T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31891461779089225,
+        "prob_draw": 0.22039723272830122,
+        "prob_away": 0.4606881494808065,
+        "prob_over_2_5": 0.6130040522513098,
+        "prob_btts_yes": 0.6298039077278251
+      }
+    }
+  ]
+}

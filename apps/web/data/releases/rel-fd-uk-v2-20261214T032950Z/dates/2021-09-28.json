@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-09-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6a78e89d82c7",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 6,
+      "home_team_id": "tm_f880204f8685",
+      "away_team_id": "tm_617695e1c595",
+      "home_team_name": "Venezia",
+      "away_team_name": "Torino",
+      "is_neutral_venue": false,
+      "venue": "Venezia Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-27T19:45:00+00:00",
+      "kickoff_bangkok": "2021-09-28T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-09-27T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_337af171873dc850",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-27T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3889007011803818,
+        "prob_draw": 0.25005484811912687,
+        "prob_away": 0.3610444507004914,
+        "prob_over_2_5": 0.6143120847655548,
+        "prob_btts_yes": 0.6396760061992358
+      }
+    },
+    {
+      "fixture_id": "fx_6040b6bf145d",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 6,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-27T20:00:00+00:00",
+      "kickoff_bangkok": "2021-09-28T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-09-27T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1a9da40cdaad8e14",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-27T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3258283629151751,
+        "prob_draw": 0.2853029179167192,
+        "prob_away": 0.3888687191681057,
+        "prob_over_2_5": 0.44390207206927174,
+        "prob_btts_yes": 0.504453563524964
+      }
+    }
+  ]
+}

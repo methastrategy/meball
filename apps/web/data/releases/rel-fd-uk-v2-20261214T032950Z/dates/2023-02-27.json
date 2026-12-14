@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-02-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b08e0a631e61",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 24,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Udinese",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-26T17:00:00+00:00",
+      "kickoff_bangkok": "2023-02-27T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2023-02-26T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a3caa60865af838f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-26T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6193866972421805,
+        "prob_draw": 0.21163896650152725,
+        "prob_away": 0.1689743362562923,
+        "prob_over_2_5": 0.5565694097962349,
+        "prob_btts_yes": 0.5247081928380087
+      }
+    },
+    {
+      "fixture_id": "fx_16e970c7140f",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 24,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Milan",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-26T19:45:00+00:00",
+      "kickoff_bangkok": "2023-02-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-02-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_51c6e605b71d7728",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4773444223062405,
+        "prob_draw": 0.2378762026132665,
+        "prob_away": 0.28477937508049306,
+        "prob_over_2_5": 0.5659688583578893,
+        "prob_btts_yes": 0.580875443320382
+      }
+    }
+  ]
+}

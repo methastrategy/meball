@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-06-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ef32e13bf5fa",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 38,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-06-02T19:30:00+00:00",
+      "kickoff_bangkok": "2023-06-03T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2023-06-02T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_61a6f9be600e4f8d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-06-02T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34707240732374717,
+        "prob_draw": 0.25515812749280586,
+        "prob_away": 0.39776946518344697,
+        "prob_over_2_5": 0.5319423518995127,
+        "prob_btts_yes": 0.5550509267085142
+      }
+    }
+  ]
+}

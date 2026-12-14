@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-03-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_28c5f0d22162",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 26,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Milan",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-13T19:45:00+00:00",
+      "kickoff_bangkok": "2023-03-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-03-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e873153b9bba508a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7241534098234635,
+        "prob_draw": 0.16779550310889008,
+        "prob_away": 0.10805108706764631,
+        "prob_over_2_5": 0.5979592698330592,
+        "prob_btts_yes": 0.510267211368321
+      }
+    }
+  ]
+}

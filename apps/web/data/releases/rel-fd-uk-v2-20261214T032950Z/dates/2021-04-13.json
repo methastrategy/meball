@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-04-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1939b3021859",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 31,
+      "home_team_id": "tm_b3bb26b97911",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "West Brom",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "West Brom Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-12T18:00:00+00:00",
+      "kickoff_bangkok": "2021-04-13T01:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-04-12T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9b1b242f25391780",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-12T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3177346435889814,
+        "prob_draw": 0.2647455974561397,
+        "prob_away": 0.41751975895487886,
+        "prob_over_2_5": 0.5226829470234647,
+        "prob_btts_yes": 0.5644482784003844
+      }
+    },
+    {
+      "fixture_id": "fx_2bd49335cefe",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 26,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-12T19:30:00+00:00",
+      "kickoff_bangkok": "2021-04-13T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-04-12T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5ec5020695e802a3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-12T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35471443590050905,
+        "prob_draw": 0.23206938252964396,
+        "prob_away": 0.41321618156984696,
+        "prob_over_2_5": 0.6676323589608173,
+        "prob_btts_yes": 0.676624914153034
+      }
+    },
+    {
+      "fixture_id": "fx_ddb9b63df5a9",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 30,
+      "home_team_id": "tm_c7221574be63",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Benevento",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Benevento Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-12T19:45:00+00:00",
+      "kickoff_bangkok": "2021-04-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-04-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_de8e0d5234ec2ef1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32876570582706177,
+        "prob_draw": 0.23596277105331778,
+        "prob_away": 0.4352715231196204,
+        "prob_over_2_5": 0.6697609488855967,
+        "prob_btts_yes": 0.6789767829132924
+      }
+    },
+    {
+      "fixture_id": "fx_e41923885a5c",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 31,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Brighton",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-12T20:15:00+00:00",
+      "kickoff_bangkok": "2021-04-13T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-04-12T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cd22e8232cab858e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-12T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4103967451109953,
+        "prob_draw": 0.2818390443106662,
+        "prob_away": 0.3077642105783386,
+        "prob_over_2_5": 0.45237374975142175,
+        "prob_btts_yes": 0.5090760067898069
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-12-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_664bd182bfe0",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 17,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Roma",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-12-13T19:45:00+00:00",
+      "kickoff_bangkok": "2021-12-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-12-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5547d0a67ff5cf13",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-12-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6608324653377541,
+        "prob_draw": 0.18501563400750343,
+        "prob_away": 0.15415190065474235,
+        "prob_over_2_5": 0.7129752669482917,
+        "prob_btts_yes": 0.6400638586083159
+      }
+    }
+  ]
+}

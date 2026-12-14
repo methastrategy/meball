@@ -418,13 +418,17 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       : bundled?.model?.globalAvg;
 
   const baseH =
-    typeof input.baseHomeGoals === "number" && Number.isFinite(input.baseHomeGoals)
-      ? input.baseHomeGoals
-      : leagueAvg?.home ?? 1.42;
+    input.baseHomeGoals === null
+      ? 1.42
+      : typeof input.baseHomeGoals === "number" && Number.isFinite(input.baseHomeGoals)
+        ? input.baseHomeGoals
+        : leagueAvg?.home ?? 1.42;
   const baseA =
-    typeof input.baseAwayGoals === "number" && Number.isFinite(input.baseAwayGoals)
-      ? input.baseAwayGoals
-      : leagueAvg?.away ?? 1.15;
+    input.baseAwayGoals === null
+      ? 1.15
+      : typeof input.baseAwayGoals === "number" && Number.isFinite(input.baseAwayGoals)
+        ? input.baseAwayGoals
+        : leagueAvg?.away ?? 1.15;
 
   const attH =
     typeof input.homeAttack === "number" && Number.isFinite(input.homeAttack)
@@ -490,9 +494,11 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
   }
 
   const temp1x2 =
-    typeof input.temperature1x2 === "number" && Number.isFinite(input.temperature1x2)
-      ? input.temperature1x2
-      : bundled?.model?.calibration.temperature1x2 ?? 1.0;
+    input.temperature1x2 === null
+      ? 1.0
+      : typeof input.temperature1x2 === "number" && Number.isFinite(input.temperature1x2)
+        ? input.temperature1x2
+        : bundled?.model?.calibration.temperature1x2 ?? 1.0;
 
   let calibrated = false;
   if (Math.abs(temp1x2 - 1.0) > 1e-6) {
@@ -572,12 +578,14 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     }
   }
 
-  const plattOu = input.plattOu25 ?? bundled?.model?.calibration.binaryParams.OU_2_5;
+  const plattOu =
+    input.plattOu25 === null ? undefined : input.plattOu25 ?? bundled?.model?.calibration.binaryParams.OU_2_5;
   if (plattOu && plattOu.length === 2) {
     over25Prob = applyBinaryPlatt(over25Prob, plattOu[0], plattOu[1]);
     calibrated = true;
   }
-  const plattBtts = input.plattBtts ?? bundled?.model?.calibration.binaryParams.BTTS;
+  const plattBtts =
+    input.plattBtts === null ? undefined : input.plattBtts ?? bundled?.model?.calibration.binaryParams.BTTS;
   if (plattBtts && plattBtts.length === 2) {
     bttsProb = applyBinaryPlatt(bttsProb, plattBtts[0], plattBtts[1]);
     calibrated = true;

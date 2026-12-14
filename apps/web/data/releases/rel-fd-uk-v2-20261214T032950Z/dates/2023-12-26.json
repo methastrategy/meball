@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-12-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9cefeabe568b",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 18,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_21da871ce3be",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Nott'm Forest",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-26T12:30:00+00:00",
+      "kickoff_bangkok": "2023-12-26T19:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2023-12-26T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fe7de6726009f18d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-26T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6947245544865678,
+        "prob_draw": 0.1804930040079907,
+        "prob_away": 0.12478244150544161,
+        "prob_over_2_5": 0.5749955543723246,
+        "prob_btts_yes": 0.5032344616362846
+      }
+    },
+    {
+      "fixture_id": "fx_67e3a8364a6a",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 19,
+      "home_team_id": "tm_3a6cd26c1357",
+      "away_team_id": "tm_20f7a14cb8ad",
+      "home_team_name": "Sheffield United",
+      "away_team_name": "Luton",
+      "is_neutral_venue": false,
+      "venue": "Sheffield United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2023-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2023-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d52d000738b2a5f6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3222220251695138,
+        "prob_draw": 0.25390175113111674,
+        "prob_away": 0.42387622369936945,
+        "prob_over_2_5": 0.5179964801545353,
+        "prob_btts_yes": 0.5365742622755189
+      }
+    },
+    {
+      "fixture_id": "fx_bad81a5734fa",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 18,
+      "home_team_id": "tm_9ee1ab15d277",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Bournemouth",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Bournemouth Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2023-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2023-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_397145feaee6c297",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43718215815886413,
+        "prob_draw": 0.23823348616407883,
+        "prob_away": 0.3245843556770571,
+        "prob_over_2_5": 0.5642748510292083,
+        "prob_btts_yes": 0.5833397766407257
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2019-10-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_85ce2fa8daa3",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 9,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Roma",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-10-27T17:00:00+00:00",
+      "kickoff_bangkok": "2019-10-28T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2019-10-27T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ab45dc2240a869ae",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-10-27T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5008526688217618,
+        "prob_draw": 0.2519287151259732,
+        "prob_away": 0.24721861605226492,
+        "prob_over_2_5": 0.55501540065344,
+        "prob_btts_yes": 0.5748786815403863
+      }
+    },
+    {
+      "fixture_id": "fx_f5760046a943",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 9,
+      "home_team_id": "tm_5ee67d653e53",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "M'gladbach",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "M'gladbach Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-10-27T17:00:00+00:00",
+      "kickoff_bangkok": "2019-10-28T00:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2019-10-27T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d7310b3b8a1bd12a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-10-27T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4703480866195163,
+        "prob_draw": 0.22625738780252325,
+        "prob_away": 0.3033945255779605,
+        "prob_over_2_5": 0.6763160834089447,
+        "prob_btts_yes": 0.6768057616915041
+      }
+    },
+    {
+      "fixture_id": "fx_da69766d21d1",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 9,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-10-27T19:45:00+00:00",
+      "kickoff_bangkok": "2019-10-28T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2019-10-27T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3ccb39cdb3b656c6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-10-27T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4143348924444546,
+        "prob_draw": 0.2518889682413783,
+        "prob_away": 0.3337761393141671,
+        "prob_over_2_5": 0.6017053991175167,
+        "prob_btts_yes": 0.6284587539965342
+      }
+    }
+  ]
+}

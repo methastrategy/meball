@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-12-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1215c87444c7",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 15,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Wolves",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-05T19:30:00+00:00",
+      "kickoff_bangkok": "2023-12-06T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-12-05T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7d83f6b7eca5edf4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-05T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5233893603315891,
+        "prob_draw": 0.2353650370107336,
+        "prob_away": 0.2412456026576773,
+        "prob_over_2_5": 0.5374998946666574,
+        "prob_btts_yes": 0.5383393098009246
+      }
+    },
+    {
+      "fixture_id": "fx_7499ad07bd7a",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 15,
+      "home_team_id": "tm_20f7a14cb8ad",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Luton",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Luton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-05T20:15:00+00:00",
+      "kickoff_bangkok": "2023-12-06T03:15:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 4,
+        "observed_at": "2023-12-05T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a529132f5c04b061",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-05T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.16963841281441752,
+        "prob_draw": 0.21109339874111688,
+        "prob_away": 0.6192681884444656,
+        "prob_over_2_5": 0.545430052809057,
+        "prob_btts_yes": 0.5113211769592104
+      }
+    }
+  ]
+}

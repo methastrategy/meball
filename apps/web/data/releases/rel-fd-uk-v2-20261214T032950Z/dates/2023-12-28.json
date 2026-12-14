@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-12-28",
+  "fixtures": [
+    {
+      "fixture_id": "fx_761563fb6b9f",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 19,
+      "home_team_id": "tm_2b9f21caeb8d",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Chelsea",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Chelsea Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-27T19:30:00+00:00",
+      "kickoff_bangkok": "2023-12-28T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2023-12-27T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_84f52a24b7b6d503",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-27T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5148790662134713,
+        "prob_draw": 0.2447943888814654,
+        "prob_away": 0.24032654490506325,
+        "prob_over_2_5": 0.5109987874586638,
+        "prob_btts_yes": 0.5118967958320154
+      }
+    },
+    {
+      "fixture_id": "fx_af583c3e9a65",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 19,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Brentford",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-27T19:30:00+00:00",
+      "kickoff_bangkok": "2023-12-28T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2023-12-27T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_35cd729c7ff38133",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-27T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5512930590965391,
+        "prob_draw": 0.23271544709820025,
+        "prob_away": 0.21599149380526056,
+        "prob_over_2_5": 0.5276067265116077,
+        "prob_btts_yes": 0.5189050299116567
+      }
+    },
+    {
+      "fixture_id": "fx_c10c35df7dbc",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 19,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Everton",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-27T20:15:00+00:00",
+      "kickoff_bangkok": "2023-12-28T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2023-12-27T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e9155dc3d2b420c7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-27T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.20391204614045147,
+        "prob_draw": 0.22364228813211007,
+        "prob_away": 0.5724456657274385,
+        "prob_over_2_5": 0.5433599365035009,
+        "prob_btts_yes": 0.5287743540497666
+      }
+    }
+  ]
+}

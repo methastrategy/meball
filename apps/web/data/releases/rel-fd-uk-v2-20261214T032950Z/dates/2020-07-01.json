@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-07-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_d02336420cea",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 29,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Torino",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-30T18:30:00+00:00",
+      "kickoff_bangkok": "2020-07-01T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-06-30T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f50d079a18cf4b41",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-30T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.20566188459975662,
+        "prob_draw": 0.2138092447626104,
+        "prob_away": 0.5805288706376329,
+        "prob_over_2_5": 0.6700476809851346,
+        "prob_btts_yes": 0.6419651613306449
+      }
+    },
+    {
+      "fixture_id": "fx_7142f392efc0",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 32,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Brighton",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-30T20:15:00+00:00",
+      "kickoff_bangkok": "2020-07-01T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-06-30T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4f356027cef3e188",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-30T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32748749131929816,
+        "prob_draw": 0.28011181178635636,
+        "prob_away": 0.3924006968943454,
+        "prob_over_2_5": 0.46385491400987366,
+        "prob_btts_yes": 0.5202106312254322
+      }
+    },
+    {
+      "fixture_id": "fx_0094a913f7b2",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 29,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Genoa",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-06-30T20:45:00+00:00",
+      "kickoff_bangkok": "2020-07-01T03:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2020-06-30T22:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_45c3050a74a0a1c8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-06-30T19:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.20303907691139803,
+        "prob_draw": 0.21600106843334435,
+        "prob_away": 0.5809598546552577,
+        "prob_over_2_5": 0.657214599276166,
+        "prob_btts_yes": 0.6308606182065567
+      }
+    }
+  ]
+}

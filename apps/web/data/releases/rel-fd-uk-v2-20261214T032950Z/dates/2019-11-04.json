@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2019-11-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_dec3faa59069",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 9,
+      "home_team_id": "tm_664a898d5188",
+      "away_team_id": "tm_c6c9f4a186a3",
+      "home_team_name": "Augsburg",
+      "away_team_name": "Schalke 04",
+      "is_neutral_venue": false,
+      "venue": "Augsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-03T17:00:00+00:00",
+      "kickoff_bangkok": "2019-11-04T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2019-11-03T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_06f868847b4cd1a9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-03T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3369940721975684,
+        "prob_draw": 0.23706516476217193,
+        "prob_away": 0.4259407630402598,
+        "prob_over_2_5": 0.6401444789261806,
+        "prob_btts_yes": 0.6543199889943916
+      }
+    },
+    {
+      "fixture_id": "fx_f567c6276df9",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 11,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-03T17:00:00+00:00",
+      "kickoff_bangkok": "2019-11-04T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-11-03T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1ae0456febf67939",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-03T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.49686658931425576,
+        "prob_draw": 0.24575858861464714,
+        "prob_away": 0.25737482207109713,
+        "prob_over_2_5": 0.5885305746318005,
+        "prob_btts_yes": 0.6031872976428861
+      }
+    },
+    {
+      "fixture_id": "fx_481063ea90a8",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 11,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Milan",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-11-03T19:45:00+00:00",
+      "kickoff_bangkok": "2019-11-04T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2019-11-03T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_535f08a8b384d201",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-11-03T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3137335756972186,
+        "prob_draw": 0.25356565639658973,
+        "prob_away": 0.4327007679061916,
+        "prob_over_2_5": 0.588253446267423,
+        "prob_btts_yes": 0.6159618377610236
+      }
+    }
+  ]
+}

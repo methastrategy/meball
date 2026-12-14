@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2022-04-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_13e63fde9475",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 32,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Roma",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-10T17:00:00+00:00",
+      "kickoff_bangkok": "2022-04-11T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-04-10T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0f3fc4dfa62dd83d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-10T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.748777115380265,
+        "prob_draw": 0.15479946014612722,
+        "prob_away": 0.0964234244736076,
+        "prob_over_2_5": 0.7071701005107562,
+        "prob_btts_yes": 0.5682736377938095
+      }
+    },
+    {
+      "fixture_id": "fx_4c8941715248",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 27,
+      "home_team_id": "tm_eabc48596012",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "RB Leipzig",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "RB Leipzig Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-10T18:30:00+00:00",
+      "kickoff_bangkok": "2022-04-11T01:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2022-04-10T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_77f601962af53094",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-10T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6277858301173962,
+        "prob_draw": 0.19163609025348016,
+        "prob_away": 0.1805780796291237,
+        "prob_over_2_5": 0.7060175989751034,
+        "prob_btts_yes": 0.6505865916966703
+      }
+    },
+    {
+      "fixture_id": "fx_4dade3ac9807",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 32,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Torino",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-04-10T19:45:00+00:00",
+      "kickoff_bangkok": "2022-04-11T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-04-10T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3f4792184ba7d125",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-04-10T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.26426075003478144,
+        "prob_draw": 0.2530648332536374,
+        "prob_away": 0.4826744167115812,
+        "prob_over_2_5": 0.5635969846126413,
+        "prob_btts_yes": 0.5868069760758714
+      }
+    }
+  ]
+}

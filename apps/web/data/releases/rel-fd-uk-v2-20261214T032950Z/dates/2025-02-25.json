@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2025-02-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5774bb67c3b0",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 26,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_f0c0b8f641f6",
+      "home_team_name": "Roma",
+      "away_team_name": "Monza",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-24T19:45:00+00:00",
+      "kickoff_bangkok": "2025-02-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2025-02-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5148d438afdf70c4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6501185043271736,
+        "prob_draw": 0.2106421616419996,
+        "prob_away": 0.139239334030827,
+        "prob_over_2_5": 0.5225757577537449,
+        "prob_btts_yes": 0.46970675494620634
+      }
+    }
+  ]
+}

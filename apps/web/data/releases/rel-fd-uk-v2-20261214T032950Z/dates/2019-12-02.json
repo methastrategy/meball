@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2019-12-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_531149b7a14a",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 14,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Napoli",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-01T17:00:00+00:00",
+      "kickoff_bangkok": "2019-12-02T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2019-12-01T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_bc49878c7e57fd13",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-01T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5294674020167605,
+        "prob_draw": 0.23622996969646812,
+        "prob_away": 0.23430262828677137,
+        "prob_over_2_5": 0.6077196136947524,
+        "prob_btts_yes": 0.6089584332102503
+      }
+    },
+    {
+      "fixture_id": "fx_5f544d7676d8",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 12,
+      "home_team_id": "tm_b33a7b81f804",
+      "away_team_id": "tm_2fbaed05372d",
+      "home_team_name": "Wolfsburg",
+      "away_team_name": "Werder Bremen",
+      "is_neutral_venue": false,
+      "venue": "Wolfsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-01T17:00:00+00:00",
+      "kickoff_bangkok": "2019-12-02T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 3,
+        "observed_at": "2019-12-01T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_af9158e3721913ab",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-01T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5179575599789975,
+        "prob_draw": 0.22080173570794628,
+        "prob_away": 0.2612407043130562,
+        "prob_over_2_5": 0.6721272022550857,
+        "prob_btts_yes": 0.6630464514777374
+      }
+    },
+    {
+      "fixture_id": "fx_22fbb676575c",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 14,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Verona",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-01T19:45:00+00:00",
+      "kickoff_bangkok": "2019-12-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2019-12-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_72d9df21bb674cfa",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33649617137441934,
+        "prob_draw": 0.2784595252875306,
+        "prob_away": 0.38504430333805006,
+        "prob_over_2_5": 0.4918818836461081,
+        "prob_btts_yes": 0.5453046293221225
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-10-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_cab55c4a4cd3",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 8,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Verona",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-03T19:45:00+00:00",
+      "kickoff_bangkok": "2022-10-04T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-10-03T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_19498a55929ffadd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-03T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3440682130700155,
+        "prob_draw": 0.2429538605531381,
+        "prob_away": 0.4129779263768465,
+        "prob_over_2_5": 0.5670346590518843,
+        "prob_btts_yes": 0.5901339695232837
+      }
+    },
+    {
+      "fixture_id": "fx_b2200c37da0d",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 8,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_21da871ce3be",
+      "home_team_name": "Leicester",
+      "away_team_name": "Nott'm Forest",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-03T20:00:00+00:00",
+      "kickoff_bangkok": "2022-10-04T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2022-10-03T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a4bb722afa4c9d33",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-03T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5586904346674486,
+        "prob_draw": 0.21782041580192976,
+        "prob_away": 0.22348914953062168,
+        "prob_over_2_5": 0.5765725095594877,
+        "prob_btts_yes": 0.5700002375738047
+      }
+    }
+  ]
+}

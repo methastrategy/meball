@@ -1,0 +1,103 @@
+{
+  "fixture": {
+    "fixture_id": "fx_676115107e0f",
+    "provider_fixture_id": "1920_E0_0044_20190914_Sheffield United_Southampton",
+    "source_id": "football_data_uk",
+    "competition_code": "EPL",
+    "season": "2019/20",
+    "matchday": 5,
+    "home_team_id": "tm_3a6cd26c1357",
+    "away_team_id": "tm_a729d9273c84",
+    "home_team_name": "Sheffield United",
+    "away_team_name": "Southampton",
+    "is_neutral_venue": false,
+    "created_at": "2019-09-07T15:00:00Z"
+  },
+  "latest_schedule": {
+    "revision_id": "frev_9ce48dddfe80",
+    "fixture_id": "fx_676115107e0f",
+    "kickoff_utc": "2019-09-14T15:00:00Z",
+    "status": "FINISHED",
+    "venue": "Sheffield United Stadium",
+    "is_neutral_venue": false,
+    "observed_at": "2019-09-07T15:00:00Z",
+    "effective_from": "2019-09-07T15:00:00Z",
+    "revision_seq": 1,
+    "reason": "football_data_uk_csv"
+  },
+  "kickoff_bangkok": "2019-09-14T22:00:00+07:00",
+  "latest_result": {
+    "revision_id": "rrev_b0335088b6e4",
+    "fixture_id": "fx_676115107e0f",
+    "home_goals": 0,
+    "away_goals": 1,
+    "home_shots": 17,
+    "away_shots": 11,
+    "home_sot": 4,
+    "away_sot": 7,
+    "observed_at": "2019-09-14T17:00:00Z",
+    "effective_from": "2019-09-14T17:00:00Z",
+    "revision_seq": 1,
+    "is_regulation_time": true,
+    "reason": "football_data_uk_ft"
+  },
+  "fixture_revisions": [
+    {
+      "revision_id": "frev_9ce48dddfe80",
+      "fixture_id": "fx_676115107e0f",
+      "kickoff_utc": "2019-09-14T15:00:00Z",
+      "status": "FINISHED",
+      "venue": "Sheffield United Stadium",
+      "is_neutral_venue": false,
+      "observed_at": "2019-09-07T15:00:00Z",
+      "effective_from": "2019-09-07T15:00:00Z",
+      "revision_seq": 1,
+      "reason": "football_data_uk_csv"
+    }
+  ],
+  "result_revisions": [
+    {
+      "revision_id": "rrev_b0335088b6e4",
+      "fixture_id": "fx_676115107e0f",
+      "home_goals": 0,
+      "away_goals": 1,
+      "home_shots": null,
+      "away_shots": null,
+      "home_sot": null,
+      "away_sot": null,
+      "observed_at": "2019-09-14T17:00:00Z",
+      "effective_from": "2019-09-14T17:00:00Z",
+      "revision_seq": 1,
+      "is_regulation_time": true,
+      "reason": "football_data_uk_ft"
+    }
+  ],
+  "forecast": {
+    "forecast_id": "fc_fe34bec9bb6e3443",
+    "fixture_id": "fx_676115107e0f",
+    "dataset_version": "fd-uk-v2",
+    "model_id": "D03",
+    "issuance_mode": "HISTORICAL_REPLAY",
+    "disposition": "ABSTAIN",
+    "calibration_status": "UNVALIDATED_RESEARCH",
+    "data_cutoff_at": "2019-09-14T14:00:00Z",
+    "observed_at": "2019-09-14T14:00:00Z",
+    "effective_from": "2019-09-14T14:00:00Z",
+    "input_manifest_hash": "a8ffb17618dd9015db2a413aa3afaf394a96e35e6fa15990d57105338e34ac25",
+    "home_elo": 1499.36,
+    "away_elo": 1491.77,
+    "lambda_home": null,
+    "lambda_away": null,
+    "home_history_count": 4,
+    "away_history_count": 4,
+    "coverage": 0.8,
+    "confidence_tier": "ABSTAIN",
+    "recommended_pick": "ABSTAIN",
+    "market_anchor_used": false,
+    "reason_codes": [
+      "COLD_START_HOME",
+      "COLD_START_AWAY"
+    ],
+    "probabilities": null
+  }
+}

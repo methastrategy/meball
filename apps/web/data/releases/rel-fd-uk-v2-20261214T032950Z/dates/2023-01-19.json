@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-01-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e3001b258422",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 19,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-18T20:00:00+00:00",
+      "kickoff_bangkok": "2023-01-19T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-01-18T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d215f37b1940f710",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-18T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.308091112513351,
+        "prob_draw": 0.2615757615818234,
+        "prob_away": 0.43033312590482564,
+        "prob_over_2_5": 0.49391083535748814,
+        "prob_btts_yes": 0.5104969486123236
+      }
+    }
+  ]
+}

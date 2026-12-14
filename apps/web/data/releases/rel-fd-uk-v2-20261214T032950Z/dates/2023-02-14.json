@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-02-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_51b742026c5e",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 22,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Verona",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-13T17:30:00+00:00",
+      "kickoff_bangkok": "2023-02-14T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-02-13T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a6dce243c626fce2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-13T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5334710298892048,
+        "prob_draw": 0.23276395452278628,
+        "prob_away": 0.23376501558800886,
+        "prob_over_2_5": 0.5536069717767049,
+        "prob_btts_yes": 0.5542358718192367
+      }
+    },
+    {
+      "fixture_id": "fx_ad60c846b413",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 22,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-13T19:45:00+00:00",
+      "kickoff_bangkok": "2023-02-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2023-02-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_410a9a7f063ab0e0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.14219735185798674,
+        "prob_draw": 0.19828664168336432,
+        "prob_away": 0.6595160064586489,
+        "prob_over_2_5": 0.5613398704520927,
+        "prob_btts_yes": 0.5092944981140136
+      }
+    },
+    {
+      "fixture_id": "fx_878f4dfe466f",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 22,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-13T20:00:00+00:00",
+      "kickoff_bangkok": "2023-02-14T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-02-13T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b0189f5531ccce1e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-13T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7240931770741711,
+        "prob_draw": 0.1714450970935436,
+        "prob_away": 0.10446172583228533,
+        "prob_over_2_5": 0.5658658982048157,
+        "prob_btts_yes": 0.4717098481131738
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-02-09",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3c523317b491",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 23,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Leeds",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-08T20:00:00+00:00",
+      "kickoff_bangkok": "2021-02-09T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-02-08T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c5ab9254c4efa530",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-08T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5243528561540685,
+        "prob_draw": 0.23763995300056256,
+        "prob_away": 0.23800719084536892,
+        "prob_over_2_5": 0.5859547953131199,
+        "prob_btts_yes": 0.5913836004631099
+      }
+    }
+  ]
+}

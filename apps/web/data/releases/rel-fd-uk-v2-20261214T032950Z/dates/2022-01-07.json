@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-01-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_392d45236af3",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 20,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Milan",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-06T17:30:00+00:00",
+      "kickoff_bangkok": "2022-01-07T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2022-01-06T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_64d02e783c69f6f0",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-06T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.523915797778675,
+        "prob_draw": 0.22488139634628346,
+        "prob_away": 0.25120280587504157,
+        "prob_over_2_5": 0.6717911543449019,
+        "prob_btts_yes": 0.6630933859370379
+      }
+    },
+    {
+      "fixture_id": "fx_b8410a15ceb3",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 20,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Juventus",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-06T19:45:00+00:00",
+      "kickoff_bangkok": "2022-01-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-01-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2add20591e24d412",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4216991386723383,
+        "prob_draw": 0.25167655039831544,
+        "prob_away": 0.3266243109293462,
+        "prob_over_2_5": 0.6006563240281689,
+        "prob_btts_yes": 0.6269242384119265
+      }
+    }
+  ]
+}

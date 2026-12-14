@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-04-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e41cb2a01207",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 32,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Wolves",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-25T19:30:00+00:00",
+      "kickoff_bangkok": "2023-04-26T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-04-25T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_616dccc30ed477b9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-25T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3999372742628278,
+        "prob_draw": 0.27958443050614423,
+        "prob_away": 0.3204782952310279,
+        "prob_over_2_5": 0.4505545721796264,
+        "prob_btts_yes": 0.4678165569995576
+      }
+    },
+    {
+      "fixture_id": "fx_f4129287cbcd",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 32,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-25T19:45:00+00:00",
+      "kickoff_bangkok": "2023-04-26T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-04-25T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ccf24e8041c627d4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-25T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5212697602081233,
+        "prob_draw": 0.24238236690097267,
+        "prob_away": 0.23634787289090403,
+        "prob_over_2_5": 0.5151046049260056,
+        "prob_btts_yes": 0.5145782998812762
+      }
+    },
+    {
+      "fixture_id": "fx_01916bfa900d",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 32,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Leeds",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-25T20:00:00+00:00",
+      "kickoff_bangkok": "2023-04-26T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-04-25T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_624291121b7de3b6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-25T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3984034361693909,
+        "prob_draw": 0.2435628351494851,
+        "prob_away": 0.35803372868112393,
+        "prob_over_2_5": 0.5533588899623045,
+        "prob_btts_yes": 0.5749965163657393
+      }
+    }
+  ]
+}

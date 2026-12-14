@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-09-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_52cc65b1089e",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-21T18:00:00+00:00",
+      "kickoff_bangkok": "2020-09-22T01:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2020-09-21T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1f4a705da6fd0f03",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-21T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.393406402075193,
+        "prob_draw": 0.287693712229848,
+        "prob_away": 0.31889988569495903,
+        "prob_over_2_5": 0.43370796561493424,
+        "prob_btts_yes": 0.4957957430450885
+      }
+    },
+    {
+      "fixture_id": "fx_48a56fd5482c",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 1,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Milan",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-21T19:45:00+00:00",
+      "kickoff_bangkok": "2020-09-22T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2020-09-21T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e1454ee261d84eca",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-21T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6652741766819417,
+        "prob_draw": 0.1838997733251035,
+        "prob_away": 0.15082604999295482,
+        "prob_over_2_5": 0.7113912981347127,
+        "prob_btts_yes": 0.6359366208663584
+      }
+    },
+    {
+      "fixture_id": "fx_2f60320f2ddc",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 2,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Wolves",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-09-21T20:15:00+00:00",
+      "kickoff_bangkok": "2020-09-22T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2020-09-21T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d2145cad63aab4aa",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-09-21T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2864046442067721,
+        "prob_draw": 0.26896820537667787,
+        "prob_away": 0.44462715041655,
+        "prob_over_2_5": 0.4930436020629871,
+        "prob_btts_yes": 0.5365591776370919
+      }
+    }
+  ]
+}

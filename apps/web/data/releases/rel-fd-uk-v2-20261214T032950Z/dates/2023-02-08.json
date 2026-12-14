@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-02-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_9bc80784cf1a",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 21,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-07T19:45:00+00:00",
+      "kickoff_bangkok": "2023-02-08T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2023-02-07T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7a59a029534dbe97",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-07T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2067049114576236,
+        "prob_draw": 0.22399303680148247,
+        "prob_away": 0.569302051740894,
+        "prob_over_2_5": 0.5582315868973448,
+        "prob_btts_yes": 0.5474629203449083
+      }
+    }
+  ]
+}

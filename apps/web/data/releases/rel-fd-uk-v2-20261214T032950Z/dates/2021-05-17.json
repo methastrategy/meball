@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2021-05-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1c7eda02084a",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 30,
+      "home_team_id": "tm_5656d18fc786",
+      "away_team_id": "tm_4a5b121a1cb3",
+      "home_team_name": "Mainz",
+      "away_team_name": "Dortmund",
+      "is_neutral_venue": false,
+      "venue": "Mainz Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-16T17:00:00+00:00",
+      "kickoff_bangkok": "2021-05-17T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-05-16T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c0c7ca901519e076",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-16T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2706426238882734,
+        "prob_draw": 0.2214178650048685,
+        "prob_away": 0.5079395111068581,
+        "prob_over_2_5": 0.6770114176257168,
+        "prob_btts_yes": 0.669580986011138
+      }
+    },
+    {
+      "fixture_id": "fx_8ce858dbf9fd",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 37,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Parma",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-16T17:00:00+00:00",
+      "kickoff_bangkok": "2021-05-17T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-05-16T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_1d3ac450f9c12c21",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-16T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28407206324507484,
+        "prob_draw": 0.21942800277832059,
+        "prob_away": 0.49649993397660463,
+        "prob_over_2_5": 0.7201456273930789,
+        "prob_btts_yes": 0.7090734866347405
+      }
+    },
+    {
+      "fixture_id": "fx_8e6326e4ac4a",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 36,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Everton",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-16T19:00:00+00:00",
+      "kickoff_bangkok": "2021-05-17T02:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-05-16T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d5986f8bf506ffd4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-16T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6061586598512911,
+        "prob_draw": 0.24002620279764997,
+        "prob_away": 0.15381513735105892,
+        "prob_over_2_5": 0.4662209986690228,
+        "prob_btts_yes": 0.4511642808276936
+      }
+    },
+    {
+      "fixture_id": "fx_10b6adfd9630",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 30,
+      "home_team_id": "tm_eabc48596012",
+      "away_team_id": "tm_b33a7b81f804",
+      "home_team_name": "RB Leipzig",
+      "away_team_name": "Wolfsburg",
+      "is_neutral_venue": false,
+      "venue": "RB Leipzig Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-16T19:30:00+00:00",
+      "kickoff_bangkok": "2021-05-17T02:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2021-05-16T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f6a5a50e57a26780",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-16T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.527547777597966,
+        "prob_draw": 0.22829600581621728,
+        "prob_away": 0.24415621658581674,
+        "prob_over_2_5": 0.6226964798029412,
+        "prob_btts_yes": 0.6198340313867204
+      }
+    },
+    {
+      "fixture_id": "fx_1d645e687331",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 37,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Milan",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-16T19:45:00+00:00",
+      "kickoff_bangkok": "2021-05-17T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-05-16T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_58da2bcb2d0ae542",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-16T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6850381451534424,
+        "prob_draw": 0.1771332375264288,
+        "prob_away": 0.13782861732012897,
+        "prob_over_2_5": 0.7143106940989835,
+        "prob_btts_yes": 0.6261105591367185
+      }
+    }
+  ]
+}

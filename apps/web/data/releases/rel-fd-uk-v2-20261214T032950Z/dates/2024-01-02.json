@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-01-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6b726431bd98",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 20,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-01-01T20:00:00+00:00",
+      "kickoff_bangkok": "2024-01-02T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2024-01-01T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c889370d0a9d3b26",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-01-01T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.606433606661032,
+        "prob_draw": 0.20714988256057126,
+        "prob_away": 0.18641651077839688,
+        "prob_over_2_5": 0.5754119726018765,
+        "prob_btts_yes": 0.5507903684716272
+      }
+    }
+  ]
+}

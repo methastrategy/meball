@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-12-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_5260f6e206fd",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 15,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-10T17:00:00+00:00",
+      "kickoff_bangkok": "2023-12-11T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2023-12-10T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f19e09577b1c6163",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-10T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.26167179452877226,
+        "prob_draw": 0.25564939253715224,
+        "prob_away": 0.48267881293407566,
+        "prob_over_2_5": 0.5070803186453338,
+        "prob_btts_yes": 0.5172402744107777
+      }
+    },
+    {
+      "fixture_id": "fx_00de2353ff23",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 15,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Roma",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-10T19:45:00+00:00",
+      "kickoff_bangkok": "2023-12-11T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-12-10T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9dc7af19ec25973b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-10T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.45301933272646056,
+        "prob_draw": 0.26094272007494335,
+        "prob_away": 0.2860379471985962,
+        "prob_over_2_5": 0.5028944276481344,
+        "prob_btts_yes": 0.5185753428548208
+      }
+    }
+  ]
+}

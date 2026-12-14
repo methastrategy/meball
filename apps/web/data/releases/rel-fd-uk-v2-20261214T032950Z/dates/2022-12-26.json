@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2022-12-26",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7e608c592a97",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_b558b55acf93",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Brentford",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Brentford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-26T12:30:00+00:00",
+      "kickoff_bangkok": "2022-12-26T19:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2022-12-26T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_48d16bab60ef928c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-26T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3000186811656387,
+        "prob_draw": 0.238600269617017,
+        "prob_away": 0.4613810492173444,
+        "prob_over_2_5": 0.5561096287151726,
+        "prob_btts_yes": 0.5716387185022744
+      }
+    },
+    {
+      "fixture_id": "fx_691693a44bfa",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 16,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Southampton",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2022-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2022-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ab3d695eb1e4403f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.30454265125132546,
+        "prob_draw": 0.25751820728788216,
+        "prob_away": 0.4379391414607924,
+        "prob_over_2_5": 0.5038621319364945,
+        "prob_btts_yes": 0.5200380660267171
+      }
+    },
+    {
+      "fixture_id": "fx_93ea8f7e425f",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Leicester",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2022-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2022-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5d86fb166f5da556",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3977186649151275,
+        "prob_draw": 0.25190893866003133,
+        "prob_away": 0.3503723964248412,
+        "prob_over_2_5": 0.5278994720286604,
+        "prob_btts_yes": 0.5488304751300622
+      }
+    },
+    {
+      "fixture_id": "fx_c79c5138c456",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Everton",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2022-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d424531bc70c0366",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4497102598213649,
+        "prob_draw": 0.27123195749625206,
+        "prob_away": 0.2790577826823831,
+        "prob_over_2_5": 0.46103468994895147,
+        "prob_btts_yes": 0.4725204739904075
+      }
+    },
+    {
+      "fixture_id": "fx_fa38f75a8a9a",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 15,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_bbd8ea1d695a",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Fulham",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-12-26T15:00:00+00:00",
+      "kickoff_bangkok": "2022-12-26T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2022-12-26T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4201f1bacadaa3a2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-12-26T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5000841516122263,
+        "prob_draw": 0.24801208391008964,
+        "prob_away": 0.25190376447768414,
+        "prob_over_2_5": 0.508805023989597,
+        "prob_btts_yes": 0.5134026100183553
+      }
+    }
+  ]
+}

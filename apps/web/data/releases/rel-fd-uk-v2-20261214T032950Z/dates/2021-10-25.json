@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-10-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_817076a62f3b",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 9,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Roma",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-10-24T17:00:00+00:00",
+      "kickoff_bangkok": "2021-10-25T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2021-10-24T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cba0dd2ef626ec06",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-10-24T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3070328196031822,
+        "prob_draw": 0.23156466030727854,
+        "prob_away": 0.4614025200895393,
+        "prob_over_2_5": 0.6803404326781686,
+        "prob_btts_yes": 0.6837480098513212
+      }
+    },
+    {
+      "fixture_id": "fx_0b29fc537e76",
+      "competition_code": "BUNDESLIGA",
+      "season": "2021/22",
+      "matchday": 9,
+      "home_team_id": "tm_2a8ba0566f1e",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Bochum",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Bochum Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-10-24T18:30:00+00:00",
+      "kickoff_bangkok": "2021-10-25T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-10-24T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_caa69deee47beea4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-10-24T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.31026281383370835,
+        "prob_draw": 0.23194803632857003,
+        "prob_away": 0.45778914983772173,
+        "prob_over_2_5": 0.6535901647751783,
+        "prob_btts_yes": 0.6608635662353949
+      }
+    },
+    {
+      "fixture_id": "fx_70784bc39199",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 9,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Inter",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-10-24T19:45:00+00:00",
+      "kickoff_bangkok": "2021-10-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2021-10-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c73024cb301358a1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-10-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5390815235322257,
+        "prob_draw": 0.21822524842788196,
+        "prob_away": 0.24269322803989227,
+        "prob_over_2_5": 0.6925705464503823,
+        "prob_btts_yes": 0.6756839064197948
+      }
+    }
+  ]
+}

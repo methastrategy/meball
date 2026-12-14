@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2025-02-03",
+  "fixtures": [
+    {
+      "fixture_id": "fx_b64be7a04116",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 23,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Milan",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-02T17:00:00+00:00",
+      "kickoff_bangkok": "2025-02-03T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-02-02T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_41380c2d104ed757",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-02T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2703910000152214,
+        "prob_draw": 0.24578485874838488,
+        "prob_away": 0.4838241412363937,
+        "prob_over_2_5": 0.5374496998497179,
+        "prob_btts_yes": 0.5494778754923927
+      }
+    },
+    {
+      "fixture_id": "fx_c4f4361a3060",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 23,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Roma",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-02-02T19:45:00+00:00",
+      "kickoff_bangkok": "2025-02-03T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2025-02-02T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6dc44dff502a55ce",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-02-02T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32664747837737035,
+        "prob_draw": 0.26810601848086596,
+        "prob_away": 0.4052465031417637,
+        "prob_over_2_5": 0.4940507113410249,
+        "prob_btts_yes": 0.5152338061951819
+      }
+    }
+  ]
+}

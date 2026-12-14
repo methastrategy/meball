@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-01-09",
+  "fixtures": [
+    {
+      "fixture_id": "fx_c57bbddfd3af",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-08T17:00:00+00:00",
+      "kickoff_bangkok": "2023-01-09T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2023-01-08T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_db09ca84e5b0f596",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-08T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.12648173157295384,
+        "prob_draw": 0.18892339354343013,
+        "prob_away": 0.6845948748836161,
+        "prob_over_2_5": 0.5652806458253258,
+        "prob_btts_yes": 0.49877937203369804
+      }
+    },
+    {
+      "fixture_id": "fx_d8010e1bb551",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 17,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Milan",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-01-08T19:45:00+00:00",
+      "kickoff_bangkok": "2023-01-09T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2023-01-08T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_faf70278702b2c86",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-01-08T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5589120031099982,
+        "prob_draw": 0.23326109032646067,
+        "prob_away": 0.20782690656354116,
+        "prob_over_2_5": 0.5333970295319415,
+        "prob_btts_yes": 0.5238559230126256
+      }
+    }
+  ]
+}

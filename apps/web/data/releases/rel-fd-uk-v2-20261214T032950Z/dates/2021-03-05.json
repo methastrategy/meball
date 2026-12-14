@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2021-03-05",
+  "fixtures": [
+    {
+      "fixture_id": "fx_710b7194fa12",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 27,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Fulham",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-04T18:00:00+00:00",
+      "kickoff_bangkok": "2021-03-05T01:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-03-04T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a0fe03ddd3b3acc1",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-04T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3371242246441276,
+        "prob_draw": 0.286370679802342,
+        "prob_away": 0.37650509555353034,
+        "prob_over_2_5": 0.4416173863891962,
+        "prob_btts_yes": 0.50341545978574
+      }
+    },
+    {
+      "fixture_id": "fx_93ead30eb107",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 27,
+      "home_team_id": "tm_b3bb26b97911",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "West Brom",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "West Brom Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-04T18:00:00+00:00",
+      "kickoff_bangkok": "2021-03-05T01:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-03-04T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e599697b2e00390c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-04T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2584135387994553,
+        "prob_draw": 0.2649132630658276,
+        "prob_away": 0.47667319813471715,
+        "prob_over_2_5": 0.49216612119465064,
+        "prob_btts_yes": 0.5285549998571623
+      }
+    },
+    {
+      "fixture_id": "fx_35ff3696f9a9",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 25,
+      "home_team_id": "tm_50b0442fbcdc",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Parma",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Parma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-04T19:45:00+00:00",
+      "kickoff_bangkok": "2021-03-05T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-03-04T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0ae0403fc15b141a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-04T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.12252568622747026,
+        "prob_draw": 0.17100985188854445,
+        "prob_away": 0.7064644618839854,
+        "prob_over_2_5": 0.7059398284532564,
+        "prob_btts_yes": 0.60282923639603
+      }
+    },
+    {
+      "fixture_id": "fx_91136da1260f",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 27,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-04T20:15:00+00:00",
+      "kickoff_bangkok": "2021-03-05T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-03-04T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7a5105c076b9d4a8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-04T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.45285428551827006,
+        "prob_draw": 0.2627494576686091,
+        "prob_away": 0.2843962568131209,
+        "prob_over_2_5": 0.5166934785953576,
+        "prob_btts_yes": 0.5540381628256124
+      }
+    }
+  ]
+}

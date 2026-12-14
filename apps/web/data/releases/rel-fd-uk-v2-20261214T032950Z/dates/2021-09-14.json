@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-09-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_27516b4cab68",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 3,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Bologna",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-13T19:45:00+00:00",
+      "kickoff_bangkok": "2021-09-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2021-09-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2a616f4217d80968",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4644428808401223,
+        "prob_draw": 0.23782181169571776,
+        "prob_away": 0.29773530746416,
+        "prob_over_2_5": 0.6485702104386145,
+        "prob_btts_yes": 0.658237806946842
+      }
+    },
+    {
+      "fixture_id": "fx_8b4378a55f58",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 4,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_93e104d3cd6e",
+      "home_team_name": "Everton",
+      "away_team_name": "Burnley",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-09-13T20:00:00+00:00",
+      "kickoff_bangkok": "2021-09-14T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-09-13T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_63593e85ee123769",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-09-13T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5335510761390894,
+        "prob_draw": 0.2542954045316787,
+        "prob_away": 0.21215351932923185,
+        "prob_over_2_5": 0.4920091473857297,
+        "prob_btts_yes": 0.5096825793133942
+      }
+    }
+  ]
+}

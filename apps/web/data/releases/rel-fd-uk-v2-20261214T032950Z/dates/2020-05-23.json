@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-05-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_1d857f8b9e8a",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_a2ea6b47fb48",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "Hertha",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "Hertha Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-22T19:30:00+00:00",
+      "kickoff_bangkok": "2020-05-23T02:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-05-22T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b5a55973e691f335",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-22T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44447446313810013,
+        "prob_draw": 0.22552569671670697,
+        "prob_away": 0.3299998401451929,
+        "prob_over_2_5": 0.6915910780870408,
+        "prob_btts_yes": 0.6925541770410758
+      }
+    },
+    {
+      "fixture_id": "fx_03829baedf4f",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_b33a7b81f804",
+      "away_team_id": "tm_4a5b121a1cb3",
+      "home_team_name": "Wolfsburg",
+      "away_team_name": "Dortmund",
+      "is_neutral_venue": false,
+      "venue": "Wolfsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-23T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-23T21:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2020-05-23T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_047aff5b454fba10",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-23T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3150800990746831,
+        "prob_draw": 0.22025578926622988,
+        "prob_away": 0.46466411165908705,
+        "prob_over_2_5": 0.7099442214848302,
+        "prob_btts_yes": 0.7044397140068873
+      }
+    },
+    {
+      "fixture_id": "fx_3af2f9648ab4",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_6bd3a9994fda",
+      "away_team_id": "tm_2fbaed05372d",
+      "home_team_name": "Freiburg",
+      "away_team_name": "Werder Bremen",
+      "is_neutral_venue": false,
+      "venue": "Freiburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-23T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-23T21:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2020-05-23T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0f6e310f0816554f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-23T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5842456402856728,
+        "prob_draw": 0.20067739881408161,
+        "prob_away": 0.21507696090024564,
+        "prob_over_2_5": 0.7150840220311643,
+        "prob_btts_yes": 0.6775786952079493
+      }
+    },
+    {
+      "fixture_id": "fx_407710d86b64",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_c3a8dd48bdc3",
+      "away_team_id": "tm_d685fb873787",
+      "home_team_name": "Paderborn",
+      "away_team_name": "Hoffenheim",
+      "is_neutral_venue": false,
+      "venue": "Paderborn Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-23T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-23T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-05-23T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_12758f060c1d141e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-23T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40848904982323425,
+        "prob_draw": 0.2246596209895298,
+        "prob_away": 0.36685132918723584,
+        "prob_over_2_5": 0.7046010818975226,
+        "prob_btts_yes": 0.705519952495062
+      }
+    },
+    {
+      "fixture_id": "fx_5a557ee6e474",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 24,
+      "home_team_id": "tm_5ee67d653e53",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "M'gladbach",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "M'gladbach Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-05-23T14:30:00+00:00",
+      "kickoff_bangkok": "2020-05-23T21:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2020-05-23T16:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_26abe675f8f965ff",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-05-23T13:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43396515810542463,
+        "prob_draw": 0.21801271682383452,
+        "prob_away": 0.34802212507074093,
+        "prob_over_2_5": 0.7322819646678976,
+        "prob_btts_yes": 0.7256243114309404
+      }
+    }
+  ]
+}

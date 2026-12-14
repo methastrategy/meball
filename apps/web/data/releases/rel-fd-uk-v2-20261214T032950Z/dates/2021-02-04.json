@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2021-02-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_07ccd8e35c3b",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 21,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Burnley",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-03T18:00:00+00:00",
+      "kickoff_bangkok": "2021-02-04T01:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-02-03T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_350de8e8fe15953f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-03T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1555486960888465,
+        "prob_draw": 0.23427175006971257,
+        "prob_away": 0.610179553841441,
+        "prob_over_2_5": 0.49025596113998404,
+        "prob_btts_yes": 0.47026750267185635
+      }
+    },
+    {
+      "fixture_id": "fx_3615303e9c02",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 22,
+      "home_team_id": "tm_bbd8ea1d695a",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Fulham",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Fulham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-03T18:00:00+00:00",
+      "kickoff_bangkok": "2021-02-04T01:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-02-03T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4518ffc93af807f5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-03T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.28996483040068693,
+        "prob_draw": 0.2710492984667572,
+        "prob_away": 0.4389858711325559,
+        "prob_over_2_5": 0.48663568031786775,
+        "prob_btts_yes": 0.5324217029896547
+      }
+    },
+    {
+      "fixture_id": "fx_dd6dc54a9d3e",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 22,
+      "home_team_id": "tm_a3c54299658a",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Leeds",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Leeds Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-03T19:30:00+00:00",
+      "kickoff_bangkok": "2021-02-04T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-02-03T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8cbf3c66a25a1efa",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-03T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.44583636035005214,
+        "prob_draw": 0.25045954506445745,
+        "prob_away": 0.30370409458549047,
+        "prob_over_2_5": 0.5776478303494741,
+        "prob_btts_yes": 0.6038316841649758
+      }
+    },
+    {
+      "fixture_id": "fx_33fabfd8670a",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 22,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_f5aac839431c",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "West Ham",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-03T20:15:00+00:00",
+      "kickoff_bangkok": "2021-02-04T03:15:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2021-02-03T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a76ce71491d7b7d9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-03T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4495584219848885,
+        "prob_draw": 0.2585037092024118,
+        "prob_away": 0.2919378688126997,
+        "prob_over_2_5": 0.5379543156684935,
+        "prob_btts_yes": 0.5717117626882554
+      }
+    },
+    {
+      "fixture_id": "fx_9e75d1b8c77d",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 22,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-02-03T20:15:00+00:00",
+      "kickoff_bangkok": "2021-02-04T03:15:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2021-02-03T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_10bf1522ff177855",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-02-03T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6666500363550484,
+        "prob_draw": 0.20469760619093572,
+        "prob_away": 0.1286523574540159,
+        "prob_over_2_5": 0.5540811178031831,
+        "prob_btts_yes": 0.49023918908254727
+      }
+    }
+  ]
+}

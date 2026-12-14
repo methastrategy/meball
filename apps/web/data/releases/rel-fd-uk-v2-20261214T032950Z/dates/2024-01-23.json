@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-01-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0f57997311e3",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 21,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Brighton",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-01-22T19:45:00+00:00",
+      "kickoff_bangkok": "2024-01-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2024-01-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c572805eeb5c5fad",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-01-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5991538045163739,
+        "prob_draw": 0.2089775605687552,
+        "prob_away": 0.1918686349148709,
+        "prob_over_2_5": 0.5754149187518873,
+        "prob_btts_yes": 0.5538366145537401
+      }
+    }
+  ]
+}

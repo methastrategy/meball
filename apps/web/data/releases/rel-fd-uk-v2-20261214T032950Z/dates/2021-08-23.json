@@ -1,0 +1,149 @@
+{
+  "date_bangkok": "2021-08-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_4067e76eb9a8",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 1,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Bologna",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-08-22T17:30:00+00:00",
+      "kickoff_bangkok": "2021-08-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2021-08-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6925438c1b7c8493",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-08-22T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_5732866f4b26",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 1,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Udinese",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-08-22T17:30:00+00:00",
+      "kickoff_bangkok": "2021-08-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2021-08-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3facd3834728efdb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-08-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.22020283641438154,
+        "prob_draw": 0.2233025847045102,
+        "prob_away": 0.5564945788811083,
+        "prob_over_2_5": 0.647211396485482,
+        "prob_btts_yes": 0.6321206484427897
+      }
+    },
+    {
+      "fixture_id": "fx_adc76895984d",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 1,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_f880204f8685",
+      "home_team_name": "Napoli",
+      "away_team_name": "Venezia",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-08-22T19:45:00+00:00",
+      "kickoff_bangkok": "2021-08-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2021-08-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7eae67fbc014158f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-08-22T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_aff80f19413a",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 1,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_ff7bf4ff3313",
+      "home_team_name": "Roma",
+      "away_team_name": "Fiorentina",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-08-22T19:45:00+00:00",
+      "kickoff_bangkok": "2021-08-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-08-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cb3a4c5e8f9b5133",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-08-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5432450510450938,
+        "prob_draw": 0.22291958336136028,
+        "prob_away": 0.2338353655935459,
+        "prob_over_2_5": 0.6636528732134629,
+        "prob_btts_yes": 0.6504379764537491
+      }
+    }
+  ]
+}

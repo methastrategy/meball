@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-03-02",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a88daaf2e84d",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 24,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_2fe47ea2c48c",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Everton",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-01T19:45:00+00:00",
+      "kickoff_bangkok": "2023-03-02T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2023-03-01T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d428f3c3737b5ae4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-01T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7426512581991216,
+        "prob_draw": 0.165528724062371,
+        "prob_away": 0.09182001773850743,
+        "prob_over_2_5": 0.557694450869145,
+        "prob_btts_yes": 0.4470358027875579
+      }
+    },
+    {
+      "fixture_id": "fx_d5e8097e609c",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 25,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-01T20:00:00+00:00",
+      "kickoff_bangkok": "2023-03-02T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-03-01T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_250441e08048e7c7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-01T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6872286653044747,
+        "prob_draw": 0.19300081466818622,
+        "prob_away": 0.11977052002733911,
+        "prob_over_2_5": 0.5291114949763107,
+        "prob_btts_yes": 0.45401934090485124
+      }
+    }
+  ]
+}

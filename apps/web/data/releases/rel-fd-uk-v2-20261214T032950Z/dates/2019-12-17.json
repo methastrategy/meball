@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2019-12-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_eb14c56f13dc",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 16,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-16T19:45:00+00:00",
+      "kickoff_bangkok": "2019-12-17T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2019-12-16T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_32cfac63af865559",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-16T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3542579853023094,
+        "prob_draw": 0.24229282247873074,
+        "prob_away": 0.40344919221895986,
+        "prob_over_2_5": 0.6478756435327391,
+        "prob_btts_yes": 0.664710857890707
+      }
+    },
+    {
+      "fixture_id": "fx_fdcf7d1653ad",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 17,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-16T19:45:00+00:00",
+      "kickoff_bangkok": "2019-12-17T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-12-16T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_011c289892aa5c83",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-16T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4283561229674479,
+        "prob_draw": 0.2681108549499419,
+        "prob_away": 0.30353302208261024,
+        "prob_over_2_5": 0.504008510938685,
+        "prob_btts_yes": 0.5481526395138617
+      }
+    }
+  ]
+}

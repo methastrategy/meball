@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-02-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7753d50248a5",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 24,
+      "home_team_id": "tm_b4dbc07d4bd4",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Genoa",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Genoa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-11T17:00:00+00:00",
+      "kickoff_bangkok": "2024-02-12T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2024-02-11T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a99faa58d4227558",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-11T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2877762204247631,
+        "prob_draw": 0.26638385808082615,
+        "prob_away": 0.4458399214944107,
+        "prob_over_2_5": 0.48944692737001305,
+        "prob_btts_yes": 0.5054496658866403
+      }
+    },
+    {
+      "fixture_id": "fx_b673000a6f2d",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 24,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Milan",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-02-11T19:45:00+00:00",
+      "kickoff_bangkok": "2024-02-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2024-02-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c7d16abddd6dfbbb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-02-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4605228578603981,
+        "prob_draw": 0.2500324827542605,
+        "prob_away": 0.28944465938534136,
+        "prob_over_2_5": 0.5333089422163803,
+        "prob_btts_yes": 0.5495212349023724
+      }
+    }
+  ]
+}

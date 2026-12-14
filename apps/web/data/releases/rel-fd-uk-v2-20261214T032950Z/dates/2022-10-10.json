@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2022-10-10",
+  "fixtures": [
+    {
+      "fixture_id": "fx_09adabff1111",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 9,
+      "home_team_id": "tm_fcd13d020559",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Cremonese",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Cremonese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-09T17:00:00+00:00",
+      "kickoff_bangkok": "2022-10-10T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 4,
+        "observed_at": "2022-10-09T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_48f7a358b0a61d43",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-09T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.15340845584408974,
+        "prob_draw": 0.1967808395918191,
+        "prob_away": 0.6498107045640912,
+        "prob_over_2_5": 0.5811547116928931,
+        "prob_btts_yes": 0.5373693401957257
+      }
+    },
+    {
+      "fixture_id": "fx_de4a79a82d4d",
+      "competition_code": "BUNDESLIGA",
+      "season": "2022/23",
+      "matchday": 9,
+      "home_team_id": "tm_ebf7edc560ea",
+      "away_team_id": "tm_13fc87cd21fd",
+      "home_team_name": "Stuttgart",
+      "away_team_name": "Union Berlin",
+      "is_neutral_venue": false,
+      "venue": "Stuttgart Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-09T18:30:00+00:00",
+      "kickoff_bangkok": "2022-10-10T01:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2022-10-09T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_52c3e0b8f695f7b5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-09T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3045275641760142,
+        "prob_draw": 0.23108060683950335,
+        "prob_away": 0.46439182898448245,
+        "prob_over_2_5": 0.5737114273038331,
+        "prob_btts_yes": 0.5887318710663204
+      }
+    },
+    {
+      "fixture_id": "fx_fb1d8f5257bc",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 9,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_22b91cc62d60",
+      "home_team_name": "Everton",
+      "away_team_name": "Man United",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-09T19:00:00+00:00",
+      "kickoff_bangkok": "2022-10-10T02:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2022-10-09T21:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_aa9ada575077ce91",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-09T18:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.35298461483684723,
+        "prob_draw": 0.25324710275385365,
+        "prob_away": 0.3937682824092993,
+        "prob_over_2_5": 0.5242759259387999,
+        "prob_btts_yes": 0.5452639461791282
+      }
+    },
+    {
+      "fixture_id": "fx_c78b027e966c",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 9,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Roma",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-09T19:45:00+00:00",
+      "kickoff_bangkok": "2022-10-10T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-10-09T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ebf58f90f4aea0e6",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-09T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6376768229506102,
+        "prob_draw": 0.20923530550633393,
+        "prob_away": 0.1530878715430558,
+        "prob_over_2_5": 0.5444689458903996,
+        "prob_btts_yes": 0.5018118147347649
+      }
+    }
+  ]
+}

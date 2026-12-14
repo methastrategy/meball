@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-02-22",
+  "fixtures": [
+    {
+      "fixture_id": "fx_0e9acfab3a1e",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 26,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-21T18:00:00+00:00",
+      "kickoff_bangkok": "2022-02-22T01:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2022-02-21T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_02e2751d4b876c30",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-21T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.16649604424656003,
+        "prob_draw": 0.20978954563735164,
+        "prob_away": 0.6237144101160884,
+        "prob_over_2_5": 0.6279772652273343,
+        "prob_btts_yes": 0.5847850583621514
+      }
+    },
+    {
+      "fixture_id": "fx_621a1b78f5ca",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 26,
+      "home_team_id": "tm_20fb669adad7",
+      "away_team_id": "tm_59d1372acb77",
+      "home_team_name": "Bologna",
+      "away_team_name": "Spezia",
+      "is_neutral_venue": false,
+      "venue": "Bologna Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-02-21T20:00:00+00:00",
+      "kickoff_bangkok": "2022-02-22T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-02-21T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6c76b323dbe2b6d5",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-02-21T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4778581766012978,
+        "prob_draw": 0.23725301495810716,
+        "prob_away": 0.28488880844059516,
+        "prob_over_2_5": 0.6437440118410173,
+        "prob_btts_yes": 0.6518602959011047
+      }
+    }
+  ]
+}

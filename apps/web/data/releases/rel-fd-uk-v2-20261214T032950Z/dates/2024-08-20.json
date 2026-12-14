@@ -1,0 +1,112 @@
+{
+  "date_bangkok": "2024-08-20",
+  "fixtures": [
+    {
+      "fixture_id": "fx_7784e302f54d",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_9ba9b2310d70",
+      "home_team_name": "Lecce",
+      "away_team_name": "Atalanta",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-19T17:30:00+00:00",
+      "kickoff_bangkok": "2024-08-20T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2024-08-19T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_af586685a9e6fc68",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-19T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.23838779853685169,
+        "prob_draw": 0.24804469005069205,
+        "prob_away": 0.5135675114124564,
+        "prob_over_2_5": 0.5148862405641079,
+        "prob_btts_yes": 0.517947151431704
+      }
+    },
+    {
+      "fixture_id": "fx_f193bb367d49",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_2d63531ba97d",
+      "home_team_name": "Juventus",
+      "away_team_name": "Como",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-19T19:45:00+00:00",
+      "kickoff_bangkok": "2024-08-20T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2024-08-19T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cdd36b3659d1bb43",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2024-08-19T18:45:00+00:00",
+        "reason_codes": [
+          "COLD_START_AWAY"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_53c180c6585b",
+      "competition_code": "EPL",
+      "season": "2024/25",
+      "matchday": 1,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Leicester",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-08-19T20:00:00+00:00",
+      "kickoff_bangkok": "2024-08-20T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-08-19T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b28752b1bf69978e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-08-19T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36563052003480223,
+        "prob_draw": 0.23471443261450226,
+        "prob_away": 0.3996550473506955,
+        "prob_over_2_5": 0.5815393490198306,
+        "prob_btts_yes": 0.6036634165138683
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-01-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_3a5ccb228960",
+      "competition_code": "EPL",
+      "season": "2021/22",
+      "matchday": 20,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_b558b55acf93",
+      "home_team_name": "Southampton",
+      "away_team_name": "Brentford",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-11T19:45:00+00:00",
+      "kickoff_bangkok": "2022-01-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2022-01-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2044187d6177f34b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40265409512367734,
+        "prob_draw": 0.2664827062970489,
+        "prob_away": 0.3308631985792738,
+        "prob_over_2_5": 0.5190264189925465,
+        "prob_btts_yes": 0.56308987166892
+      }
+    },
+    {
+      "fixture_id": "fx_99994f1f3194",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 21,
+      "home_team_id": "tm_77902952099d",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Cagliari",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Cagliari Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-01-11T19:45:00+00:00",
+      "kickoff_bangkok": "2022-01-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-01-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e9247c934e2355e4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2022-01-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3447943791416613,
+        "prob_draw": 0.24508899599102013,
+        "prob_away": 0.4101166248673187,
+        "prob_over_2_5": 0.6338556075474094,
+        "prob_btts_yes": 0.6535473281805251
+      }
+    }
+  ]
+}

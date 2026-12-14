@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2022-10-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_6128ff9b4deb",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 10,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_21da871ce3be",
+      "home_team_name": "Brighton",
+      "away_team_name": "Nott'm Forest",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-18T19:30:00+00:00",
+      "kickoff_bangkok": "2022-10-19T02:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2022-10-18T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_009233d3cae6a6cb",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-18T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6296564572149091,
+        "prob_draw": 0.21452666657546093,
+        "prob_away": 0.15581687620963,
+        "prob_over_2_5": 0.5196911298049267,
+        "prob_btts_yes": 0.4767866540969847
+      }
+    },
+    {
+      "fixture_id": "fx_1154a7f4d447",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 10,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2022-10-18T20:15:00+00:00",
+      "kickoff_bangkok": "2022-10-19T03:15:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2022-10-18T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3c7cbe12636c4217",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2022-10-18T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5078761238502422,
+        "prob_draw": 0.2638213504898471,
+        "prob_away": 0.22830252565991077,
+        "prob_over_2_5": 0.45621424232229285,
+        "prob_btts_yes": 0.45371924565261096
+      }
+    }
+  ]
+}

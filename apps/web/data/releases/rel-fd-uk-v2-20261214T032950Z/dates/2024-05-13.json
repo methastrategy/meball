@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-05-13",
+  "fixtures": [
+    {
+      "fixture_id": "fx_bebcab4a17dc",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 36,
+      "home_team_id": "tm_cf81a197b1a1",
+      "away_team_id": "tm_e351b22bb936",
+      "home_team_name": "Juventus",
+      "away_team_name": "Salernitana",
+      "is_neutral_venue": false,
+      "venue": "Juventus Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-12T17:00:00+00:00",
+      "kickoff_bangkok": "2024-05-13T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-05-12T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_41e9d158c33d2c1c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-12T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7605353054972658,
+        "prob_draw": 0.15978122433050745,
+        "prob_away": 0.07968347017222666,
+        "prob_over_2_5": 0.5602200778302793,
+        "prob_btts_yes": 0.4344281126311619
+      }
+    },
+    {
+      "fixture_id": "fx_86552ae57e99",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 30,
+      "home_team_id": "tm_2a8ba0566f1e",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Bochum",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Bochum Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-12T18:30:00+00:00",
+      "kickoff_bangkok": "2024-05-13T01:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 5,
+        "observed_at": "2024-05-12T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_cd40419345e04c4a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-12T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.16542440945363224,
+        "prob_draw": 0.1739182054902626,
+        "prob_away": 0.6606573850561053,
+        "prob_over_2_5": 0.6541342119505186,
+        "prob_btts_yes": 0.6131397014269159
+      }
+    },
+    {
+      "fixture_id": "fx_e86221545e60",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 36,
+      "home_team_id": "tm_9ba9b2310d70",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Atalanta",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Atalanta Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-12T19:45:00+00:00",
+      "kickoff_bangkok": "2024-05-13T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-05-12T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_847be217178c651b",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-12T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.48747220755592957,
+        "prob_draw": 0.2443753146911506,
+        "prob_away": 0.26815247775291995,
+        "prob_over_2_5": 0.5403412308549884,
+        "prob_btts_yes": 0.5517776873226871
+      }
+    }
+  ]
+}

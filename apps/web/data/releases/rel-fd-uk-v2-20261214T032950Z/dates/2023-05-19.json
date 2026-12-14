@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-05-19",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ac7e2ae3c759",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 36,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_fa2fe357ae08",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Brighton",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-05-18T19:30:00+00:00",
+      "kickoff_bangkok": "2023-05-19T02:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 1,
+        "observed_at": "2023-05-18T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c31b473def2d0282",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-05-18T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4678500166941807,
+        "prob_draw": 0.2435868387008461,
+        "prob_away": 0.28856314460497323,
+        "prob_over_2_5": 0.5374828432375018,
+        "prob_btts_yes": 0.550959692502331
+      }
+    }
+  ]
+}

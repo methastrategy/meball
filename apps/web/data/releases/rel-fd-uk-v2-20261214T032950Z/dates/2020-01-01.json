@@ -1,0 +1,180 @@
+{
+  "date_bangkok": "2020-01-01",
+  "fixtures": [
+    {
+      "fixture_id": "fx_70801b600a3d",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_93e104d3cd6e",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Burnley",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Burnley Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T12:30:00+00:00",
+      "kickoff_bangkok": "2020-01-01T19:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-01-01T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6d9acdd6a237b0fa",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.449624244570114,
+        "prob_draw": 0.25272342006008064,
+        "prob_away": 0.29765233536980534,
+        "prob_over_2_5": 0.5650744378142237,
+        "prob_btts_yes": 0.5932602018664568
+      }
+    },
+    {
+      "fixture_id": "fx_cefc95302dfd",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 20,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Brighton",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T12:30:00+00:00",
+      "kickoff_bangkok": "2020-01-01T19:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-01-01T14:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_e786a83d100e53bf",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T11:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.33482628279445553,
+        "prob_draw": 0.25762729460719225,
+        "prob_away": 0.4075464225983524,
+        "prob_over_2_5": 0.5573874874435895,
+        "prob_btts_yes": 0.5926747875289385
+      }
+    },
+    {
+      "fixture_id": "fx_2e5c13bc24fa",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T15:00:00+00:00",
+      "kickoff_bangkok": "2020-01-01T22:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-01-01T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_62476e4eba7c1c65",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.24487427210434823,
+        "prob_draw": 0.24312324945420374,
+        "prob_away": 0.5120024784414481,
+        "prob_over_2_5": 0.5692360891560251,
+        "prob_btts_yes": 0.5815953469061682
+      }
+    },
+    {
+      "fixture_id": "fx_33c86efaf894",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_13b14aa8840b",
+      "home_team_name": "Southampton",
+      "away_team_name": "Tottenham",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T15:00:00+00:00",
+      "kickoff_bangkok": "2020-01-01T22:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2020-01-01T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_82b8cc40d3aed64d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36516469966756937,
+        "prob_draw": 0.24663611325634013,
+        "prob_away": 0.3881991870760905,
+        "prob_over_2_5": 0.610838178240631,
+        "prob_btts_yes": 0.6349861877110554
+      }
+    },
+    {
+      "fixture_id": "fx_3a7ab016702b",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 21,
+      "home_team_id": "tm_ac39dd82fb72",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Watford",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Watford Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-01-01T15:00:00+00:00",
+      "kickoff_bangkok": "2020-01-01T22:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2020-01-01T17:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8bcec701ad5e78b3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-01-01T14:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.30470754558702284,
+        "prob_draw": 0.2691837203552593,
+        "prob_away": 0.426108734057718,
+        "prob_over_2_5": 0.5001729686257732,
+        "prob_btts_yes": 0.5454185298522055
+      }
+    }
+  ]
+}

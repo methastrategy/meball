@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-05-12",
+  "fixtures": [
+    {
+      "fixture_id": "fx_a8ddf53945e2",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 35,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_a9fd0bac49d1",
+      "home_team_name": "Man United",
+      "away_team_name": "Leicester",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-11T18:00:00+00:00",
+      "kickoff_bangkok": "2021-05-12T01:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2021-05-11T20:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_af42ef1368fbef1e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-11T17:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5325923717195955,
+        "prob_draw": 0.2424815916021697,
+        "prob_away": 0.22492603667823488,
+        "prob_over_2_5": 0.5524002950959958,
+        "prob_btts_yes": 0.5607906891464303
+      }
+    },
+    {
+      "fixture_id": "fx_7e3de8455742",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 35,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Napoli",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-11T19:45:00+00:00",
+      "kickoff_bangkok": "2021-05-12T02:45:00+07:00",
+      "result": {
+        "home_goals": 5,
+        "away_goals": 1,
+        "observed_at": "2021-05-11T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b47c15d922c49a93",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-11T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6700653213531612,
+        "prob_draw": 0.1866980037173885,
+        "prob_away": 0.14323667492945022,
+        "prob_over_2_5": 0.6834283778698331,
+        "prob_btts_yes": 0.6069718688545871
+      }
+    },
+    {
+      "fixture_id": "fx_b0850bb9f731",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 35,
+      "home_team_id": "tm_a729d9273c84",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Southampton",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Southampton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-05-11T20:15:00+00:00",
+      "kickoff_bangkok": "2021-05-12T03:15:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2021-05-11T22:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_642fdfed744085d9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-05-11T19:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4641491783343669,
+        "prob_draw": 0.264287834605714,
+        "prob_away": 0.2715629870599191,
+        "prob_over_2_5": 0.5032006108416716,
+        "prob_btts_yes": 0.54068325174613
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2024-04-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ec59489610e3",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 33,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Roma",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-22T17:30:00+00:00",
+      "kickoff_bangkok": "2024-04-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2024-04-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_dc5d7e6f4bf8e9f4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4328893070303732,
+        "prob_draw": 0.2697578454892231,
+        "prob_away": 0.29735284748040375,
+        "prob_over_2_5": 0.4836418658649286,
+        "prob_btts_yes": 0.5012218998421641
+      }
+    },
+    {
+      "fixture_id": "fx_c86db78a8cc0",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 33,
+      "home_team_id": "tm_85520f56ac4f",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Milan",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Milan Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-22T19:45:00+00:00",
+      "kickoff_bangkok": "2024-04-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2024-04-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_49551d6b4db4239a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3135506846003294,
+        "prob_draw": 0.25285497376138866,
+        "prob_away": 0.43359434163828187,
+        "prob_over_2_5": 0.5326478501879086,
+        "prob_btts_yes": 0.5527187420119307
+      }
+    }
+  ]
+}

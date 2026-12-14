@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2024-04-25",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ea3427f3c3dc",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 34,
+      "home_team_id": "tm_70f12b0b3f78",
+      "away_team_id": "tm_9ee1ab15d277",
+      "home_team_name": "Wolves",
+      "away_team_name": "Bournemouth",
+      "is_neutral_venue": false,
+      "venue": "Wolves Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-24T19:45:00+00:00",
+      "kickoff_bangkok": "2024-04-25T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2024-04-24T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c460f53d074c9133",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-24T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4536395835252087,
+        "prob_draw": 0.23634665114588077,
+        "prob_away": 0.3100137653289105,
+        "prob_over_2_5": 0.5660943198007724,
+        "prob_btts_yes": 0.5831976179102191
+      }
+    },
+    {
+      "fixture_id": "fx_0dcaabcd70c1",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 34,
+      "home_team_id": "tm_e76ce25d3de5",
+      "away_team_id": "tm_013c89cc43d1",
+      "home_team_name": "Crystal Palace",
+      "away_team_name": "Newcastle",
+      "is_neutral_venue": false,
+      "venue": "Crystal Palace Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-24T20:00:00+00:00",
+      "kickoff_bangkok": "2024-04-25T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-04-24T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_c793ac4594486ebd",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-24T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34041875913051745,
+        "prob_draw": 0.23559927394131802,
+        "prob_away": 0.42398196692816453,
+        "prob_over_2_5": 0.5756437907185288,
+        "prob_btts_yes": 0.5962836770135622
+      }
+    },
+    {
+      "fixture_id": "fx_2d9a00fcf031",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 34,
+      "home_team_id": "tm_2fe47ea2c48c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Everton",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Everton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-24T20:00:00+00:00",
+      "kickoff_bangkok": "2024-04-25T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2024-04-24T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_28817e0b150c472d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-24T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.1850331166362982,
+        "prob_draw": 0.20827216445851207,
+        "prob_away": 0.6066947189051898,
+        "prob_over_2_5": 0.5705525403436073,
+        "prob_btts_yes": 0.5452600967370285
+      }
+    },
+    {
+      "fixture_id": "fx_8d533fd2d3b6",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 34,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_3a6cd26c1357",
+      "home_team_name": "Man United",
+      "away_team_name": "Sheffield United",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-04-24T20:00:00+00:00",
+      "kickoff_bangkok": "2024-04-25T03:00:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 2,
+        "observed_at": "2024-04-24T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_006be84aa01c94c8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-04-24T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.7664330507964625,
+        "prob_draw": 0.13784004518629073,
+        "prob_away": 0.0957269040172468,
+        "prob_over_2_5": 0.665226633786315,
+        "prob_btts_yes": 0.5578147859921865
+      }
+    }
+  ]
+}

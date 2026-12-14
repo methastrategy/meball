@@ -1,0 +1,12 @@
+{
+  "experiments": [
+    {
+      "experiment_id": "exp-fd-uk-v2",
+      "dataset_version": "fd-uk-v2",
+      "created_at": "2026-12-14T03:29:47.421672+00:00",
+      "issuance_mode": "HISTORICAL_REPLAY",
+      "resolved": 3064,
+      "abstained": 268
+    }
+  ]
+}

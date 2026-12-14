@@ -1,0 +1,102 @@
+{
+  "fixture": {
+    "fixture_id": "fx_3baab857c859",
+    "provider_fixture_id": "2122_I1_0036_20210919_Venezia_Spezia",
+    "source_id": "football_data_uk",
+    "competition_code": "SERIE_A",
+    "season": "2021/22",
+    "matchday": 4,
+    "home_team_id": "tm_f880204f8685",
+    "away_team_id": "tm_59d1372acb77",
+    "home_team_name": "Venezia",
+    "away_team_name": "Spezia",
+    "is_neutral_venue": false,
+    "created_at": "2021-09-12T14:00:00Z"
+  },
+  "latest_schedule": {
+    "revision_id": "frev_f8cfffcf580d",
+    "fixture_id": "fx_3baab857c859",
+    "kickoff_utc": "2021-09-19T14:00:00Z",
+    "status": "FINISHED",
+    "venue": "Venezia Stadium",
+    "is_neutral_venue": false,
+    "observed_at": "2021-09-12T14:00:00Z",
+    "effective_from": "2021-09-12T14:00:00Z",
+    "revision_seq": 1,
+    "reason": "football_data_uk_csv"
+  },
+  "kickoff_bangkok": "2021-09-19T21:00:00+07:00",
+  "latest_result": {
+    "revision_id": "rrev_7823872951ba",
+    "fixture_id": "fx_3baab857c859",
+    "home_goals": 1,
+    "away_goals": 2,
+    "home_shots": 14,
+    "away_shots": 12,
+    "home_sot": 3,
+    "away_sot": 3,
+    "observed_at": "2021-09-19T16:00:00Z",
+    "effective_from": "2021-09-19T16:00:00Z",
+    "revision_seq": 1,
+    "is_regulation_time": true,
+    "reason": "football_data_uk_ft"
+  },
+  "fixture_revisions": [
+    {
+      "revision_id": "frev_f8cfffcf580d",
+      "fixture_id": "fx_3baab857c859",
+      "kickoff_utc": "2021-09-19T14:00:00Z",
+      "status": "FINISHED",
+      "venue": "Venezia Stadium",
+      "is_neutral_venue": false,
+      "observed_at": "2021-09-12T14:00:00Z",
+      "effective_from": "2021-09-12T14:00:00Z",
+      "revision_seq": 1,
+      "reason": "football_data_uk_csv"
+    }
+  ],
+  "result_revisions": [
+    {
+      "revision_id": "rrev_7823872951ba",
+      "fixture_id": "fx_3baab857c859",
+      "home_goals": 1,
+      "away_goals": 2,
+      "home_shots": null,
+      "away_shots": null,
+      "home_sot": null,
+      "away_sot": null,
+      "observed_at": "2021-09-19T16:00:00Z",
+      "effective_from": "2021-09-19T16:00:00Z",
+      "revision_seq": 1,
+      "is_regulation_time": true,
+      "reason": "football_data_uk_ft"
+    }
+  ],
+  "forecast": {
+    "forecast_id": "fc_efd0015e0d34007b",
+    "fixture_id": "fx_3baab857c859",
+    "dataset_version": "fd-uk-v2",
+    "model_id": "D03",
+    "issuance_mode": "HISTORICAL_REPLAY",
+    "disposition": "ABSTAIN",
+    "calibration_status": "UNVALIDATED_RESEARCH",
+    "data_cutoff_at": "2021-09-19T13:00:00Z",
+    "observed_at": "2021-09-19T13:00:00Z",
+    "effective_from": "2021-09-19T13:00:00Z",
+    "input_manifest_hash": "a8ffb17618dd9015db2a413aa3afaf394a96e35e6fa15990d57105338e34ac25",
+    "home_elo": 1489.33,
+    "away_elo": 1428.22,
+    "lambda_home": null,
+    "lambda_away": null,
+    "home_history_count": 3,
+    "away_history_count": 41,
+    "coverage": 0.8,
+    "confidence_tier": "ABSTAIN",
+    "recommended_pick": "ABSTAIN",
+    "market_anchor_used": false,
+    "reason_codes": [
+      "COLD_START_HOME"
+    ],
+    "probabilities": null
+  }
+}

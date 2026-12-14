@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2021-03-17",
+  "fixtures": [
+    {
+      "fixture_id": "fx_58d3ea18069e",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 27,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_09fac220f0c7",
+      "home_team_name": "Torino",
+      "away_team_name": "Sassuolo",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-03-17T14:00:00+00:00",
+      "kickoff_bangkok": "2021-03-17T21:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 2,
+        "observed_at": "2021-03-17T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_28b0ee4511d26df3",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-03-17T13:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.3733158587483575,
+        "prob_draw": 0.23080288893080253,
+        "prob_away": 0.39588125232084,
+        "prob_over_2_5": 0.7012779624349949,
+        "prob_btts_yes": 0.7058914952786505
+      }
+    }
+  ]
+}

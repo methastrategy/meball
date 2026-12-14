@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2025-04-29",
+  "fixtures": [
+    {
+      "fixture_id": "fx_4c34c3e9cf6f",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 34,
+      "home_team_id": "tm_18413d7f9cbd",
+      "away_team_id": "tm_20fb669adad7",
+      "home_team_name": "Udinese",
+      "away_team_name": "Bologna",
+      "is_neutral_venue": false,
+      "venue": "Udinese Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-28T17:30:00+00:00",
+      "kickoff_bangkok": "2025-04-29T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2025-04-28T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_fbef6579352a1b96",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-28T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2526001672312443,
+        "prob_draw": 0.2666009055062204,
+        "prob_away": 0.48079892726253526,
+        "prob_over_2_5": 0.47531971099237885,
+        "prob_btts_yes": 0.4833342592790601
+      }
+    },
+    {
+      "fixture_id": "fx_0df173c66d73",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 34,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_77902952099d",
+      "home_team_name": "Verona",
+      "away_team_name": "Cagliari",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-28T19:45:00+00:00",
+      "kickoff_bangkok": "2025-04-29T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2025-04-28T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9ad8cbe95d4d127f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-28T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.40533482344294564,
+        "prob_draw": 0.27938733018663753,
+        "prob_away": 0.3152778463704169,
+        "prob_over_2_5": 0.46356777739711336,
+        "prob_btts_yes": 0.48320274775790545
+      }
+    },
+    {
+      "fixture_id": "fx_a0dfbf028efc",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 34,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_50b0442fbcdc",
+      "home_team_name": "Lazio",
+      "away_team_name": "Parma",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2025-04-28T19:45:00+00:00",
+      "kickoff_bangkok": "2025-04-29T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 2,
+        "observed_at": "2025-04-28T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_5d3078b8800b0729",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2025-04-28T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6336925921229062,
+        "prob_draw": 0.21425532854105162,
+        "prob_away": 0.15205207933604226,
+        "prob_over_2_5": 0.5293078573213474,
+        "prob_btts_yes": 0.486482202652615
+      }
+    }
+  ]
+}

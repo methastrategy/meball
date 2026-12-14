@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-11-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_413b3739c178",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 12,
+      "home_team_id": "tm_f0c0b8f641f6",
+      "away_team_id": "tm_33f609141dd1",
+      "home_team_name": "Monza",
+      "away_team_name": "Lazio",
+      "is_neutral_venue": false,
+      "venue": "Monza Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-10T17:00:00+00:00",
+      "kickoff_bangkok": "2024-11-11T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2024-11-10T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a7e7322a5f57ceab",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-10T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.26343896355305185,
+        "prob_draw": 0.26429193583544264,
+        "prob_away": 0.4722691006115055,
+        "prob_over_2_5": 0.4857899834610035,
+        "prob_btts_yes": 0.49657659165134077
+      }
+    },
+    {
+      "fixture_id": "fx_6bd660b2cd85",
+      "competition_code": "BUNDESLIGA",
+      "season": "2024/25",
+      "matchday": 9,
+      "home_team_id": "tm_6728fbd4bf94",
+      "away_team_id": "tm_b33a7b81f804",
+      "home_team_name": "Heidenheim",
+      "away_team_name": "Wolfsburg",
+      "is_neutral_venue": false,
+      "venue": "Heidenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-10T18:30:00+00:00",
+      "kickoff_bangkok": "2024-11-11T01:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2024-11-10T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7317d1153f002020",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-10T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5192817941827741,
+        "prob_draw": 0.21560347140036842,
+        "prob_away": 0.26511473441685746,
+        "prob_over_2_5": 0.6051058699902605,
+        "prob_btts_yes": 0.6109191577449984
+      }
+    },
+    {
+      "fixture_id": "fx_37a1a61a3965",
+      "competition_code": "SERIE_A",
+      "season": "2024/25",
+      "matchday": 12,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Inter",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-11-10T19:45:00+00:00",
+      "kickoff_bangkok": "2024-11-11T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2024-11-10T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_960a280b7adf1b2a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-11-10T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5787578704670246,
+        "prob_draw": 0.22775207730944552,
+        "prob_away": 0.19349005222352986,
+        "prob_over_2_5": 0.5362818868821315,
+        "prob_btts_yes": 0.5195815467620675
+      }
+    }
+  ]
+}

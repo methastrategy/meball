@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2023-12-04",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2050b5c75b00",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 14,
+      "home_team_id": "tm_09fac220f0c7",
+      "away_team_id": "tm_4bec8f915fe1",
+      "home_team_name": "Sassuolo",
+      "away_team_name": "Roma",
+      "is_neutral_venue": false,
+      "venue": "Sassuolo Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-03T17:00:00+00:00",
+      "kickoff_bangkok": "2023-12-04T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2023-12-03T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d36b97d15a19e336",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-03T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.325486291240964,
+        "prob_draw": 0.25164622681145465,
+        "prob_away": 0.42286748194758145,
+        "prob_over_2_5": 0.5386623238918163,
+        "prob_btts_yes": 0.5601342718354091
+      }
+    },
+    {
+      "fixture_id": "fx_65b9b78bf77d",
+      "competition_code": "BUNDESLIGA",
+      "season": "2023/24",
+      "matchday": 12,
+      "home_team_id": "tm_664a898d5188",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Augsburg",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Augsburg Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-03T18:30:00+00:00",
+      "kickoff_bangkok": "2023-12-04T01:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2023-12-03T20:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a143785ea1013878",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-03T17:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36714863034205036,
+        "prob_draw": 0.22459711459683673,
+        "prob_away": 0.40825425506111285,
+        "prob_over_2_5": 0.6083947368619389,
+        "prob_btts_yes": 0.6295594470866404
+      }
+    },
+    {
+      "fixture_id": "fx_a46afc976d39",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 14,
+      "home_team_id": "tm_ae69ccdae02d",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Napoli",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Napoli Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-12-03T19:45:00+00:00",
+      "kickoff_bangkok": "2023-12-04T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2023-12-03T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_feeec5126be76e7f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-12-03T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.41601880997928053,
+        "prob_draw": 0.25755733507031875,
+        "prob_away": 0.32642385495040077,
+        "prob_over_2_5": 0.522333607276639,
+        "prob_btts_yes": 0.5438130241352727
+      }
+    }
+  ]
+}

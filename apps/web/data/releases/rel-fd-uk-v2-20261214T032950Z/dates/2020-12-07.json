@@ -1,0 +1,145 @@
+{
+  "date_bangkok": "2020-12-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_296c55addfc3",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_c6c9f4a186a3",
+      "away_team_id": "tm_e0787f10e930",
+      "home_team_name": "Schalke 04",
+      "away_team_name": "Leverkusen",
+      "is_neutral_venue": false,
+      "venue": "Schalke 04 Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-06T17:00:00+00:00",
+      "kickoff_bangkok": "2020-12-07T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 3,
+        "observed_at": "2020-12-06T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_48071e935055c289",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-06T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.15851484328459162,
+        "prob_draw": 0.18478611718471488,
+        "prob_away": 0.6566990395306935,
+        "prob_over_2_5": 0.6976157006718995,
+        "prob_btts_yes": 0.6273954733292005
+      }
+    },
+    {
+      "fixture_id": "fx_db60fcf9c53c",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 10,
+      "home_team_id": "tm_a61853813c21",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Crotone",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Crotone Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-06T17:00:00+00:00",
+      "kickoff_bangkok": "2020-12-07T00:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 4,
+        "observed_at": "2020-12-06T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9310cd10f79f153c",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-06T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.18779305473762933,
+        "prob_draw": 0.21491868379476173,
+        "prob_away": 0.5972882614676089,
+        "prob_over_2_5": 0.640455814613258,
+        "prob_btts_yes": 0.6092070949336497
+      }
+    },
+    {
+      "fixture_id": "fx_09480e5eab08",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 11,
+      "home_team_id": "tm_f339b0f90278",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Liverpool",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Liverpool Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-06T19:15:00+00:00",
+      "kickoff_bangkok": "2020-12-07T02:15:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2020-12-06T21:15:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_01019ec81b94ff8f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-06T18:15:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5629188631622618,
+        "prob_draw": 0.24048679525185604,
+        "prob_away": 0.1965943415858822,
+        "prob_over_2_5": 0.527222060557699,
+        "prob_btts_yes": 0.5272418632555979
+      }
+    },
+    {
+      "fixture_id": "fx_2f01a44079d4",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 10,
+      "home_team_id": "tm_0c08e28f910f",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Sampdoria",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Sampdoria Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-06T19:45:00+00:00",
+      "kickoff_bangkok": "2020-12-07T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-12-06T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_0a9fadad09223b74",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-06T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.23917682421316996,
+        "prob_draw": 0.22205299789097468,
+        "prob_away": 0.5387701778958555,
+        "prob_over_2_5": 0.6727297523755915,
+        "prob_btts_yes": 0.6593885432224613
+      }
+    }
+  ]
+}

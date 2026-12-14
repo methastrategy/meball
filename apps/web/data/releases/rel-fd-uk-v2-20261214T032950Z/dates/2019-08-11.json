@@ -1,0 +1,161 @@
+{
+  "date_bangkok": "2019-08-11",
+  "fixtures": [
+    {
+      "fixture_id": "fx_4753e7e22905",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_7736c091344c",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Aston Villa",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-10T17:30:00+00:00",
+      "kickoff_bangkok": "2019-08-11T00:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2019-08-10T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3ceb57c45bf8db29",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-10T16:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_5ca5afcaea9c",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Leicester",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-11T14:00:00+00:00",
+      "kickoff_bangkok": "2019-08-11T21:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2019-08-11T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7d97c04c2b368c09",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-11T13:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_d614f9051585",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_013c89cc43d1",
+      "away_team_id": "tm_0ad6b1a196a7",
+      "home_team_name": "Newcastle",
+      "away_team_name": "Arsenal",
+      "is_neutral_venue": false,
+      "venue": "Newcastle Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-11T14:00:00+00:00",
+      "kickoff_bangkok": "2019-08-11T21:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 1,
+        "observed_at": "2019-08-11T16:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d35e3461d39c7b5e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-11T13:00:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    },
+    {
+      "fixture_id": "fx_4606787a548e",
+      "competition_code": "EPL",
+      "season": "2019/20",
+      "matchday": 1,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_2b9f21caeb8d",
+      "home_team_name": "Man United",
+      "away_team_name": "Chelsea",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-08-11T16:30:00+00:00",
+      "kickoff_bangkok": "2019-08-11T23:30:00+07:00",
+      "result": {
+        "home_goals": 4,
+        "away_goals": 0,
+        "observed_at": "2019-08-11T18:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_428a09ae0f8e812a",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "ABSTAIN",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-08-11T15:30:00+00:00",
+        "reason_codes": [
+          "COLD_START_HOME",
+          "COLD_START_AWAY",
+          "LOW_COVERAGE"
+        ],
+        "prob_home": null,
+        "prob_draw": null,
+        "prob_away": null,
+        "prob_over_2_5": null,
+        "prob_btts_yes": null
+      }
+    }
+  ]
+}

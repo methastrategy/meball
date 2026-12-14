@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2024-05-14",
+  "fixtures": [
+    {
+      "fixture_id": "fx_ff51c857a522",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 36,
+      "home_team_id": "tm_f18d4a07b559",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Lecce",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Lecce Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-13T17:30:00+00:00",
+      "kickoff_bangkok": "2024-05-14T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2024-05-13T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6487a441c177b657",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-13T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.43770542399246587,
+        "prob_draw": 0.2716873060668312,
+        "prob_away": 0.2906072699407031,
+        "prob_over_2_5": 0.4769473252453116,
+        "prob_btts_yes": 0.4934049242570996
+      }
+    },
+    {
+      "fixture_id": "fx_2f169e43b39d",
+      "competition_code": "SERIE_A",
+      "season": "2023/24",
+      "matchday": 36,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_f0c0b8f641f6",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Monza",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-13T19:45:00+00:00",
+      "kickoff_bangkok": "2024-05-14T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2024-05-13T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_40a8fc7140ea0d31",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-13T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5622734247321415,
+        "prob_draw": 0.2381778649737347,
+        "prob_away": 0.19954871029412377,
+        "prob_over_2_5": 0.5136358784090699,
+        "prob_btts_yes": 0.5007082521173001
+      }
+    },
+    {
+      "fixture_id": "fx_373c6b134ea8",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 37,
+      "home_team_id": "tm_7736c091344c",
+      "away_team_id": "tm_f339b0f90278",
+      "home_team_name": "Aston Villa",
+      "away_team_name": "Liverpool",
+      "is_neutral_venue": false,
+      "venue": "Aston Villa Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-13T20:00:00+00:00",
+      "kickoff_bangkok": "2024-05-14T03:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 3,
+        "observed_at": "2024-05-13T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_7751e0fe6b7ed051",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-13T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.32755638299164613,
+        "prob_draw": 0.22789145085804355,
+        "prob_away": 0.44455216615031046,
+        "prob_over_2_5": 0.5973555304825011,
+        "prob_btts_yes": 0.6165455690397309
+      }
+    }
+  ]
+}

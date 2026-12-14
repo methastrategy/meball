@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-02-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_560e4313cc80",
+      "competition_code": "EPL",
+      "season": "2022/23",
+      "matchday": 23,
+      "home_team_id": "tm_0ad6b1a196a7",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Arsenal",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Arsenal Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-02-15T19:30:00+00:00",
+      "kickoff_bangkok": "2023-02-16T02:30:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 3,
+        "observed_at": "2023-02-15T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_ea52f7a2061932a9",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-02-15T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.34605230897294986,
+        "prob_draw": 0.2555069531890506,
+        "prob_away": 0.39844073783799944,
+        "prob_over_2_5": 0.5171597500519133,
+        "prob_btts_yes": 0.537674906616594
+      }
+    }
+  ]
+}

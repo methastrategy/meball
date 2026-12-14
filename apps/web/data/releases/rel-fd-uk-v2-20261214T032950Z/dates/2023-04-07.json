@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-04-07",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8259d8aa4756",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 29,
+      "home_team_id": "tm_e351b22bb936",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Salernitana",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Salernitana Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-04-07T16:00:00+00:00",
+      "kickoff_bangkok": "2023-04-07T23:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2023-04-07T18:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_2e30fd7a9ca5b79f",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-04-07T15:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.18884108565196386,
+        "prob_draw": 0.2198678784475943,
+        "prob_away": 0.5912910359004419,
+        "prob_over_2_5": 0.5538857796801969,
+        "prob_btts_yes": 0.5341217429545966
+      }
+    }
+  ]
+}

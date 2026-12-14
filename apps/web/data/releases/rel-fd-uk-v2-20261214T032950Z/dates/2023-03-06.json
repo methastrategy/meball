@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2023-03-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_bf7e5ab98268",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 25,
+      "home_team_id": "tm_2e28f390c472",
+      "away_team_id": "tm_f18d4a07b559",
+      "home_team_name": "Inter",
+      "away_team_name": "Lecce",
+      "is_neutral_venue": false,
+      "venue": "Inter Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-05T17:00:00+00:00",
+      "kickoff_bangkok": "2023-03-06T00:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 0,
+        "observed_at": "2023-03-05T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_b5e9abdcbb60e716",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-05T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6909102498297361,
+        "prob_draw": 0.18940457182367632,
+        "prob_away": 0.11968517834658757,
+        "prob_over_2_5": 0.5526718827693691,
+        "prob_btts_yes": 0.47983291954514184
+      }
+    },
+    {
+      "fixture_id": "fx_31759e942a03",
+      "competition_code": "SERIE_A",
+      "season": "2022/23",
+      "matchday": 25,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_cf81a197b1a1",
+      "home_team_name": "Roma",
+      "away_team_name": "Juventus",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-03-05T19:45:00+00:00",
+      "kickoff_bangkok": "2023-03-06T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-03-05T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_63fc5396c7a18331",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-03-05T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.39430440319163623,
+        "prob_draw": 0.2677950751711469,
+        "prob_away": 0.33790052163721696,
+        "prob_over_2_5": 0.49634916202060764,
+        "prob_btts_yes": 0.518392122099493
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2024-05-15",
+  "fixtures": [
+    {
+      "fixture_id": "fx_e43d19bd6bd6",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 37,
+      "home_team_id": "tm_13b14aa8840b",
+      "away_team_id": "tm_be98a7dea9e2",
+      "home_team_name": "Tottenham",
+      "away_team_name": "Man City",
+      "is_neutral_venue": false,
+      "venue": "Tottenham Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2024-05-14T20:00:00+00:00",
+      "kickoff_bangkok": "2024-05-15T03:00:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2024-05-14T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8bd6120446e2e3e8",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2024-05-14T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.20032224490274542,
+        "prob_draw": 0.1994616817869937,
+        "prob_away": 0.600216073310261,
+        "prob_over_2_5": 0.6139308220622266,
+        "prob_btts_yes": 0.5957937922555161
+      }
+    }
+  ]
+}

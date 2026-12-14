@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2023-08-15",
+  "fixtures": [
+    {
+      "fixture_id": "fx_57f1718fb263",
+      "competition_code": "EPL",
+      "season": "2023/24",
+      "matchday": 1,
+      "home_team_id": "tm_22b91cc62d60",
+      "away_team_id": "tm_70f12b0b3f78",
+      "home_team_name": "Man United",
+      "away_team_name": "Wolves",
+      "is_neutral_venue": false,
+      "venue": "Man United Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2023-08-14T20:00:00+00:00",
+      "kickoff_bangkok": "2023-08-15T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2023-08-14T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_09828caab0b3d339",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "CALIBRATED",
+        "data_cutoff_at": "2023-08-14T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6590192663197977,
+        "prob_draw": 0.20112686926262432,
+        "prob_away": 0.13985386441757805,
+        "prob_over_2_5": 0.5364022488919417,
+        "prob_btts_yes": 0.4800827217894468
+      }
+    }
+  ]
+}

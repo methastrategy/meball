@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2019-12-16",
+  "fixtures": [
+    {
+      "fixture_id": "fx_2dfe3308c092",
+      "competition_code": "BUNDESLIGA",
+      "season": "2019/20",
+      "matchday": 14,
+      "home_team_id": "tm_c6c9f4a186a3",
+      "away_team_id": "tm_cbdf17dcbdbf",
+      "home_team_name": "Schalke 04",
+      "away_team_name": "Ein Frankfurt",
+      "is_neutral_venue": false,
+      "venue": "Schalke 04 Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-15T17:00:00+00:00",
+      "kickoff_bangkok": "2019-12-16T00:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 0,
+        "observed_at": "2019-12-15T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_4ee2f786273e9ac4",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-15T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5108946014769858,
+        "prob_draw": 0.2108244882623307,
+        "prob_away": 0.27828091026068347,
+        "prob_over_2_5": 0.7313738329421795,
+        "prob_btts_yes": 0.7132527517045151
+      }
+    },
+    {
+      "fixture_id": "fx_aeef3114419c",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 16,
+      "home_team_id": "tm_4bec8f915fe1",
+      "away_team_id": "tm_3285737d9acb",
+      "home_team_name": "Roma",
+      "away_team_name": "Spal",
+      "is_neutral_venue": false,
+      "venue": "Roma Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-15T17:00:00+00:00",
+      "kickoff_bangkok": "2019-12-16T00:00:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2019-12-15T19:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d6d5b64e32ac92df",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-15T16:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.627982964373682,
+        "prob_draw": 0.2216641712807322,
+        "prob_away": 0.15035286434558567,
+        "prob_over_2_5": 0.5494956586293062,
+        "prob_btts_yes": 0.5129195426437018
+      }
+    },
+    {
+      "fixture_id": "fx_fdbe2a43dca2",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 16,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_2e28f390c472",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Inter",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2019-12-15T19:45:00+00:00",
+      "kickoff_bangkok": "2019-12-16T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2019-12-15T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_9477e539f4e35ce2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2019-12-15T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.2625542469618991,
+        "prob_draw": 0.25383174252008534,
+        "prob_away": 0.48361401051801556,
+        "prob_over_2_5": 0.5592506688747776,
+        "prob_btts_yes": 0.5830671395892219
+      }
+    }
+  ]
+}

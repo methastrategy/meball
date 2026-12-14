@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2020-12-08",
+  "fixtures": [
+    {
+      "fixture_id": "fx_178e55181ff1",
+      "competition_code": "BUNDESLIGA",
+      "season": "2020/21",
+      "matchday": 9,
+      "home_team_id": "tm_d685fb873787",
+      "away_team_id": "tm_664a898d5188",
+      "home_team_name": "Hoffenheim",
+      "away_team_name": "Augsburg",
+      "is_neutral_venue": false,
+      "venue": "Hoffenheim Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-07T19:30:00+00:00",
+      "kickoff_bangkok": "2020-12-08T02:30:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 1,
+        "observed_at": "2020-12-07T21:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_a29875ce3e01172d",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-07T18:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5232229514665252,
+        "prob_draw": 0.21677659571884553,
+        "prob_away": 0.26000045281462925,
+        "prob_over_2_5": 0.6894428439957345,
+        "prob_btts_yes": 0.6758078193345346
+      }
+    },
+    {
+      "fixture_id": "fx_381c2c48a489",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 10,
+      "home_team_id": "tm_ff7bf4ff3313",
+      "away_team_id": "tm_b4dbc07d4bd4",
+      "home_team_name": "Fiorentina",
+      "away_team_name": "Genoa",
+      "is_neutral_venue": false,
+      "venue": "Fiorentina Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-07T19:45:00+00:00",
+      "kickoff_bangkok": "2020-12-08T02:45:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 1,
+        "observed_at": "2020-12-07T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8f883dbb5f0a3215",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-07T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.5587915227357758,
+        "prob_draw": 0.2290893084172479,
+        "prob_away": 0.21211916884697637,
+        "prob_over_2_5": 0.6132339472173204,
+        "prob_btts_yes": 0.6028362170568338
+      }
+    },
+    {
+      "fixture_id": "fx_aa94c331937e",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 11,
+      "home_team_id": "tm_fa2fe357ae08",
+      "away_team_id": "tm_a729d9273c84",
+      "home_team_name": "Brighton",
+      "away_team_name": "Southampton",
+      "is_neutral_venue": false,
+      "venue": "Brighton Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-12-07T20:00:00+00:00",
+      "kickoff_bangkok": "2020-12-08T03:00:00+07:00",
+      "result": {
+        "home_goals": 1,
+        "away_goals": 2,
+        "observed_at": "2020-12-07T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3c20c3cfda0d9aea",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-12-07T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.36204835627991794,
+        "prob_draw": 0.26728697890771747,
+        "prob_away": 0.37066466481236465,
+        "prob_over_2_5": 0.519562873381943,
+        "prob_btts_yes": 0.5650643104036283
+      }
+    }
+  ]
+}

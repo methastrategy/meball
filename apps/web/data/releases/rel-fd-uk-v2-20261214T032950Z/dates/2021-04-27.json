@@ -1,0 +1,110 @@
+{
+  "date_bangkok": "2021-04-27",
+  "fixtures": [
+    {
+      "fixture_id": "fx_fe83eab81213",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 33,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_ae69ccdae02d",
+      "home_team_name": "Torino",
+      "away_team_name": "Napoli",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-26T17:30:00+00:00",
+      "kickoff_bangkok": "2021-04-27T00:30:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 2,
+        "observed_at": "2021-04-26T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_3015bb64339599e2",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-26T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.25835343844490544,
+        "prob_draw": 0.21976744185000247,
+        "prob_away": 0.5218791197050922,
+        "prob_over_2_5": 0.6998828906421384,
+        "prob_btts_yes": 0.6866150961476201
+      }
+    },
+    {
+      "fixture_id": "fx_272825e362fe",
+      "competition_code": "SERIE_A",
+      "season": "2020/21",
+      "matchday": 33,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_85520f56ac4f",
+      "home_team_name": "Lazio",
+      "away_team_name": "Milan",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-26T19:45:00+00:00",
+      "kickoff_bangkok": "2021-04-27T02:45:00+07:00",
+      "result": {
+        "home_goals": 3,
+        "away_goals": 0,
+        "observed_at": "2021-04-26T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_25194fd749ee4887",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-26T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4243694211309328,
+        "prob_draw": 0.23139161105080286,
+        "prob_away": 0.34423896781826446,
+        "prob_over_2_5": 0.6942465280048968,
+        "prob_btts_yes": 0.6989993251424107
+      }
+    },
+    {
+      "fixture_id": "fx_b18f85c51531",
+      "competition_code": "EPL",
+      "season": "2020/21",
+      "matchday": 33,
+      "home_team_id": "tm_a9fd0bac49d1",
+      "away_team_id": "tm_e76ce25d3de5",
+      "home_team_name": "Leicester",
+      "away_team_name": "Crystal Palace",
+      "is_neutral_venue": false,
+      "venue": "Leicester Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-04-26T20:00:00+00:00",
+      "kickoff_bangkok": "2021-04-27T03:00:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-04-26T22:00:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_8af12c0b26c899af",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-04-26T19:00:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6366571147529378,
+        "prob_draw": 0.21736880896104488,
+        "prob_away": 0.14597407628601722,
+        "prob_over_2_5": 0.5387373734306121,
+        "prob_btts_yes": 0.4970863826920834
+      }
+    }
+  ]
+}

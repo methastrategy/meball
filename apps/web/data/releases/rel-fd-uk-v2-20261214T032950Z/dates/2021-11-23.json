@@ -1,0 +1,75 @@
+{
+  "date_bangkok": "2021-11-23",
+  "fixtures": [
+    {
+      "fixture_id": "fx_8e65b6ccc8f3",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 13,
+      "home_team_id": "tm_22e4fe5e3871",
+      "away_team_id": "tm_5bf353d09197",
+      "home_team_name": "Verona",
+      "away_team_name": "Empoli",
+      "is_neutral_venue": false,
+      "venue": "Verona Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-22T17:30:00+00:00",
+      "kickoff_bangkok": "2021-11-23T00:30:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-11-22T19:30:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_d117676497a1a3c7",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-22T16:30:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.49064979530261127,
+        "prob_draw": 0.2283407901899934,
+        "prob_away": 0.28100941450739536,
+        "prob_over_2_5": 0.6797016467752368,
+        "prob_btts_yes": 0.6778036399607442
+      }
+    },
+    {
+      "fixture_id": "fx_7c574d31601b",
+      "competition_code": "SERIE_A",
+      "season": "2021/22",
+      "matchday": 13,
+      "home_team_id": "tm_617695e1c595",
+      "away_team_id": "tm_18413d7f9cbd",
+      "home_team_name": "Torino",
+      "away_team_name": "Udinese",
+      "is_neutral_venue": false,
+      "venue": "Torino Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2021-11-22T19:45:00+00:00",
+      "kickoff_bangkok": "2021-11-23T02:45:00+07:00",
+      "result": {
+        "home_goals": 2,
+        "away_goals": 1,
+        "observed_at": "2021-11-22T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_f31f170d82aab446",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2021-11-22T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.4697989481056341,
+        "prob_draw": 0.2475489138983568,
+        "prob_away": 0.28265213799600913,
+        "prob_over_2_5": 0.5985499133805305,
+        "prob_btts_yes": 0.6176943287532543
+      }
+    }
+  ]
+}

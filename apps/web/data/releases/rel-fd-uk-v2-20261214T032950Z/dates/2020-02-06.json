@@ -1,0 +1,40 @@
+{
+  "date_bangkok": "2020-02-06",
+  "fixtures": [
+    {
+      "fixture_id": "fx_77c3e1bff335",
+      "competition_code": "SERIE_A",
+      "season": "2019/20",
+      "matchday": 22,
+      "home_team_id": "tm_33f609141dd1",
+      "away_team_id": "tm_22e4fe5e3871",
+      "home_team_name": "Lazio",
+      "away_team_name": "Verona",
+      "is_neutral_venue": false,
+      "venue": "Lazio Stadium",
+      "status": "FINISHED",
+      "kickoff_utc": "2020-02-05T19:45:00+00:00",
+      "kickoff_bangkok": "2020-02-06T02:45:00+07:00",
+      "result": {
+        "home_goals": 0,
+        "away_goals": 0,
+        "observed_at": "2020-02-05T21:45:00+00:00",
+        "revision_seq": 1
+      },
+      "forecast": {
+        "forecast_id": "fc_6dcc319f61bd2a9e",
+        "model_id": "D03",
+        "issuance_mode": "HISTORICAL_REPLAY",
+        "disposition": "AVAILABLE",
+        "calibration_status": "UNVALIDATED_RESEARCH",
+        "data_cutoff_at": "2020-02-05T18:45:00+00:00",
+        "reason_codes": [],
+        "prob_home": 0.6125623493991456,
+        "prob_draw": 0.2102776337579604,
+        "prob_away": 0.17716001684289412,
+        "prob_over_2_5": 0.6438078821556846,
+        "prob_btts_yes": 0.6045960892388587
+      }
+    }
+  ]
+}
