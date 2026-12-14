@@ -146,6 +146,9 @@ test("/picks displays track record summary, filters out SKIP matches, and naviga
   await expect(page.getByRole("heading", { name: /สรุปผลงาน/ })).toBeVisible();
   await expect(page.getByText("ผลงาน 1X2 ย้อนหลัง")).toBeVisible();
   await expect(page.getByText("ผลงาน ต่อ/รอง ย้อนหลัง")).toBeVisible();
+  for (const grade of ["FULL_WIN", "HALF_WIN", "PUSH", "HALF_LOSS", "FULL_LOSS"]) {
+    await expect(page.locator(`[data-grade="${grade}"]`).first()).toBeVisible();
+  }
 
   await page.setViewportSize({ width: 390, height: 844 });
   const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);

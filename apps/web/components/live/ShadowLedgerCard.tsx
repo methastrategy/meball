@@ -3,6 +3,7 @@
 import { AlertTriangle, BookOpenCheck, Clock, RefreshCw, ShieldAlert } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
 import type { PaperLedgerSummary } from "@/lib/live/ledger";
+import type { GradeHdp } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
 
 interface SyncFeedback {
@@ -33,6 +34,43 @@ function fmtBkkTime(isoStr: string | undefined): string {
   } catch {
     return "--:--";
   }
+}
+
+function renderLedgerHdpBadge(grade: GradeHdp, lang: "th" | "en") {
+  if (!grade || grade === "PENDING") return null;
+  const map: Record<Exclude<GradeHdp, null | "PENDING">, { cls: string; th: string; en: string }> = {
+    FULL_WIN: {
+      cls: "border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] text-[var(--grade-full-win)]",
+      th: "ชนะเต็ม",
+      en: "Full Win",
+    },
+    HALF_WIN: {
+      cls: "border border-[var(--grade-half-win-border)] bg-[var(--grade-half-win-bg)] text-[var(--grade-half-win)]",
+      th: "ชนะครึ่ง",
+      en: "Half Win",
+    },
+    PUSH: {
+      cls: "border border-[var(--grade-push-border)] bg-[var(--grade-push-bg)] text-[var(--grade-push)]",
+      th: "เสมอ",
+      en: "Push",
+    },
+    HALF_LOSS: {
+      cls: "border border-[var(--grade-half-loss-border)] bg-[var(--grade-half-loss-bg)] text-[var(--grade-half-loss)]",
+      th: "แพ้ครึ่ง",
+      en: "Half Loss",
+    },
+    FULL_LOSS: {
+      cls: "border border-[var(--grade-full-loss-border)] bg-[var(--grade-full-loss-bg)] text-[var(--grade-full-loss)]",
+      th: "แพ้เต็ม",
+      en: "Full Loss",
+    },
+  };
+  const cfg = map[grade];
+  return (
+    <span className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] font-bold ${cfg.cls}`}>
+      HDP {lang === "th" ? cfg.th : cfg.en}
+    </span>
+  );
 }
 
 export function ShadowLedgerCard() {
@@ -309,46 +347,55 @@ export function ShadowLedgerCard() {
                         {entry.finalHomeScore !== null && entry.finalAwayScore !== null
                           ? ` · FT ${entry.finalHomeScore}-${entry.finalAwayScore}`
                           : ""}
+                        {entry.verdict1x2.status === "PICK"
+                          ? ` · ${lang === "th" ? entry.verdict1x2.labelTh : entry.verdict1x2.labelEn}`
+                          : ""}
+                        {entry.verdictHandicap.status === "PICK"
+                          ? ` · ${lang === "th" ? entry.verdictHandicap.labelTh : entry.verdictHandicap.labelEn}`
+                          : ""}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {entry.valueEdge?.isPositiveEv ? (
                         <span className="font-mono-num rounded border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-hdp)]">
                           +EV
                         </span>
                       ) : null}
                       {entry.status === "SETTLED" ? (
-                        (() => {
-                          const displayPnl =
-                            typeof entry.flatPnl1x2 === "number"
-                              ? entry.flatPnl1x2
-                              : typeof entry.positiveEvPnl === "number"
-                                ? entry.positiveEvPnl
-                                : null;
-                          const displayGrade =
-                            entry.grade1x2 ??
-                            (typeof entry.positiveEvPnl === "number"
-                              ? entry.positiveEvPnl >= 0
-                                ? "WIN"
-                                : "LOSS"
-                              : "SETTLED");
-                          return (
-                            <span
-                              className={`font-mono-num rounded px-2 py-0.5 text-[11px] font-bold ${
-                                displayGrade === "WIN"
-                                  ? "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
-                                  : displayGrade === "LOSS"
-                                    ? "bg-[var(--accent-live-bg)] text-[var(--accent-live)]"
-                                    : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
-                              }`}
-                            >
-                              {displayGrade}
-                              {displayPnl !== null
-                                ? ` (${displayPnl >= 0 ? "+" : ""}${displayPnl.toFixed(2)}u)`
-                                : ""}
-                            </span>
-                          );
-                        })()
+                        <>
+                          {renderLedgerHdpBadge(entry.gradeHandicap, lang)}
+                          {(() => {
+                            const displayPnl =
+                              typeof entry.flatPnl1x2 === "number"
+                                ? entry.flatPnl1x2
+                                : typeof entry.positiveEvPnl === "number"
+                                  ? entry.positiveEvPnl
+                                  : null;
+                            const displayGrade =
+                              entry.grade1x2 ??
+                              (typeof entry.positiveEvPnl === "number"
+                                ? entry.positiveEvPnl >= 0
+                                  ? "WIN"
+                                  : "LOSS"
+                                : "SETTLED");
+                            return (
+                              <span
+                                className={`font-mono-num rounded px-2 py-0.5 text-[11px] font-bold ${
+                                  displayGrade === "WIN"
+                                    ? "border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] text-[var(--grade-full-win)]"
+                                    : displayGrade === "LOSS"
+                                      ? "border border-[var(--grade-full-loss-border)] bg-[var(--grade-full-loss-bg)] text-[var(--grade-full-loss)]"
+                                      : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
+                                }`}
+                              >
+                                {displayGrade}
+                                {displayPnl !== null
+                                  ? ` (${displayPnl >= 0 ? "+" : ""}${displayPnl.toFixed(2)}u)`
+                                  : ""}
+                              </span>
+                            );
+                          })()}
+                        </>
                       ) : (
                         <span className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
                           {t("รอผล", "Pending")}

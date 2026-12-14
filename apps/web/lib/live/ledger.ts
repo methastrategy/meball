@@ -295,6 +295,16 @@ export function reconcileLedgerWithSchedule(schedule: LiveScheduleResponse): {
   return { settled };
 }
 
+export function getLedgerEntriesMap(): Map<string, PaperLedgerEntry> {
+  const filePath = resolveLedgerPath();
+  const entries = readLedgerEntries(filePath);
+  const map = new Map<string, PaperLedgerEntry>();
+  for (const entry of entries) {
+    map.set(entry.matchId, entry);
+  }
+  return map;
+}
+
 export function getLedgerSummary(): PaperLedgerSummary {
   const filePath = resolveLedgerPath();
   const entries = readLedgerEntries(filePath);

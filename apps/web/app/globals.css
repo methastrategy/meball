@@ -25,6 +25,26 @@
   --accent-live-border: rgba(225, 29, 72, 0.38);
   --accent-win: #10b981;
   --accent-loss: #e11d48;
+  --grade-full-win: #10b981;
+  --grade-full-win-bar: #059669;
+  --grade-full-win-bg: rgba(5, 150, 105, 0.22);
+  --grade-full-win-border: rgba(16, 185, 129, 0.48);
+  --grade-half-win: #86efac;
+  --grade-half-win-bar: #4ade80;
+  --grade-half-win-bg: rgba(74, 222, 128, 0.14);
+  --grade-half-win-border: rgba(74, 222, 128, 0.36);
+  --grade-push: #facc15;
+  --grade-push-bar: #eab308;
+  --grade-push-bg: rgba(234, 179, 8, 0.15);
+  --grade-push-border: rgba(234, 179, 8, 0.40);
+  --grade-half-loss: #fb923c;
+  --grade-half-loss-bar: #f97316;
+  --grade-half-loss-bg: rgba(249, 115, 22, 0.16);
+  --grade-half-loss-border: rgba(249, 115, 22, 0.42);
+  --grade-full-loss: #fb7185;
+  --grade-full-loss-bar: #e11d48;
+  --grade-full-loss-bg: rgba(225, 29, 72, 0.18);
+  --grade-full-loss-border: rgba(225, 29, 72, 0.44);
   --font-display: "Space Grotesk", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Inter", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -51,6 +71,26 @@
   --accent-live-border: rgba(220, 38, 38, 0.28);
   --accent-win: #047857;
   --accent-loss: #dc2626;
+  --grade-full-win: #047857;
+  --grade-full-win-bar: #047857;
+  --grade-full-win-bg: rgba(4, 120, 87, 0.14);
+  --grade-full-win-border: rgba(4, 120, 87, 0.36);
+  --grade-half-win: #16a34a;
+  --grade-half-win-bar: #4ade80;
+  --grade-half-win-bg: rgba(74, 222, 128, 0.18);
+  --grade-half-win-border: rgba(22, 163, 74, 0.34);
+  --grade-push: #a16207;
+  --grade-push-bar: #eab308;
+  --grade-push-bg: rgba(234, 179, 8, 0.16);
+  --grade-push-border: rgba(161, 98, 7, 0.32);
+  --grade-half-loss: #c2410c;
+  --grade-half-loss-bar: #f97316;
+  --grade-half-loss-bg: rgba(249, 115, 22, 0.14);
+  --grade-half-loss-border: rgba(194, 65, 12, 0.32);
+  --grade-full-loss: #dc2626;
+  --grade-full-loss-bar: #dc2626;
+  --grade-full-loss-bg: rgba(220, 38, 38, 0.12);
+  --grade-full-loss-border: rgba(220, 38, 38, 0.34);
 }
 
 body {

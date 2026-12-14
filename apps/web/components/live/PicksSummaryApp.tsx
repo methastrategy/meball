@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Database } from "lucide-react";
+import { ChevronRight, Database, Lock } from "lucide-react";
 import React, { useMemo, useState } from "react";
 import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
@@ -19,15 +19,15 @@ function render1x2Badge(grade: Grade1x2, lang: "th" | "en") {
   if (!grade) return null;
   if (grade === "WIN") {
     return (
-      <span className="rounded bg-[var(--accent-pick-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-pick)]">
-        {lang === "th" ? "เข้าเป้า" : "Win"}
+      <span className="rounded border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--grade-full-win)]">
+        {lang === "th" ? "ชนะ" : "Win"}
       </span>
     );
   }
   if (grade === "LOSS") {
     return (
-      <span className="rounded bg-[var(--accent-live-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-live)]">
-        {lang === "th" ? "พลาด" : "Loss"}
+      <span className="rounded border border-[var(--grade-full-loss-border)] bg-[var(--grade-full-loss-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--grade-full-loss)]">
+        {lang === "th" ? "แพ้" : "Loss"}
       </span>
     );
   }
@@ -41,16 +41,40 @@ function render1x2Badge(grade: Grade1x2, lang: "th" | "en") {
 function renderHdpBadge(grade: GradeHdp, lang: "th" | "en") {
   if (!grade) return null;
   const map: Record<Exclude<GradeHdp, null>, { cls: string; th: string; en: string }> = {
-    FULL_WIN: { cls: "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]", th: "เข้าเต็ม", en: "Full Win" },
-    HALF_WIN: { cls: "bg-[var(--accent-pick-bg)] text-[var(--accent-pick)] opacity-85", th: "เข้าครึ่ง", en: "Half Win" },
-    PUSH: { cls: "bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]", th: "เจ๊า", en: "Push" },
-    HALF_LOSS: { cls: "bg-[var(--accent-live-bg)] text-[var(--accent-live)] opacity-85", th: "เสียครึ่ง", en: "Half Loss" },
-    FULL_LOSS: { cls: "bg-[var(--accent-live-bg)] text-[var(--accent-live)]", th: "เสียเต็ม", en: "Full Loss" },
-    PENDING: { cls: "bg-[var(--bg-elevated)] text-[var(--ink-muted)]", th: "รอผล", en: "Pending" },
+    FULL_WIN: {
+      cls: "border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] text-[var(--grade-full-win)]",
+      th: "ชนะเต็ม",
+      en: "Full Win",
+    },
+    HALF_WIN: {
+      cls: "border border-[var(--grade-half-win-border)] bg-[var(--grade-half-win-bg)] text-[var(--grade-half-win)]",
+      th: "ชนะครึ่ง",
+      en: "Half Win",
+    },
+    PUSH: {
+      cls: "border border-[var(--grade-push-border)] bg-[var(--grade-push-bg)] text-[var(--grade-push)]",
+      th: "เสมอ",
+      en: "Push",
+    },
+    HALF_LOSS: {
+      cls: "border border-[var(--grade-half-loss-border)] bg-[var(--grade-half-loss-bg)] text-[var(--grade-half-loss)]",
+      th: "แพ้ครึ่ง",
+      en: "Half Loss",
+    },
+    FULL_LOSS: {
+      cls: "border border-[var(--grade-full-loss-border)] bg-[var(--grade-full-loss-bg)] text-[var(--grade-full-loss)]",
+      th: "แพ้เต็ม",
+      en: "Full Loss",
+    },
+    PENDING: {
+      cls: "border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)]",
+      th: "รอผล",
+      en: "Pending",
+    },
   };
   const cfg = map[grade];
   return (
-    <span className={`rounded px-2 py-0.5 text-[11px] font-bold ${cfg.cls}`}>
+    <span data-grade={grade} className={`rounded px-2 py-0.5 text-[11px] font-bold ${cfg.cls}`}>
       {lang === "th" ? cfg.th : cfg.en}
     </span>
   );
@@ -175,35 +199,61 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
             <p className="font-mono-num mt-1.5 text-2xl font-bold text-[var(--accent-hdp)]">
               {sh.winRatePct !== null ? `${sh.winRatePct}%` : "—"}
             </p>
-            <p className="font-mono-num mt-1 text-[11px] text-[var(--ink-secondary)]">
-              {t(
-                `เต็ม ${sh.fullWins} · ครึ่ง ${sh.halfWins} · เจ๊า ${sh.pushes} · เสียครึ่ง ${sh.halfLosses} · เสีย ${sh.fullLosses}`,
-                `FW ${sh.fullWins} · HW ${sh.halfWins} · P ${sh.pushes} · HL ${sh.halfLosses} · FL ${sh.fullLosses}`
-              )}
-            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <span
+                data-grade="FULL_WIN"
+                className="font-mono-num inline-flex items-center gap-1 rounded border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--grade-full-win)]"
+              >
+                {t(`ชนะเต็ม ${sh.fullWins}`, `FW ${sh.fullWins}`)}
+              </span>
+              <span
+                data-grade="HALF_WIN"
+                className="font-mono-num inline-flex items-center gap-1 rounded border border-[var(--grade-half-win-border)] bg-[var(--grade-half-win-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--grade-half-win)]"
+              >
+                {t(`ชนะครึ่ง ${sh.halfWins}`, `HW ${sh.halfWins}`)}
+              </span>
+              <span
+                data-grade="PUSH"
+                className="font-mono-num inline-flex items-center gap-1 rounded border border-[var(--grade-push-border)] bg-[var(--grade-push-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--grade-push)]"
+              >
+                {t(`เสมอ ${sh.pushes}`, `P ${sh.pushes}`)}
+              </span>
+              <span
+                data-grade="HALF_LOSS"
+                className="font-mono-num inline-flex items-center gap-1 rounded border border-[var(--grade-half-loss-border)] bg-[var(--grade-half-loss-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--grade-half-loss)]"
+              >
+                {t(`แพ้ครึ่ง ${sh.halfLosses}`, `HL ${sh.halfLosses}`)}
+              </span>
+              <span
+                data-grade="FULL_LOSS"
+                className="font-mono-num inline-flex items-center gap-1 rounded border border-[var(--grade-full-loss-border)] bg-[var(--grade-full-loss-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--grade-full-loss)]"
+              >
+                {t(`แพ้เต็ม ${sh.fullLosses}`, `FL ${sh.fullLosses}`)}
+              </span>
+            </div>
             {sh.settled > 0 ? (
               <div
                 aria-hidden="true"
                 className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]"
               >
                 <div
-                  className="bg-[var(--accent-win)]"
+                  className="bg-[var(--grade-full-win-bar)]"
                   style={{ width: `${(sh.fullWins / shTotal) * 100}%` }}
                 />
                 <div
-                  className="bg-[var(--accent-win)] opacity-60"
+                  className="bg-[var(--grade-half-win-bar)]"
                   style={{ width: `${(sh.halfWins / shTotal) * 100}%` }}
                 />
                 <div
-                  className="bg-[var(--accent-hdp)]"
+                  className="bg-[var(--grade-push-bar)]"
                   style={{ width: `${(sh.pushes / shTotal) * 100}%` }}
                 />
                 <div
-                  className="bg-[var(--accent-loss)] opacity-60"
+                  className="bg-[var(--grade-half-loss-bar)]"
                   style={{ width: `${(sh.halfLosses / shTotal) * 100}%` }}
                 />
                 <div
-                  className="bg-[var(--accent-loss)]"
+                  className="bg-[var(--grade-full-loss-bar)]"
                   style={{ width: `${(sh.fullLosses / shTotal) * 100}%` }}
                 />
               </div>
@@ -382,6 +432,19 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                                 FT
                               </span>
                             ) : null}
+                            {m.provenance === "LEDGER_FROZEN" ? (
+                              <span
+                                title={m.capturedAt ?? undefined}
+                                className="inline-flex items-center gap-1 rounded border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--grade-full-win)]"
+                              >
+                                <Lock className="h-2.5 w-2.5" />
+                                {t("บันทึกก่อนเตะ", "Pre-kickoff")}
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+                                {t("แคชคงที่", "Settled Cache")}
+                              </span>
+                            )}
                           </div>
 
                           <div className="flex items-center gap-3">
@@ -417,8 +480,11 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                           ) : null}
 
                           {v1.status === "PICK" ? (
-                            <div className="flex items-center gap-2 rounded-lg border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-3 py-1.5 text-xs">
-                              <span className="font-mono-num font-semibold text-[var(--accent-pick)]">
+                            <div className="flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs">
+                              <span className="font-mono-num text-[10px] font-semibold text-[var(--ink-muted)]">
+                                1X2
+                              </span>
+                              <span className="font-mono-num font-semibold text-[var(--ink-primary)]">
                                 {lang === "th" ? v1.labelTh : v1.labelEn}
                               </span>
                               {render1x2Badge(m.grade1x2, lang)}
@@ -426,8 +492,11 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                           ) : null}
 
                           {vh.status === "PICK" ? (
-                            <div className="flex items-center gap-2 rounded-lg border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-3 py-1.5 text-xs">
-                              <span className="font-mono-num font-semibold text-[var(--accent-hdp)]">
+                            <div className="flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs">
+                              <span className="font-mono-num text-[10px] font-semibold text-[var(--ink-muted)]">
+                                HDP
+                              </span>
+                              <span className="font-mono-num font-semibold text-[var(--ink-primary)]">
                                 {lang === "th" ? vh.labelTh : vh.labelEn}
                               </span>
                               {renderHdpBadge(m.gradeHandicap, lang)}

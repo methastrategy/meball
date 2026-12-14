@@ -1,3 +1,9 @@
+import {
+  captureUpcomingPicks,
+  getLedgerEntriesMap,
+  reconcileLedgerWithSchedule,
+  type PaperLedgerEntry,
+} from "./ledger";
 import { getBangkokDateString, getLiveScheduleForDate, type LiveMatchItem } from "./schedule";
 
 export type Grade1x2 = "WIN" | "LOSS" | "PENDING" | null;
@@ -7,6 +13,8 @@ export interface GradedPickItem extends LiveMatchItem {
   bucket: "UPCOMING_OR_TODAY" | "PAST_SETTLED";
   grade1x2: Grade1x2;
   gradeHandicap: GradeHdp;
+  provenance: "LEDGER_FROZEN" | "SETTLED_CACHE";
+  capturedAt?: string | null;
 }
 
 export interface PicksSummaryResponse {
@@ -17,6 +25,7 @@ export interface PicksSummaryResponse {
     totalPicks: number;
     upcomingAndToday: number;
     pastSettled: number;
+    ledgerFrozen: number;
   };
   stats1x2: {
     settled: number;
@@ -68,6 +77,110 @@ export function gradeHandicapOutcome(m: LiveMatchItem): GradeHdp {
   return "FULL_LOSS";
 }
 
+function formatLeagueMeta(leagueCode: string): { en: string; th: string } {
+  const map: Record<string, { en: string; th: string }> = {
+    EPL: { en: "Premier League", th: "พรีเมียร์ลีก" },
+    LA_LIGA: { en: "La Liga", th: "ลาลีกา" },
+    BUNDESLIGA: { en: "Bundesliga", th: "บุนเดสลีกา" },
+    SERIE_A: { en: "Serie A", th: "เซเรีย อา" },
+    LIGUE_1: { en: "Ligue 1", th: "ลีกเอิง" },
+  };
+  return map[leagueCode] ?? { en: leagueCode, th: leagueCode };
+}
+
+function formatBkkTimeFromIso(isoStr: string): string {
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Bangkok",
+    }).format(new Date(isoStr));
+  } catch {
+    return "--:--";
+  }
+}
+
+function buildFrozenMatchFromLedger(base: LiveMatchItem, entry: PaperLedgerEntry): LiveMatchItem {
+  const hasHighHit =
+    entry.verdict1x2.status === "PICK" || entry.verdictHandicap.status === "PICK";
+  const hasValueEv = entry.valueEdge?.isPositiveEv === true;
+  const pickTag =
+    hasHighHit && hasValueEv ? "BOTH" : hasHighHit ? "HIGH_HIT" : hasValueEv ? "VALUE_EV" : null;
+  return {
+    ...base,
+    verdict: {
+      ...base.verdict,
+      verdict1x2: entry.verdict1x2,
+      verdictHandicap: entry.verdictHandicap,
+      isRecommended: true,
+      pickTag,
+      quant: {
+        ...base.verdict.quant,
+        dataSource: entry.dataSource,
+        probs1x2: entry.probs1x2,
+        marketDevig1x2: entry.marketDevig1x2,
+        valueEdge: entry.valueEdge,
+      },
+    },
+  };
+}
+
+function synthesizeSettledPickFromLedger(entry: PaperLedgerEntry): GradedPickItem {
+  const lg = formatLeagueMeta(entry.leagueCode);
+  const hasHighHit =
+    entry.verdict1x2.status === "PICK" || entry.verdictHandicap.status === "PICK";
+  const hasValueEv = entry.valueEdge?.isPositiveEv === true;
+  const pickTag =
+    hasHighHit && hasValueEv ? "BOTH" : hasHighHit ? "HIGH_HIT" : hasValueEv ? "VALUE_EV" : null;
+  return {
+    id: entry.matchId,
+    leagueCode: entry.leagueCode,
+    leagueNameEn: lg.en,
+    leagueNameTh: lg.th,
+    homeName: entry.homeName,
+    homeShort: entry.homeName.slice(0, 3).toUpperCase(),
+    homeLogo: null,
+    awayName: entry.awayName,
+    awayShort: entry.awayName.slice(0, 3).toUpperCase(),
+    awayLogo: null,
+    kickoffUtc: entry.kickoffUtc,
+    kickoffTimeBkk: formatBkkTimeFromIso(entry.kickoffUtc),
+    dateBkk: entry.dateBkk,
+    status: "FINISHED",
+    minuteDisplay: "FT",
+    homeScore: entry.finalHomeScore,
+    awayScore: entry.finalAwayScore,
+    venue: null,
+    verdict: {
+      verdict1x2: entry.verdict1x2,
+      verdictHandicap: entry.verdictHandicap,
+      isRecommended: true,
+      pickTag,
+      quant: {
+        dataSource: entry.dataSource,
+        calibrated: false,
+        homeElo: null,
+        awayElo: null,
+        lambdaHome: null,
+        lambdaAway: null,
+        probs1x2: entry.probs1x2,
+        marketDevig1x2: entry.marketDevig1x2,
+        over25Prob: null,
+        bttsProb: null,
+        fairAhiLine: null,
+        scoreMatrix6x6: null,
+        valueEdge: entry.valueEdge,
+      },
+    },
+    bucket: "PAST_SETTLED",
+    grade1x2: entry.grade1x2,
+    gradeHandicap: entry.gradeHandicap,
+    provenance: "LEDGER_FROZEN",
+    capturedAt: entry.capturedAt,
+  };
+}
+
 export async function getPicksSummary(): Promise<PicksSummaryResponse> {
   const offsets = [-4, -3, -2, -1, 0, 1, 2];
   const todayDate = getBangkokDateString(0);
@@ -77,27 +190,71 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
     rangeDates.map((d) => getLiveScheduleForDate(d))
   );
 
+  for (const res of settled) {
+    if (res.status !== "fulfilled") continue;
+    try {
+      captureUpcomingPicks(res.value);
+      reconcileLedgerWithSchedule(res.value);
+    } catch {
+      // Never block /picks rendering if ledger disk write is unavailable
+    }
+  }
+
+  const ledgerMap = getLedgerEntriesMap();
   const seen = new Set<string>();
   const picks: GradedPickItem[] = [];
 
   for (const res of settled) {
     if (res.status !== "fulfilled") continue;
     for (const m of res.value.matches) {
-      if (!m.verdict.isRecommended && m.verdict.quant.valueEdge?.isPositiveEv !== true) continue;
+      const ledgerEntry = ledgerMap.get(m.id);
+      if (!ledgerEntry && !m.verdict.isRecommended && m.verdict.quant.valueEdge?.isPositiveEv !== true) {
+        continue;
+      }
       if (seen.has(m.id)) continue;
       seen.add(m.id);
 
-      const g1x2 = grade1x2Outcome(m);
-      const ghdp = gradeHandicapOutcome(m);
-      const isPast = m.status === "FINISHED";
+      if (ledgerEntry) {
+        const frozenMatch = buildFrozenMatchFromLedger(m, ledgerEntry);
+        const g1x2 =
+          ledgerEntry.status === "SETTLED"
+            ? ledgerEntry.grade1x2
+            : grade1x2Outcome(frozenMatch);
+        const ghdp =
+          ledgerEntry.status === "SETTLED"
+            ? ledgerEntry.gradeHandicap
+            : gradeHandicapOutcome(frozenMatch);
+        const isPast = frozenMatch.status === "FINISHED" || ledgerEntry.status === "SETTLED";
 
-      picks.push({
-        ...m,
-        bucket: isPast ? "PAST_SETTLED" : "UPCOMING_OR_TODAY",
-        grade1x2: g1x2,
-        gradeHandicap: ghdp,
-      });
+        picks.push({
+          ...frozenMatch,
+          bucket: isPast ? "PAST_SETTLED" : "UPCOMING_OR_TODAY",
+          grade1x2: g1x2,
+          gradeHandicap: ghdp,
+          provenance: "LEDGER_FROZEN",
+          capturedAt: ledgerEntry.capturedAt,
+        });
+      } else {
+        const g1x2 = grade1x2Outcome(m);
+        const ghdp = gradeHandicapOutcome(m);
+        const isPast = m.status === "FINISHED";
+
+        picks.push({
+          ...m,
+          bucket: isPast ? "PAST_SETTLED" : "UPCOMING_OR_TODAY",
+          grade1x2: g1x2,
+          gradeHandicap: ghdp,
+          provenance: "SETTLED_CACHE",
+          capturedAt: null,
+        });
+      }
     }
+  }
+
+  for (const entry of ledgerMap.values()) {
+    if (entry.status !== "SETTLED" || seen.has(entry.matchId)) continue;
+    seen.add(entry.matchId);
+    picks.push(synthesizeSettledPickFromLedger(entry));
   }
 
   // Sort upcoming/today ascending by kickoff, past settled descending by kickoff
@@ -142,6 +299,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
       totalPicks: picks.length,
       upcomingAndToday: picks.filter((p) => p.bucket === "UPCOMING_OR_TODAY").length,
       pastSettled: picks.filter((p) => p.bucket === "PAST_SETTLED").length,
+      ledgerFrozen: picks.filter((p) => p.provenance === "LEDGER_FROZEN").length,
     },
     stats1x2: {
       settled: settled1x2,
