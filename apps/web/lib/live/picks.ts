@@ -1,11 +1,17 @@
 import {
   captureUpcomingPicks,
-  getLedgerEntriesMap,
+  getLedgerEntriesMapAsync,
   reconcileLedgerWithSchedule,
   type PaperLedgerEntry,
 } from "./ledger";
 import { getBangkokDateString, getLiveScheduleForDate, type LiveMatchItem } from "./schedule";
 import { buildDailyHandicapSteps, type DailyHandicapStepsResponse } from "./stepBuilder";
+import {
+  captureDailySteps,
+  getStepLedgerSummaryAsync,
+  reconcileStepTicketsWithSchedule,
+  type StepLedgerSummary,
+} from "./stepLedger";
 
 export type Grade1x2 = "WIN" | "LOSS" | "PENDING" | null;
 export type GradeHdp = "FULL_WIN" | "HALF_WIN" | "PUSH" | "HALF_LOSS" | "FULL_LOSS" | "PENDING" | null;
@@ -44,6 +50,7 @@ export interface PicksSummaryResponse {
     winRatePct: number | null;
   };
   dailySteps: DailyHandicapStepsResponse;
+  stepHistory: StepLedgerSummary;
   picks: GradedPickItem[];
 }
 
@@ -208,7 +215,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
     }
   }
 
-  const ledgerMap = getLedgerEntriesMap();
+  const ledgerMap = await getLedgerEntriesMapAsync();
   const seen = new Set<string>();
   const picks: GradedPickItem[] = [];
 
@@ -311,6 +318,18 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
   }
   const dailySteps = buildDailyHandicapSteps(upcomingPool, todayDate);
 
+  try {
+    captureDailySteps(dailySteps);
+    for (const res of settled) {
+      if (res.status === "fulfilled") {
+        reconcileStepTicketsWithSchedule(res.value);
+      }
+    }
+  } catch {
+    // Never block /picks rendering if step ledger disk write is unavailable
+  }
+  const stepHistory = await getStepLedgerSummaryAsync();
+
   return {
     updatedAt: new Date().toISOString(),
     todayDate,
@@ -337,6 +356,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
       winRatePct: nonPushHdp > 0 ? Number((((fw + 0.5 * hw) / nonPushHdp) * 100).toFixed(1)) : null,
     },
     dailySteps,
+    stepHistory,
     picks,
   };
 }

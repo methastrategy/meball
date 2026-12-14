@@ -5,6 +5,11 @@ import {
   reconcileLedgerWithScheduleAsync,
 } from "@/lib/live/ledger";
 import { getBangkokDateString, getLiveScheduleForDate } from "@/lib/live/schedule";
+import { buildDailyHandicapSteps } from "@/lib/live/stepBuilder";
+import {
+  captureDailyStepsAsync,
+  reconcileStepTicketsWithScheduleAsync,
+} from "@/lib/live/stepLedger";
 
 export const dynamic = "force-dynamic";
 
@@ -32,10 +37,18 @@ export async function POST() {
     if (offsets[i] === 0) {
       capture = await captureUpcomingPicksAsync(res.value);
       supabaseSynced = supabaseSynced || capture.supabaseSynced;
+
+      const todayBkk = getBangkokDateString(0);
+      const dailySteps = buildDailyHandicapSteps(res.value.matches, todayBkk);
+      const stepCap = await captureDailyStepsAsync(dailySteps);
+      supabaseSynced = supabaseSynced || stepCap.supabaseSynced;
     }
     const rec = await reconcileLedgerWithScheduleAsync(res.value);
     totalSettled += rec.settled;
     supabaseSynced = supabaseSynced || rec.supabaseSynced;
+
+    const stepRec = await reconcileStepTicketsWithScheduleAsync(res.value);
+    supabaseSynced = supabaseSynced || stepRec.supabaseSynced;
   }
 
   return NextResponse.json(

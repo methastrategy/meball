@@ -281,6 +281,7 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
         {/* Daily Handicap Step 3 / 4 / 5 Builder */}
         <HandicapStepCard
           dailySteps={initialData.dailySteps}
+          stepHistory={initialData.stepHistory}
           onInspectMatchId={(matchId) => {
             const found = initialData.picks.find((p) => p.id === matchId);
             if (found) setSelectedPick(found);

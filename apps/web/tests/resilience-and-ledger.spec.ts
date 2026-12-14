@@ -13,9 +13,17 @@ import {
   reconcileLedgerWithSchedule,
 } from "../lib/live/ledger";
 import type { LiveScheduleResponse } from "../lib/live/schedule";
+import { LIVE_LEAGUES } from "../lib/live/schedule";
+import { clearMemoryOddsCache, getOrFetchLeagueOddsWithCache, ODDS_CACHE_TTL_MS } from "../lib/live/oddsCache";
 import { computeRollingEloOverlay, resetRollingEloCache, updateDynamicElo } from "../lib/live/rollingElo";
 import { parseTheOddsApiEvent } from "../lib/live/providers";
 import { buildDailyHandicapSteps } from "../lib/live/stepBuilder";
+import {
+  captureDailySteps,
+  getStepLedgerSummary,
+  gradeStepLegOutcome,
+  reconcileStepTicketsWithSchedule,
+} from "../lib/live/stepLedger";
 import { BLEND_W_MARKET, BLEND_W_MODEL, computeSilentVerdict } from "../lib/live/verdict";
 
 test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
@@ -527,5 +535,158 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
     expect(parsed?.odds.spreadLine).toBe(-0.75);
     expect(parsed?.odds.spreadHomeOdds).toBe(1.94);
     expect(parsed?.odds.spreadAwayOdds).toBe(1.96);
+  });
+
+  test("11-league expansion includes E1, N1, P1, UECL and 5-hour odds quota cache prevents duplicate fetches", async () => {
+    const codes = new Set(LIVE_LEAGUES.map((l) => l.code));
+    expect(LIVE_LEAGUES.length).toBe(11);
+    for (const c of ["EPL", "E1", "LA_LIGA", "SERIE_A", "BUNDESLIGA", "LIGUE_1", "N1", "P1", "UCL", "UEL", "UECL"]) {
+      expect(codes.has(c)).toBe(true);
+    }
+
+    expect(ODDS_CACHE_TTL_MS).toBe(5 * 60 * 60 * 1000);
+    clearMemoryOddsCache();
+    let fetchCount = 0;
+    const t0 = 1_700_000_000_000;
+    const fetcher = async () => {
+      fetchCount += 1;
+      return new Map([["arsenal::chelsea", { homeOdds: 1.8, drawOdds: 3.6, awayOdds: 4.5, spreadLine: -0.5 }]]);
+    };
+
+    const m1 = await getOrFetchLeagueOddsWithCache("EPL", "2026-12-15", fetcher, t0);
+    expect(fetchCount).toBe(1);
+    expect(m1.get("arsenal::chelsea")?.homeOdds).toBe(1.8);
+
+    // Within 5h -> cache hit
+    const m2 = await getOrFetchLeagueOddsWithCache("EPL", "2026-12-15", fetcher, t0 + 4 * 60 * 60 * 1000);
+    expect(fetchCount).toBe(1);
+    expect(m2.get("arsenal::chelsea")?.homeOdds).toBe(1.8);
+
+    // Past 5h -> re-fetch
+    await getOrFetchLeagueOddsWithCache("EPL", "2026-12-15", fetcher, t0 + ODDS_CACHE_TTL_MS + 1000);
+    expect(fetchCount).toBe(2);
+  });
+
+  test("Venue-split form & SoT metrics adjust lambdas monotonically and Step 3/4/5 ledger grades 5 AH outcomes", async ({
+    page,
+    request,
+  }) => {
+    const base = computeSilentVerdict({
+      leagueCode: "EPL",
+      homeName: "HomeFC",
+      homeShort: "HOM",
+      awayName: "AwayFC",
+      awayShort: "AWY",
+      homeElo: 1600,
+      awayElo: 1600,
+      homeOdds: 2.1,
+      drawOdds: 3.4,
+      awayOdds: 3.6,
+    });
+    const boosted = computeSilentVerdict({
+      leagueCode: "EPL",
+      homeName: "HomeFC",
+      homeShort: "HOM",
+      awayName: "AwayFC",
+      awayShort: "AWY",
+      homeElo: 1600,
+      awayElo: 1600,
+      homeVenueGdEma: 1.4,
+      awayVenueGdEma: -0.6,
+      homeSotDiffEma: 2.5,
+      awaySotDiffEma: -1.5,
+      homeOdds: 2.1,
+      drawOdds: 3.4,
+      awayOdds: 3.6,
+    });
+    expect(boosted.quant.lambdaHome!).toBeGreaterThan(base.quant.lambdaHome!);
+    expect(boosted.quant.lambdaAway!).toBeLessThan(base.quant.lambdaAway!);
+
+    // Step ledger 5-color AH grading + ticket settlement
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "meball-step-ledger-"));
+    const prevStepPath = process.env.MEBALL_STEP_LEDGER_PATH;
+    process.env.MEBALL_STEP_LEDGER_PATH = path.join(tmpDir, "step_ledger.jsonl");
+
+    try {
+      const sampleLegs = [1, 2, 3].map((i) => ({
+        id: `step_m_${i}`,
+        leagueCode: "EPL",
+        leagueNameEn: "Premier League",
+        leagueNameTh: "พรีเมียร์ลีก",
+        homeName: `Home ${i}`,
+        homeShort: `H${i}`,
+        homeLogo: null,
+        awayName: `Away ${i}`,
+        awayShort: `A${i}`,
+        awayLogo: null,
+        kickoffUtc: `2026-12-16T${18 + i}:00:00Z`,
+        kickoffTimeBkk: `0${i}:00`,
+        dateBkk: "2026-12-16",
+        status: "UPCOMING" as const,
+        minuteDisplay: "",
+        homeScore: null,
+        awayScore: null,
+        venue: null,
+        verdict: computeSilentVerdict({
+          leagueCode: "EPL",
+          homeName: `Home ${i}`,
+          homeShort: `H${i}`,
+          awayName: `Away ${i}`,
+          awayShort: `A${i}`,
+          homeElo: 1780,
+          awayElo: 1520,
+          homeOdds: 1.5,
+          drawOdds: 4.2,
+          awayOdds: 6.5,
+          spreadLine: -0.75,
+          spreadHomeOdds: 1.9,
+          spreadAwayOdds: 1.95,
+        }),
+      }));
+
+      const daily = buildDailyHandicapSteps(sampleLegs, "2026-12-16");
+      expect(daily.step3.status).toBe("READY");
+      expect(captureDailySteps(daily).captured).toBe(3);
+
+      // Verify 5-color leg grading helper directly
+      const testLeg = daily.step3.legs[0];
+      expect(gradeStepLegOutcome({ ...testLeg, side: "HOME", line: -0.75, odds: 1.9 }, 2, 0).grade).toBe("FULL_WIN");
+      expect(gradeStepLegOutcome({ ...testLeg, side: "HOME", line: -0.75, odds: 1.9 }, 1, 0).grade).toBe("HALF_WIN");
+      expect(gradeStepLegOutcome({ ...testLeg, side: "HOME", line: -1.0, odds: 1.9 }, 1, 0).grade).toBe("PUSH");
+      expect(gradeStepLegOutcome({ ...testLeg, side: "HOME", line: -0.25, odds: 1.9 }, 0, 0).grade).toBe("HALF_LOSS");
+      expect(gradeStepLegOutcome({ ...testLeg, side: "HOME", line: -0.75, odds: 1.9 }, 0, 1).grade).toBe("FULL_LOSS");
+
+      const finishedSchedule: LiveScheduleResponse = {
+        date: "2026-12-16",
+        updatedAt: "2026-12-17T00:00:00Z",
+        counts: { total: 3, live: 0, upcoming: 0, finished: 3, picks: 3 },
+        matches: sampleLegs.map((m) => ({
+          ...m,
+          status: "FINISHED",
+          minuteDisplay: "FT",
+          homeScore: 2,
+          awayScore: 0,
+        })),
+      };
+      expect(reconcileStepTicketsWithSchedule(finishedSchedule).settled).toBe(1);
+      const stepSummary = getStepLedgerSummary();
+      expect(stepSummary.settledTickets).toBe(1);
+      expect(stepSummary.byTier["3"].survived).toBe(1);
+      expect(stepSummary.byTier["3"].flatRoiPct).toBeGreaterThan(0);
+    } finally {
+      if (prevStepPath === undefined) delete process.env.MEBALL_STEP_LEDGER_PATH;
+      else process.env.MEBALL_STEP_LEDGER_PATH = prevStepPath;
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+
+    // Verify /picks renders Step Track Record section & /api/cron/sync-ledger responds 200
+    await page.goto("/picks", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("step-track-record")).toBeVisible();
+
+    const cronRes = await request.get("/api/cron/sync-ledger");
+    expect(cronRes.status()).toBe(200);
+    const cronJson = await cronRes.json();
+    expect(cronJson.ok).toBe(true);
+    expect(cronJson.stepSummary).toBeDefined();
   });
 });

@@ -1,16 +1,68 @@
 "use client";
 
-import { Check, Copy, Layers, ShieldAlert } from "lucide-react";
+import { Check, Copy, History, Layers, ShieldAlert } from "lucide-react";
 import React, { useState } from "react";
+import type { GradeHdp } from "@/lib/live/picks";
 import type { DailyHandicapStepsResponse, HandicapStepTicket } from "@/lib/live/stepBuilder";
+import type { StepLedgerSummary } from "@/lib/live/stepLedger";
 import { useAppPreferences } from "./AppPreferencesProvider";
 
 interface HandicapStepCardProps {
   dailySteps: DailyHandicapStepsResponse;
+  stepHistory?: StepLedgerSummary;
   onInspectMatchId?: (matchId: string) => void;
 }
 
-export function HandicapStepCard({ dailySteps, onInspectMatchId }: HandicapStepCardProps) {
+function renderStepLegGradeBadge(grade: GradeHdp, lang: "th" | "en") {
+  const g = grade ?? "PENDING";
+  const cfgMap: Record<Exclude<GradeHdp, null>, { cls: string; th: string; en: string }> = {
+    FULL_WIN: {
+      cls: "border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] text-[var(--grade-full-win)]",
+      th: "เต็ม",
+      en: "FW",
+    },
+    HALF_WIN: {
+      cls: "border-[var(--grade-half-win-border)] bg-[var(--grade-half-win-bg)] text-[var(--grade-half-win)]",
+      th: "ครึ่ง",
+      en: "HW",
+    },
+    PUSH: {
+      cls: "border-[var(--grade-push-border)] bg-[var(--grade-push-bg)] text-[var(--grade-push)]",
+      th: "เจ๊า",
+      en: "P",
+    },
+    HALF_LOSS: {
+      cls: "border-[var(--grade-half-loss-border)] bg-[var(--grade-half-loss-bg)] text-[var(--grade-half-loss)]",
+      th: "เสียครึ่ง",
+      en: "HL",
+    },
+    FULL_LOSS: {
+      cls: "border-[var(--grade-full-loss-border)] bg-[var(--grade-full-loss-bg)] text-[var(--grade-full-loss)]",
+      th: "เสียเต็ม",
+      en: "FL",
+    },
+    PENDING: {
+      cls: "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-muted)]",
+      th: "รอผล",
+      en: "Wait",
+    },
+  };
+  const cfg = cfgMap[g];
+  return (
+    <span
+      data-grade={g}
+      className={`font-mono-num rounded border px-1.5 py-0.5 text-[10px] font-bold ${cfg.cls}`}
+    >
+      {lang === "th" ? cfg.th : cfg.en}
+    </span>
+  );
+}
+
+export function HandicapStepCard({
+  dailySteps,
+  stepHistory,
+  onInspectMatchId,
+}: HandicapStepCardProps) {
   const { lang, t } = useAppPreferences();
   const [activeTier, setActiveTier] = useState<3 | 4 | 5>(3);
   const [copied, setCopied] = useState(false);
@@ -230,6 +282,150 @@ export function HandicapStepCard({ dailySteps, onInspectMatchId }: HandicapStepC
           </div>
         </div>
       )}
+
+      {/* Historical Step 3 / 4 / 5 Track Record */}
+      {stepHistory ? (
+        <div
+          data-testid="step-track-record"
+          className="mt-4 border-t border-[var(--border-hairline)] pt-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <History className="h-4 w-4 text-[var(--accent-hdp)]" />
+              <h3 className="font-display text-xs font-bold text-[var(--ink-primary)] sm:text-sm">
+                {t("ประวัติผลงานสเต็ป 3 / 4 / 5 ย้อนหลัง", "Step 3 / 4 / 5 Track Record")}
+              </h3>
+            </div>
+            <span className="font-mono-num text-[11px] text-[var(--ink-muted)]">
+              {t(
+                `บันทึกแล้ว ${stepHistory.totalTickets} โพย · ตรวจผล ${stepHistory.settledTickets}`,
+                `${stepHistory.totalTickets} tickets · ${stepHistory.settledTickets} settled`
+              )}
+            </span>
+          </div>
+
+          {/* Per-Tier Survival & ROI Summary */}
+          <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {([stepHistory.byTier["3"], stepHistory.byTier["4"], stepHistory.byTier["5"]]).map(
+              (tierStat) => (
+                <div
+                  key={tierStat.tier}
+                  className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5"
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[var(--ink-primary)]">
+                      {t(`สเต็ป ${tierStat.tier}`, `Step ${tierStat.tier}`)}
+                    </span>
+                    <span className="font-mono-num text-[11px] text-[var(--ink-muted)]">
+                      {tierStat.settled}/{tierStat.played} {t("โพย", "settled")}
+                    </span>
+                  </div>
+                  <div className="font-mono-num mt-1.5 flex items-baseline justify-between gap-2">
+                    <span className="text-sm font-bold text-[var(--grade-full-win)]">
+                      {tierStat.survivalRatePct !== null ? `${tierStat.survivalRatePct}%` : "-"}
+                      <span className="ml-1 text-[10px] font-normal text-[var(--ink-muted)]">
+                        {t("รอด", "surv.")}
+                      </span>
+                    </span>
+                    <span
+                      className={`text-xs font-bold ${
+                        tierStat.flatRoiPct === null
+                          ? "text-[var(--ink-muted)]"
+                          : tierStat.flatRoiPct >= 0
+                            ? "text-[var(--grade-full-win)]"
+                            : "text-[var(--grade-full-loss)]"
+                      }`}
+                    >
+                      {tierStat.flatRoiPct !== null
+                        ? `${tierStat.flatRoiPct >= 0 ? "+" : ""}${tierStat.flatRoiPct}% ROI`
+                        : t("รอผล", "Pending")}
+                    </span>
+                  </div>
+                </div>
+              )
+            )}
+          </div>
+
+          {/* Recent Step Tickets with 5-color leg grades */}
+          {stepHistory.recentTickets.length === 0 ? (
+            <p className="mt-2.5 text-xs text-[var(--ink-muted)]">
+              {t(
+                "ยังไม่มีประวัติโพยสเต็ปที่บันทึก ระบบจะเก็บโพย READY ของแต่ละวันให้อัตโนมัติ",
+                "No historical step tickets recorded yet. Daily READY tickets are captured automatically."
+              )}
+            </p>
+          ) : (
+            <div className="mt-2.5 space-y-2">
+              {stepHistory.recentTickets.slice(0, 6).map((rec) => (
+                <div
+                  key={rec.stepKey}
+                  className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono-num font-bold text-[var(--accent-hdp)]">
+                        {t(`สเต็ป ${rec.tier}`, `Step ${rec.tier}`)}
+                      </span>
+                      <span className="font-mono-num text-[var(--ink-muted)]">{rec.dateBkk}</span>
+                      {rec.combinedMultiplier !== null ? (
+                        <span className="font-mono-num text-[11px] text-[var(--ink-secondary)]">
+                          @{rec.combinedMultiplier.toFixed(2)}x
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {rec.ticketStatus === "SETTLED" ? (
+                        <>
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${
+                              rec.survived
+                                ? "border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] text-[var(--grade-full-win)]"
+                                : "border-[var(--grade-full-loss-border)] bg-[var(--grade-full-loss-bg)] text-[var(--grade-full-loss)]"
+                            }`}
+                          >
+                            {rec.survived
+                              ? t("รอดสเต็ป", "SURVIVED")
+                              : t("สเต็ปแตก", "BUSTED")}
+                          </span>
+                          {rec.ticketPnl !== null ? (
+                            <span
+                              className={`font-mono-num text-xs font-bold ${
+                                rec.ticketPnl >= 0
+                                  ? "text-[var(--grade-full-win)]"
+                                  : "text-[var(--grade-full-loss)]"
+                              }`}
+                            >
+                              {rec.ticketPnl >= 0 ? "+" : ""}
+                              {rec.ticketPnl.toFixed(2)}u
+                            </span>
+                          ) : null}
+                        </>
+                      ) : (
+                        <span className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-muted)]">
+                          {t("รอผล", "PENDING")}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {rec.legs.map((leg) => (
+                      <div
+                        key={leg.matchId}
+                        className="flex items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px]"
+                      >
+                        <span className="font-semibold text-[var(--ink-primary)]">
+                          {leg.pickLabel}
+                        </span>
+                        {renderStepLegGradeBadge(leg.grade, lang)}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : null}
     </section>
   );
 }

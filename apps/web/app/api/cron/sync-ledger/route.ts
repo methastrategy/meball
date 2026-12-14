@@ -5,6 +5,12 @@ import {
   reconcileLedgerWithScheduleAsync,
 } from "@/lib/live/ledger";
 import { getBangkokDateString, getLiveScheduleForDate } from "@/lib/live/schedule";
+import { buildDailyHandicapSteps } from "@/lib/live/stepBuilder";
+import {
+  captureDailyStepsAsync,
+  getStepLedgerSummaryAsync,
+  reconcileStepTicketsWithScheduleAsync,
+} from "@/lib/live/stepLedger";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +36,8 @@ async function handleCronSync(req: NextRequest) {
 
   let capture = { captured: 0, skippedExisting: 0, supabaseSynced: false };
   let totalSettled = 0;
+  let stepCapture = { captured: 0, supabaseSynced: false };
+  let stepSettled = 0;
   let supabaseSynced = false;
 
   for (let i = 0; i < schedules.length; i++) {
@@ -38,10 +46,19 @@ async function handleCronSync(req: NextRequest) {
     if (offsets[i] === 0) {
       capture = await captureUpcomingPicksAsync(res.value);
       supabaseSynced = supabaseSynced || capture.supabaseSynced;
+
+      const todayBkk = getBangkokDateString(0);
+      const dailySteps = buildDailyHandicapSteps(res.value.matches, todayBkk);
+      stepCapture = await captureDailyStepsAsync(dailySteps);
+      supabaseSynced = supabaseSynced || stepCapture.supabaseSynced;
     }
     const rec = await reconcileLedgerWithScheduleAsync(res.value);
     totalSettled += rec.settled;
     supabaseSynced = supabaseSynced || rec.supabaseSynced;
+
+    const stepRec = await reconcileStepTicketsWithScheduleAsync(res.value);
+    stepSettled += stepRec.settled;
+    supabaseSynced = supabaseSynced || stepRec.supabaseSynced;
   }
 
   return NextResponse.json(
@@ -50,8 +67,11 @@ async function handleCronSync(req: NextRequest) {
       syncedAt: new Date().toISOString(),
       capture: { captured: capture.captured, skippedExisting: capture.skippedExisting },
       reconcile: { settled: totalSettled },
+      stepCapture: { captured: stepCapture.captured },
+      stepReconcile: { settled: stepSettled },
       supabaseSynced,
       summary: await getLedgerSummaryAsync(),
+      stepSummary: await getStepLedgerSummaryAsync(),
     },
     {
       status: 200,
