@@ -23,12 +23,16 @@ export interface LiveLeagueConfig {
 
 export const LIVE_LEAGUES: LiveLeagueConfig[] = [
   { slug: "eng.1", code: "EPL", nameEn: "Premier League", nameTh: "พรีเมียร์ลีก" },
+  { slug: "eng.2", code: "E1", nameEn: "EFL Championship", nameTh: "แชมเปียนชิพ อังกฤษ" },
   { slug: "esp.1", code: "LA_LIGA", nameEn: "La Liga", nameTh: "ลาลีกา" },
   { slug: "ita.1", code: "SERIE_A", nameEn: "Serie A", nameTh: "เซเรีย อา" },
   { slug: "ger.1", code: "BUNDESLIGA", nameEn: "Bundesliga", nameTh: "บุนเดสลีกา" },
   { slug: "fra.1", code: "LIGUE_1", nameEn: "Ligue 1", nameTh: "ลีกเอิง" },
+  { slug: "ned.1", code: "N1", nameEn: "Eredivisie", nameTh: "เอเรดิวิซี ฮอลแลนด์" },
+  { slug: "por.1", code: "P1", nameEn: "Primeira Liga", nameTh: "ปรีไมรา ลีกา โปรตุเกส" },
   { slug: "uefa.champions", code: "UCL", nameEn: "Champions League", nameTh: "แชมเปียนส์ลีก" },
   { slug: "uefa.europa", code: "UEL", nameEn: "Europa League", nameTh: "ยูโรปาลีก" },
+  { slug: "uefa.europa.conf", code: "UECL", nameEn: "Conference League", nameTh: "ยูโรปา คอนเฟอเรนซ์ ลีก" },
 ];
 
 export interface LiveMatchItem {
@@ -330,6 +334,8 @@ async function fetchLiveScheduleInternal(
         if (existing.drawOdds === null && m.drawOdds !== null) existing.drawOdds = m.drawOdds;
         if (existing.awayOdds === null && m.awayOdds !== null) existing.awayOdds = m.awayOdds;
         if (existing.spreadLine === null && m.spreadLine !== null) existing.spreadLine = m.spreadLine;
+        if (!existing.spreadHomeOdds && m.spreadHomeOdds) existing.spreadHomeOdds = m.spreadHomeOdds;
+        if (!existing.spreadAwayOdds && m.spreadAwayOdds) existing.spreadAwayOdds = m.spreadAwayOdds;
       }
     }
   };
@@ -341,10 +347,12 @@ async function fetchLiveScheduleInternal(
   ingestRaw(afMatches);
 
   const rawMatches = Array.from(mergedByKey.values());
-  const activeLeagues = Array.from(new Set(rawMatches.map((m) => m.leagueCode)));
+  const upcomingLeagues = Array.from(
+    new Set(rawMatches.filter((m) => m.status === "UPCOMING").map((m) => m.leagueCode))
+  );
   const oddsApiMap = isPastDate
     ? new Map<string, never>()
-    : await fetchTheOddsApiMap(activeLeagues);
+    : await fetchTheOddsApiMap(upcomingLeagues, validDate);
 
   const matches: LiveMatchItem[] = rawMatches.map((m) => {
     const oddsMatch = oddsApiMap.get(`${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`);

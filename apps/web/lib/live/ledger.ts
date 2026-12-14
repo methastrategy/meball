@@ -3,6 +3,11 @@ import os from "node:os";
 import path from "node:path";
 import { grade1x2Outcome, gradeHandicapOutcome, type Grade1x2, type GradeHdp } from "./picks";
 import type { LiveMatchItem, LiveScheduleResponse } from "./schedule";
+import {
+  fetchSupabaseLedgerEntries,
+  isSupabaseConfigured,
+  upsertSupabaseLedgerEntries,
+} from "./supabaseStore";
 import type { MatchVerdict } from "./verdict";
 
 export interface PaperLedgerEntry {
@@ -305,10 +310,10 @@ export function getLedgerEntriesMap(): Map<string, PaperLedgerEntry> {
   return map;
 }
 
-export function getLedgerSummary(): PaperLedgerSummary {
-  const filePath = resolveLedgerPath();
-  const entries = readLedgerEntries(filePath);
-
+export function summarizeLedgerEntries(
+  entries: PaperLedgerEntry[],
+  ledgerPath: string
+): PaperLedgerSummary {
   let settledCount = 0;
   let pendingCount = 0;
   let wins1x2 = 0;
@@ -367,7 +372,7 @@ export function getLedgerSummary(): PaperLedgerSummary {
 
   const dec1x2 = wins1x2 + losses1x2;
   return {
-    ledgerPath: filePath,
+    ledgerPath,
     updatedAt: latestActivityIso ?? new Date().toISOString(),
     totalCaptured: entries.length,
     settled: settledCount,
@@ -382,4 +387,88 @@ export function getLedgerSummary(): PaperLedgerSummary {
     avgLogLoss: llCount > 0 ? Number((llSum / llCount).toFixed(5)) : null,
     recentEntries: entries.slice(-30).reverse(),
   };
+}
+
+export function getLedgerSummary(): PaperLedgerSummary {
+  const filePath = resolveLedgerPath();
+  const entries = readLedgerEntries(filePath);
+  return summarizeLedgerEntries(entries, filePath);
+}
+
+function mergeEntries(localEntries: PaperLedgerEntry[], remoteEntries: PaperLedgerEntry[]): PaperLedgerEntry[] {
+  const byId = new Map<string, PaperLedgerEntry>();
+  for (const e of localEntries) byId.set(e.matchId, e);
+  for (const r of remoteEntries) {
+    const existing = byId.get(r.matchId);
+    if (!existing) {
+      byId.set(r.matchId, r);
+    } else if (r.status === "SETTLED" && existing.status !== "SETTLED") {
+      byId.set(r.matchId, r);
+    }
+  }
+  return Array.from(byId.values()).sort((a, b) => a.capturedAt.localeCompare(b.capturedAt));
+}
+
+export async function loadMergedLedgerEntries(): Promise<{
+  filePath: string;
+  entries: PaperLedgerEntry[];
+}> {
+  const filePath = resolveLedgerPath();
+  const local = readLedgerEntries(filePath);
+  if (!isSupabaseConfigured()) {
+    return { filePath, entries: local };
+  }
+  const remote = await fetchSupabaseLedgerEntries();
+  if (!remote) {
+    return { filePath, entries: local };
+  }
+  const merged = mergeEntries(local, remote);
+  writeLedgerEntries(filePath, merged);
+  return { filePath, entries: merged };
+}
+
+export async function getLedgerSummaryAsync(): Promise<PaperLedgerSummary> {
+  const { filePath, entries } = await loadMergedLedgerEntries();
+  return summarizeLedgerEntries(entries, isSupabaseConfigured() ? `supabase+local:${filePath}` : filePath);
+}
+
+export async function getLedgerEntriesMapAsync(): Promise<Map<string, PaperLedgerEntry>> {
+  const { entries } = await loadMergedLedgerEntries();
+  const map = new Map<string, PaperLedgerEntry>();
+  for (const entry of entries) {
+    map.set(entry.matchId, entry);
+  }
+  return map;
+}
+
+export async function captureUpcomingPicksAsync(
+  schedule: LiveScheduleResponse
+): Promise<{ captured: number; skippedExisting: number; supabaseSynced: boolean }> {
+  await loadMergedLedgerEntries();
+  const res = captureUpcomingPicks(schedule);
+  let supabaseSynced = false;
+  if (isSupabaseConfigured()) {
+    const filePath = resolveLedgerPath();
+    const entries = readLedgerEntries(filePath);
+    if (entries.length > 0) {
+      supabaseSynced = await upsertSupabaseLedgerEntries(entries);
+    }
+  }
+  return { ...res, supabaseSynced };
+}
+
+export async function reconcileLedgerWithScheduleAsync(
+  schedule: LiveScheduleResponse
+): Promise<{ settled: number; supabaseSynced: boolean }> {
+  await loadMergedLedgerEntries();
+  const res = reconcileLedgerWithSchedule(schedule);
+  let supabaseSynced = false;
+  if (isSupabaseConfigured()) {
+    const filePath = resolveLedgerPath();
+    const entries = readLedgerEntries(filePath);
+    if (entries.length > 0) {
+      supabaseSynced = await upsertSupabaseLedgerEntries(entries);
+    }
+  }
+  return { ...res, supabaseSynced };
 }

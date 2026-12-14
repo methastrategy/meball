@@ -143,6 +143,22 @@ def publish_release(
     all_frev_hist = store.list_all_fixture_revisions_grouped()
     all_rrev_hist = store.list_all_result_revisions_grouped()
 
+    home_gd_ema: Dict[str, float] = defaultdict(float)
+    away_gd_ema: Dict[str, float] = defaultdict(float)
+    sot_diff_ema: Dict[str, float] = defaultdict(float)
+    fx_by_id = {fx.fixture_id: fx for fx in fixtures}
+    for res_item in sorted(latest_results.values(), key=lambda r: (r.observed_at, r.fixture_id)):
+        fx_item = fx_by_id.get(res_item.fixture_id)
+        if fx_item is None:
+            continue
+        gd = float(res_item.home_goals - res_item.away_goals)
+        home_gd_ema[fx_item.home_team_id] = 0.85 * home_gd_ema[fx_item.home_team_id] + 0.15 * gd
+        away_gd_ema[fx_item.away_team_id] = 0.85 * away_gd_ema[fx_item.away_team_id] + 0.15 * (-gd)
+        if res_item.home_sot is not None and res_item.away_sot is not None:
+            sot_diff = float(res_item.home_sot - res_item.away_sot)
+            sot_diff_ema[fx_item.home_team_id] = 0.85 * sot_diff_ema[fx_item.home_team_id] + 0.15 * sot_diff
+            sot_diff_ema[fx_item.away_team_id] = 0.85 * sot_diff_ema[fx_item.away_team_id] + 0.15 * (-sot_diff)
+
     entries: List[ReleaseFileEntry] = []
 
     # 1. Dates index + per-date files (Asia/Bangkok UTC+7)
@@ -266,11 +282,17 @@ def publish_release(
         resolved_elo = round(final_ratings[tm.team_id], 2) if tm.team_id in final_ratings else latest_elo
         att_factor = round(final_att.get(tm.team_id, 1.0), 4)
         def_factor = round(final_def.get(tm.team_id, 1.0), 4)
+        h_gd_ema = round(home_gd_ema.get(tm.team_id, 0.0), 4)
+        a_gd_ema = round(away_gd_ema.get(tm.team_id, 0.0), 4)
+        s_diff_ema = round(sot_diff_ema.get(tm.team_id, 0.0), 4)
         team_payload = {
             "team": tm.model_dump(mode="json"),
             "current_elo": resolved_elo,
             "attack_factor": att_factor,
             "defense_factor": def_factor,
+            "home_gd_ema": h_gd_ema,
+            "away_gd_ema": a_gd_ema,
+            "sot_diff_ema": s_diff_ema,
             "record": {"played": wins + draws + losses, "wins": wins, "draws": draws, "losses": losses, "gf": gf, "ga": ga},
             "fixtures": t_cards,
         }
@@ -282,6 +304,9 @@ def publish_release(
             "current_elo": resolved_elo,
             "attack_factor": att_factor,
             "defense_factor": def_factor,
+            "home_gd_ema": h_gd_ema,
+            "away_gd_ema": a_gd_ema,
+            "sot_diff_ema": s_diff_ema,
         })
     entries.append(_write_json(staging_dir, "teams/index.json", {"teams": teams_index}))
 

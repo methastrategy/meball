@@ -6,7 +6,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1486.95,
       "attack_factor": 0.8753,
-      "defense_factor": 1.1275
+      "defense_factor": 1.1275,
+      "home_gd_ema": -0.5085,
+      "away_gd_ema": -0.6771,
+      "sot_diff_ema": -1.9618
     },
     {
       "team_id": "tm_83a8166a7a51",
@@ -14,7 +17,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1822.85,
       "attack_factor": 1.7565,
-      "defense_factor": 0.7934
+      "defense_factor": 0.7934,
+      "home_gd_ema": 1.8861,
+      "away_gd_ema": 1.6916,
+      "sot_diff_ema": 4.0663
     },
     {
       "team_id": "tm_e50624dc9ea9",
@@ -22,7 +28,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1400.38,
       "attack_factor": 0.9814,
-      "defense_factor": 1.0145
+      "defense_factor": 1.0145,
+      "home_gd_ema": -0.4161,
+      "away_gd_ema": -1.574,
+      "sot_diff_ema": -3.2146
     },
     {
       "team_id": "tm_2a8ba0566f1e",
@@ -30,7 +39,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1396.18,
       "attack_factor": 0.9282,
-      "defense_factor": 1.2512
+      "defense_factor": 1.2512,
+      "home_gd_ema": -1.2033,
+      "away_gd_ema": -0.4393,
+      "sot_diff_ema": 0.4541
     },
     {
       "team_id": "tm_2c23c7c1e631",
@@ -38,7 +50,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1327.6,
       "attack_factor": 0.866,
-      "defense_factor": 1.322
+      "defense_factor": 1.322,
+      "home_gd_ema": -2.3088,
+      "away_gd_ema": -1.5847,
+      "sot_diff_ema": -3.7846
     },
     {
       "team_id": "tm_4a5b121a1cb3",
@@ -46,7 +61,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1685.99,
       "attack_factor": 1.3758,
-      "defense_factor": 1.0235
+      "defense_factor": 1.0235,
+      "home_gd_ema": 1.7927,
+      "away_gd_ema": 0.3947,
+      "sot_diff_ema": 1.1267
     },
     {
       "team_id": "tm_cbdf17dcbdbf",
@@ -54,7 +72,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1641.33,
       "attack_factor": 1.2273,
-      "defense_factor": 1.0374
+      "defense_factor": 1.0374,
+      "home_gd_ema": 1.0576,
+      "away_gd_ema": 0.1104,
+      "sot_diff_ema": 1.6896
     },
     {
       "team_id": "tm_5c6cd52a1650",
@@ -62,7 +83,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1420.19,
       "attack_factor": 0.9476,
-      "defense_factor": 1.1175
+      "defense_factor": 1.1175,
+      "home_gd_ema": -0.5855,
+      "away_gd_ema": -1.0167,
+      "sot_diff_ema": 0.3257
     },
     {
       "team_id": "tm_a9e94a6f902a",
@@ -70,7 +94,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1404.65,
       "attack_factor": 0.9995,
-      "defense_factor": 1.0011
+      "defense_factor": 1.0011,
+      "home_gd_ema": -0.3771,
+      "away_gd_ema": -1.3845,
+      "sot_diff_ema": -1.0903
     },
     {
       "team_id": "tm_6bd3a9994fda",
@@ -78,7 +105,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1561.67,
       "attack_factor": 1.0284,
-      "defense_factor": 1.1161
+      "defense_factor": 1.1161,
+      "home_gd_ema": -0.1408,
+      "away_gd_ema": -0.0626,
+      "sot_diff_ema": -0.2403
     },
     {
       "team_id": "tm_814229d42699",
@@ -86,7 +116,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1353.8,
       "attack_factor": 0.9842,
-      "defense_factor": 1.0244
+      "defense_factor": 1.0244,
+      "home_gd_ema": -1.3284,
+      "away_gd_ema": -1.2966,
+      "sot_diff_ema": -1.9883
     },
     {
       "team_id": "tm_6728fbd4bf94",
@@ -94,7 +127,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1432.31,
       "attack_factor": 0.9057,
-      "defense_factor": 1.2143
+      "defense_factor": 1.2143,
+      "home_gd_ema": -1.3796,
+      "away_gd_ema": 0.0193,
+      "sot_diff_ema": -0.7482
     },
     {
       "team_id": "tm_a2ea6b47fb48",
@@ -102,7 +138,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1375.23,
       "attack_factor": 0.9807,
-      "defense_factor": 1.0928
+      "defense_factor": 1.0928,
+      "home_gd_ema": -0.1667,
+      "away_gd_ema": -1.5081,
+      "sot_diff_ema": -3.497
     },
     {
       "team_id": "tm_d685fb873787",
@@ -110,7 +149,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1472.86,
       "attack_factor": 1.0875,
-      "defense_factor": 1.3164
+      "defense_factor": 1.3164,
+      "home_gd_ema": -0.8142,
+      "away_gd_ema": -0.4608,
+      "sot_diff_ema": -0.6374
     },
     {
       "team_id": "tm_4f95281e0a0b",
@@ -118,7 +160,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1416.68,
       "attack_factor": 1.0195,
-      "defense_factor": 1.429
+      "defense_factor": 1.429,
+      "home_gd_ema": -0.6837,
+      "away_gd_ema": -0.6704,
+      "sot_diff_ema": -1.8608
     },
     {
       "team_id": "tm_e0787f10e930",
@@ -126,7 +171,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1766.33,
       "attack_factor": 1.3766,
-      "defense_factor": 0.8873
+      "defense_factor": 0.8873,
+      "home_gd_ema": 0.6091,
+      "away_gd_ema": 0.7774,
+      "sot_diff_ema": 0.6743
     },
     {
       "team_id": "tm_5ee67d653e53",
@@ -134,7 +182,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1496.1,
       "attack_factor": 1.1191,
-      "defense_factor": 1.305
+      "defense_factor": 1.305,
+      "home_gd_ema": -0.2048,
+      "away_gd_ema": -0.3959,
+      "sot_diff_ema": -2.2561
     },
     {
       "team_id": "tm_5656d18fc786",
@@ -142,7 +193,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1596.82,
       "attack_factor": 1.0936,
-      "defense_factor": 1.0285
+      "defense_factor": 1.0285,
+      "home_gd_ema": 0.451,
+      "away_gd_ema": -0.0027,
+      "sot_diff_ema": 0.1262
     },
     {
       "team_id": "tm_c3a8dd48bdc3",
@@ -150,7 +204,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1328.07,
       "attack_factor": 0.9995,
-      "defense_factor": 1.0016
+      "defense_factor": 1.0016,
+      "home_gd_ema": -1.8335,
+      "away_gd_ema": -0.5704,
+      "sot_diff_ema": -2.5283
     },
     {
       "team_id": "tm_eabc48596012",
@@ -158,7 +215,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1615.91,
       "attack_factor": 1.1641,
-      "defense_factor": 1.0665
+      "defense_factor": 1.0665,
+      "home_gd_ema": 0.4194,
+      "away_gd_ema": -0.548,
+      "sot_diff_ema": -0.8576
     },
     {
       "team_id": "tm_c6c9f4a186a3",
@@ -166,7 +226,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1375.95,
       "attack_factor": 0.9804,
-      "defense_factor": 1.0901
+      "defense_factor": 1.0901,
+      "home_gd_ema": -0.2279,
+      "away_gd_ema": -1.7808,
+      "sot_diff_ema": -2.25
     },
     {
       "team_id": "tm_01bbe1a5cacc",
@@ -174,7 +237,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1453.78,
       "attack_factor": 0.7868,
-      "defense_factor": 0.9487
+      "defense_factor": 0.9487,
+      "home_gd_ema": -0.5497,
+      "away_gd_ema": -0.1863,
+      "sot_diff_ema": -1.2035
     },
     {
       "team_id": "tm_ebf7edc560ea",
@@ -182,7 +248,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1620.06,
       "attack_factor": 1.2959,
-      "defense_factor": 1.0122
+      "defense_factor": 1.0122,
+      "home_gd_ema": 0.4443,
+      "away_gd_ema": 0.5859,
+      "sot_diff_ema": 2.6886
     },
     {
       "team_id": "tm_13fc87cd21fd",
@@ -190,7 +259,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1469.36,
       "attack_factor": 0.8835,
-      "defense_factor": 1.1023
+      "defense_factor": 1.1023,
+      "home_gd_ema": -0.5812,
+      "away_gd_ema": -0.3372,
+      "sot_diff_ema": -0.7369
     },
     {
       "team_id": "tm_2fbaed05372d",
@@ -198,7 +270,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1567.45,
       "attack_factor": 1.0844,
-      "defense_factor": 1.136
+      "defense_factor": 1.136,
+      "home_gd_ema": -0.0268,
+      "away_gd_ema": 0.4605,
+      "sot_diff_ema": 0.2056
     },
     {
       "team_id": "tm_b33a7b81f804",
@@ -206,7 +281,10 @@
       "competition_code": "BUNDESLIGA",
       "current_elo": 1511.5,
       "attack_factor": 1.0483,
-      "defense_factor": 1.115
+      "defense_factor": 1.115,
+      "home_gd_ema": -0.251,
+      "away_gd_ema": -0.3083,
+      "sot_diff_ema": -0.5309
     },
     {
       "team_id": "tm_0ad6b1a196a7",
@@ -214,7 +292,10 @@
       "competition_code": "EPL",
       "current_elo": 1767.39,
       "attack_factor": 1.2956,
-      "defense_factor": 0.7395
+      "defense_factor": 0.7395,
+      "home_gd_ema": 0.6132,
+      "away_gd_ema": 1.0635,
+      "sot_diff_ema": 2.3239
     },
     {
       "team_id": "tm_7736c091344c",
@@ -222,7 +303,10 @@
       "competition_code": "EPL",
       "current_elo": 1642.13,
       "attack_factor": 1.1178,
-      "defense_factor": 1.0107
+      "defense_factor": 1.0107,
+      "home_gd_ema": 1.0964,
+      "away_gd_ema": -0.1795,
+      "sot_diff_ema": 0.1071
     },
     {
       "team_id": "tm_9ee1ab15d277",
@@ -230,7 +314,10 @@
       "competition_code": "EPL",
       "current_elo": 1579.33,
       "attack_factor": 1.1189,
-      "defense_factor": 1.0228
+      "defense_factor": 1.0228,
+      "home_gd_ema": 0.2781,
+      "away_gd_ema": 0.0864,
+      "sot_diff_ema": 0.811
     },
     {
       "team_id": "tm_b558b55acf93",
@@ -238,7 +325,10 @@
       "competition_code": "EPL",
       "current_elo": 1578.15,
       "attack_factor": 1.1342,
-      "defense_factor": 1.1499
+      "defense_factor": 1.1499,
+      "home_gd_ema": -0.0364,
+      "away_gd_ema": 0.6808,
+      "sot_diff_ema": 0.1524
     },
     {
       "team_id": "tm_fa2fe357ae08",
@@ -246,7 +336,10 @@
       "competition_code": "EPL",
       "current_elo": 1606.19,
       "attack_factor": 1.2057,
-      "defense_factor": 1.0653
+      "defense_factor": 1.0653,
+      "home_gd_ema": 0.2149,
+      "away_gd_ema": 0.3885,
+      "sot_diff_ema": 2.0012
     },
     {
       "team_id": "tm_93e104d3cd6e",
@@ -254,7 +347,10 @@
       "competition_code": "EPL",
       "current_elo": 1359.02,
       "attack_factor": 0.9406,
-      "defense_factor": 1.2364
+      "defense_factor": 1.2364,
+      "home_gd_ema": -1.0907,
+      "away_gd_ema": -0.3776,
+      "sot_diff_ema": -3.2408
     },
     {
       "team_id": "tm_2b9f21caeb8d",
@@ -262,7 +358,10 @@
       "competition_code": "EPL",
       "current_elo": 1659.84,
       "attack_factor": 1.2274,
-      "defense_factor": 0.9318
+      "defense_factor": 0.9318,
+      "home_gd_ema": 1.1734,
+      "away_gd_ema": -0.2985,
+      "sot_diff_ema": 1.989
     },
     {
       "team_id": "tm_e76ce25d3de5",
@@ -270,7 +369,10 @@
       "competition_code": "EPL",
       "current_elo": 1617.99,
       "attack_factor": 1.088,
-      "defense_factor": 1.0133
+      "defense_factor": 1.0133,
+      "home_gd_ema": 0.5091,
+      "away_gd_ema": -0.0525,
+      "sot_diff_ema": 1.4239
     },
     {
       "team_id": "tm_2fe47ea2c48c",
@@ -278,7 +380,10 @@
       "competition_code": "EPL",
       "current_elo": 1567.57,
       "attack_factor": 0.899,
-      "defense_factor": 0.9648
+      "defense_factor": 0.9648,
+      "home_gd_ema": 0.3125,
+      "away_gd_ema": 0.1946,
+      "sot_diff_ema": -0.4258
     },
     {
       "team_id": "tm_bbd8ea1d695a",
@@ -286,7 +391,10 @@
       "competition_code": "EPL",
       "current_elo": 1542.62,
       "attack_factor": 1.0613,
-      "defense_factor": 1.0684
+      "defense_factor": 1.0684,
+      "home_gd_ema": -0.5421,
+      "away_gd_ema": 0.0992,
+      "sot_diff_ema": -0.4232
     },
     {
       "team_id": "tm_1b60c3b2b06b",
@@ -294,7 +402,10 @@
       "competition_code": "EPL",
       "current_elo": 1348.91,
       "attack_factor": 0.8029,
-      "defense_factor": 1.4125
+      "defense_factor": 1.4125,
+      "home_gd_ema": -1.8736,
+      "away_gd_ema": -0.8791,
+      "sot_diff_ema": -2.2238
     },
     {
       "team_id": "tm_a3c54299658a",
@@ -302,7 +413,10 @@
       "competition_code": "EPL",
       "current_elo": 1368.68,
       "attack_factor": 0.9844,
-      "defense_factor": 1.1039
+      "defense_factor": 1.1039,
+      "home_gd_ema": -1.2757,
+      "away_gd_ema": -1.2235,
+      "sot_diff_ema": -2.5029
     },
     {
       "team_id": "tm_a9fd0bac49d1",
@@ -310,7 +424,10 @@
       "competition_code": "EPL",
       "current_elo": 1342.66,
       "attack_factor": 0.7344,
-      "defense_factor": 1.3579
+      "defense_factor": 1.3579,
+      "home_gd_ema": -0.798,
+      "away_gd_ema": -1.4746,
+      "sot_diff_ema": -2.4874
     },
     {
       "team_id": "tm_f339b0f90278",
@@ -318,7 +435,10 @@
       "competition_code": "EPL",
       "current_elo": 1783.09,
       "attack_factor": 1.4901,
-      "defense_factor": 0.908
+      "defense_factor": 0.908,
+      "home_gd_ema": 1.2931,
+      "away_gd_ema": 0.2769,
+      "sot_diff_ema": -0.0864
     },
     {
       "team_id": "tm_20f7a14cb8ad",
@@ -326,7 +446,10 @@
       "competition_code": "EPL",
       "current_elo": 1370.22,
       "attack_factor": 0.9984,
-      "defense_factor": 1.3025
+      "defense_factor": 1.3025,
+      "home_gd_ema": -0.763,
+      "away_gd_ema": -1.4632,
+      "sot_diff_ema": -2.299
     },
     {
       "team_id": "tm_be98a7dea9e2",
@@ -334,7 +457,10 @@
       "competition_code": "EPL",
       "current_elo": 1773.32,
       "attack_factor": 1.3869,
-      "defense_factor": 0.7919
+      "defense_factor": 0.7919,
+      "home_gd_ema": 1.3614,
+      "away_gd_ema": 0.6678,
+      "sot_diff_ema": 2.7198
     },
     {
       "team_id": "tm_22b91cc62d60",
@@ -342,7 +468,10 @@
       "competition_code": "EPL",
       "current_elo": 1495.99,
       "attack_factor": 1.03,
-      "defense_factor": 1.0457
+      "defense_factor": 1.0457,
+      "home_gd_ema": -0.1888,
+      "away_gd_ema": -0.5282,
+      "sot_diff_ema": 1.4429
     },
     {
       "team_id": "tm_013c89cc43d1",
@@ -350,7 +479,10 @@
       "competition_code": "EPL",
       "current_elo": 1641.99,
       "attack_factor": 1.2633,
-      "defense_factor": 1.0018
+      "defense_factor": 1.0018,
+      "home_gd_ema": 1.4223,
+      "away_gd_ema": -0.193,
+      "sot_diff_ema": 1.0217
     },
     {
       "team_id": "tm_84437d36dfcc",
@@ -358,7 +490,10 @@
       "competition_code": "EPL",
       "current_elo": 1262.85,
       "attack_factor": 0.9761,
-      "defense_factor": 1.0331
+      "defense_factor": 1.0331,
+      "home_gd_ema": -2.2483,
+      "away_gd_ema": -1.3304,
+      "sot_diff_ema": -4.5285
     },
     {
       "team_id": "tm_21da871ce3be",
@@ -366,7 +501,10 @@
       "competition_code": "EPL",
       "current_elo": 1578.56,
       "attack_factor": 1.0375,
-      "defense_factor": 1.0631
+      "defense_factor": 1.0631,
+      "home_gd_ema": 0.1381,
+      "away_gd_ema": 0.1458,
+      "sot_diff_ema": -0.627
     },
     {
       "team_id": "tm_3a6cd26c1357",
@@ -374,7 +512,10 @@
       "competition_code": "EPL",
       "current_elo": 1249.86,
       "attack_factor": 0.884,
-      "defense_factor": 1.4227
+      "defense_factor": 1.4227,
+      "home_gd_ema": -2.1983,
+      "away_gd_ema": -1.6539,
+      "sot_diff_ema": -3.6284
     },
     {
       "team_id": "tm_a729d9273c84",
@@ -382,7 +523,10 @@
       "competition_code": "EPL",
       "current_elo": 1241.46,
       "attack_factor": 0.6841,
-      "defense_factor": 1.4832
+      "defense_factor": 1.4832,
+      "home_gd_ema": -1.5221,
+      "away_gd_ema": -1.4713,
+      "sot_diff_ema": -3.8172
     },
     {
       "team_id": "tm_13b14aa8840b",
@@ -390,7 +534,10 @@
       "competition_code": "EPL",
       "current_elo": 1473.5,
       "attack_factor": 1.1328,
-      "defense_factor": 1.2266
+      "defense_factor": 1.2266,
+      "home_gd_ema": -0.7152,
+      "away_gd_ema": -0.811,
+      "sot_diff_ema": -2.8848
     },
     {
       "team_id": "tm_ac39dd82fb72",
@@ -398,7 +545,10 @@
       "competition_code": "EPL",
       "current_elo": 1291.43,
       "attack_factor": 0.9823,
-      "defense_factor": 1.0235
+      "defense_factor": 1.0235,
+      "home_gd_ema": -1.7376,
+      "away_gd_ema": -1.1887,
+      "sot_diff_ema": -3.4738
     },
     {
       "team_id": "tm_b3bb26b97911",
@@ -406,7 +556,10 @@
       "competition_code": "EPL",
       "current_elo": 1374.48,
       "attack_factor": 0.9962,
-      "defense_factor": 1.0068
+      "defense_factor": 1.0068,
+      "home_gd_ema": -0.7369,
+      "away_gd_ema": -0.9081,
+      "sot_diff_ema": -3.9556
     },
     {
       "team_id": "tm_f5aac839431c",
@@ -414,7 +567,10 @@
       "competition_code": "EPL",
       "current_elo": 1492.96,
       "attack_factor": 0.9643,
-      "defense_factor": 1.203
+      "defense_factor": 1.203,
+      "home_gd_ema": -0.4218,
+      "away_gd_ema": 0.0654,
+      "sot_diff_ema": -0.6955
     },
     {
       "team_id": "tm_70f12b0b3f78",
@@ -422,7 +578,10 @@
       "competition_code": "EPL",
       "current_elo": 1489.81,
       "attack_factor": 0.9939,
-      "defense_factor": 1.1474
+      "defense_factor": 1.1474,
+      "home_gd_ema": 0.1707,
+      "away_gd_ema": -0.4421,
+      "sot_diff_ema": -0.3206
     },
     {
       "team_id": "tm_9ba9b2310d70",
@@ -430,7 +589,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1733.84,
       "attack_factor": 1.2853,
-      "defense_factor": 0.8613
+      "defense_factor": 0.8613,
+      "home_gd_ema": 0.1734,
+      "away_gd_ema": 1.8624,
+      "sot_diff_ema": -0.517
     },
     {
       "team_id": "tm_c7221574be63",
@@ -438,7 +600,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1366.33,
       "attack_factor": 0.9976,
-      "defense_factor": 1.0055
+      "defense_factor": 1.0055,
+      "home_gd_ema": -1.0945,
+      "away_gd_ema": -0.8654,
+      "sot_diff_ema": -0.96
     },
     {
       "team_id": "tm_20fb669adad7",
@@ -446,7 +611,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1630.72,
       "attack_factor": 1.0761,
-      "defense_factor": 0.8469
+      "defense_factor": 0.8469,
+      "home_gd_ema": 0.6306,
+      "away_gd_ema": -0.5169,
+      "sot_diff_ema": 0.6942
     },
     {
       "team_id": "tm_e59716d4b3a9",
@@ -454,7 +622,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1324.18,
       "attack_factor": 0.9991,
-      "defense_factor": 1.0026
+      "defense_factor": 1.0026,
+      "home_gd_ema": -0.3987,
+      "away_gd_ema": -2.1795,
+      "sot_diff_ema": -3.8863
     },
     {
       "team_id": "tm_77902952099d",
@@ -462,7 +633,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1454.8,
       "attack_factor": 0.8542,
-      "defense_factor": 1.0579
+      "defense_factor": 1.0579,
+      "home_gd_ema": 0.3509,
+      "away_gd_ema": -0.8324,
+      "sot_diff_ema": -0.6806
     },
     {
       "team_id": "tm_2d63531ba97d",
@@ -470,7 +644,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1566.44,
       "attack_factor": 1.0497,
-      "defense_factor": 0.9318
+      "defense_factor": 0.9318,
+      "home_gd_ema": 0.2169,
+      "away_gd_ema": 0.347,
+      "sot_diff_ema": 0.7989
     },
     {
       "team_id": "tm_fcd13d020559",
@@ -478,7 +655,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1421.51,
       "attack_factor": 0.9655,
-      "defense_factor": 1.0701
+      "defense_factor": 1.0701,
+      "home_gd_ema": -0.3916,
+      "away_gd_ema": -0.9313,
+      "sot_diff_ema": -2.4679
     },
     {
       "team_id": "tm_a61853813c21",
@@ -486,7 +666,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1348.28,
       "attack_factor": 0.9981,
-      "defense_factor": 1.0096
+      "defense_factor": 1.0096,
+      "home_gd_ema": -0.4553,
+      "away_gd_ema": -1.5977,
+      "sot_diff_ema": -3.5587
     },
     {
       "team_id": "tm_5bf353d09197",
@@ -494,7 +677,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1418.71,
       "attack_factor": 0.7577,
-      "defense_factor": 1.1043
+      "defense_factor": 1.1043,
+      "home_gd_ema": -0.7387,
+      "away_gd_ema": -0.6643,
+      "sot_diff_ema": -0.4123
     },
     {
       "team_id": "tm_ff7bf4ff3313",
@@ -502,7 +688,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1656.23,
       "attack_factor": 1.0919,
-      "defense_factor": 0.899
+      "defense_factor": 0.899,
+      "home_gd_ema": 0.8128,
+      "away_gd_ema": -0.0319,
+      "sot_diff_ema": 1.2267
     },
     {
       "team_id": "tm_f72ae70fcd5e",
@@ -510,7 +699,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1453.81,
       "attack_factor": 0.9628,
-      "defense_factor": 1.1171
+      "defense_factor": 1.1171,
+      "home_gd_ema": -0.6705,
+      "away_gd_ema": -0.5531,
+      "sot_diff_ema": 0.9644
     },
     {
       "team_id": "tm_b4dbc07d4bd4",
@@ -518,7 +710,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1528.11,
       "attack_factor": 0.828,
-      "defense_factor": 0.975
+      "defense_factor": 0.975,
+      "home_gd_ema": -0.1565,
+      "away_gd_ema": -0.0818,
+      "sot_diff_ema": -1.8047
     },
     {
       "team_id": "tm_2e28f390c472",
@@ -526,7 +721,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1827.86,
       "attack_factor": 1.3205,
-      "defense_factor": 0.7817
+      "defense_factor": 0.7817,
+      "home_gd_ema": 0.7795,
+      "away_gd_ema": 1.0059,
+      "sot_diff_ema": 0.6273
     },
     {
       "team_id": "tm_cf81a197b1a1",
@@ -534,7 +732,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1706.66,
       "attack_factor": 1.1047,
-      "defense_factor": 0.8121
+      "defense_factor": 0.8121,
+      "home_gd_ema": 0.9714,
+      "away_gd_ema": 0.0386,
+      "sot_diff_ema": 1.2944
     },
     {
       "team_id": "tm_33f609141dd1",
@@ -542,7 +743,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1652.12,
       "attack_factor": 1.1103,
-      "defense_factor": 0.8918
+      "defense_factor": 0.8918,
+      "home_gd_ema": 0.0507,
+      "away_gd_ema": 0.2951,
+      "sot_diff_ema": 2.0633
     },
     {
       "team_id": "tm_f18d4a07b559",
@@ -550,7 +754,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1435.1,
       "attack_factor": 0.758,
-      "defense_factor": 1.0833
+      "defense_factor": 1.0833,
+      "home_gd_ema": -0.7968,
+      "away_gd_ema": -0.2704,
+      "sot_diff_ema": -1.4523
     },
     {
       "team_id": "tm_85520f56ac4f",
@@ -558,7 +765,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1675.55,
       "attack_factor": 1.2133,
-      "defense_factor": 0.9241
+      "defense_factor": 0.9241,
+      "home_gd_ema": 0.7233,
+      "away_gd_ema": 0.3515,
+      "sot_diff_ema": 0.6312
     },
     {
       "team_id": "tm_f0c0b8f641f6",
@@ -566,7 +776,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1334.48,
       "attack_factor": 0.7118,
-      "defense_factor": 1.2461
+      "defense_factor": 1.2461,
+      "home_gd_ema": -1.4143,
+      "away_gd_ema": -1.4443,
+      "sot_diff_ema": -2.2578
     },
     {
       "team_id": "tm_ae69ccdae02d",
@@ -574,7 +787,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1739.67,
       "attack_factor": 1.1111,
-      "defense_factor": 0.7079
+      "defense_factor": 0.7079,
+      "home_gd_ema": 1.101,
+      "away_gd_ema": 0.4898,
+      "sot_diff_ema": 2.6903
     },
     {
       "team_id": "tm_50b0442fbcdc",
@@ -582,7 +798,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1433.17,
       "attack_factor": 0.8963,
-      "defense_factor": 1.056
+      "defense_factor": 1.056,
+      "home_gd_ema": -0.1229,
+      "away_gd_ema": -0.3712,
+      "sot_diff_ema": 0.5854
     },
     {
       "team_id": "tm_4bec8f915fe1",
@@ -590,7 +809,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1717.72,
       "attack_factor": 1.1003,
-      "defense_factor": 0.8391
+      "defense_factor": 0.8391,
+      "home_gd_ema": 1.2792,
+      "away_gd_ema": 0.4204,
+      "sot_diff_ema": 1.0798
     },
     {
       "team_id": "tm_e351b22bb936",
@@ -598,7 +820,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1332.68,
       "attack_factor": 0.8624,
-      "defense_factor": 1.242
+      "defense_factor": 1.242,
+      "home_gd_ema": -1.0442,
+      "away_gd_ema": -1.4267,
+      "sot_diff_ema": -2.9085
     },
     {
       "team_id": "tm_0c08e28f910f",
@@ -606,7 +831,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1337.41,
       "attack_factor": 0.926,
-      "defense_factor": 1.0925
+      "defense_factor": 1.0925,
+      "home_gd_ema": -0.4712,
+      "away_gd_ema": -2.1107,
+      "sot_diff_ema": -4.1034
     },
     {
       "team_id": "tm_09fac220f0c7",
@@ -614,7 +842,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1401.47,
       "attack_factor": 0.9486,
-      "defense_factor": 1.1704
+      "defense_factor": 1.1704,
+      "home_gd_ema": -0.8119,
+      "away_gd_ema": -1.2261,
+      "sot_diff_ema": -1.7139
     },
     {
       "team_id": "tm_3285737d9acb",
@@ -622,7 +853,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1271.8,
       "attack_factor": 0.9985,
-      "defense_factor": 1.0024
+      "defense_factor": 1.0024,
+      "home_gd_ema": -1.7703,
+      "away_gd_ema": -1.5458,
+      "sot_diff_ema": -4.3834
     },
     {
       "team_id": "tm_59d1372acb77",
@@ -630,7 +864,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1396.45,
       "attack_factor": 0.9385,
-      "defense_factor": 1.0554
+      "defense_factor": 1.0554,
+      "home_gd_ema": -1.0977,
+      "away_gd_ema": -0.737,
+      "sot_diff_ema": -1.0439
     },
     {
       "team_id": "tm_617695e1c595",
@@ -638,7 +875,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1530.78,
       "attack_factor": 0.8132,
-      "defense_factor": 0.9515
+      "defense_factor": 0.9515,
+      "home_gd_ema": -0.2193,
+      "away_gd_ema": -0.5009,
+      "sot_diff_ema": -1.2028
     },
     {
       "team_id": "tm_18413d7f9cbd",
@@ -646,7 +886,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1465.45,
       "attack_factor": 0.8711,
-      "defense_factor": 1.0677
+      "defense_factor": 1.0677,
+      "home_gd_ema": -0.5768,
+      "away_gd_ema": -0.6405,
+      "sot_diff_ema": -1.2513
     },
     {
       "team_id": "tm_f880204f8685",
@@ -654,7 +897,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1397.46,
       "attack_factor": 0.7731,
-      "defense_factor": 1.0972
+      "defense_factor": 1.0972,
+      "home_gd_ema": -0.3537,
+      "away_gd_ema": -0.8668,
+      "sot_diff_ema": -0.6186
     },
     {
       "team_id": "tm_22e4fe5e3871",
@@ -662,7 +908,10 @@
       "competition_code": "SERIE_A",
       "current_elo": 1441.21,
       "attack_factor": 0.744,
-      "defense_factor": 1.0892
+      "defense_factor": 1.0892,
+      "home_gd_ema": -0.8372,
+      "away_gd_ema": -0.3208,
+      "sot_diff_ema": -1.6467
     }
   ]
 }

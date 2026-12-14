@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import {
-  captureUpcomingPicks,
-  getLedgerSummary,
-  reconcileLedgerWithSchedule,
+  captureUpcomingPicksAsync,
+  getLedgerSummaryAsync,
+  reconcileLedgerWithScheduleAsync,
 } from "@/lib/live/ledger";
 import { getBangkokDateString, getLiveScheduleForDate } from "@/lib/live/schedule";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const summary = getLedgerSummary();
+  const summary = await getLedgerSummaryAsync();
   return NextResponse.json(summary, {
     status: 200,
     headers: { "Cache-Control": "no-store" },
@@ -22,24 +22,28 @@ export async function POST() {
     offsets.map((off) => getLiveScheduleForDate(getBangkokDateString(off)))
   );
 
-  let capture = { captured: 0, skippedExisting: 0 };
+  let capture = { captured: 0, skippedExisting: 0, supabaseSynced: false };
   let totalSettled = 0;
+  let supabaseSynced = false;
 
   for (let i = 0; i < schedules.length; i++) {
     const res = schedules[i];
     if (res.status !== "fulfilled") continue;
     if (offsets[i] === 0) {
-      capture = captureUpcomingPicks(res.value);
+      capture = await captureUpcomingPicksAsync(res.value);
+      supabaseSynced = supabaseSynced || capture.supabaseSynced;
     }
-    const rec = reconcileLedgerWithSchedule(res.value);
+    const rec = await reconcileLedgerWithScheduleAsync(res.value);
     totalSettled += rec.settled;
+    supabaseSynced = supabaseSynced || rec.supabaseSynced;
   }
 
   return NextResponse.json(
     {
-      capture,
+      capture: { captured: capture.captured, skippedExisting: capture.skippedExisting },
       reconcile: { settled: totalSettled },
-      summary: getLedgerSummary(),
+      supabaseSynced,
+      summary: await getLedgerSummaryAsync(),
     },
     {
       status: 200,

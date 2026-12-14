@@ -82,10 +82,16 @@ export function gradeHandicapOutcome(m: LiveMatchItem): GradeHdp {
 function formatLeagueMeta(leagueCode: string): { en: string; th: string } {
   const map: Record<string, { en: string; th: string }> = {
     EPL: { en: "Premier League", th: "พรีเมียร์ลีก" },
+    E1: { en: "EFL Championship", th: "แชมเปียนชิพ อังกฤษ" },
     LA_LIGA: { en: "La Liga", th: "ลาลีกา" },
     BUNDESLIGA: { en: "Bundesliga", th: "บุนเดสลีกา" },
     SERIE_A: { en: "Serie A", th: "เซเรีย อา" },
     LIGUE_1: { en: "Ligue 1", th: "ลีกเอิง" },
+    N1: { en: "Eredivisie", th: "เอเรดิวิซี ฮอลแลนด์" },
+    P1: { en: "Primeira Liga", th: "ปรีไมรา ลีกา โปรตุเกส" },
+    UCL: { en: "Champions League", th: "แชมเปียนส์ลีก" },
+    UEL: { en: "Europa League", th: "ยูโรปาลีก" },
+    UECL: { en: "Conference League", th: "ยูโรปา คอนเฟอเรนซ์ ลีก" },
   };
   return map[leagueCode] ?? { en: leagueCode, th: leagueCode };
 }

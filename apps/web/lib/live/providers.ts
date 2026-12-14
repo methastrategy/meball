@@ -1,3 +1,4 @@
+import { getOrFetchLeagueOddsWithCache } from "./oddsCache";
 import type { LiveMatchStatus } from "./schedule";
 
 export interface RawProviderMatch {
@@ -64,10 +65,13 @@ function toBkkParts(isoUtc: string): { dateBkk: string; timeBkk: string } {
 
 const FD_COMP_MAP: Record<string, { code: string; en: string; th: string }> = {
   PL: { code: "EPL", en: "Premier League", th: "พรีเมียร์ลีก" },
+  ELC: { code: "E1", en: "EFL Championship", th: "แชมเปียนชิพ อังกฤษ" },
   PD: { code: "LA_LIGA", en: "La Liga", th: "ลาลีกา" },
   SA: { code: "SERIE_A", en: "Serie A", th: "เซเรีย อา" },
   BL1: { code: "BUNDESLIGA", en: "Bundesliga", th: "บุนเดสลีกา" },
   FL1: { code: "LIGUE_1", en: "Ligue 1", th: "ลีกเอิง" },
+  DED: { code: "N1", en: "Eredivisie", th: "เอเรดิวิซี ฮอลแลนด์" },
+  PPL: { code: "P1", en: "Primeira Liga", th: "ปรีไมรา ลีกา โปรตุเกส" },
   CL: { code: "UCL", en: "Champions League", th: "แชมเปียนส์ลีก" },
 };
 
@@ -157,12 +161,16 @@ export async function fetchFootballDataOrgMatches(
 
 const API_FOOTBALL_LEAGUE_MAP: Record<number, { code: string; en: string; th: string }> = {
   39: { code: "EPL", en: "Premier League", th: "พรีเมียร์ลีก" },
+  40: { code: "E1", en: "EFL Championship", th: "แชมเปียนชิพ อังกฤษ" },
   140: { code: "LA_LIGA", en: "La Liga", th: "ลาลีกา" },
   135: { code: "SERIE_A", en: "Serie A", th: "เซเรีย อา" },
   78: { code: "BUNDESLIGA", en: "Bundesliga", th: "บุนเดสลีกา" },
   61: { code: "LIGUE_1", en: "Ligue 1", th: "ลีกเอิง" },
+  88: { code: "N1", en: "Eredivisie", th: "เอเรดิวิซี ฮอลแลนด์" },
+  94: { code: "P1", en: "Primeira Liga", th: "ปรีไมรา ลีกา โปรตุเกส" },
   2: { code: "UCL", en: "Champions League", th: "แชมเปียนส์ลีก" },
   3: { code: "UEL", en: "Europa League", th: "ยูโรปาลีก" },
+  848: { code: "UECL", en: "Conference League", th: "ยูโรปา คอนเฟอเรนซ์ ลีก" },
 };
 
 export async function fetchApiFootballMatches(targetDateBkk: string): Promise<RawProviderMatch[]> {
@@ -249,12 +257,16 @@ export async function fetchApiFootballMatches(targetDateBkk: string): Promise<Ra
 
 const ODDS_API_SPORT_MAP: Record<string, string> = {
   EPL: "soccer_epl",
+  E1: "soccer_efl_champ",
   LA_LIGA: "soccer_spain_la_liga",
   SERIE_A: "soccer_italy_serie_a",
   BUNDESLIGA: "soccer_germany_bundesliga",
   LIGUE_1: "soccer_france_ligue_one",
+  N1: "soccer_netherlands_eredivisie",
+  P1: "soccer_portugal_primeira_liga",
   UCL: "soccer_uefa_champs_league",
   UEL: "soccer_uefa_europa_league",
+  UECL: "soccer_uefa_europa_conference_league",
 };
 
 export function parseTheOddsApiEvent(
@@ -314,41 +326,55 @@ export function parseTheOddsApiEvent(
 }
 
 export async function fetchTheOddsApiMap(
-  activeLeagueCodes: string[]
+  activeLeagueCodes: string[],
+  dateBkk: string = new Date().toISOString().slice(0, 10)
 ): Promise<Map<string, OddsEnrichment>> {
   const out = new Map<string, OddsEnrichment>();
   const apiKey = process.env.ODDS_API_KEY?.trim();
   if (!apiKey || activeLeagueCodes.length === 0) return out;
 
-  const sports = activeLeagueCodes
-    .map((c) => ODDS_API_SPORT_MAP[c])
-    .filter((s): s is string => Boolean(s));
+  const uniqueCodes = Array.from(new Set(activeLeagueCodes)).filter((c) =>
+    Boolean(ODDS_API_SPORT_MAP[c])
+  );
 
   await Promise.allSettled(
-    sports.map(async (sport) => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
-      try {
-        const url = `https://api.the-odds-api.com/v4/sports/${sport}/odds?apiKey=${encodeURIComponent(
-          apiKey
-        )}&regions=eu&markets=h2h,spreads&oddsFormat=decimal`;
-        const res = await fetch(url, {
-          signal: controller.signal,
-          next: { revalidate: 1800 }, // 30m cache to protect 500 req/month quota
-        });
-        if (!res.ok) return;
-        const events = (await res.json()) as Array<Record<string, unknown>>;
-        for (const ev of events) {
-          const parsed = parseTheOddsApiEvent(ev);
-          if (parsed) {
-            out.set(parsed.key, parsed.odds);
+    uniqueCodes.map(async (leagueCode) => {
+      const sport = ODDS_API_SPORT_MAP[leagueCode];
+      const leagueOdds = await getOrFetchLeagueOddsWithCache(
+        leagueCode,
+        dateBkk,
+        async () => {
+          const leagueMap = new Map<string, OddsEnrichment>();
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          try {
+            const url = `https://api.the-odds-api.com/v4/sports/${sport}/odds?apiKey=${encodeURIComponent(
+              apiKey
+            )}&regions=eu&markets=h2h,spreads&oddsFormat=decimal`;
+            const res = await fetch(url, {
+              signal: controller.signal,
+              next: { revalidate: 1800 },
+            });
+            if (!res.ok) return leagueMap;
+            const events = (await res.json()) as Array<Record<string, unknown>>;
+            for (const ev of events) {
+              const parsed = parseTheOddsApiEvent(ev);
+              if (parsed) {
+                leagueMap.set(parsed.key, parsed.odds);
+              }
+            }
+          } catch {
+            // Silent fallback to ESPN odds
+          } finally {
+            clearTimeout(timer);
           }
+          return leagueMap;
         }
-      } catch {
-        // Silent fallback to ESPN odds
-      } finally {
-        clearTimeout(timer);
-      }
+      );
+
+      leagueOdds.forEach((val, key) => {
+        out.set(key, val);
+      });
     })
   );
 

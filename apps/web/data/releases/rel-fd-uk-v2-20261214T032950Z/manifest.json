@@ -37665,8 +37665,8 @@
     },
     {
       "path": "teams/index.json",
-      "sha256": "ae80fca48de7baa0e785d34e4a99c3aef640b689640177945719bfb149bca077",
-      "size_bytes": 17751
+      "sha256": "de3072a1aabbf9a2d114a92188a60af2a3954db499bd0bde17b45d402e10ee22",
+      "size_bytes": 26114
     },
     {
       "path": "experiments/exp-fd-uk-v2.json",

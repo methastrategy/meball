@@ -89,6 +89,10 @@ export interface VerdictInput {
   homeDefense?: number | null;
   awayAttack?: number | null;
   awayDefense?: number | null;
+  homeVenueGdEma?: number | null;
+  awayVenueGdEma?: number | null;
+  homeSotDiffEma?: number | null;
+  awaySotDiffEma?: number | null;
   baseHomeGoals?: number | null;
   baseAwayGoals?: number | null;
   temperature1x2?: number | null;
@@ -106,11 +110,15 @@ export interface VerdictInput {
 export const LEAGUE_RHO_DEFAULTS: Record<string, number> = {
   SERIE_A: -0.07,
   EPL: -0.05,
+  E1: -0.055,
   BUNDESLIGA: -0.04,
   LA_LIGA: -0.055,
   LIGUE_1: -0.06,
+  N1: -0.05,
+  P1: -0.055,
   UCL: -0.055,
   UEL: -0.055,
+  UECL: -0.055,
 };
 
 const AHI_QUARTER_LINES: number[] = Array.from({ length: 17 }, (_, i) =>
@@ -121,6 +129,9 @@ interface TeamPrior {
   elo: number;
   attack: number;
   defense: number;
+  homeGdEma: number;
+  awayGdEma: number;
+  sotDiffEma: number;
 }
 
 interface ModelPriors {
@@ -175,6 +186,9 @@ function loadBundledPriors(): {
           current_elo?: number | null;
           attack_factor?: number | null;
           defense_factor?: number | null;
+          home_gd_ema?: number | null;
+          away_gd_ema?: number | null;
+          sot_diff_ema?: number | null;
         }>;
       };
       for (const tm of idx.teams ?? []) {
@@ -183,6 +197,9 @@ function loadBundledPriors(): {
             elo: tm.current_elo,
             attack: typeof tm.attack_factor === "number" ? tm.attack_factor : 1.0,
             defense: typeof tm.defense_factor === "number" ? tm.defense_factor : 1.0,
+            homeGdEma: typeof tm.home_gd_ema === "number" ? tm.home_gd_ema : 0.0,
+            awayGdEma: typeof tm.away_gd_ema === "number" ? tm.away_gd_ema : 0.0,
+            sotDiffEma: typeof tm.sot_diff_ema === "number" ? tm.sot_diff_ema : 0.0,
           });
         }
       }
@@ -507,6 +524,33 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
   } else {
     lamH = Math.max(0.35, Math.min(3.4, 1.42 * Math.pow(10, 0.28 * eloDiff)));
     lamA = Math.max(0.3, Math.min(3.1, 1.15 * Math.pow(10, -0.28 * eloDiff)));
+  }
+
+  // Venue-split Goal-Diff & SoT form residual (M2_DC_FORM_SOT)
+  const hVenueGd =
+    typeof input.homeVenueGdEma === "number" && Number.isFinite(input.homeVenueGdEma)
+      ? input.homeVenueGdEma
+      : hPrior?.homeGdEma ?? null;
+  const aVenueGd =
+    typeof input.awayVenueGdEma === "number" && Number.isFinite(input.awayVenueGdEma)
+      ? input.awayVenueGdEma
+      : aPrior?.awayGdEma ?? null;
+  const hSotDiff =
+    typeof input.homeSotDiffEma === "number" && Number.isFinite(input.homeSotDiffEma)
+      ? input.homeSotDiffEma
+      : hPrior?.sotDiffEma ?? null;
+  const aSotDiff =
+    typeof input.awaySotDiffEma === "number" && Number.isFinite(input.awaySotDiffEma)
+      ? input.awaySotDiffEma
+      : aPrior?.sotDiffEma ?? null;
+
+  if (hVenueGd !== null || aVenueGd !== null || hSotDiff !== null || aSotDiff !== null) {
+    const formAdj =
+      0.06 * ((hVenueGd ?? 0) - (aVenueGd ?? 0)) +
+      0.025 * ((hSotDiff ?? 0) - (aSotDiff ?? 0));
+    const formScale = Math.exp(Math.max(-0.28, Math.min(0.28, formAdj)));
+    lamH = Math.max(0.25, Math.min(4.2, lamH * formScale));
+    lamA = Math.max(0.25, Math.min(4.2, lamA / formScale));
   }
 
   const rawRho = (input.leagueCode ? LEAGUE_RHO_DEFAULTS[input.leagueCode] : undefined) ?? -0.05;
