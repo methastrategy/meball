@@ -11,7 +11,7 @@ IssuanceMode = Literal["ISSUED", "HISTORICAL_REPLAY"]
 Disposition = Literal["AVAILABLE", "ABSTAIN", "DATA_BLOCKED", "INVALID"]
 CalibrationStatus = Literal["UNVALIDATED_RESEARCH", "CALIBRATED"]
 LineOrigin = Literal["SYNTHETIC_PROXY", "MANUAL_INPUT", "DEMO"]
-CompetitionCode = Literal["EPL", "SERIE_A", "BUNDESLIGA", "UCL", "UEL"]
+CompetitionCode = Literal["EPL", "SERIE_A", "BUNDESLIGA", "LA_LIGA", "LIGUE_1", "UCL", "UEL"]
 FixtureStatus = Literal["SCHEDULED", "POSTPONED", "FINISHED", "CANCELLED"]
 
 

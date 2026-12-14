@@ -11,7 +11,12 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from football_engine.evaluation.metrics import calculate_expected_calibration_error
 from football_engine.research.ahi import find_fair_ahi_line, settle_ahi_bet
-from football_engine.research.calibration import CalibrationArtifact, build_calibration_artifact
+from football_engine.research.calibration import (
+    CalibrationArtifact,
+    apply_binary_platt,
+    apply_temperature_1x2,
+    build_calibration_artifact,
+)
 from football_engine.research.contracts import (
     CanonicalFixture,
     ConfidenceTierMetrics,
@@ -25,7 +30,13 @@ from football_engine.research.contracts import (
     PreMatchOddsSnapshot,
     ResultRevision,
 )
-from football_engine.research.forecast import ModelId, PointInTimeForecaster
+from football_engine.research.forecast import (
+    LEAGUE_RHO_DEFAULTS,
+    ModelId,
+    PointInTimeForecaster,
+    _classify_confidence,
+    build_score_distribution,
+)
 from football_engine.research.store import ResearchStore
 
 
@@ -355,6 +366,7 @@ def run_walk_forward_backtest(
 ) -> Tuple[ExperimentRunSummary, Dict[ModelId, List[ForecastRecord]]]:
     """Execute leak-free Same-Day Group Split walk-forward evaluation across paired models."""
     fixtures = store.list_fixtures()
+    fixtures_by_id = {fx.fixture_id: fx for fx in fixtures}
     latest_frev = store.as_of_fixture_revisions(datetime(2099, 1, 1, tzinfo=timezone.utc))
     latest_results = {
         r.fixture_id: r for r in store.as_of_results(datetime(2099, 1, 1, tzinfo=timezone.utc), mode=mode)
@@ -433,6 +445,10 @@ def run_walk_forward_backtest(
         cal_source_model = "D03" if "D03" in models else primary_model
         cal_probs: List[Tuple[float, float, float]] = []
         cal_actuals: List[int] = []
+        cal_ou_probs: List[float] = []
+        cal_ou_actuals: List[int] = []
+        cal_btts_probs: List[float] = []
+        cal_btts_actuals: List[int] = []
         for fid in cal_ids:
             fc = model_forecasts[cal_source_model][fid]
             res = latest_results[fid]
@@ -440,14 +456,26 @@ def run_walk_forward_backtest(
                 continue
             cal_probs.append((fc.probabilities.prob_home, fc.probabilities.prob_draw, fc.probabilities.prob_away))
             cal_actuals.append(0 if res.home_goals > res.away_goals else (1 if res.home_goals == res.away_goals else 2))
+            cal_ou_probs.append(fc.probabilities.prob_over_2_5)
+            cal_ou_actuals.append(1 if (res.home_goals + res.away_goals) > 2 else 0)
+            cal_btts_probs.append(fc.probabilities.prob_btts_yes)
+            cal_btts_actuals.append(1 if (res.home_goals >= 1 and res.away_goals >= 1) else 0)
         cal_cutoff = latest_results[cal_ids[-1]].observed_at
-        cal_artifact = build_calibration_artifact(cal_cutoff, cal_probs, cal_actuals)
+        cal_artifact = build_calibration_artifact(
+            cal_cutoff,
+            cal_probs,
+            cal_actuals,
+            binary_datasets={
+                "OU_2_5": (cal_ou_probs, cal_ou_actuals),
+                "BTTS": (cal_btts_probs, cal_btts_actuals),
+            },
+        )
 
-        # Apply out-of-fold temperature calibration strictly to out-of-sample eval_fixture_ids
-        if abs(cal_artifact.temperature_1x2 - 1.0) > 1e-6:
-            from football_engine.research.calibration import apply_temperature_1x2
-            from football_engine.research.forecast import build_score_distribution, _classify_confidence
-
+        # Apply out-of-fold temperature & binary Platt calibration strictly to out-of-sample eval_fixture_ids
+        apply_temp = abs(cal_artifact.temperature_1x2 - 1.0) > 1e-6
+        ou_params = cal_artifact.binary_params.get("OU_2_5")
+        btts_params = cal_artifact.binary_params.get("BTTS")
+        if apply_temp or ou_params is not None or btts_params is not None:
             for m in models:
                 if m == "B00":
                     continue
@@ -455,18 +483,31 @@ def run_walk_forward_backtest(
                     fc = model_forecasts[m][fid]
                     if fc.probabilities is None or fc.lambda_home is None or fc.lambda_away is None:
                         continue
-                    t1x2 = apply_temperature_1x2(
-                        (fc.probabilities.prob_home, fc.probabilities.prob_draw, fc.probabilities.prob_away),
-                        cal_artifact.temperature_1x2,
-                    )
-                    new_dist = build_score_distribution(
-                        fc.lambda_home,
-                        fc.lambda_away,
-                        rho=-0.05 if m in ("D03", "S02") else (-0.06 if m == "D02" else 0.0),
-                        target_1x2_override=t1x2,
-                    )
-                    tier, pick = _classify_confidence(new_dist)
-                    fc.probabilities = new_dist
+                    dist = fc.probabilities
+                    if apply_temp:
+                        fx_obj = fixtures_by_id.get(fid)
+                        comp = fx_obj.competition_code if fx_obj else ""
+                        rho_val = LEAGUE_RHO_DEFAULTS.get(comp, -0.05) if m in ("D03", "S02") else (-0.06 if m == "D02" else 0.0)
+                        t1x2 = apply_temperature_1x2(
+                            (dist.prob_home, dist.prob_draw, dist.prob_away),
+                            cal_artifact.temperature_1x2,
+                        )
+                        dist = build_score_distribution(
+                            fc.lambda_home,
+                            fc.lambda_away,
+                            rho=rho_val,
+                            target_1x2_override=t1x2,
+                        )
+                    if ou_params is not None:
+                        cal_ou = apply_binary_platt(dist.prob_over_2_5, ou_params[0], ou_params[1])
+                        dist.prob_over_2_5 = cal_ou
+                        dist.prob_under_2_5 = max(0.0, 1.0 - cal_ou)
+                    if btts_params is not None:
+                        cal_btts = apply_binary_platt(dist.prob_btts_yes, btts_params[0], btts_params[1])
+                        dist.prob_btts_yes = cal_btts
+                        dist.prob_btts_no = max(0.0, 1.0 - cal_btts)
+                    tier, pick = _classify_confidence(dist)
+                    fc.probabilities = dist
                     fc.calibration_status = "CALIBRATED"
                     fc.confidence_tier = tier
                     fc.recommended_pick = pick

@@ -19,6 +19,7 @@ from football_engine.research.ahi import (
 )
 from football_engine.research.backtest import run_walk_forward_backtest, wilson_ci_pct
 from football_engine.research.calibration import (
+    apply_binary_platt,
     apply_temperature_1x2,
     build_calibration_artifact,
     fit_temperature_1x2,
@@ -67,8 +68,20 @@ def test_temperature_scaling_preserves_simplex_and_order() -> None:
     assert sum(cal) == pytest.approx(1.0, abs=1e-8)
     assert cal[0] > cal[1] > cal[2]
 
-    art = build_calibration_artifact(datetime(2024, 1, 1, tzinfo=timezone.utc), probs, actuals)
+    art = build_calibration_artifact(
+        datetime(2024, 1, 1, tzinfo=timezone.utc),
+        probs,
+        actuals,
+        binary_datasets={
+            "OU_2_5": ([0.75] * 25 + [0.35] * 25, [1] * 16 + [0] * 9 + [1] * 8 + [0] * 17),
+            "BTTS": ([0.65] * 25 + [0.40] * 25, [1] * 15 + [0] * 10 + [1] * 9 + [0] * 16),
+        },
+    )
     assert len(art.artifact_hash) == 16
+    assert "OU_2_5" in art.binary_params and len(art.binary_params["OU_2_5"]) == 2
+    assert "BTTS" in art.binary_params and len(art.binary_params["BTTS"]) == 2
+    cal_ou = apply_binary_platt(0.75, *art.binary_params["OU_2_5"])
+    assert 0.0 < cal_ou < 1.0
 
 
 def test_s02_never_leaks_closing_odds(tmp_path) -> None:

@@ -19,6 +19,8 @@ FD_UK_LEAGUES: Dict[str, CompetitionCode] = {
     "E0": "EPL",
     "I1": "SERIE_A",
     "D1": "BUNDESLIGA",
+    "SP1": "LA_LIGA",
+    "F1": "LIGUE_1",
 }
 
 FD_UK_SEASONS: Dict[str, str] = {

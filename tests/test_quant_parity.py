@@ -12,6 +12,7 @@ from typing import Any, Dict, List
 import pytest
 
 from football_engine.normalization.odds import devig_shin
+from football_engine.research.calibration import apply_binary_platt, apply_temperature_1x2
 from football_engine.research.forecast import (
     LEAGUE_RHO_DEFAULTS,
     build_score_distribution,
@@ -80,14 +81,39 @@ def _compute_python_reference(case: Dict[str, Any]) -> Dict[str, Any]:
     data_source = "ELO_AND_MARKET" if (has_elo and has_odds) else ("MARKET_ONLY" if has_odds else "ELO_ONLY")
 
     elo_diff = ((h_elo if h_elo is not None else 1500.0) + 55.0 - (a_elo if a_elo is not None else 1500.0)) / 400.0
-    lam_h = max(0.35, min(3.4, 1.42 * (10.0 ** (0.28 * elo_diff))))
-    lam_a = max(0.30, min(3.1, 1.15 * (10.0 ** (-0.28 * elo_diff))))
+    has_full_d03 = any(
+        case.get(k) is not None
+        for k in ("homeAttack", "homeDefense", "awayAttack", "awayDefense", "baseHomeGoals", "baseAwayGoals")
+    )
+    if has_full_d03:
+        base_h = float(case.get("baseHomeGoals") if case.get("baseHomeGoals") is not None else 1.42)
+        base_a = float(case.get("baseAwayGoals") if case.get("baseAwayGoals") is not None else 1.15)
+        att_h = float(case.get("homeAttack") if case.get("homeAttack") is not None else 1.0)
+        def_h = float(case.get("homeDefense") if case.get("homeDefense") is not None else 1.0)
+        att_a = float(case.get("awayAttack") if case.get("awayAttack") is not None else 1.0)
+        def_a = float(case.get("awayDefense") if case.get("awayDefense") is not None else 1.0)
+        dc_h = base_h * att_h * def_a
+        dc_a = base_a * att_a * def_h
+        elo_h = base_h * (10.0 ** (0.28 * elo_diff))
+        elo_a = base_a * (10.0 ** (-0.28 * elo_diff))
+        lam_h = max(0.25, min(3.8, 0.65 * dc_h + 0.35 * elo_h))
+        lam_a = max(0.25, min(3.5, 0.65 * dc_a + 0.35 * elo_a))
+    else:
+        lam_h = max(0.35, min(3.4, 1.42 * (10.0 ** (0.28 * elo_diff))))
+        lam_a = max(0.30, min(3.1, 1.15 * (10.0 ** (-0.28 * elo_diff))))
     rho = LEAGUE_RHO_DEFAULTS.get(case.get("leagueCode") or "", -0.05)
 
     base_dist = build_score_distribution(lam_h, lam_a, rho=rho, max_goals=8)
+    model_1x2 = (base_dist.prob_home, base_dist.prob_draw, base_dist.prob_away)
+
+    temp = float(case.get("temperature1x2") if case.get("temperature1x2") is not None else 1.0)
+    calibrated = False
+    if abs(temp - 1.0) > 1e-6:
+        model_1x2 = apply_temperature_1x2(model_1x2, temp)
+        calibrated = True
 
     market_devig = None
-    target_1x2 = None
+    target_1x2 = model_1x2 if calibrated else None
 
     if has_odds:
         devig = devig_shin({"home": float(ho), "draw": float(do), "away": float(ao)})
@@ -97,9 +123,9 @@ def _compute_python_reference(case: Dict[str, Any]) -> Dict[str, Any]:
         market_devig = {"home": mh, "draw": md, "away": ma}
 
         if has_elo:
-            lh = 0.4 * math.log(max(1e-6, base_dist.prob_home)) + 0.6 * math.log(max(1e-6, mh))
-            ld = 0.4 * math.log(max(1e-6, base_dist.prob_draw)) + 0.6 * math.log(max(1e-6, md))
-            la = 0.4 * math.log(max(1e-6, base_dist.prob_away)) + 0.6 * math.log(max(1e-6, ma))
+            lh = 0.4 * math.log(max(1e-6, model_1x2[0])) + 0.6 * math.log(max(1e-6, mh))
+            ld = 0.4 * math.log(max(1e-6, model_1x2[1])) + 0.6 * math.log(max(1e-6, md))
+            la = 0.4 * math.log(max(1e-6, model_1x2[2])) + 0.6 * math.log(max(1e-6, ma))
             m_max = max(lh, ld, la)
             eh, ed, ea = math.exp(lh - m_max), math.exp(ld - m_max), math.exp(la - m_max)
             es = eh + ed + ea
@@ -113,6 +139,33 @@ def _compute_python_reference(case: Dict[str, Any]) -> Dict[str, Any]:
         else base_dist
     )
 
+    over_2_5 = final_dist.prob_over_2_5
+    platt_ou = case.get("plattOu25")
+    if isinstance(platt_ou, list) and len(platt_ou) == 2:
+        over_2_5 = apply_binary_platt(over_2_5, float(platt_ou[0]), float(platt_ou[1]))
+
+    btts = final_dist.prob_btts_yes
+    platt_btts = case.get("plattBtts")
+    if isinstance(platt_btts, list) and len(platt_btts) == 2:
+        btts = apply_binary_platt(btts, float(platt_btts[0]), float(platt_btts[1]))
+
+    value_edge = None
+    if has_odds and market_devig is not None:
+        sides = [
+            ("HOME", final_dist.prob_home, market_devig["home"], float(ho)),
+            ("DRAW", final_dist.prob_draw, market_devig["draw"], float(do)),
+            ("AWAY", final_dist.prob_away, market_devig["away"], float(ao)),
+        ]
+        best = max(sides, key=lambda s: s[1] * s[3] - 1.0)
+        edge_pct = round((best[1] - best[2]) * 100.0, 2)
+        ev_pct = round((best[1] * best[3] - 1.0) * 100.0, 2)
+        value_edge = {
+            "bestSide": best[0],
+            "edgePct": edge_pct,
+            "evPct": ev_pct,
+            "isPositiveEv": ev_pct >= 3.0 and edge_pct >= 2.0,
+        }
+
     return {
         "dataSource": data_source,
         "lambdaHome": lam_h,
@@ -123,15 +176,16 @@ def _compute_python_reference(case: Dict[str, Any]) -> Dict[str, Any]:
             "away": final_dist.prob_away,
         },
         "marketDevig1x2": market_devig,
-        "over25Prob": final_dist.prob_over_2_5,
-        "bttsProb": final_dist.prob_btts_yes,
+        "over25Prob": over_2_5,
+        "bttsProb": btts,
         "fairAhiLine": final_dist.fair_ahi_line,
+        "valueEdge": value_edge,
     }
 
 
 def test_python_typescript_quant_parity():
     cases = _load_cases()
-    assert len(cases) >= 5
+    assert len(cases) >= 8
     ts_results = _run_ts_verdicts(cases)
     assert len(ts_results) == len(cases)
 
@@ -176,6 +230,14 @@ def test_python_typescript_quant_parity():
         assert abs(q["over25Prob"] - py_ref["over25Prob"]) <= eps, f"[{cid}] over25Prob drift"
         assert abs(q["bttsProb"] - py_ref["bttsProb"]) <= eps, f"[{cid}] bttsProb drift"
         assert q["fairAhiLine"] == py_ref["fairAhiLine"], f"[{cid}] fairAhiLine mismatch"
+
+        if py_ref["valueEdge"] is not None:
+            assert q["valueEdge"] is not None
+            assert q["valueEdge"]["bestSide"] == py_ref["valueEdge"]["bestSide"]
+            assert abs(q["valueEdge"]["evPct"] - py_ref["valueEdge"]["evPct"]) <= 0.02
+            assert q["valueEdge"]["isPositiveEv"] == py_ref["valueEdge"]["isPositiveEv"]
+        else:
+            assert q["valueEdge"] is None
 
         # 6x6 score matrix coherence invariants
         m6 = q["scoreMatrix6x6"]

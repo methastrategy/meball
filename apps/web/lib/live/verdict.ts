@@ -20,8 +20,19 @@ export interface SimpleVerdictHandicap {
   labelEn: string;
 }
 
+export interface ValueEdgeSummary {
+  bestSide: "HOME" | "DRAW" | "AWAY" | null;
+  modelProb: number | null;
+  marketProb: number | null;
+  decimalOdds: number | null;
+  edgePct: number | null;
+  evPct: number | null;
+  isPositiveEv: boolean;
+}
+
 export interface MatchVerdictQuant {
   dataSource: QuantDataSource;
+  calibrated: boolean;
   homeElo: number | null;
   awayElo: number | null;
   lambdaHome: number | null;
@@ -32,6 +43,7 @@ export interface MatchVerdictQuant {
   bttsProb: number | null;
   fairAhiLine: number | null;
   scoreMatrix6x6: number[][] | null;
+  valueEdge: ValueEdgeSummary | null;
 }
 
 export interface MatchVerdict {
@@ -49,6 +61,15 @@ export interface VerdictInput {
   leagueCode?: string | null;
   homeElo?: number | null;
   awayElo?: number | null;
+  homeAttack?: number | null;
+  homeDefense?: number | null;
+  awayAttack?: number | null;
+  awayDefense?: number | null;
+  baseHomeGoals?: number | null;
+  baseAwayGoals?: number | null;
+  temperature1x2?: number | null;
+  plattOu25?: [number, number] | null;
+  plattBtts?: [number, number] | null;
   homeOdds?: number | null;
   drawOdds?: number | null;
   awayOdds?: number | null;
@@ -59,6 +80,8 @@ export const LEAGUE_RHO_DEFAULTS: Record<string, number> = {
   SERIE_A: -0.07,
   EPL: -0.05,
   BUNDESLIGA: -0.04,
+  LA_LIGA: -0.055,
+  LIGUE_1: -0.06,
   UCL: -0.055,
   UEL: -0.055,
 };
@@ -67,7 +90,26 @@ const AHI_QUARTER_LINES: number[] = Array.from({ length: 17 }, (_, i) =>
   Math.round((-2.0 + 0.25 * i) * 100) / 100
 );
 
-let cachedEloMap: Map<string, number> | null = null;
+interface TeamPrior {
+  elo: number;
+  attack: number;
+  defense: number;
+}
+
+interface ModelPriors {
+  globalAvg: { home: number; away: number };
+  leagueAvgs: Record<string, { home: number; away: number }>;
+  calibration: {
+    temperature1x2: number;
+    binaryParams: {
+      OU_2_5?: [number, number];
+      BTTS?: [number, number];
+    };
+  };
+}
+
+let cachedTeamPriors: Map<string, TeamPrior> | null = null;
+let cachedModelPriors: ModelPriors | null = null;
 
 function normTeam(name: string): string {
   return name
@@ -76,9 +118,15 @@ function normTeam(name: string): string {
     .replace(/[^a-z0-9]/g, "");
 }
 
-function loadBundledTeamElos(): Map<string, number> {
-  if (cachedEloMap) return cachedEloMap;
-  const map = new Map<string, number>();
+function loadBundledPriors(): {
+  teams: Map<string, TeamPrior>;
+  model: ModelPriors | null;
+} {
+  if (cachedTeamPriors) {
+    return { teams: cachedTeamPriors, model: cachedModelPriors };
+  }
+  const map = new Map<string, TeamPrior>();
+  let modelPriors: ModelPriors | null = null;
   const candidates = [
     process.env.MEBALL_RELEASES_ROOT || "",
     path.resolve(process.cwd(), "apps", "web", "data", "releases"),
@@ -95,20 +143,58 @@ function loadBundledTeamElos(): Map<string, number> {
       const idxPath = path.join(root, ptr.release_id, "teams", "index.json");
       if (!fs.existsSync(idxPath)) continue;
       const idx = JSON.parse(fs.readFileSync(idxPath, "utf-8")) as {
-        teams?: Array<{ canonical_name?: string; current_elo?: number | null }>;
+        teams?: Array<{
+          canonical_name?: string;
+          current_elo?: number | null;
+          attack_factor?: number | null;
+          defense_factor?: number | null;
+        }>;
       };
       for (const tm of idx.teams ?? []) {
         if (tm.canonical_name && typeof tm.current_elo === "number") {
-          map.set(normTeam(tm.canonical_name), tm.current_elo);
+          map.set(normTeam(tm.canonical_name), {
+            elo: tm.current_elo,
+            attack: typeof tm.attack_factor === "number" ? tm.attack_factor : 1.0,
+            defense: typeof tm.defense_factor === "number" ? tm.defense_factor : 1.0,
+          });
         }
+      }
+      const priorsPath = path.join(root, ptr.release_id, "model", "priors.json");
+      if (fs.existsSync(priorsPath)) {
+        const rawPriors = JSON.parse(fs.readFileSync(priorsPath, "utf-8")) as {
+          global_avg?: { home?: number; away?: number };
+          league_avgs?: Record<string, { home: number; away: number }>;
+          calibration?: {
+            temperature_1x2?: number;
+            binary_params?: Record<string, [number, number]>;
+          };
+        };
+        modelPriors = {
+          globalAvg: {
+            home: typeof rawPriors.global_avg?.home === "number" ? rawPriors.global_avg.home : 1.45,
+            away: typeof rawPriors.global_avg?.away === "number" ? rawPriors.global_avg.away : 1.15,
+          },
+          leagueAvgs: rawPriors.league_avgs ?? {},
+          calibration: {
+            temperature1x2:
+              typeof rawPriors.calibration?.temperature_1x2 === "number"
+                ? rawPriors.calibration.temperature_1x2
+                : 1.0,
+            binaryParams: {
+              OU_2_5: rawPriors.calibration?.binary_params?.OU_2_5,
+              BTTS: rawPriors.calibration?.binary_params?.BTTS,
+            },
+          },
+        };
       }
       break;
     } catch {
       continue;
     }
   }
-  cachedEloMap = map;
-  return map;
+  cachedTeamPriors = map;
+  cachedModelPriors = modelPriors;
+  return { teams: map, model: modelPriors };
 }
 
 function factorial(n: number): number {
@@ -234,23 +320,51 @@ function round6(v: number): number {
   return Math.round(v * 1_000_000) / 1_000_000;
 }
 
+function round2(v: number): number {
+  return Math.round(v * 100) / 100;
+}
+
+export function applyTemperature1x2(
+  probs: [number, number, number],
+  temperature: number,
+  eps = 1e-12
+): [number, number, number] {
+  const t = Math.max(0.25, Math.min(5.0, temperature));
+  if (Math.abs(t - 1.0) < 1e-6) {
+    const s = probs[0] + probs[1] + probs[2];
+    return s > 0 ? [probs[0] / s, probs[1] / s, probs[2] / s] : [1 / 3, 1 / 3, 1 / 3];
+  }
+  const logits = probs.map((p) => Math.log(Math.max(eps, p)) / t);
+  const m = Math.max(...logits);
+  const exps = logits.map((l) => Math.exp(l - m));
+  const s = exps[0] + exps[1] + exps[2];
+  return [exps[0] / s, exps[1] / s, exps[2] / s];
+}
+
+export function applyBinaryPlatt(p: number, a: number, b: number, eps = 1e-12): number {
+  const pc = Math.min(1.0 - eps, Math.max(eps, p));
+  const logit = Math.log(pc / (1.0 - pc));
+  const z = Math.max(-30.0, Math.min(30.0, a * logit + b));
+  return 1.0 / (1.0 + Math.exp(-z));
+}
+
 export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
-  const eloMap =
+  const hasExplicitElo =
     typeof input.homeElo === "number" &&
     Number.isFinite(input.homeElo) &&
     typeof input.awayElo === "number" &&
-    Number.isFinite(input.awayElo)
-      ? null
-      : loadBundledTeamElos();
+    Number.isFinite(input.awayElo);
 
-  const hElo =
-    typeof input.homeElo === "number" && Number.isFinite(input.homeElo)
-      ? input.homeElo
-      : eloMap?.get(normTeam(input.homeName)) ?? eloMap?.get(normTeam(input.homeShort)) ?? null;
-  const aElo =
-    typeof input.awayElo === "number" && Number.isFinite(input.awayElo)
-      ? input.awayElo
-      : eloMap?.get(normTeam(input.awayName)) ?? eloMap?.get(normTeam(input.awayShort)) ?? null;
+  const bundled = hasExplicitElo ? null : loadBundledPriors();
+  const hPrior = bundled
+    ? bundled.teams.get(normTeam(input.homeName)) ?? bundled.teams.get(normTeam(input.homeShort)) ?? null
+    : null;
+  const aPrior = bundled
+    ? bundled.teams.get(normTeam(input.awayName)) ?? bundled.teams.get(normTeam(input.awayShort)) ?? null
+    : null;
+
+  const hElo = hasExplicitElo ? (input.homeElo as number) : hPrior?.elo ?? null;
+  const aElo = hasExplicitElo ? (input.awayElo as number) : aPrior?.elo ?? null;
 
   const hasOdds =
     typeof input.homeOdds === "number" &&
@@ -270,6 +384,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       isRecommended: false,
       quant: {
         dataSource: "ABSTAIN",
+        calibrated: false,
         homeElo: null,
         awayElo: null,
         lambdaHome: null,
@@ -280,6 +395,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
         bttsProb: null,
         fairAhiLine: null,
         scoreMatrix6x6: null,
+        valueEdge: null,
       },
     };
   }
@@ -287,10 +403,62 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
   const dataSource: QuantDataSource =
     hasElo && hasOdds ? "ELO_AND_MARKET" : hasOdds ? "MARKET_ONLY" : "ELO_ONLY";
 
-  // Dixon-Coles + Elo + Market Prior (max_goals = 8 -> 9x9 grid, matching Python engine)
+  const hasExplicitAttackDefense =
+    typeof input.homeAttack === "number" ||
+    typeof input.homeDefense === "number" ||
+    typeof input.awayAttack === "number" ||
+    typeof input.awayDefense === "number" ||
+    typeof input.baseHomeGoals === "number" ||
+    typeof input.baseAwayGoals === "number";
+
+  const useFullD03 = hasExplicitAttackDefense || (hPrior !== null && aPrior !== null);
+  const leagueAvg =
+    input.leagueCode && bundled?.model?.leagueAvgs[input.leagueCode]
+      ? bundled.model.leagueAvgs[input.leagueCode]
+      : bundled?.model?.globalAvg;
+
+  const baseH =
+    typeof input.baseHomeGoals === "number" && Number.isFinite(input.baseHomeGoals)
+      ? input.baseHomeGoals
+      : leagueAvg?.home ?? 1.42;
+  const baseA =
+    typeof input.baseAwayGoals === "number" && Number.isFinite(input.baseAwayGoals)
+      ? input.baseAwayGoals
+      : leagueAvg?.away ?? 1.15;
+
+  const attH =
+    typeof input.homeAttack === "number" && Number.isFinite(input.homeAttack)
+      ? input.homeAttack
+      : hPrior?.attack ?? 1.0;
+  const defH =
+    typeof input.homeDefense === "number" && Number.isFinite(input.homeDefense)
+      ? input.homeDefense
+      : hPrior?.defense ?? 1.0;
+  const attA =
+    typeof input.awayAttack === "number" && Number.isFinite(input.awayAttack)
+      ? input.awayAttack
+      : aPrior?.attack ?? 1.0;
+  const defA =
+    typeof input.awayDefense === "number" && Number.isFinite(input.awayDefense)
+      ? input.awayDefense
+      : aPrior?.defense ?? 1.0;
+
+  // Dixon-Coles + Elo + Attack/Defense (max_goals = 8 -> 9x9 grid, matching Python D03/S02)
   const eloDiff = ((hElo ?? 1500) + 55 - (aElo ?? 1500)) / 400;
-  const lamH = Math.max(0.35, Math.min(3.4, 1.42 * Math.pow(10, 0.28 * eloDiff)));
-  const lamA = Math.max(0.3, Math.min(3.1, 1.15 * Math.pow(10, -0.28 * eloDiff)));
+  let lamH: number;
+  let lamA: number;
+  if (useFullD03) {
+    const dcH = baseH * attH * defA;
+    const dcA = baseA * attA * defH;
+    const eloH = baseH * Math.pow(10, 0.28 * eloDiff);
+    const eloA = baseA * Math.pow(10, -0.28 * eloDiff);
+    lamH = Math.max(0.25, Math.min(3.8, 0.65 * dcH + 0.35 * eloH));
+    lamA = Math.max(0.25, Math.min(3.5, 0.65 * dcA + 0.35 * eloA));
+  } else {
+    lamH = Math.max(0.35, Math.min(3.4, 1.42 * Math.pow(10, 0.28 * eloDiff)));
+    lamA = Math.max(0.3, Math.min(3.1, 1.15 * Math.pow(10, -0.28 * eloDiff)));
+  }
+
   const rawRho = (input.leagueCode ? LEAGUE_RHO_DEFAULTS[input.leagueCode] : undefined) ?? -0.05;
   const rho = validateRhoBounds(lamH, lamA, rawRho);
 
@@ -321,14 +489,27 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     }
   }
 
+  const temp1x2 =
+    typeof input.temperature1x2 === "number" && Number.isFinite(input.temperature1x2)
+      ? input.temperature1x2
+      : bundled?.model?.calibration.temperature1x2 ?? 1.0;
+
+  let calibrated = false;
+  if (Math.abs(temp1x2 - 1.0) > 1e-6) {
+    [pH, pD, pA] = applyTemperature1x2([pH, pD, pA], temp1x2);
+    calibrated = true;
+  }
+
   let marketDevig1x2: { home: number; draw: number; away: number } | null = null;
+  let rawMarketProbs: [number, number, number] | null = null;
 
   if (hasOdds && input.homeOdds && input.drawOdds && input.awayOdds) {
     const [mh, md, ma] = devigShin3Way(input.homeOdds, input.drawOdds, input.awayOdds);
+    rawMarketProbs = [mh, md, ma];
     marketDevig1x2 = { home: round6(mh), draw: round6(md), away: round6(ma) };
 
     if (hasElo) {
-      // S02 log-linear blend (40% Elo/DC, 60% Shin de-vigged pre-match prior)
+      // S02 log-linear blend (40% calibrated Elo/DC, 60% Shin de-vigged pre-match prior)
       const lh = 0.4 * Math.log(Math.max(1e-6, pH)) + 0.6 * Math.log(Math.max(1e-6, mh));
       const ld = 0.4 * Math.log(Math.max(1e-6, pD)) + 0.6 * Math.log(Math.max(1e-6, md));
       const la = 0.4 * Math.log(Math.max(1e-6, pA)) + 0.6 * Math.log(Math.max(1e-6, ma));
@@ -345,8 +526,10 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       pD = md;
       pA = ma;
     }
+  }
 
-    // Rescale matrix cells cleanly to match blended 1X2 (matching _rescale_matrix_1x2 in Python)
+  if (calibrated || (hasOdds && input.homeOdds && input.drawOdds && input.awayOdds)) {
+    // Rescale matrix cells cleanly to match calibrated/blended 1X2 (matching _rescale_matrix_1x2 in Python)
     let curH = 0;
     let curD = 0;
     let curA = 0;
@@ -388,7 +571,53 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       if (x >= 1 && y >= 1) bttsProb += p;
     }
   }
+
+  const plattOu = input.plattOu25 ?? bundled?.model?.calibration.binaryParams.OU_2_5;
+  if (plattOu && plattOu.length === 2) {
+    over25Prob = applyBinaryPlatt(over25Prob, plattOu[0], plattOu[1]);
+    calibrated = true;
+  }
+  const plattBtts = input.plattBtts ?? bundled?.model?.calibration.binaryParams.BTTS;
+  if (plattBtts && plattBtts.length === 2) {
+    bttsProb = applyBinaryPlatt(bttsProb, plattBtts[0], plattBtts[1]);
+    calibrated = true;
+  }
+
   const fairAhiLine = computeFairAhiLine(matrix, maxG);
+
+  let valueEdge: ValueEdgeSummary | null = null;
+  if (hasOdds && rawMarketProbs && input.homeOdds && input.drawOdds && input.awayOdds) {
+    const sides: Array<{
+      side: "HOME" | "DRAW" | "AWAY";
+      model: number;
+      market: number;
+      odds: number;
+    }> = [
+      { side: "HOME", model: pH, market: rawMarketProbs[0], odds: input.homeOdds },
+      { side: "DRAW", model: pD, market: rawMarketProbs[1], odds: input.drawOdds },
+      { side: "AWAY", model: pA, market: rawMarketProbs[2], odds: input.awayOdds },
+    ];
+    let best = sides[0];
+    let bestEv = best.model * best.odds - 1.0;
+    for (let i = 1; i < sides.length; i++) {
+      const ev = sides[i].model * sides[i].odds - 1.0;
+      if (ev > bestEv) {
+        best = sides[i];
+        bestEv = ev;
+      }
+    }
+    const edgePct = round2((best.model - best.market) * 100);
+    const evPct = round2(bestEv * 100);
+    valueEdge = {
+      bestSide: best.side,
+      modelProb: round6(best.model),
+      marketProb: round6(best.market),
+      decimalOdds: round2(best.odds),
+      edgePct,
+      evPct,
+      isPositiveEv: evPct >= 3.0 && edgePct >= 2.0,
+    };
+  }
 
   // Extract 6x6 normalized slice (0..5 x 0..5) for Match Inspector display
   let sum6 = 0;
@@ -488,6 +717,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     isRecommended: verdict1x2.status === "PICK" || verdictHandicap.status === "PICK",
     quant: {
       dataSource,
+      calibrated,
       homeElo: hElo !== null ? Math.round(hElo * 10) / 10 : null,
       awayElo: aElo !== null ? Math.round(aElo * 10) / 10 : null,
       lambdaHome: round6(lamH),
@@ -498,6 +728,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       bttsProb: round6(Math.min(1, Math.max(0, bttsProb))),
       fairAhiLine,
       scoreMatrix6x6,
+      valueEdge,
     },
   };
 }

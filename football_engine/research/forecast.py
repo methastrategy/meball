@@ -32,6 +32,8 @@ LEAGUE_RHO_DEFAULTS: Dict[str, float] = {
     "SERIE_A": -0.07,
     "EPL": -0.05,
     "BUNDESLIGA": -0.04,
+    "LA_LIGA": -0.055,
+    "LIGUE_1": -0.06,
     "UCL": -0.055,
     "UEL": -0.055,
 }

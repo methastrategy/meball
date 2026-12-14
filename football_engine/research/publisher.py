@@ -23,7 +23,7 @@ from football_engine.research.contracts import (
     ReleaseManifest,
     ResultRevision,
 )
-from football_engine.research.forecast import PointInTimeForecaster
+from football_engine.research.forecast import LEAGUE_RHO_DEFAULTS, PointInTimeForecaster
 from football_engine.research.store import ResearchStore
 
 BANGKOK_TZ = timezone(timedelta(hours=7))
@@ -122,8 +122,8 @@ def publish_release(
                 fc = ForecastRecord.model_validate(item)
                 forecasts_by_fx[fc.fixture_id] = fc
 
+    forecaster = PointInTimeForecaster(store)
     if not forecasts_by_fx:
-        forecaster = PointInTimeForecaster(store)
         for fc in forecaster.forecast_all(mode=mode, model_id="D02"):
             forecasts_by_fx[fc.fixture_id] = fc
 
@@ -131,6 +131,15 @@ def publish_release(
     latest_results = {
         r.fixture_id: r for r in store.as_of_results(datetime(2099, 1, 1, tzinfo=timezone.utc), mode=mode)
     }
+    max_observed_utc = max((r.observed_at for r in latest_results.values()), default=now_utc)
+    final_ratings, final_att, final_def, _, final_avg_home, final_avg_away, final_comp_avgs = (
+        forecaster._compute_team_state(
+            list(latest_results.values()),
+            latest_frev,
+            max_observed_utc,
+            use_xg_proxy=True,
+        )
+    )
     all_frev_hist = store.list_all_fixture_revisions_grouped()
     all_rrev_hist = store.list_all_result_revisions_grouped()
 
@@ -254,9 +263,14 @@ def publish_release(
                 else:
                     losses += 1
 
+        resolved_elo = round(final_ratings[tm.team_id], 2) if tm.team_id in final_ratings else latest_elo
+        att_factor = round(final_att.get(tm.team_id, 1.0), 4)
+        def_factor = round(final_def.get(tm.team_id, 1.0), 4)
         team_payload = {
             "team": tm.model_dump(mode="json"),
-            "current_elo": latest_elo,
+            "current_elo": resolved_elo,
+            "attack_factor": att_factor,
+            "defense_factor": def_factor,
             "record": {"played": wins + draws + losses, "wins": wins, "draws": draws, "losses": losses, "gf": gf, "ga": ga},
             "fixtures": t_cards,
         }
@@ -265,7 +279,9 @@ def publish_release(
             "team_id": tm.team_id,
             "canonical_name": tm.canonical_name,
             "competition_code": tm.competition_code,
-            "current_elo": latest_elo,
+            "current_elo": resolved_elo,
+            "attack_factor": att_factor,
+            "defense_factor": def_factor,
         })
     entries.append(_write_json(staging_dir, "teams/index.json", {"teams": teams_index}))
 
@@ -350,10 +366,13 @@ def publish_release(
         }
         for b in bins
     ]
+    cal_info = exp_summary.calibration_info if (exp_summary and exp_summary.calibration_info) else None
+    cal_status = "CALIBRATED" if cal_info else "UNVALIDATED_RESEARCH"
+
     perf_payload = {
         "dataset_version": dataset_version,
         "issuance_mode": mode,
-        "calibration_status": "UNVALIDATED_RESEARCH",
+        "calibration_status": cal_status,
         "calibration_bins_home_win": cal_bins,
         "abstention_audit": {
             "total_abstained": sum(1 for fc in forecasts_by_fx.values() if fc.disposition == "ABSTAIN"),
@@ -364,12 +383,29 @@ def publish_release(
     }
     entries.append(_write_json(staging_dir, "performance/summary.json", perf_payload))
 
-    # 6. Data sources & policy status
+    # 6. Model priors & calibration artifact
+    priors_payload = {
+        "dataset_version": dataset_version,
+        "global_avg": {"home": round(final_avg_home, 4), "away": round(final_avg_away, 4)},
+        "league_avgs": {
+            comp: {"home": round(h_val, 4), "away": round(a_val, 4)}
+            for comp, (h_val, a_val) in sorted(final_comp_avgs.items())
+        },
+        "league_rho": LEAGUE_RHO_DEFAULTS,
+        "calibration": {
+            "temperature_1x2": cal_info.get("temperature_1x2", 1.0) if cal_info else 1.0,
+            "binary_params": cal_info.get("binary_params", {}) if cal_info else {},
+            "artifact_hash": cal_info.get("artifact_hash") if cal_info else None,
+        },
+    }
+    entries.append(_write_json(staging_dir, "model/priors.json", priors_payload))
+
+    # 7. Data sources & policy status
     sources_payload = {
         "dataset_version": dataset_version,
         "release_id": rel_id,
         "season_policy_lock": "DATA_BLOCKED:SEASON_2025_26_FORBIDDEN",
-        "allowed_competitions": ["EPL", "SERIE_A", "BUNDESLIGA", "UCL", "UEL"],
+        "allowed_competitions": ["EPL", "SERIE_A", "BUNDESLIGA", "LA_LIGA", "LIGUE_1", "UCL", "UEL"],
         "sources": [src_manifest.model_dump(mode="json")],
         "quarantine_count": len(quarantine),
         "quarantine_records": [q.model_dump(mode="json") for q in quarantine[:100]],
@@ -383,7 +419,7 @@ def publish_release(
         experiment_id=experiment_id,
         created_at=now_utc,
         issuance_mode=mode,
-        calibration_status="UNVALIDATED_RESEARCH",
+        calibration_status=cal_status,
         season_policy_lock="2025/26_DENIED",
         files=entries,
     )

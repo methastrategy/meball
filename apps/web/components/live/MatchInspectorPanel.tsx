@@ -398,6 +398,55 @@ export function MatchInspectorPanel({
                   </p>
                 </div>
               </div>
+
+              {/* Value Edge (+EV) Readout */}
+              {q.valueEdge && q.valueEdge.bestSide ? (
+                <div
+                  className={`rounded-lg border p-3 ${
+                    q.valueEdge.isPositiveEv
+                      ? "border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+                      {lang === "th" ? "ความได้เปรียบราคา (Value Edge)" : "Market Value Edge"}
+                    </span>
+                    {q.valueEdge.isPositiveEv ? (
+                      <span className="font-mono-num rounded bg-[var(--accent-pick)] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        +EV VALUE
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="mt-1.5 flex items-baseline justify-between gap-2 text-xs">
+                    <span className="font-semibold text-[var(--ink-primary)]">
+                      {q.valueEdge.bestSide} @ {q.valueEdge.decimalOdds?.toFixed(2) ?? "-"}
+                    </span>
+                    <div className="font-mono-num flex items-center gap-2.5">
+                      <span className="text-[var(--ink-muted)]">
+                        Edge{" "}
+                        <strong className="text-[var(--ink-primary)]">
+                          {q.valueEdge.edgePct !== null
+                            ? `${q.valueEdge.edgePct >= 0 ? "+" : ""}${q.valueEdge.edgePct.toFixed(2)}%`
+                            : "-"}
+                        </strong>
+                      </span>
+                      <span
+                        className={
+                          q.valueEdge.isPositiveEv
+                            ? "font-bold text-[var(--accent-pick)]"
+                            : "font-semibold text-[var(--ink-secondary)]"
+                        }
+                      >
+                        EV{" "}
+                        {q.valueEdge.evPct !== null
+                          ? `${q.valueEdge.evPct >= 0 ? "+" : ""}${q.valueEdge.evPct.toFixed(2)}%`
+                          : "-"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </div>
           )
         ) : activeTab === "MATRIX" ? (
