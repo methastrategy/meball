@@ -125,7 +125,7 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
             awayName: "Everton",
             awayShort: "EVE",
             awayLogo: null,
-            kickoffUtc: "2026-12-14T20:00:00Z",
+            kickoffUtc: new Date(Date.now() + 3_600_000).toISOString(),
             kickoffTimeBkk: "03:00",
             dateBkk: "2026-12-14",
             status: "UPCOMING",
@@ -133,7 +133,11 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
             homeScore: null,
             awayScore: null,
             venue: "Etihad Stadium",
-            verdict,
+            verdict: {
+              ...verdict,
+              verdictHandicap: { status: "PICK", side: "HOME", line: -1.5, labelTh: "MCI -1.5", labelEn: "MCI -1.5" },
+            },
+            marketOdds: { homeOdds: 1.35, drawOdds: 5.2, awayOdds: 9, spreadLine: -1.5, spreadHomeOdds: 1.9 },
           },
         ],
       };
@@ -161,6 +165,7 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
             minuteDisplay: "FT",
             homeScore: 3,
             awayScore: 0,
+            closingOdds: { homeOdds: 1.25, drawOdds: 6, awayOdds: 10, spreadLine: -1.5, spreadHomeOdds: 2 },
           },
         ],
       };
@@ -175,6 +180,10 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
       expect(finalSummary.hitRate1x2Pct).toBe(100);
       expect(finalSummary.avgBrier).not.toBeNull();
       expect(finalSummary.avgLogLoss).not.toBeNull();
+      expect(finalSummary.avgClv1x2Pct).toBe(8);
+      expect(finalSummary.recentEntries[0]).toMatchObject({
+        closingOdds1x2: 1.25, closingOddsHdp: 2, clv1x2Pct: 8, clvHdpPct: -5,
+      });
     } finally {
       if (prevLedgerPath === undefined) delete process.env.MEBALL_LEDGER_PATH;
       else process.env.MEBALL_LEDGER_PATH = prevLedgerPath;
@@ -398,7 +407,7 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
             awayName: "Lille",
             awayShort: "LIL",
             awayLogo: null,
-            kickoffUtc: "2026-12-14T20:00:00Z",
+            kickoffUtc: new Date(Date.now() + 3_600_000).toISOString(),
             kickoffTimeBkk: "03:00",
             dateBkk: "2026-12-14",
             status: "UPCOMING",
@@ -423,6 +432,7 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
             minuteDisplay: "FT",
             homeScore: 2,
             awayScore: 1,
+            closingOdds: { homeOdds: 2, drawOdds: 4, awayOdds: 4, spreadLine: null },
           },
         ],
       };
@@ -432,6 +442,7 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
       expect(summary.settled).toBe(1);
       expect(summary.positiveEvSettled).toBe(1);
       expect(summary.positiveEvRoiPct).toBe(140);
+      expect(summary.avgClv1x2Pct).toBe(20);
       expect(summary.recentEntries[0]?.positiveEvPnl).toBe(1.4);
     } finally {
       if (prevLedgerPath === undefined) delete process.env.MEBALL_LEDGER_PATH;

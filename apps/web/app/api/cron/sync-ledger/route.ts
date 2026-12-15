@@ -4,7 +4,7 @@ import {
   getLedgerSummaryAsync,
   reconcileLedgerWithScheduleAsync,
 } from "@/lib/live/ledger";
-import { getBangkokDateString, getLiveScheduleForDate } from "@/lib/live/schedule";
+import { getBangkokDateString, getLiveScheduleForDate, type LiveMatchItem } from "@/lib/live/schedule";
 import { buildDailyHandicapSteps } from "@/lib/live/stepBuilder";
 import {
   captureDailyStepsAsync,
@@ -29,28 +29,28 @@ async function handleCronSync(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const offsets = [-2, -1, 0];
+  const todayBkk = getBangkokDateString();
+  const offsets = [-2, -1, 0, 1];
   const schedules = await Promise.allSettled(
     offsets.map((off) => getLiveScheduleForDate(getBangkokDateString(off)))
   );
 
-  let capture = { captured: 0, skippedExisting: 0, supabaseSynced: false };
+  const upcomingPool: LiveMatchItem[] = [];
+  let totalCaptured = 0;
+  let totalSkipped = 0;
   let totalSettled = 0;
-  let stepCapture = { captured: 0, supabaseSynced: false };
   let stepSettled = 0;
   let supabaseSynced = false;
 
   for (let i = 0; i < schedules.length; i++) {
     const res = schedules[i];
     if (res.status !== "fulfilled") continue;
-    if (offsets[i] === 0) {
-      capture = await captureUpcomingPicksAsync(res.value);
+    if (offsets[i] >= 0) {
+      const capture = await captureUpcomingPicksAsync(res.value);
+      totalCaptured += capture.captured;
+      totalSkipped += capture.skippedExisting;
       supabaseSynced = supabaseSynced || capture.supabaseSynced;
-
-      const todayBkk = getBangkokDateString(0);
-      const dailySteps = buildDailyHandicapSteps(res.value.matches, todayBkk);
-      stepCapture = await captureDailyStepsAsync(dailySteps);
-      supabaseSynced = supabaseSynced || stepCapture.supabaseSynced;
+      upcomingPool.push(...res.value.matches.filter((match) => match.status === "UPCOMING"));
     }
     const rec = await reconcileLedgerWithScheduleAsync(res.value);
     totalSettled += rec.settled;
@@ -61,11 +61,14 @@ async function handleCronSync(req: NextRequest) {
     supabaseSynced = supabaseSynced || stepRec.supabaseSynced;
   }
 
+  const stepCapture = await captureDailyStepsAsync(buildDailyHandicapSteps(upcomingPool, todayBkk));
+  supabaseSynced = supabaseSynced || stepCapture.supabaseSynced;
+
   return NextResponse.json(
     {
       ok: true,
       syncedAt: new Date().toISOString(),
-      capture: { captured: capture.captured, skippedExisting: capture.skippedExisting },
+      capture: { captured: totalCaptured, skippedExisting: totalSkipped },
       reconcile: { settled: totalSettled },
       stepCapture: { captured: stepCapture.captured },
       stepReconcile: { settled: stepSettled },

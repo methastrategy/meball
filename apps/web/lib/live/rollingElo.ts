@@ -21,6 +21,7 @@ interface SettledMatchLite {
 
 interface SettledScheduleFile {
   date?: string;
+  updatedAt?: string;
   matches?: SettledMatchLite[];
 }
 
@@ -98,7 +99,8 @@ export function resetRollingEloCache(): void {
 export function computeRollingEloOverlay(
   baseElos: Map<string, number>,
   cacheDir?: string | null,
-  beforeUtc?: string | null
+  beforeUtc?: string | null,
+  trainingCutoff?: string | null
 ): Map<string, number> {
   const ratings = new Map<string, number>(baseElos);
   const targetDir = cacheDir === undefined ? resolveRollingCacheDir() : cacheDir;
@@ -132,6 +134,10 @@ export function computeRollingEloOverlay(
       const raw = fs.readFileSync(path.join(targetDir, file), "utf-8");
       const parsed = JSON.parse(raw) as SettledScheduleFile;
       if (!Array.isArray(parsed.matches)) continue;
+      if (trainingCutoff && beforeUtc) {
+        const observed = Date.parse(parsed.updatedAt ?? "");
+        if (!Number.isFinite(observed) || observed > Date.parse(beforeUtc)) continue;
+      }
 
       for (const m of parsed.matches) {
         if (m.status !== "FINISHED") continue;
@@ -154,7 +160,8 @@ export function computeRollingEloOverlay(
         seenIds.add(dedupeKey);
 
         const kickoff = m.kickoffUtc || `${m.dateBkk ?? "1970-01-01"}T00:00:00Z`;
-        if (beforeUtc && kickoff >= beforeUtc) continue;
+        if (trainingCutoff && Date.parse(kickoff) <= Date.parse(trainingCutoff)) continue;
+        if (beforeUtc && Date.parse(kickoff) >= Date.parse(beforeUtc)) continue;
 
         settledMatches.push({
           key: dedupeKey,
@@ -185,7 +192,8 @@ export function computeRollingEloOverlay(
 
 export function getCachedRollingElos(
   baseElos: Map<string, number>,
-  beforeUtc?: string | null
+  beforeUtc?: string | null,
+  trainingCutoff?: string | null
 ): Map<string, number> {
   const dir = resolveRollingCacheDir();
   if (!dir) return baseElos;
@@ -214,13 +222,13 @@ export function getCachedRollingElos(
     cachedRollingByCutoff = new Map<string, Map<string, number>>();
   }
 
-  const cutoffKey = beforeUtc ?? "__ALL__";
+  const cutoffKey = `${trainingCutoff ?? ""}|${beforeUtc ?? ""}`;
   const hit = cachedRollingByCutoff.get(cutoffKey);
   if (hit) {
     return hit;
   }
 
-  const next = computeRollingEloOverlay(baseElos, dir, beforeUtc);
+  const next = computeRollingEloOverlay(baseElos, dir, beforeUtc, trainingCutoff);
   if (cachedRollingByCutoff.size >= 64) {
     cachedRollingByCutoff.clear();
   }

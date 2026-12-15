@@ -9,6 +9,7 @@ import {
   fetchTheOddsApiMap,
   normMatchTeam,
   type RawProviderMatch,
+  type OddsEnrichment,
 } from "./providers";
 import { computeSilentVerdict, type MatchVerdict } from "./verdict";
 
@@ -55,6 +56,8 @@ export interface LiveMatchItem {
   awayScore: number | null;
   venue: string | null;
   verdict: MatchVerdict;
+  marketOdds?: OddsEnrichment;
+  closingOdds?: OddsEnrichment;
 }
 
 export interface LiveScheduleResponse {
@@ -201,13 +204,23 @@ async function fetchEspnLeagueEvents(
       const ml = (o0?.moneyline ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
       const ps = (o0?.pointSpread ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
 
-      const homeOdds = americanToDecimal((ml.home?.open?.odds ?? ml.home?.close?.odds) as string | undefined);
-      const drawOdds = americanToDecimal((ml.draw?.open?.odds ?? ml.draw?.close?.odds) as string | undefined);
-      const awayOdds = americanToDecimal((ml.away?.open?.odds ?? ml.away?.close?.odds) as string | undefined);
-      const rawSpread = (ps.home?.open?.line ?? ps.home?.close?.line) as string | undefined;
+      const homeOdds = americanToDecimal(ml.home?.open?.odds as string | undefined);
+      const drawOdds = americanToDecimal(ml.draw?.open?.odds as string | undefined);
+      const awayOdds = americanToDecimal(ml.away?.open?.odds as string | undefined);
+      const rawSpread = ps.home?.open?.line as string | undefined;
       const spreadLine = rawSpread && Number.isFinite(Number(rawSpread)) ? Number(rawSpread) : null;
-      const spreadHomeOdds = americanToDecimal((ps.home?.open?.odds ?? ps.home?.close?.odds) as string | undefined);
-      const spreadAwayOdds = americanToDecimal((ps.away?.open?.odds ?? ps.away?.close?.odds) as string | undefined);
+      const spreadHomeOdds = americanToDecimal(ps.home?.open?.odds as string | undefined);
+      const spreadAwayOdds = americanToDecimal(ps.away?.open?.odds as string | undefined);
+      const closingSpread = ps.home?.close?.line;
+      const closingOdds: OddsEnrichment = {
+        homeOdds: americanToDecimal(ml.home?.close?.odds as string | undefined),
+        drawOdds: americanToDecimal(ml.draw?.close?.odds as string | undefined),
+        awayOdds: americanToDecimal(ml.away?.close?.odds as string | undefined),
+        spreadLine: closingSpread != null && String(closingSpread).trim() && Number.isFinite(Number(closingSpread))
+          ? Number(closingSpread) : null,
+        spreadHomeOdds: americanToDecimal(ps.home?.close?.odds as string | undefined),
+        spreadAwayOdds: americanToDecimal(ps.away?.close?.odds as string | undefined),
+      };
 
       const venueObj = (comp.venue ?? {}) as Record<string, unknown>;
       items.push({
@@ -236,6 +249,7 @@ async function fetchEspnLeagueEvents(
         spreadLine,
         spreadHomeOdds,
         spreadAwayOdds,
+        closingOdds,
       });
     }
     return items;
@@ -363,19 +377,15 @@ async function fetchLiveScheduleInternal(
     const spreadHomeOdds = oddsMatch?.spreadHomeOdds ?? m.spreadHomeOdds ?? null;
     const spreadAwayOdds = oddsMatch?.spreadAwayOdds ?? m.spreadAwayOdds ?? null;
 
+    const marketOdds = { homeOdds, drawOdds, awayOdds, spreadLine, spreadHomeOdds, spreadAwayOdds };
     const verdict = computeSilentVerdict({
       homeName: m.homeName,
       homeShort: m.homeShort,
       awayName: m.awayName,
       awayShort: m.awayShort,
       leagueCode: m.leagueCode,
-      homeOdds,
-      drawOdds,
-      awayOdds,
-      spreadLine,
-      spreadHomeOdds,
-      spreadAwayOdds,
-      asOfUtc: m.kickoffUtc,
+      ...marketOdds,
+      asOfUtc: new Date(Math.min(Date.now(), Date.parse(m.kickoffUtc))).toISOString(),
     });
 
     return {
@@ -398,6 +408,8 @@ async function fetchLiveScheduleInternal(
       awayScore: m.awayScore,
       venue: m.venue,
       verdict,
+      marketOdds,
+      closingOdds: m.status === "FINISHED" ? m.closingOdds : undefined,
     };
   });
 

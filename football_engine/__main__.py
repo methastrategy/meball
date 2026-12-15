@@ -12,7 +12,7 @@ from football_engine.research.backtest import run_walk_forward_backtest
 from football_engine.research.contracts import IssuanceMode
 from football_engine.research.football_data_uk import fetch_and_prepare_fd_uk
 from football_engine.research.forecast import ModelId, PointInTimeForecaster
-from football_engine.research.publisher import publish_release, restore_release
+from football_engine.research.publisher import publish_live_priors, publish_release, restore_release
 from football_engine.research.store import ResearchStore
 from football_engine.research.sweep import run_parameter_sweep
 
@@ -64,6 +64,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("--mode", choices=["issued", "historical_replay"], default="historical_replay")
     p_pub.add_argument("--research-root", default="data/research")
     p_pub.add_argument("--releases-root", default="apps/web/data/releases")
+    p_pub.add_argument("--live-priors-only", action="store_true", help="Publish a compact live model training release")
 
     p_res = sub.add_parser("restore", help="Verify and restore active.json pointer to an earlier release")
     p_res.add_argument("--release-id", required=True)
@@ -128,6 +129,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
 
     if args.command == "publish":
+        if args.live_priors_only:
+            if not args.release_id or args.experiment_id or args.mode != "historical_replay":
+                parser.error("--live-priors-only requires --release-id and historical replay without an experiment")
+            manifest = publish_live_priors(
+                args.dataset_version, args.release_id, args.research_root, args.releases_root,
+            )
+            print(manifest.model_dump_json(indent=2))
+            return 0
         manifest = publish_release(
             dataset_version=args.dataset_version,
             experiment_id=args.experiment_id,

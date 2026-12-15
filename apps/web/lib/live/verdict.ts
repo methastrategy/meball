@@ -135,6 +135,7 @@ interface TeamPrior {
 }
 
 interface ModelPriors {
+  trainingCutoffAt: string | null;
   globalAvg: { home: number; away: number };
   leagueAvgs: Record<string, { home: number; away: number }>;
   calibration: {
@@ -170,7 +171,7 @@ function loadBundledPriors(): {
     path.resolve(process.cwd(), "apps", "web", "data", "releases"),
     path.resolve(process.cwd(), "data", "releases"),
     path.resolve(process.cwd(), "..", "..", "data", "releases"),
-  ].filter(Boolean);
+  ].filter(Boolean).flatMap((root) => [path.join(root, "live-priors"), root]);
 
   for (const root of candidates) {
     const activePath = path.join(root, "active.json");
@@ -207,6 +208,7 @@ function loadBundledPriors(): {
       if (fs.existsSync(priorsPath)) {
         const rawPriors = JSON.parse(fs.readFileSync(priorsPath, "utf-8")) as {
           global_avg?: { home?: number; away?: number };
+          training_cutoff_at?: string;
           league_avgs?: Record<string, { home: number; away: number }>;
           calibration?: {
             temperature_1x2?: number;
@@ -214,6 +216,7 @@ function loadBundledPriors(): {
           };
         };
         modelPriors = {
+          trainingCutoffAt: rawPriors.training_cutoff_at ?? null,
           globalAvg: {
             home: typeof rawPriors.global_avg?.home === "number" ? rawPriors.global_avg.home : 1.45,
             away: typeof rawPriors.global_avg?.away === "number" ? rawPriors.global_avg.away : 1.15,
@@ -399,7 +402,10 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     typeof input.awayElo === "number" &&
     Number.isFinite(input.awayElo);
 
-  const bundled = hasExplicitElo ? null : loadBundledPriors();
+  const stored = hasExplicitElo ? null : loadBundledPriors();
+  const trainingCutoff = stored?.model?.trainingCutoffAt;
+  const bundled = trainingCutoff && input.asOfUtc && Date.parse(input.asOfUtc) <= Date.parse(trainingCutoff)
+    ? null : stored;
   const hNorm = normTeam(input.homeName);
   const hShortNorm = normTeam(input.homeShort);
   const aNorm = normTeam(input.awayName);
@@ -418,7 +424,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     bundled.teams.forEach((prior, key) => {
       baseElos.set(key, prior.elo);
     });
-    rollingElos = getCachedRollingElos(baseElos, input.asOfUtc);
+    rollingElos = getCachedRollingElos(baseElos, input.asOfUtc, trainingCutoff);
   }
 
   const hElo = hasExplicitElo
@@ -475,9 +481,11 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     typeof input.baseAwayGoals === "number";
 
   const useFullD03 = hasExplicitAttackDefense || (hPrior !== null && aPrior !== null);
+  const researchLeagueCodes: Record<string, string> = { E1: "CHAMPIONSHIP", N1: "EREDIVISIE", P1: "PRIMEIRA_LIGA" };
+  const leagueCode = input.leagueCode && (researchLeagueCodes[input.leagueCode] ?? input.leagueCode);
   const leagueAvg =
-    input.leagueCode && bundled?.model?.leagueAvgs[input.leagueCode]
-      ? bundled.model.leagueAvgs[input.leagueCode]
+    leagueCode && bundled?.model?.leagueAvgs[leagueCode]
+      ? bundled.model.leagueAvgs[leagueCode]
       : bundled?.model?.globalAvg;
 
   const baseH =

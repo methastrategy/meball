@@ -58,9 +58,13 @@ interface SupabasePaperLedgerRow {
   positive_ev_pnl: number | null;
   brier_1x2: number | null;
   log_loss_1x2: number | null;
+  closing_odds_1x2?: number | null;
+  closing_odds_hdp?: number | null;
+  clv_1x2_pct?: number | null;
+  clv_hdp_pct?: number | null;
 }
 
-function toPaperRow(e: PaperLedgerEntry): SupabasePaperLedgerRow {
+function toPaperRow(e: PaperLedgerEntry, includeClv: boolean): SupabasePaperLedgerRow {
   return {
     match_id: e.matchId,
     date_bkk: e.dateBkk,
@@ -85,6 +89,12 @@ function toPaperRow(e: PaperLedgerEntry): SupabasePaperLedgerRow {
     positive_ev_pnl: e.positiveEvPnl ?? null,
     brier_1x2: e.brier1x2,
     log_loss_1x2: e.logLoss1x2,
+    ...(includeClv ? {
+      closing_odds_1x2: e.closingOdds1x2 ?? null,
+      closing_odds_hdp: e.closingOddsHdp ?? null,
+      clv_1x2_pct: e.clv1x2Pct ?? null,
+      clv_hdp_pct: e.clvHdpPct ?? null,
+    } : {}),
   };
 }
 
@@ -113,6 +123,10 @@ function fromPaperRow(r: SupabasePaperLedgerRow): PaperLedgerEntry {
     positiveEvPnl: r.positive_ev_pnl,
     brier1x2: r.brier_1x2,
     logLoss1x2: r.log_loss_1x2,
+    closingOdds1x2: r.closing_odds_1x2,
+    closingOddsHdp: r.closing_odds_hdp,
+    clv1x2Pct: r.clv_1x2_pct,
+    clvHdpPct: r.clv_hdp_pct,
   };
 }
 
@@ -123,17 +137,27 @@ export async function fetchSupabaseLedgerEntries(): Promise<PaperLedgerEntry[] |
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 6000);
   try {
-    const res = await fetch(
-      `${cfg.url}/rest/v1/paper_ledger?select=*&order=captured_at.asc&limit=2000`,
-      {
-        headers: buildHeaders(cfg.key),
-        cache: "no-store",
-        signal: controller.signal,
-      }
-    );
-    if (!res.ok) return null;
-    const rows = (await res.json()) as SupabasePaperLedgerRow[];
-    return Array.isArray(rows) ? rows.map(fromPaperRow) : null;
+    const rows: SupabasePaperLedgerRow[] = [];
+    const limit = 2000;
+    while (rows.length < limit) {
+      const offset = rows.length;
+      const query = `select=*&order=captured_at.desc,match_id.desc&limit=${limit - offset}`;
+      const res = await fetch(
+        `${cfg.url}/rest/v1/paper_ledger?${query}${offset ? `&offset=${offset}` : ""}`,
+        {
+          headers: buildHeaders(cfg.key, { Prefer: "count=exact" }),
+          cache: "no-store",
+          signal: controller.signal,
+        }
+      );
+      if (!res.ok) return null;
+      const page = (await res.json()) as SupabasePaperLedgerRow[];
+      if (!Array.isArray(page)) return null;
+      rows.push(...page);
+      const total = Number(res.headers.get("Content-Range")?.split("/")[1]);
+      if (page.length === 0 || !Number.isFinite(total) || rows.length >= total) break;
+    }
+    return rows.map(fromPaperRow).reverse();
   } catch {
     return null;
   } finally {
@@ -150,15 +174,21 @@ export async function upsertSupabaseLedgerEntries(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    const res = await fetch(`${cfg.url}/rest/v1/paper_ledger?on_conflict=match_id`, {
+    const write = (includeClv: boolean) => fetch(`${cfg.url}/rest/v1/paper_ledger?on_conflict=match_id`, {
       method: "POST",
       headers: buildHeaders(cfg.key, {
         Prefer: "resolution=merge-duplicates,return=minimal",
       }),
-      body: JSON.stringify(entries.map(toPaperRow)),
+      body: JSON.stringify(entries.map((entry) => toPaperRow(entry, includeClv))),
       signal: controller.signal,
     });
-    return res.ok;
+    const res = await write(true);
+    if (res.ok) return true;
+    if (res.status !== 400) return false;
+    const error = await res.json() as { code?: string; message?: string };
+    const missingClv = error.code === "PGRST204" &&
+      /\b(?:closing_odds_1x2|closing_odds_hdp|clv_1x2_pct|clv_hdp_pct)\b/.test(error.message ?? "");
+    return missingClv && (await write(false)).ok;
   } catch {
     return false;
   } finally {

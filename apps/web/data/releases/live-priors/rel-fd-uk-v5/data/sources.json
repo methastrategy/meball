@@ -1,0 +1,29 @@
+{
+  "source_id": "football_data_uk",
+  "dataset_version": "fd-uk-v5",
+  "license_name": "Football-Data.co.uk Public Historical Research CSV",
+  "license_approved": true,
+  "competitions": [
+    "BUNDESLIGA",
+    "CHAMPIONSHIP",
+    "EPL",
+    "EREDIVISIE",
+    "LA_LIGA",
+    "LIGUE_1",
+    "PRIMEIRA_LIGA",
+    "SERIE_A"
+  ],
+  "seasons": [
+    "2019/20",
+    "2020/21",
+    "2021/22",
+    "2022/23",
+    "2023/24",
+    "2024/25"
+  ],
+  "source_hash": "b7bfce0af3be42e77b140c00438af954fad817a48df75af1d24e10d693e9eb21",
+  "ingested_at": "2026-12-15T03:12:24.749034Z",
+  "record_count": 17617,
+  "quarantined_count": 0,
+  "blocked_reason": null
+}

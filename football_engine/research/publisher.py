@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from football_engine.research.admission import ALLOWED_COMPETITIONS
 from football_engine.research.contracts import (
     CanonicalFixture,
     CanonicalTeam,
@@ -79,6 +80,117 @@ def _atomic_write_pointer(releases_root: Path, payload: Dict[str, Any]) -> None:
     os.replace(tmp_path, pointer_path)
 
 
+def _trained_team_priors(
+    forecaster: PointInTimeForecaster,
+    fixtures: List[CanonicalFixture],
+    latest_frev: Dict[str, FixtureRevision],
+    latest_results: Dict[str, ResultRevision],
+    now_utc: datetime,
+) -> tuple[dict[str, dict[str, float | None]], dict[str, Any]]:
+    max_observed_utc = max((max(r.observed_at, r.effective_from) for r in latest_results.values()), default=now_utc)
+    final_ratings, final_att, final_def, _, final_avg_home, final_avg_away, final_comp_avgs = (
+        forecaster._compute_team_state(
+            list(latest_results.values()),
+            latest_frev,
+            max_observed_utc,
+            use_xg_proxy=True,
+        )
+    )
+    home_gd_ema: Dict[str, float] = defaultdict(float)
+    away_gd_ema: Dict[str, float] = defaultdict(float)
+    sot_diff_ema: Dict[str, float] = defaultdict(float)
+    fx_by_id = {fx.fixture_id: fx for fx in fixtures}
+    for res_item in sorted(latest_results.values(), key=lambda r: (r.observed_at, r.fixture_id)):
+        fx_item = fx_by_id.get(res_item.fixture_id)
+        if fx_item is None:
+            continue
+        gd = float(res_item.home_goals - res_item.away_goals)
+        home_gd_ema[fx_item.home_team_id] = 0.85 * home_gd_ema[fx_item.home_team_id] + 0.15 * gd
+        away_gd_ema[fx_item.away_team_id] = 0.85 * away_gd_ema[fx_item.away_team_id] + 0.15 * (-gd)
+        if res_item.home_sot is not None and res_item.away_sot is not None:
+            sot_diff = float(res_item.home_sot - res_item.away_sot)
+            sot_diff_ema[fx_item.home_team_id] = 0.85 * sot_diff_ema[fx_item.home_team_id] + 0.15 * sot_diff
+            sot_diff_ema[fx_item.away_team_id] = 0.85 * sot_diff_ema[fx_item.away_team_id] + 0.15 * (-sot_diff)
+
+    team_priors = {
+        team_id: {
+            "current_elo": round(rating, 2),
+            "attack_factor": round(final_att[team_id], 4),
+            "defense_factor": round(final_def[team_id], 4),
+            "home_gd_ema": round(home_gd_ema.get(team_id, 0.0), 4),
+            "away_gd_ema": round(away_gd_ema.get(team_id, 0.0), 4),
+            "sot_diff_ema": round(sot_diff_ema[team_id], 4) if team_id in sot_diff_ema else None,
+        }
+        for team_id, rating in final_ratings.items()
+    }
+    return team_priors, {
+        "training_cutoff_at": max_observed_utc.isoformat(),
+        "global_avg": {"home": round(final_avg_home, 4), "away": round(final_avg_away, 4)},
+        "league_avgs": {
+            comp: {"home": round(h_val, 4), "away": round(a_val, 4)}
+            for comp, (h_val, a_val) in sorted(final_comp_avgs.items())
+        },
+    }
+
+
+def publish_live_priors(
+    dataset_version: str,
+    release_id: str,
+    research_root: str | Path = "data/research",
+    releases_root: str | Path = "apps/web/data/releases",
+) -> ReleaseManifest:
+    """Publish a compact, verified training release alongside full research releases."""
+    rel_id = _validate_id(release_id, "release_id")
+    root = Path(releases_root) / "live-priors"
+    target = root / rel_id
+    if target.exists():
+        raise FileExistsError(f"Training release already exists: {target}")
+
+    store = ResearchStore(dataset_version=dataset_version, research_root=research_root)
+    fixtures = store.list_fixtures()
+    teams = store.list_teams()
+    now = datetime.now(timezone.utc)
+    results = {r.fixture_id: r for r in store.as_of_results(now) if r.effective_from <= now}
+    if not results:
+        raise ValueError("Live priors require observed results.")
+    revisions = {key: rev for key, rev in store.as_of_fixture_revisions(now).items() if rev.effective_from <= now}
+    team_priors, model_priors = _trained_team_priors(
+        PointInTimeForecaster(store), fixtures, revisions, results, now,
+    )
+    team_index = [
+        {
+            "team_id": team.team_id,
+            "canonical_name": team.canonical_name,
+            "competition_code": team.competition_code,
+            **team_priors[team.team_id],
+        }
+        for team in teams if team.team_id in team_priors
+    ]
+    staging = root / ".staging" / rel_id
+    staging.mkdir(parents=True, exist_ok=False)
+    entries = [
+        _write_json(staging, "teams/index.json", {"teams": team_index}),
+        _write_json(staging, "model/priors.json", {"dataset_version": dataset_version, **model_priors}),
+        _write_json(staging, "data/sources.json", store.load_manifest().model_dump(mode="json")),
+    ]
+    manifest = ReleaseManifest(
+        release_id=rel_id,
+        schema_version="2.0.0",
+        dataset_version=dataset_version,
+        experiment_id=None,
+        created_at=now,
+        issuance_mode="HISTORICAL_REPLAY",
+        calibration_status="UNVALIDATED_RESEARCH",
+        season_policy_lock="2025/26_DENIED",
+        files=entries,
+    )
+    (staging / "manifest.json").write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
+    verify_release_directory(staging)
+    staging.rename(target)
+    _atomic_write_pointer(root, {"release_id": rel_id, "dataset_version": dataset_version})
+    return manifest
+
+
 def publish_release(
     dataset_version: str,
     experiment_id: Optional[str] = None,
@@ -131,33 +243,11 @@ def publish_release(
     latest_results = {
         r.fixture_id: r for r in store.as_of_results(datetime(2099, 1, 1, tzinfo=timezone.utc), mode=mode)
     }
-    max_observed_utc = max((r.observed_at for r in latest_results.values()), default=now_utc)
-    final_ratings, final_att, final_def, _, final_avg_home, final_avg_away, final_comp_avgs = (
-        forecaster._compute_team_state(
-            list(latest_results.values()),
-            latest_frev,
-            max_observed_utc,
-            use_xg_proxy=True,
-        )
+    team_priors, model_priors = _trained_team_priors(
+        forecaster, fixtures, latest_frev, latest_results, now_utc,
     )
     all_frev_hist = store.list_all_fixture_revisions_grouped()
     all_rrev_hist = store.list_all_result_revisions_grouped()
-
-    home_gd_ema: Dict[str, float] = defaultdict(float)
-    away_gd_ema: Dict[str, float] = defaultdict(float)
-    sot_diff_ema: Dict[str, float] = defaultdict(float)
-    fx_by_id = {fx.fixture_id: fx for fx in fixtures}
-    for res_item in sorted(latest_results.values(), key=lambda r: (r.observed_at, r.fixture_id)):
-        fx_item = fx_by_id.get(res_item.fixture_id)
-        if fx_item is None:
-            continue
-        gd = float(res_item.home_goals - res_item.away_goals)
-        home_gd_ema[fx_item.home_team_id] = 0.85 * home_gd_ema[fx_item.home_team_id] + 0.15 * gd
-        away_gd_ema[fx_item.away_team_id] = 0.85 * away_gd_ema[fx_item.away_team_id] + 0.15 * (-gd)
-        if res_item.home_sot is not None and res_item.away_sot is not None:
-            sot_diff = float(res_item.home_sot - res_item.away_sot)
-            sot_diff_ema[fx_item.home_team_id] = 0.85 * sot_diff_ema[fx_item.home_team_id] + 0.15 * sot_diff
-            sot_diff_ema[fx_item.away_team_id] = 0.85 * sot_diff_ema[fx_item.away_team_id] + 0.15 * (-sot_diff)
 
     entries: List[ReleaseFileEntry] = []
 
@@ -279,20 +369,17 @@ def publish_release(
                 else:
                     losses += 1
 
-        resolved_elo = round(final_ratings[tm.team_id], 2) if tm.team_id in final_ratings else latest_elo
-        att_factor = round(final_att.get(tm.team_id, 1.0), 4)
-        def_factor = round(final_def.get(tm.team_id, 1.0), 4)
-        h_gd_ema = round(home_gd_ema.get(tm.team_id, 0.0), 4)
-        a_gd_ema = round(away_gd_ema.get(tm.team_id, 0.0), 4)
-        s_diff_ema = round(sot_diff_ema.get(tm.team_id, 0.0), 4)
+        prior = team_priors.get(tm.team_id, {
+            "current_elo": latest_elo,
+            "attack_factor": 1.0,
+            "defense_factor": 1.0,
+            "home_gd_ema": 0.0,
+            "away_gd_ema": 0.0,
+            "sot_diff_ema": None,
+        })
         team_payload = {
             "team": tm.model_dump(mode="json"),
-            "current_elo": resolved_elo,
-            "attack_factor": att_factor,
-            "defense_factor": def_factor,
-            "home_gd_ema": h_gd_ema,
-            "away_gd_ema": a_gd_ema,
-            "sot_diff_ema": s_diff_ema,
+            **prior,
             "record": {"played": wins + draws + losses, "wins": wins, "draws": draws, "losses": losses, "gf": gf, "ga": ga},
             "fixtures": t_cards,
         }
@@ -301,12 +388,7 @@ def publish_release(
             "team_id": tm.team_id,
             "canonical_name": tm.canonical_name,
             "competition_code": tm.competition_code,
-            "current_elo": resolved_elo,
-            "attack_factor": att_factor,
-            "defense_factor": def_factor,
-            "home_gd_ema": h_gd_ema,
-            "away_gd_ema": a_gd_ema,
-            "sot_diff_ema": s_diff_ema,
+            **prior,
         })
     entries.append(_write_json(staging_dir, "teams/index.json", {"teams": teams_index}))
 
@@ -411,11 +493,7 @@ def publish_release(
     # 6. Model priors & calibration artifact
     priors_payload = {
         "dataset_version": dataset_version,
-        "global_avg": {"home": round(final_avg_home, 4), "away": round(final_avg_away, 4)},
-        "league_avgs": {
-            comp: {"home": round(h_val, 4), "away": round(a_val, 4)}
-            for comp, (h_val, a_val) in sorted(final_comp_avgs.items())
-        },
+        **model_priors,
         "league_rho": LEAGUE_RHO_DEFAULTS,
         "calibration": {
             "temperature_1x2": cal_info.get("temperature_1x2", 1.0) if cal_info else 1.0,
@@ -430,7 +508,7 @@ def publish_release(
         "dataset_version": dataset_version,
         "release_id": rel_id,
         "season_policy_lock": "DATA_BLOCKED:SEASON_2025_26_FORBIDDEN",
-        "allowed_competitions": ["EPL", "SERIE_A", "BUNDESLIGA", "LA_LIGA", "LIGUE_1", "UCL", "UEL"],
+        "allowed_competitions": sorted(ALLOWED_COMPETITIONS),
         "sources": [src_manifest.model_dump(mode="json")],
         "quarantine_count": len(quarantine),
         "quarantine_records": [q.model_dump(mode="json") for q in quarantine[:100]],

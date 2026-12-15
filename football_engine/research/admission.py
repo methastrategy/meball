@@ -10,7 +10,7 @@ import random
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple, get_args
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -26,7 +26,7 @@ from football_engine.research.contracts import (
     SourceManifest,
 )
 
-ALLOWED_COMPETITIONS: frozenset[str] = frozenset({"EPL", "SERIE_A", "BUNDESLIGA", "LA_LIGA", "LIGUE_1", "UCL", "UEL"})
+ALLOWED_COMPETITIONS: frozenset[str] = frozenset(get_args(CompetitionCode))
 FORBIDDEN_SEASON_CODE = "DATA_BLOCKED:SEASON_2025_26_FORBIDDEN"
 _SEASON_2025_26_RE = re.compile(r"^\s*2025\s*[-/_]\s*(?:20)?26\s*$")
 

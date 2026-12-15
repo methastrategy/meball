@@ -1,0 +1,27 @@
+{
+  "release_id": "rel-fd-uk-v5",
+  "schema_version": "2.0.0",
+  "dataset_version": "fd-uk-v5",
+  "experiment_id": null,
+  "created_at": "2026-12-15T03:15:45.964422Z",
+  "issuance_mode": "HISTORICAL_REPLAY",
+  "calibration_status": "UNVALIDATED_RESEARCH",
+  "season_policy_lock": "2025/26_DENIED",
+  "files": [
+    {
+      "path": "teams/index.json",
+      "sha256": "3f8dee15538024a829d5821abb29de9a5127682d840e936c7bda454b8b50251c",
+      "size_bytes": 70218
+    },
+    {
+      "path": "model/priors.json",
+      "sha256": "0fdbec0a6cb85a67f9f22146fc64d07ae77cc0d028bfb596a23661a3b042f606",
+      "size_bytes": 717
+    },
+    {
+      "path": "data/sources.json",
+      "sha256": "9ee00ec9fb5f572713907e395af92a2ca851ee447c88dcfc5c1032533580068a",
+      "size_bytes": 646
+    }
+  ]
+}

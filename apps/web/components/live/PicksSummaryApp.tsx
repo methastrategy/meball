@@ -7,7 +7,8 @@ import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
 import { HandicapStepCard } from "./HandicapStepCard";
 import { MatchInspectorPanel } from "./MatchInspectorPanel";
-import { ShadowLedgerCard } from "./ShadowLedgerCard";
+import { ShadowLedgerCard, usePaperLedger } from "./ShadowLedgerCard";
+import { LedgerAnalyticsCard } from "./LedgerAnalyticsCard";
 
 interface PicksSummaryAppProps {
   initialData: PicksSummaryResponse;
@@ -82,6 +83,7 @@ function renderHdpBadge(grade: GradeHdp, lang: "th" | "en") {
 }
 
 export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
+  const ledger = usePaperLedger();
   const { lang, t } = useAppPreferences();
   const [viewTab, setViewTab] = useState<ViewTab>("ALL");
   const [marketFilter, setMarketFilter] = useState<MarketFilter>("ALL");
@@ -289,7 +291,15 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
         />
 
         {/* Paper-Trading Shadow Ledger (Point-in-Time Reconciliation) */}
-        <ShadowLedgerCard />
+        <ShadowLedgerCard ledger={ledger} />
+        <LedgerAnalyticsCard
+          summary={ledger.summary}
+          loading={ledger.loading}
+          failed={ledger.error === "load"}
+          stale={ledger.isStale}
+          refreshing={ledger.syncing}
+          onRefresh={ledger.fetchLedger}
+        />
 
         {/* Unified View Tabs + Market Filter + League Chips */}
         <section className="space-y-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">

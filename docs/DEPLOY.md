@@ -61,11 +61,23 @@ curl -fsS http://127.0.0.1:3000/api/v1/live/ledger
 - **Root Directory:** `apps/web`
 - **Build Command:** `npm run build` (uses standard Next.js output; `NEXT_STANDALONE` is only set inside Docker)
 - **Bundled Research Priors:** `apps/web/next.config.js` includes `outputFileTracingIncludes: { "/*": ["./data/releases/**/*"] }` so `active.json`, `teams/index.json`, and `model/priors.json` are bundled into serverless functions.
+- **Live Training Release:** `python -m football_engine publish --dataset-version fd-uk-v5 --release-id rel-fd-uk-v5 --live-priors-only` publishes the compact training index under `apps/web/data/releases/live-priors`. Its source manifest lists the eight domestic leagues admitted from Football-Data.co.uk. The eleven-league live schedule also covers UCL, UEL, and UECL. Those three competitions have no competition-specific CSVs in this training release.
 - **Read-Only Filesystem Handling:** On Vercel (`VERCEL=1`), `/var/task` is read-only. Both `apps/web/lib/live/cache.ts` and `apps/web/lib/live/ledger.ts` automatically fall back to `os.tmpdir()/meball` (with in-memory resilience) so 1-click **Sync & Reconcile** and settled-day caching work without crashing. For durable multi-day paper-trading ledger persistence, run the Docker stack or set `MEBALL_LEDGER_PATH` on a persistent host.
 
 ---
 
 ## 5. Automated Shadow Ledger Sync
+
+Apply [Supabase migration 002](../supabase/migrations/002_meball_v5_clv.sql) to the
+configured Supabase database to persist the four CLV values remotely. Before
+migration, ordinary ledger writes fall back to the prior schema and CLV remains
+available only in the local ledger. Existing rows with missing CLV keep nulls.
+
+CLV compares the captured decimal price with ESPN's explicitly labeled closing
+quote for the same selection. The market feed at capture may differ from the
+closing feed. Handicap CLV also requires the same signed line. Missing prices,
+changed lines, and old handicap picks without a recorded capture price are
+excluded from CLV averages.
 
 Run the PowerShell operational script against local or production endpoints:
 

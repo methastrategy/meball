@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, BookOpenCheck, Clock, RefreshCw, ShieldAlert } from "lucide-react";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { PaperLedgerSummary } from "@/lib/live/ledger";
 import type { GradeHdp } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
@@ -73,13 +73,13 @@ function renderLedgerHdpBadge(grade: GradeHdp, lang: "th" | "en") {
   );
 }
 
-export function ShadowLedgerCard() {
-  const { lang, t } = useAppPreferences();
+export function usePaperLedger() {
   const [summary, setSummary] = useState<PaperLedgerSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<"load" | "sync" | null>(null);
   const [feedback, setFeedback] = useState<SyncFeedback | null>(null);
+  const initialReadStarted = useRef(false);
 
   const fetchLedger = useCallback(async () => {
     setLoading(true);
@@ -92,18 +92,17 @@ export function ShadowLedgerCard() {
       const data = (await res.json()) as PaperLedgerSummary;
       setSummary(data);
     } catch {
-      setError(
-        lang === "th"
-          ? "ไม่สามารถโหลดข้อมูล Shadow Ledger ได้ในขณะนี้"
-          : "Unable to load Paper-Trading Shadow Ledger."
-      );
+      setError("load");
     } finally {
       setLoading(false);
     }
-  }, [lang]);
+  }, []);
 
   useEffect(() => {
-    void fetchLedger();
+    if (!initialReadStarted.current) {
+      initialReadStarted.current = true;
+      void fetchLedger();
+    }
   }, [fetchLedger]);
 
   const handleSync = useCallback(async () => {
@@ -132,15 +131,11 @@ export function ShadowLedgerCard() {
         settled: payload.reconcile?.settled ?? 0,
       });
     } catch {
-      setError(
-        lang === "th"
-          ? "ซิงค์และตรวจผล Shadow Ledger ไม่สำเร็จ กรุณาลองใหม่"
-          : "Sync & Reconcile failed. Please retry."
-      );
+      setError("sync");
     } finally {
       setSyncing(false);
     }
-  }, [lang]);
+  }, []);
 
   const isStale = React.useMemo(() => {
     if (!summary || summary.totalCaptured === 0) return false;
@@ -155,8 +150,13 @@ export function ShadowLedgerCard() {
     });
   }, [summary]);
 
-  const isInsufficientSample = summary !== null && summary.totalCaptured > 0 && summary.settled < 5;
+  return { summary, loading, syncing, error, feedback, fetchLedger, handleSync, isStale };
+}
 
+export function ShadowLedgerCard({ ledger }: { ledger: ReturnType<typeof usePaperLedger> }) {
+  const { lang, t } = useAppPreferences();
+  const { summary, loading, syncing, error, feedback, fetchLedger, handleSync, isStale } = ledger;
+  const isInsufficientSample = summary !== null && summary.totalCaptured > 0 && summary.settled < 5;
   return (
     <section
       data-testid="shadow-ledger-card"
@@ -234,12 +234,16 @@ export function ShadowLedgerCard() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] p-3">
           <div className="flex items-center gap-2 text-xs font-medium text-[var(--accent-live)]">
             <AlertTriangle className="h-4 w-4 shrink-0" />
-            <span>{error}</span>
+            <span>
+              {error === "sync"
+                ? t("ซิงค์และตรวจผลไม่สำเร็จ", "Sync & Reconcile failed.")
+                : t("ไม่สามารถโหลดข้อมูล Shadow Ledger", "Unable to load Paper-Trading Shadow Ledger.")}
+            </span>
           </div>
           <button
             type="button"
-            onClick={() => void fetchLedger()}
-            className="touch-target rounded-lg border border-[var(--accent-live-border)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-primary)] transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:active]:scale-[0.98]"
+            onClick={() => void (error === "sync" ? handleSync() : fetchLedger())}
+            className="touch-target rounded-lg border border-[var(--accent-live-border)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-primary)] transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
           >
             {t("ลองโหลดใหม่", "Retry")}
           </button>
