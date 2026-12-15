@@ -28,6 +28,8 @@ export interface RawProviderMatch {
   spreadHomeOdds?: number | null;
   spreadAwayOdds?: number | null;
   closingOdds?: OddsEnrichment;
+  refreshOdds?: OddsEnrichment;
+  steamHdpPct?: number;
 }
 
 export interface OddsEnrichment {
@@ -37,6 +39,8 @@ export interface OddsEnrichment {
   spreadLine: number | null;
   spreadHomeOdds?: number | null;
   spreadAwayOdds?: number | null;
+  observed1x2At?: string;
+  observedHdpAt?: string;
 }
 
 export function normMatchTeam(name: string): string {
@@ -287,10 +291,15 @@ export function parseTheOddsApiEvent(
   let spreadHomeOdds: number | null = null;
   let spreadAwayOdds: number | null = null;
 
+  let observed1x2At: string | undefined;
+  let observedHdpAt: string | undefined;
   const mkts = (bm.markets as Array<Record<string, unknown>> | undefined) ?? [];
   for (const mk of mkts) {
+    const observedAt = String(mk.last_update ?? bm.last_update ?? "");
+    const observed = Number.isFinite(Date.parse(observedAt)) ? observedAt : undefined;
     const outcomes = (mk.outcomes as Array<Record<string, unknown>> | undefined) ?? [];
     if (mk.key === "h2h") {
+      observed1x2At = observed;
       for (const oc of outcomes) {
         const nm = String(oc.name ?? "");
         const pr = Number(oc.price);
@@ -300,6 +309,7 @@ export function parseTheOddsApiEvent(
         else if (nm.toLowerCase() === "draw") drawOdds = pr;
       }
     } else if (mk.key === "spreads") {
+      observedHdpAt = observed;
       const hOut = outcomes.find((oc) => String(oc.name ?? "") === home);
       const aOut = outcomes.find((oc) => String(oc.name ?? "") === away);
       if (hOut && typeof hOut.point === "number") {
@@ -322,6 +332,8 @@ export function parseTheOddsApiEvent(
       spreadLine,
       spreadHomeOdds,
       spreadAwayOdds,
+      observed1x2At,
+      observedHdpAt,
     },
   };
 }

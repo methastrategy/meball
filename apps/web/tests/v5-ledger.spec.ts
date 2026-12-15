@@ -90,15 +90,19 @@ test("Supabase reads the newest 2000 across capped pages and round-trips CLV", a
   const row = {
     status: "SETTLED", verdict_1x2: { capturedOdds: 2.1 }, verdict_handicap: { capturedOdds: 1.9 },
     closing_odds_1x2: 2, closing_odds_hdp: 2, clv_1x2_pct: 5, clv_hdp_pct: -5,
+    flat_pnl_hdp: 0.45, steam_1x2_pct: 2.4, steam_hdp_pct: -2.5,
   };
   const posts: Array<Array<Record<string, unknown>>> = [];
-  let legacySchema = false;
+  let schema = 6;
   globalThis.fetch = async (input, init) => {
     if (init?.method === "POST") {
       const rows = JSON.parse(String(init.body));
       posts.push(rows);
-      if (legacySchema && "closing_odds_1x2" in rows[0]) {
+      if (schema === 4 && "closing_odds_1x2" in rows[0]) {
         return Response.json({ code: "PGRST204", message: "Missing closing_odds_1x2 column" }, { status: 400 });
+      }
+      if (schema === 5 && "flat_pnl_hdp" in rows[0]) {
+        return Response.json({ code: "PGRST204", message: "Missing flat_pnl_hdp column" }, { status: 400 });
       }
       return new Response(null, { status: 201 });
     }
@@ -119,11 +123,15 @@ test("Supabase reads the newest 2000 across capped pages and round-trips CLV", a
     expect(entries?.at(-1)).toMatchObject({ matchId: "2100", closingOdds1x2: 2, closingOddsHdp: 2, clv1x2Pct: 5, clvHdpPct: -5 });
     expect(await upsertSupabaseLedgerEntries(entries!.slice(-1))).toBe(true);
     expect(posts[0]).toEqual([expect.objectContaining(row)]);
-    legacySchema = true;
+    schema = 4;
     expect(await upsertSupabaseLedgerEntries(entries!.slice(-1))).toBe(true);
     expect(posts).toHaveLength(3);
     expect(posts[2][0]).not.toHaveProperty("closing_odds_1x2");
     expect(posts[2][0]).toHaveProperty("match_id", "2100");
+    schema = 5;
+    expect(await upsertSupabaseLedgerEntries(entries!.slice(-1))).toBe(true);
+    expect(posts[4][0]).not.toHaveProperty("flat_pnl_hdp");
+    expect(posts[4][0]).toHaveProperty("clv_hdp_pct", -5);
   } finally {
     globalThis.fetch = originalFetch;
     restoreEnv();
@@ -141,7 +149,7 @@ test("picks analytics shares ledger fetches and renders empty, error, stale and 
     homeName: "Arsenal", awayName: "Chelsea", verdict1x2: {}, verdictHandicap: {},
   } as PaperLedgerEntry;
   const summary = summarizeLedgerEntries([
-    { ...entry, matchId: "a", leagueCode: "EPL", dateBkk: "2026-12-11", flatPnl1x2: 1.5, grade1x2: "WIN", clv1x2Pct: 6 },
+    { ...entry, matchId: "a", leagueCode: "EPL", dateBkk: "2026-12-11", flatPnl1x2: 1.5, grade1x2: "WIN", clv1x2Pct: 6, flatPnlHdp: 0.45, clvHdpPct: 3 },
     { ...entry, matchId: "b", leagueCode: "EPL", flatPnl1x2: -1, grade1x2: "LOSS" },
     { ...entry, matchId: "c", leagueCode: "E1", dateBkk: "2026-12-11", flatPnl1x2: 0.25, grade1x2: "WIN", clv1x2Pct: -2 },
   ], "test-ledger");
@@ -174,7 +182,21 @@ test("picks analytics shares ledger fetches and renders empty, error, stale and 
   await expect(card.locator("tbody tr").first()).toContainText("EPL");
   await expect(card.locator("tbody tr").first()).toContainText("+25.00%");
   await expect(card.getByText("+0.75u").first()).toBeVisible();
+  const handicap = card.getByRole("button", { name: "Handicap" });
+  await handicap.click();
+  await expect(handicap).toHaveAttribute("aria-pressed", "true");
+  await expect(card.getByRole("img", { name: /Handicap profit and loss/ })).toBeVisible();
+  await expect(card.getByText("Avg Handicap CLV")).toBeVisible();
+  await expect(card.getByText("+0.45u").first()).toBeVisible();
+  await expect(card.getByText("Preliminary sample (1/5 settled)")).toBeVisible();
+  await expect(card.locator("tbody tr").first()).toContainText("+45.00%");
+  await expect(card.locator("tbody tr")).toHaveCount(1);
+  const hitTarget = await handicap.boundingBox();
+  expect(hitTarget?.width).toBeGreaterThanOrEqual(44);
+  expect(hitTarget?.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await card.getByRole("button", { name: "1X2" }).click();
+  await expect(card.getByRole("img", { name: /1X2 profit and loss/ })).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(card.getByRole("table")).toBeVisible();
   await card.getByRole("button", { name: "Refresh analytics" }).click();

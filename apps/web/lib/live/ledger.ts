@@ -7,6 +7,8 @@ import {
   fetchSupabaseLedgerEntries,
   isSupabaseConfigured,
   upsertSupabaseLedgerEntries,
+  updateSupabaseClosingOdds,
+  settleSupabaseLedgerEntries,
 } from "./supabaseStore";
 import type { MatchVerdict } from "./verdict";
 
@@ -31,6 +33,7 @@ export interface PaperLedgerEntry {
   grade1x2: Grade1x2;
   gradeHandicap: GradeHdp;
   flatPnl1x2: number | null;
+  flatPnlHdp?: number | null;
   positiveEvPnl?: number | null;
   brier1x2: number | null;
   logLoss1x2: number | null;
@@ -38,6 +41,10 @@ export interface PaperLedgerEntry {
   closingOddsHdp?: number | null;
   clv1x2Pct?: number | null;
   clvHdpPct?: number | null;
+  steam1x2Pct?: number | null;
+  steamHdpPct?: number | null;
+  closing1x2ObservedAt?: string;
+  closingHdpObservedAt?: string;
 }
 
 interface LedgerLeagueMetrics {
@@ -48,6 +55,9 @@ interface LedgerLeagueMetrics {
   winRatePct: number | null;
   flatRoiPct: number | null;
   avgClv1x2Pct: number | null;
+  settledHdp: number;
+  flatRoiHdpPct: number | null;
+  avgClvHdpPct: number | null;
 }
 
 export interface PaperLedgerSummary {
@@ -66,6 +76,10 @@ export interface PaperLedgerSummary {
   avgLogLoss: number | null;
   avgClv1x2Pct: number | null;
   equityCurve: Array<{ dateBkk: string; cumulativePnl: number; settledCount: number }>;
+  settledHdp: number;
+  flatRoiHdpPct: number | null;
+  avgClvHdpPct: number | null;
+  hdpEquityCurve: PaperLedgerSummary["equityCurve"];
   byLeague: LedgerLeagueMetrics[];
   recentEntries: PaperLedgerEntry[];
 }
@@ -179,6 +193,84 @@ function oddsForHdp(quotes: LiveMatchItem["marketOdds"], pick: PaperLedgerEntry[
 function closingLineValue(captured: number | null | undefined, closing: number | null): number | null {
   const price = validOdds(captured);
   return price !== null && closing !== null ? Number(((price / closing - 1) * 100).toFixed(2)) : null;
+}
+
+function steamPct(captured: number | null | undefined, closing: number | null): number | null {
+  const price = validOdds(captured);
+  return price !== null && closing !== null ? (1 / closing - 1 / price) * 100 : null;
+}
+
+function handicapPnl(grade: GradeHdp, odds: number | null | undefined): number | null {
+  const profit = odds == null ? 0.90 : (validOdds(odds) ?? NaN) - 1;
+  switch (grade) {
+    case "FULL_WIN": return Number.isFinite(profit) ? profit : null;
+    case "HALF_WIN": return Number.isFinite(profit) ? profit / 2 : null;
+    case "PUSH": return 0;
+    case "HALF_LOSS": return -0.5;
+    case "FULL_LOSS": return -1;
+    default: return null;
+  }
+}
+
+function refreshClosingQuotes(schedule: LiveScheduleResponse) {
+  const filePath = resolveLedgerPath();
+  const entries = readLedgerEntries(filePath);
+  const byId = new Map(schedule.matches.map((match) => [match.id, match]));
+  const updates: Array<{ entry: PaperLedgerEntry; oneXTwo: boolean; handicap: boolean }> = [];
+  const now = Date.now();
+
+  for (const entry of entries) {
+    const live = byId.get(entry.matchId);
+    if (
+      entry.status !== "PENDING" || live?.status !== "UPCOMING" ||
+      !(now < Math.min(Date.parse(live.kickoffUtc), Date.parse(entry.kickoffUtc)))
+    ) continue;
+
+    const quotes = live.refreshOdds ?? live.marketOdds;
+    const closing1x2 = oddsFor1x2(quotes, closingLineSide(entry.verdict1x2, entry.valueEdge));
+    const closingHdp = oddsForHdp(quotes, entry.verdictHandicap);
+    const observed1x2 = quotes?.observed1x2At ?? schedule.updatedAt;
+    const observedHdp = quotes?.observedHdpAt ?? schedule.updatedAt;
+    const canUpdate = (observed: string, previous: string | undefined) => {
+      const time = Date.parse(observed);
+      return time <= now && time > Date.parse(previous ?? entry.capturedAt);
+    };
+    const oneXTwo = closing1x2 !== null && canUpdate(observed1x2, entry.closing1x2ObservedAt);
+    const handicap = closingHdp !== null && canUpdate(observedHdp, entry.closingHdpObservedAt);
+    if (!oneXTwo && !handicap) continue;
+    if (oneXTwo) {
+      entry.closingOdds1x2 = closing1x2;
+      entry.clv1x2Pct = closingLineValue(entry.verdict1x2.capturedOdds, closing1x2);
+      entry.steam1x2Pct = steamPct(entry.verdict1x2.capturedOdds, closing1x2);
+      entry.closing1x2ObservedAt = new Date(observed1x2).toISOString();
+    }
+    if (handicap) {
+      entry.closingOddsHdp = closingHdp;
+      entry.clvHdpPct = closingLineValue(entry.verdictHandicap.capturedOdds, closingHdp);
+      entry.steamHdpPct = steamPct(entry.verdictHandicap.capturedOdds, closingHdp);
+      entry.closingHdpObservedAt = new Date(observedHdp).toISOString();
+    }
+    updates.push({ entry, oneXTwo, handicap });
+  }
+
+  if (updates.length) writeLedgerEntries(filePath, entries);
+  return updates;
+}
+
+export function refreshClosingOddsForPending(schedule: LiveScheduleResponse): { closingRefreshed: number } {
+  return { closingRefreshed: refreshClosingQuotes(schedule).length };
+}
+
+export async function refreshClosingOddsForPendingAsync(schedule: LiveScheduleResponse) {
+  if (!schedule.matches.some((match) => match.status === "UPCOMING")) {
+    return { closingRefreshed: 0, supabaseSynced: false };
+  }
+  await loadMergedLedgerEntries();
+  const updates = refreshClosingQuotes(schedule);
+  const synced = await Promise.all(updates.map(({ entry, oneXTwo, handicap }) =>
+    updateSupabaseClosingOdds(entry, oneXTwo, handicap)
+  ));
+  return { closingRefreshed: updates.length, supabaseSynced: synced.length > 0 && synced.every(Boolean) };
 }
 
 export function captureUpcomingPicks(schedule: LiveScheduleResponse): {
@@ -332,8 +424,10 @@ export function reconcileLedgerWithSchedule(schedule: LiveScheduleResponse): {
     const side = closingLineSide(entry.verdict1x2, entry.valueEdge);
     const capturedOdds1x2 = entry.verdict1x2.capturedOdds ??
       (side && side === entry.valueEdge?.bestSide ? entry.valueEdge.decimalOdds : null);
-    const closingOdds1x2 = oddsFor1x2(live.closingOdds, side);
-    const closingOddsHdp = oddsForHdp(live.closingOdds, entry.verdictHandicap);
+    // Keep the last pre-kickoff observation. The provider's explicitly
+    // labelled close can fill a missing snapshot during settlement.
+    const closingOdds1x2 = entry.closingOdds1x2 ?? oddsFor1x2(live.closingOdds, side);
+    const closingOddsHdp = entry.closingOddsHdp ?? oddsForHdp(live.closingOdds, entry.verdictHandicap);
     entries[i] = {
       ...entry,
       status: "SETTLED",
@@ -343,6 +437,7 @@ export function reconcileLedgerWithSchedule(schedule: LiveScheduleResponse): {
       grade1x2,
       gradeHandicap,
       flatPnl1x2,
+      flatPnlHdp: handicapPnl(gradeHandicap, entry.verdictHandicap.capturedOdds),
       positiveEvPnl,
       brier1x2,
       logLoss1x2,
@@ -350,6 +445,8 @@ export function reconcileLedgerWithSchedule(schedule: LiveScheduleResponse): {
       closingOddsHdp,
       clv1x2Pct: closingLineValue(capturedOdds1x2, closingOdds1x2),
       clvHdpPct: closingLineValue(entry.verdictHandicap.capturedOdds, closingOddsHdp),
+      steam1x2Pct: steamPct(capturedOdds1x2, closingOdds1x2),
+      steamHdpPct: steamPct(entry.verdictHandicap.capturedOdds, closingOddsHdp),
     };
     settled += 1;
   }
@@ -387,9 +484,15 @@ export function summarizeLedgerEntries(
   let llSum = 0;
   let llCount = 0;
   const days = new Map<string, { pnl: number; settled: number }>();
+  const hdpDays = new Map<string, { pnl: number; settled: number }>();
+  let hdpPnl = 0;
+  let settledHdp = 0;
+  let hdpClv = 0;
+  let hdpClvCount = 0;
   const leagues = new Map<string, {
     settled: number; wins: number; losses: number;
     pnl: number; pnlCount: number; clv: number; clvCount: number;
+    hdpPnl: number; settledHdp: number; hdpClv: number; hdpClvCount: number;
   }>();
   let clvSum = 0;
   let clvCount = 0;
@@ -400,7 +503,8 @@ export function summarizeLedgerEntries(
       day.settled += 1;
       days.set(e.dateBkk, day);
       const league = leagues.get(e.leagueCode) ??
-        { settled: 0, wins: 0, losses: 0, pnl: 0, pnlCount: 0, clv: 0, clvCount: 0 };
+        { settled: 0, wins: 0, losses: 0, pnl: 0, pnlCount: 0, clv: 0, clvCount: 0,
+          hdpPnl: 0, settledHdp: 0, hdpClv: 0, hdpClvCount: 0 };
       league.settled += 1;
       leagues.set(e.leagueCode, league);
       settledCount += 1;
@@ -424,6 +528,24 @@ export function summarizeLedgerEntries(
         clvCount += 1;
         league.clv += e.clv1x2Pct;
         league.clvCount += 1;
+      }
+      // Settled legacy rows can be valued from the frozen price and grade.
+      const pnlHdp = e.flatPnlHdp ?? handicapPnl(e.gradeHandicap, e.verdictHandicap.capturedOdds);
+      if (pnlHdp !== null && Number.isFinite(pnlHdp)) {
+        hdpPnl += pnlHdp;
+        settledHdp += 1;
+        league.hdpPnl += pnlHdp;
+        league.settledHdp += 1;
+        const hdpDay = hdpDays.get(e.dateBkk) ?? { pnl: 0, settled: 0 };
+        hdpDay.pnl += pnlHdp;
+        hdpDay.settled += 1;
+        hdpDays.set(e.dateBkk, hdpDay);
+      }
+      if (typeof e.clvHdpPct === "number" && Number.isFinite(e.clvHdpPct)) {
+        hdpClv += e.clvHdpPct;
+        hdpClvCount += 1;
+        league.hdpClv += e.clvHdpPct;
+        league.hdpClvCount += 1;
       }
       if (e.valueEdge?.isPositiveEv) {
         const evPnl =
@@ -459,11 +581,6 @@ export function summarizeLedgerEntries(
   }
 
   const dec1x2 = wins1x2 + losses1x2;
-  let cumulativePnl = 0;
-  const equityCurve = [...days].sort(([a], [b]) => a.localeCompare(b)).map(([dateBkk, day]) => {
-    cumulativePnl += day.pnl;
-    return { dateBkk, cumulativePnl: Number(cumulativePnl.toFixed(4)), settledCount: day.settled };
-  });
   const byLeague = [...leagues].map(([leagueCode, league]) => ({
     leagueCode,
     settled: league.settled,
@@ -472,6 +589,9 @@ export function summarizeLedgerEntries(
     winRatePct: mean(100 * league.wins, league.wins + league.losses, 1),
     flatRoiPct: mean(100 * league.pnl, league.pnlCount, 2),
     avgClv1x2Pct: mean(league.clv, league.clvCount, 2),
+    settledHdp: league.settledHdp,
+    flatRoiHdpPct: mean(100 * league.hdpPnl, league.settledHdp, 2),
+    avgClvHdpPct: mean(league.hdpClv, league.hdpClvCount, 2),
   })).sort((a, b) => b.settled - a.settled || a.leagueCode.localeCompare(b.leagueCode));
 
   return {
@@ -489,10 +609,22 @@ export function summarizeLedgerEntries(
     avgBrier: brierCount > 0 ? Number((brierSum / brierCount).toFixed(5)) : null,
     avgLogLoss: llCount > 0 ? Number((llSum / llCount).toFixed(5)) : null,
     avgClv1x2Pct: mean(clvSum, clvCount, 2),
-    equityCurve,
+    equityCurve: buildEquityCurve(days),
+    settledHdp,
+    flatRoiHdpPct: mean(100 * hdpPnl, settledHdp, 2),
+    avgClvHdpPct: mean(hdpClv, hdpClvCount, 2),
+    hdpEquityCurve: buildEquityCurve(hdpDays),
     byLeague,
     recentEntries: entries.slice(-30).reverse(),
   };
+}
+
+function buildEquityCurve(days: Map<string, { pnl: number; settled: number }>) {
+  let cumulativePnl = 0;
+  return [...days].sort(([a], [b]) => a.localeCompare(b)).map(([dateBkk, day]) => {
+    cumulativePnl += day.pnl;
+    return { dateBkk, cumulativePnl: Number(cumulativePnl.toFixed(4)), settledCount: day.settled };
+  });
 }
 
 function mean(sum: number, count: number, decimals: number): number | null {
@@ -510,19 +642,28 @@ function mergeEntries(localEntries: PaperLedgerEntry[], remoteEntries: PaperLedg
   for (const e of localEntries) byId.set(e.matchId, e);
   for (const r of remoteEntries) {
     const existing = byId.get(r.matchId);
-    if (!existing) {
+    if (!existing || (r.status === "SETTLED" && existing.status !== "SETTLED") ||
+        Date.parse(r.capturedAt) !== Date.parse(existing.capturedAt)) {
       byId.set(r.matchId, r);
-    } else if (r.status === "SETTLED" && existing.status !== "SETTLED") {
-      byId.set(r.matchId, r);
-    } else if (r.status === "SETTLED" && existing.status === "SETTLED") {
-      byId.set(r.matchId, {
-        ...existing,
-        closingOdds1x2: existing.closingOdds1x2 ?? r.closingOdds1x2,
-        closingOddsHdp: existing.closingOddsHdp ?? r.closingOddsHdp,
-        clv1x2Pct: existing.clv1x2Pct ?? r.clv1x2Pct,
-        clvHdpPct: existing.clvHdpPct ?? r.clvHdpPct,
-      });
+      continue;
     }
+    const merged = { ...existing };
+    if (r.closingOdds1x2 != null && (existing.closingOdds1x2 == null ||
+        (r.closing1x2ObservedAt ?? "") > (existing.closing1x2ObservedAt ?? ""))) {
+      merged.closingOdds1x2 = r.closingOdds1x2;
+      merged.clv1x2Pct = r.clv1x2Pct;
+      merged.steam1x2Pct = r.steam1x2Pct;
+      merged.closing1x2ObservedAt = r.closing1x2ObservedAt;
+    }
+    if (r.closingOddsHdp != null && (existing.closingOddsHdp == null ||
+        (r.closingHdpObservedAt ?? "") > (existing.closingHdpObservedAt ?? ""))) {
+      merged.closingOddsHdp = r.closingOddsHdp;
+      merged.clvHdpPct = r.clvHdpPct;
+      merged.steamHdpPct = r.steamHdpPct;
+      merged.closingHdpObservedAt = r.closingHdpObservedAt;
+    }
+    merged.flatPnlHdp ??= r.flatPnlHdp;
+    byId.set(r.matchId, merged);
   }
   return Array.from(byId.values()).sort((a, b) => a.capturedAt.localeCompare(b.capturedAt));
 }
@@ -564,29 +705,24 @@ export async function captureUpcomingPicksAsync(
 ): Promise<{ captured: number; skippedExisting: number; supabaseSynced: boolean }> {
   await loadMergedLedgerEntries();
   const res = captureUpcomingPicks(schedule);
-  let supabaseSynced = false;
-  if (isSupabaseConfigured()) {
-    const filePath = resolveLedgerPath();
-    const entries = readLedgerEntries(filePath);
-    if (entries.length > 0) {
-      supabaseSynced = await upsertSupabaseLedgerEntries(entries);
-    }
-  }
+  const ids = new Set(schedule.matches.map((match) => match.id));
+  const entries = readLedgerEntries(resolveLedgerPath()).filter((entry) =>
+    entry.status === "PENDING" && ids.has(entry.matchId)
+  );
+  const supabaseSynced = await upsertSupabaseLedgerEntries(entries, true);
   return { ...res, supabaseSynced };
 }
 
 export async function reconcileLedgerWithScheduleAsync(
   schedule: LiveScheduleResponse
 ): Promise<{ settled: number; supabaseSynced: boolean }> {
+  const ids = new Set(schedule.matches.filter((match) => match.status === "FINISHED").map((match) => match.id));
+  if (!ids.size) return { settled: 0, supabaseSynced: false };
   await loadMergedLedgerEntries();
   const res = reconcileLedgerWithSchedule(schedule);
-  let supabaseSynced = false;
-  if (isSupabaseConfigured()) {
-    const filePath = resolveLedgerPath();
-    const entries = readLedgerEntries(filePath);
-    if (entries.length > 0) {
-      supabaseSynced = await upsertSupabaseLedgerEntries(entries);
-    }
-  }
+  const entries = readLedgerEntries(resolveLedgerPath()).filter((entry) =>
+    entry.status === "SETTLED" && ids.has(entry.matchId)
+  );
+  const supabaseSynced = await settleSupabaseLedgerEntries(entries);
   return { ...res, supabaseSynced };
 }

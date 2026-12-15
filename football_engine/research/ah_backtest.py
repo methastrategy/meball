@@ -32,9 +32,9 @@ class PinnacleAhMatch:
     ftag: int
     hst: Optional[float]
     ast: Optional[float]
-    ah_line: float
-    pahh: float
-    paha: float
+    ah_line: float | None
+    pahh: float | None
+    paha: float | None
     ahch: Optional[float]
     pcahh: Optional[float]
     pcaha: Optional[float]
@@ -65,8 +65,8 @@ def _to_float(raw: Any) -> Optional[float]:
         return None
 
 
-def load_pinnacle_ah_matches(raw_csv_dir: Path) -> List[PinnacleAhMatch]:
-    """Load and chronologically sort resolved matches with real Pinnacle AH odds."""
+def load_pinnacle_ah_matches(raw_csv_dir: Path, *, require_opening: bool = True) -> List[PinnacleAhMatch]:
+    """Load and chronologically sort resolved matches, optionally requiring real Pinnacle AH odds."""
     matches: List[PinnacleAhMatch] = []
     for csv_path in sorted(raw_csv_dir.glob("*.csv")):
         stem = csv_path.stem
@@ -88,11 +88,9 @@ def load_pinnacle_ah_matches(raw_csv_dir: Path) -> List[PinnacleAhMatch]:
                     or not away
                     or fthg is None
                     or ftag is None
-                    or ah_line is None
-                    or pahh is None
-                    or paha is None
-                    or pahh <= 1.0
-                    or paha <= 1.0
+                    or (require_opening and (
+                        ah_line is None or pahh is None or paha is None or pahh <= 1 or paha <= 1
+                    ))
                 ):
                     continue
                 matches.append(
@@ -105,7 +103,7 @@ def load_pinnacle_ah_matches(raw_csv_dir: Path) -> List[PinnacleAhMatch]:
                         ftag=int(round(ftag)),
                         hst=_to_float(row.get("HST")),
                         ast=_to_float(row.get("AST")),
-                        ah_line=round(ah_line * 4) / 4,
+                        ah_line=round(ah_line * 4) / 4 if ah_line is not None else None,
                         pahh=pahh,
                         paha=paha,
                         ahch=_to_float(row.get("AHCh")),
@@ -334,6 +332,70 @@ def simulate_daily_ah_steps(
     return results
 
 
+class AhModelState:
+    """Online Elo, goal and form state shared by chronological AH experiments."""
+
+    def __init__(self) -> None:
+        self.elo: Dict[str, float] = defaultdict(lambda: 1500.0)
+        self.att: Dict[str, float] = defaultdict(lambda: 1.0)
+        self.defense: Dict[str, float] = defaultdict(lambda: 1.0)
+        self.home_gd_ema: Dict[str, float] = defaultdict(float)
+        self.away_gd_ema: Dict[str, float] = defaultdict(float)
+        self.sot_diff_ema: Dict[str, float] = defaultdict(float)
+        self.league_avg_h: Dict[str, float] = defaultdict(lambda: 1.52)
+        self.league_avg_a: Dict[str, float] = defaultdict(lambda: 1.21)
+
+    def lambdas(self, m: PinnacleAhMatch) -> tuple[float, float, float, float]:
+        h_elo = self.elo[m.home_team]
+        a_elo = self.elo[m.away_team]
+        elo_diff = (h_elo + 55.0) - a_elo
+        elo_scale = math.exp(max(-0.6, min(0.6, elo_diff / 950.0)))
+
+        base_h = self.league_avg_h[m.league]
+        base_a = self.league_avg_a[m.league]
+
+        lam_h_m1 = max(0.25, min(4.2, base_h * self.att[m.home_team] * self.defense[m.away_team] * elo_scale))
+        lam_a_m1 = max(0.25, min(4.2, base_a * self.att[m.away_team] * self.defense[m.home_team] / elo_scale))
+
+        # M2: Add venue-split Goal-Diff & SoT form residual
+        form_adj = 0.06 * (self.home_gd_ema[m.home_team] - self.away_gd_ema[m.away_team]) + 0.025 * (
+            self.sot_diff_ema[m.home_team] - self.sot_diff_ema[m.away_team]
+        )
+        form_scale = math.exp(max(-0.28, min(0.28, form_adj)))
+        lam_h_m2 = max(0.25, min(4.2, lam_h_m1 * form_scale))
+        lam_a_m2 = max(0.25, min(4.2, lam_a_m1 / form_scale))
+
+        return lam_h_m1, lam_a_m1, lam_h_m2, lam_a_m2
+
+    def observe(self, m: PinnacleAhMatch) -> None:
+        h_elo = self.elo[m.home_team]
+        a_elo = self.elo[m.away_team]
+        exp_h = 1.0 / (1.0 + 10.0 ** ((a_elo - (h_elo + 55.0)) / 400.0))
+        act_h = 1.0 if m.fthg > m.ftag else (0.5 if m.fthg == m.ftag else 0.0)
+        mov = math.log1p(abs(m.fthg - m.ftag)) + 1.0
+        delta = 22.0 * mov * (act_h - exp_h)
+        self.elo[m.home_team] = h_elo + delta
+        self.elo[m.away_team] = a_elo - delta
+
+        alpha_g = 0.08
+        bh = self.league_avg_h[m.league]
+        ba = self.league_avg_a[m.league]
+        self.league_avg_h[m.league] = (1 - 0.02) * bh + 0.02 * m.fthg
+        self.league_avg_a[m.league] = (1 - 0.02) * ba + 0.02 * m.ftag
+
+        self.att[m.home_team] = max(0.35, min(2.6, (1 - alpha_g) * self.att[m.home_team] + alpha_g * (m.fthg / max(0.5, bh))))
+        self.defense[m.away_team] = max(0.35, min(2.6, (1 - alpha_g) * self.defense[m.away_team] + alpha_g * (m.fthg / max(0.5, bh))))
+        self.att[m.away_team] = max(0.35, min(2.6, (1 - alpha_g) * self.att[m.away_team] + alpha_g * (m.ftag / max(0.5, ba))))
+        self.defense[m.home_team] = max(0.35, min(2.6, (1 - alpha_g) * self.defense[m.home_team] + alpha_g * (m.ftag / max(0.5, ba))))
+
+        gd = m.fthg - m.ftag
+        self.home_gd_ema[m.home_team] = 0.85 * self.home_gd_ema[m.home_team] + 0.15 * gd
+        self.away_gd_ema[m.away_team] = 0.85 * self.away_gd_ema[m.away_team] + 0.15 * (-gd)
+        if m.hst is not None and m.ast is not None:
+            sot_diff = m.hst - m.ast
+            self.sot_diff_ema[m.home_team] = 0.85 * self.sot_diff_ema[m.home_team] + 0.15 * sot_diff
+            self.sot_diff_ema[m.away_team] = 0.85 * self.sot_diff_ema[m.away_team] + 0.15 * (-sot_diff)
+
 def run_ah_backtest(
     raw_csv_dir: Path = Path("data/raw/football_data_uk/raw_csv"),
     warmup_matches: int = 900,
@@ -342,14 +404,7 @@ def run_ah_backtest(
     matches = load_pinnacle_ah_matches(raw_csv_dir)
     dc = DixonColesModel(max_goals=8)
 
-    elo: Dict[str, float] = defaultdict(lambda: 1500.0)
-    att: Dict[str, float] = defaultdict(lambda: 1.0)
-    defense: Dict[str, float] = defaultdict(lambda: 1.0)
-    home_gd_ema: Dict[str, float] = defaultdict(float)
-    away_gd_ema: Dict[str, float] = defaultdict(float)
-    sot_diff_ema: Dict[str, float] = defaultdict(float)
-    league_avg_h: Dict[str, float] = defaultdict(lambda: 1.52)
-    league_avg_a: Dict[str, float] = defaultdict(lambda: 1.21)
+    state = AhModelState()
 
     strategy_records: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     by_line_records: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
@@ -358,26 +413,8 @@ def run_ah_backtest(
 
     for idx, m in enumerate(matches):
         # 1. Predict strictly BEFORE updating state (zero leakage)
-        if idx >= warmup_matches:
-            h_elo = elo[m.home_team]
-            a_elo = elo[m.away_team]
-            elo_diff = (h_elo + 55.0) - a_elo
-            elo_scale = math.exp(max(-0.6, min(0.6, elo_diff / 950.0)))
-
-            base_h = league_avg_h[m.league]
-            base_a = league_avg_a[m.league]
-
-            lam_h_m1 = max(0.25, min(4.2, base_h * att[m.home_team] * defense[m.away_team] * elo_scale))
-            lam_a_m1 = max(0.25, min(4.2, base_a * att[m.away_team] * defense[m.home_team] / elo_scale))
-
-            # M2: Add venue-split Goal-Diff & SoT form residual
-            form_adj = 0.06 * (home_gd_ema[m.home_team] - away_gd_ema[m.away_team]) + 0.025 * (
-                sot_diff_ema[m.home_team] - sot_diff_ema[m.away_team]
-            )
-            form_scale = math.exp(max(-0.28, min(0.28, form_adj)))
-            lam_h_m2 = max(0.25, min(4.2, lam_h_m1 * form_scale))
-            lam_a_m2 = max(0.25, min(4.2, lam_a_m1 / form_scale))
-
+        if idx >= warmup_matches and m.ah_line is not None and m.pahh is not None and m.paha is not None:
+            lam_h_m1, lam_a_m1, lam_h_m2, lam_a_m2 = state.lambdas(m)
             rho = LEAGUE_RHO.get(m.league, -0.05)
             mat_m1 = dc.generate_score_matrix(lam_h_m1, lam_a_m1, rho=rho)
             mat_m2 = dc.generate_score_matrix(lam_h_m2, lam_a_m2, rho=rho)
@@ -456,33 +493,7 @@ def run_ah_backtest(
                     )
 
         # 2. Online state update AFTER prediction
-        h_elo = elo[m.home_team]
-        a_elo = elo[m.away_team]
-        exp_h = 1.0 / (1.0 + 10.0 ** ((a_elo - (h_elo + 55.0)) / 400.0))
-        act_h = 1.0 if m.fthg > m.ftag else (0.5 if m.fthg == m.ftag else 0.0)
-        mov = math.log1p(abs(m.fthg - m.ftag)) + 1.0
-        delta = 22.0 * mov * (act_h - exp_h)
-        elo[m.home_team] = h_elo + delta
-        elo[m.away_team] = a_elo - delta
-
-        alpha_g = 0.08
-        bh = league_avg_h[m.league]
-        ba = league_avg_a[m.league]
-        league_avg_h[m.league] = (1 - 0.02) * bh + 0.02 * m.fthg
-        league_avg_a[m.league] = (1 - 0.02) * ba + 0.02 * m.ftag
-
-        att[m.home_team] = max(0.35, min(2.6, (1 - alpha_g) * att[m.home_team] + alpha_g * (m.fthg / max(0.5, bh))))
-        defense[m.away_team] = max(0.35, min(2.6, (1 - alpha_g) * defense[m.away_team] + alpha_g * (m.fthg / max(0.5, bh))))
-        att[m.away_team] = max(0.35, min(2.6, (1 - alpha_g) * att[m.away_team] + alpha_g * (m.ftag / max(0.5, ba))))
-        defense[m.home_team] = max(0.35, min(2.6, (1 - alpha_g) * defense[m.home_team] + alpha_g * (m.ftag / max(0.5, ba))))
-
-        gd = m.fthg - m.ftag
-        home_gd_ema[m.home_team] = 0.85 * home_gd_ema[m.home_team] + 0.15 * gd
-        away_gd_ema[m.away_team] = 0.85 * away_gd_ema[m.away_team] + 0.15 * (-gd)
-        if m.hst is not None and m.ast is not None:
-            sot_diff = m.hst - m.ast
-            sot_diff_ema[m.home_team] = 0.85 * sot_diff_ema[m.home_team] + 0.15 * sot_diff
-            sot_diff_ema[m.away_team] = 0.85 * sot_diff_ema[m.away_team] + 0.15 * (-sot_diff)
+        state.observe(m)
 
     strategies = [_summarize_records(recs, name) for name, recs in strategy_records.items()]
     line_breakdown = [_summarize_records(recs, bucket) for bucket, recs in sorted(by_line_records.items())]

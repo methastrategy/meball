@@ -124,6 +124,8 @@ function buildFrozenMatchFromLedger(base: LiveMatchItem, entry: PaperLedgerEntry
     hasHighHit && hasValueEv ? "BOTH" : hasHighHit ? "HIGH_HIT" : hasValueEv ? "VALUE_EV" : null;
   return {
     ...base,
+    steamHdpPct: entry.steamHdpPct,
+    steam1x2Pct: entry.steam1x2Pct,
     verdict: {
       ...base.verdict,
       verdict1x2: entry.verdict1x2,
@@ -167,6 +169,8 @@ function synthesizeSettledPickFromLedger(entry: PaperLedgerEntry): GradedPickIte
     homeScore: entry.finalHomeScore,
     awayScore: entry.finalAwayScore,
     venue: null,
+    steamHdpPct: entry.steamHdpPct,
+    steam1x2Pct: entry.steam1x2Pct,
     verdict: {
       verdict1x2: entry.verdict1x2,
       verdictHandicap: entry.verdictHandicap,

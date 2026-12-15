@@ -3,6 +3,7 @@ import {
   captureUpcomingPicksAsync,
   getLedgerSummaryAsync,
   reconcileLedgerWithScheduleAsync,
+  refreshClosingOddsForPendingAsync,
 } from "@/lib/live/ledger";
 import { getBangkokDateString, getLiveScheduleForDate, type LiveMatchItem } from "@/lib/live/schedule";
 import { buildDailyHandicapSteps } from "@/lib/live/stepBuilder";
@@ -39,6 +40,7 @@ async function handleCronSync(req: NextRequest) {
   let totalCaptured = 0;
   let totalSkipped = 0;
   let totalSettled = 0;
+  let closingRefreshed = 0;
   let stepSettled = 0;
   let supabaseSynced = false;
 
@@ -52,6 +54,10 @@ async function handleCronSync(req: NextRequest) {
       supabaseSynced = supabaseSynced || capture.supabaseSynced;
       upcomingPool.push(...res.value.matches.filter((match) => match.status === "UPCOMING"));
     }
+    const closing = await refreshClosingOddsForPendingAsync(res.value);
+    closingRefreshed += closing.closingRefreshed;
+    supabaseSynced = supabaseSynced || closing.supabaseSynced;
+
     const rec = await reconcileLedgerWithScheduleAsync(res.value);
     totalSettled += rec.settled;
     supabaseSynced = supabaseSynced || rec.supabaseSynced;
@@ -68,6 +74,9 @@ async function handleCronSync(req: NextRequest) {
     {
       ok: true,
       syncedAt: new Date().toISOString(),
+      captured: totalCaptured,
+      settled: totalSettled,
+      closingRefreshed,
       capture: { captured: totalCaptured, skippedExisting: totalSkipped },
       reconcile: { settled: totalSettled },
       stepCapture: { captured: stepCapture.captured },
