@@ -3,6 +3,7 @@ import {
   captureUpcomingPicksAsync,
   getLedgerSummaryAsync,
   reconcileLedgerWithScheduleAsync,
+  refreshClosingOddsForPendingAsync,
 } from "@/lib/live/ledger";
 import { getBangkokDateString, getLiveScheduleForDate } from "@/lib/live/schedule";
 import { buildDailyHandicapSteps } from "@/lib/live/stepBuilder";
@@ -30,6 +31,7 @@ export async function POST() {
   let totalCaptured = 0;
   let totalSkipped = 0;
   let totalSettled = 0;
+  let closingRefreshed = 0;
   let supabaseSynced = false;
 
   for (let i = 0; i < schedules.length; i++) {
@@ -47,6 +49,10 @@ export async function POST() {
       const stepCap = await captureDailyStepsAsync(dailySteps);
       supabaseSynced = supabaseSynced || stepCap.supabaseSynced;
     }
+    const closing = await refreshClosingOddsForPendingAsync(res.value);
+    closingRefreshed += closing.closingRefreshed;
+    supabaseSynced = supabaseSynced || closing.supabaseSynced;
+
     const rec = await reconcileLedgerWithScheduleAsync(res.value);
     totalSettled += rec.settled;
     supabaseSynced = supabaseSynced || rec.supabaseSynced;
@@ -57,6 +63,9 @@ export async function POST() {
 
   return NextResponse.json(
     {
+      captured: totalCaptured,
+      settled: totalSettled,
+      closingRefreshed,
       capture: { captured: totalCaptured, skippedExisting: totalSkipped },
       reconcile: { settled: totalSettled },
       supabaseSynced,

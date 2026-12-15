@@ -118,6 +118,12 @@ export function MatchInspectorPanel({
   }, [activeTab, detail, detailLoading, detailError, loadDetail]);
 
   const q = match.verdict.quant;
+  const steam = [
+    { label: "1X2", value: match.steam1x2Pct },
+    { label: "AH", value: match.steamHdpPct },
+    { label: lang === "th" ? "AH เจ้าบ้าน" : "AH home", value: match.steamHomeHdpPct },
+  ].filter((item) => typeof item.value === "number" && Number.isFinite(item.value));
+  const hasDiagnostics = match.restDays !== undefined || steam.length > 0;
   const isLive = match.status === "LIVE" || match.status === "HALFTIME";
 
   const top3Scores = React.useMemo(() => {
@@ -227,6 +233,23 @@ export function MatchInspectorPanel({
         </div>
       </div>
 
+      {hasDiagnostics && (
+        <dl className="font-mono-num flex flex-wrap gap-2 border-b border-[var(--border-hairline)] px-4 py-2 text-xs text-[var(--ink-secondary)]">
+          {match.restDays && (
+            <div className="flex gap-1 rounded-md bg-[var(--bg-elevated)] px-2 py-1">
+              <dt>{lang === "th" ? "พัก H/A" : "Rest H/A"}</dt>
+              <dd>{match.restDays.home}/{match.restDays.away} {lang === "th" ? "วัน" : "days"}</dd>
+            </div>
+          )}
+          {steam.map(({ label, value }) => value != null && (
+            <div key={label} className="flex gap-1 rounded-md bg-[var(--bg-elevated)] px-2 py-1">
+              <dt>{label} {lang === "th" ? "ราคาไหล" : "steam"}</dt>
+              <dd>{value > 0 ? "+" : ""}{value.toFixed(2)} {lang === "th" ? "จุด %" : "pp"}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       {/* 4 Inspector Tabs */}
       <div
         role="tablist"
@@ -249,7 +272,7 @@ export function MatchInspectorPanel({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className={`min-h-[40px] rounded-lg px-2 text-xs font-semibold transition-colors duration-150 [&:hover]:text-[var(--ink-primary)] [&:active]:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+              className={`touch-target rounded-lg px-2 text-xs font-semibold transition-colors duration-150 [&:hover]:text-[var(--ink-primary)] [&:active]:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                 active
                   ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-sm ring-1 ring-[var(--border-strong)]"
                   : "text-[var(--ink-muted)]"
@@ -591,7 +614,7 @@ export function MatchInspectorPanel({
                 <button
                   type="button"
                   onClick={() => void loadDetail()}
-                  className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98]"
+                  className="touch-target inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
                 >
                   <RefreshCw className="h-3 w-3" />
                   <span>{lang === "th" ? "รีเฟรช" : "Refresh"}</span>
@@ -732,7 +755,7 @@ export function MatchInspectorPanel({
                   <button
                     type="button"
                     onClick={() => void loadDetail()}
-                    className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98]"
+                    className="touch-target inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
                   >
                     <RefreshCw className="h-3 w-3" />
                     <span>{lang === "th" ? "รีเฟรช" : "Refresh"}</span>
@@ -756,7 +779,7 @@ export function MatchInspectorPanel({
                 <button
                   type="button"
                   onClick={() => void loadDetail()}
-                  className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98]"
+                  className="touch-target inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
                 >
                   <RefreshCw className="h-3 w-3" />
                   <span>{lang === "th" ? "รีเฟรช" : "Refresh"}</span>

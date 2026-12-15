@@ -1,0 +1,28 @@
+name: Sync paper ledger
+
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-paper-ledger
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sync meBall ledger
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [[ -z "$CRON_SECRET" ]]; then
+            echo "CRON_SECRET not configured; skipping"
+            exit 0
+          fi
+          curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://meball.vercel.app/api/cron/sync-ledger" |
+            jq -e '{ok, captured, settled, closingRefreshed, supabaseSynced} | select(.ok == true)'

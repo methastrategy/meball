@@ -58,6 +58,11 @@ export interface LiveMatchItem {
   verdict: MatchVerdict;
   marketOdds?: OddsEnrichment;
   closingOdds?: OddsEnrichment;
+  refreshOdds?: OddsEnrichment;
+  restDays?: { home: number; away: number };
+  steamHomeHdpPct?: number;
+  steamHdpPct?: number | null;
+  steam1x2Pct?: number | null;
 }
 
 export interface LiveScheduleResponse {
@@ -211,16 +216,33 @@ async function fetchEspnLeagueEvents(
       const spreadLine = rawSpread && Number.isFinite(Number(rawSpread)) ? Number(rawSpread) : null;
       const spreadHomeOdds = americanToDecimal(ps.home?.open?.odds as string | undefined);
       const spreadAwayOdds = americanToDecimal(ps.away?.open?.odds as string | undefined);
-      const closingSpread = ps.home?.close?.line;
-      const closingOdds: OddsEnrichment = {
-        homeOdds: americanToDecimal(ml.home?.close?.odds as string | undefined),
-        drawOdds: americanToDecimal(ml.draw?.close?.odds as string | undefined),
-        awayOdds: americanToDecimal(ml.away?.close?.odds as string | undefined),
-        spreadLine: closingSpread != null && String(closingSpread).trim() && Number.isFinite(Number(closingSpread))
-          ? Number(closingSpread) : null,
-        spreadHomeOdds: americanToDecimal(ps.home?.close?.odds as string | undefined),
-        spreadAwayOdds: americanToDecimal(ps.away?.close?.odds as string | undefined),
+      const marketSnapshot = (phase: "current" | "close"): OddsEnrichment => {
+        const line = ps.home?.[phase]?.line;
+        return {
+          homeOdds: americanToDecimal(ml.home?.[phase]?.odds as string | undefined),
+          drawOdds: americanToDecimal(ml.draw?.[phase]?.odds as string | undefined),
+          awayOdds: americanToDecimal(ml.away?.[phase]?.odds as string | undefined),
+          spreadLine: line != null && String(line).trim() && Number.isFinite(Number(line))
+            ? Number(line) : null,
+          spreadHomeOdds: americanToDecimal(ps.home?.[phase]?.odds as string | undefined),
+          spreadAwayOdds: americanToDecimal(ps.away?.[phase]?.odds as string | undefined),
+        };
       };
+      const closingOdds = marketSnapshot("close");
+      const currentOdds = marketSnapshot("current");
+      const refreshOdds: OddsEnrichment = {
+        homeOdds: currentOdds.homeOdds ?? closingOdds.homeOdds,
+        drawOdds: currentOdds.drawOdds ?? closingOdds.drawOdds,
+        awayOdds: currentOdds.awayOdds ?? closingOdds.awayOdds,
+        spreadLine: currentOdds.spreadLine ?? closingOdds.spreadLine,
+        spreadHomeOdds: currentOdds.spreadLine !== null ? currentOdds.spreadHomeOdds : closingOdds.spreadHomeOdds,
+        spreadAwayOdds: currentOdds.spreadLine !== null ? currentOdds.spreadAwayOdds : closingOdds.spreadAwayOdds,
+      };
+      const diagnosticQuote = status === "FINISHED" ? closingOdds : refreshOdds;
+      const steamHdpPct = spreadLine !== null && diagnosticQuote.spreadLine === spreadLine &&
+        spreadHomeOdds != null && diagnosticQuote.spreadHomeOdds != null
+        ? (1 / diagnosticQuote.spreadHomeOdds - 1 / spreadHomeOdds) * 100
+        : undefined;
 
       const venueObj = (comp.venue ?? {}) as Record<string, unknown>;
       items.push({
@@ -250,6 +272,8 @@ async function fetchEspnLeagueEvents(
         spreadHomeOdds,
         spreadAwayOdds,
         closingOdds,
+        refreshOdds,
+        steamHdpPct,
       });
     }
     return items;
@@ -305,6 +329,32 @@ export async function getLiveScheduleForDate(
     inFlightSchedules.set(validDate, work);
   }
   return work;
+}
+
+export function deriveRestDays(
+  match: Pick<LiveMatchItem, "homeName" | "awayName" | "kickoffUtc" | "dateBkk">,
+  history: LiveScheduleResponse[],
+): LiveMatchItem["restDays"] {
+  const cutoff = Math.min(Date.now(), Date.parse(match.kickoffUtc));
+  const latest = new Map<string, string>();
+  for (const schedule of history) {
+    if (!(Date.parse(schedule.updatedAt) <= cutoff)) continue;
+    for (const prior of schedule.matches) {
+      if (prior.status !== "FINISHED" || prior.dateBkk >= match.dateBkk ||
+          !(Date.parse(prior.kickoffUtc) < cutoff)) continue;
+      for (const name of [prior.homeName, prior.awayName]) {
+        const team = normMatchTeam(name);
+        if (prior.dateBkk > (latest.get(team) ?? "")) latest.set(team, prior.dateBkk);
+      }
+    }
+  }
+  const home = latest.get(normMatchTeam(match.homeName));
+  const away = latest.get(normMatchTeam(match.awayName));
+  if (!home || !away) return undefined;
+  const days = (prior: string) => Math.max(2, Math.min(14,
+    (Date.parse(match.dateBkk) - Date.parse(prior)) / 86_400_000
+  ));
+  return { home: days(home), away: days(away) };
 }
 
 async function fetchLiveScheduleInternal(
@@ -368,16 +418,39 @@ async function fetchLiveScheduleInternal(
     ? new Map<string, never>()
     : await fetchTheOddsApiMap(upcomingLeagues, validDate);
 
+  const recentResults = Array.from({ length: 14 }, (_, i) =>
+    readSettledScheduleCache(shiftYmdIso(validDate, -i - 1))
+  ).filter((schedule): schedule is LiveScheduleResponse => schedule !== null);
+
   const matches: LiveMatchItem[] = rawMatches.map((m) => {
     const oddsMatch = oddsApiMap.get(`${normMatchTeam(m.homeName)}::${normMatchTeam(m.awayName)}`);
     const homeOdds = oddsMatch?.homeOdds ?? m.homeOdds;
     const drawOdds = oddsMatch?.drawOdds ?? m.drawOdds;
     const awayOdds = oddsMatch?.awayOdds ?? m.awayOdds;
     const spreadLine = oddsMatch?.spreadLine ?? m.spreadLine;
-    const spreadHomeOdds = oddsMatch?.spreadHomeOdds ?? m.spreadHomeOdds ?? null;
-    const spreadAwayOdds = oddsMatch?.spreadAwayOdds ?? m.spreadAwayOdds ?? null;
+    const sameSpread = spreadLine === m.spreadLine;
+    const spreadHomeOdds = oddsMatch?.spreadHomeOdds ?? (sameSpread ? m.spreadHomeOdds ?? null : null);
+    const spreadAwayOdds = oddsMatch?.spreadAwayOdds ?? (sameSpread ? m.spreadAwayOdds ?? null : null);
 
     const marketOdds = { homeOdds, drawOdds, awayOdds, spreadLine, spreadHomeOdds, spreadAwayOdds };
+    // The odds cache can hold the same bookmaker snapshot for several hours.
+    // Use a quoted provider timestamp before treating it as a new observation.
+    const refreshOdds = m.refreshOdds ?? marketOdds;
+    const currentQuote = {
+      ...refreshOdds,
+      ...(oddsMatch?.observed1x2At && {
+        homeOdds: oddsMatch.homeOdds,
+        drawOdds: oddsMatch.drawOdds,
+        awayOdds: oddsMatch.awayOdds,
+        observed1x2At: oddsMatch.observed1x2At,
+      }),
+      ...(oddsMatch?.observedHdpAt && oddsMatch.spreadLine !== null && {
+        spreadLine: oddsMatch.spreadLine,
+        spreadHomeOdds: oddsMatch.spreadHomeOdds,
+        spreadAwayOdds: oddsMatch.spreadAwayOdds,
+        observedHdpAt: oddsMatch.observedHdpAt,
+      }),
+    };
     const verdict = computeSilentVerdict({
       homeName: m.homeName,
       homeShort: m.homeShort,
@@ -410,6 +483,9 @@ async function fetchLiveScheduleInternal(
       verdict,
       marketOdds,
       closingOdds: m.status === "FINISHED" ? m.closingOdds : undefined,
+      refreshOdds: m.status === "UPCOMING" ? currentQuote : undefined,
+      restDays: deriveRestDays(m, recentResults),
+      steamHomeHdpPct: m.steamHdpPct,
     };
   });
 

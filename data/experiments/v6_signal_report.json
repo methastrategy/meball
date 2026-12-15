@@ -1,0 +1,605 @@
+{
+  "coverage": {
+    "csv_files": 48,
+    "resolved_fixtures": 17617,
+    "leagues": [
+      "D1",
+      "E0",
+      "E1",
+      "F1",
+      "I1",
+      "N1",
+      "P1",
+      "SP1"
+    ],
+    "first_date": "2019-08-02",
+    "last_date": "2025-05-25",
+    "rest_available": 17481,
+    "fatigue_flagged": 300,
+    "same_line_price_moves_observed": 11076,
+    "line_moves_observed": 6529,
+    "warmup_matches_minimum": 900
+  },
+  "opening": {
+    "0": {
+      "predictions": 16681,
+      "bets": 16681,
+      "log_loss": 1.0240669024244804,
+      "brier": 0.6410214687975611,
+      "counts": {
+        "FULL_WIN": 6522,
+        "HALF_WIN": 1134,
+        "PUSH": 1103,
+        "HALF_LOSS": 1348,
+        "FULL_LOSS": 6574
+      },
+      "non_loss_pct": 52.50884239553984,
+      "flat_roi_pct": -2.9732929680474665,
+      "total_pnl_u": -495.9749999999979,
+      "clv_pct": -0.050254171593912246,
+      "clv_count": 10497
+    },
+    "2": {
+      "predictions": 16681,
+      "bets": 16681,
+      "log_loss": 1.0240791900714439,
+      "brier": 0.6410360596782294,
+      "counts": {
+        "FULL_WIN": 6520,
+        "HALF_WIN": 1135,
+        "PUSH": 1103,
+        "HALF_LOSS": 1347,
+        "FULL_LOSS": 6576
+      },
+      "non_loss_pct": 52.50284755110605,
+      "flat_roi_pct": -2.9908278880162915,
+      "total_pnl_u": -498.8999999999976,
+      "clv_pct": -0.05273020336819182,
+      "clv_count": 10497
+    },
+    "4": {
+      "predictions": 16681,
+      "bets": 16681,
+      "log_loss": 1.024130318055653,
+      "brier": 0.6410789757713998,
+      "counts": {
+        "FULL_WIN": 6517,
+        "HALF_WIN": 1134,
+        "PUSH": 1103,
+        "HALF_LOSS": 1348,
+        "FULL_LOSS": 6579
+      },
+      "non_loss_pct": 52.4788681733709,
+      "flat_roi_pct": -3.0302439901684393,
+      "total_pnl_u": -505.4749999999974,
+      "clv_pct": -0.051170904045772556,
+      "clv_count": 10497
+    },
+    "6": {
+      "predictions": 16681,
+      "bets": 16681,
+      "log_loss": 1.0241436743322219,
+      "brier": 0.641092618083954,
+      "counts": {
+        "FULL_WIN": 6516,
+        "HALF_WIN": 1135,
+        "PUSH": 1103,
+        "HALF_LOSS": 1347,
+        "FULL_LOSS": 6580
+      },
+      "non_loss_pct": 52.4788681733709,
+      "flat_roi_pct": -3.0362688088243965,
+      "total_pnl_u": -506.4799999999976,
+      "clv_pct": -0.05055798102211173,
+      "clv_count": 10497
+    }
+  },
+  "opening_by_season": {
+    "2019": {
+      "0": {
+        "predictions": 1550,
+        "bets": 1550,
+        "log_loss": 1.0154961744843496,
+        "brier": 0.6360953212066768,
+        "counts": {
+          "FULL_WIN": 571,
+          "HALF_WIN": 116,
+          "PUSH": 112,
+          "HALF_LOSS": 108,
+          "FULL_LOSS": 643
+        },
+        "non_loss_pct": 51.54838709677419,
+        "flat_roi_pct": -6.117741935483871,
+        "total_pnl_u": -94.825,
+        "clv_pct": 0.24949255355848923,
+        "clv_count": 993
+      },
+      "2": {
+        "predictions": 1550,
+        "bets": 1550,
+        "log_loss": 1.0155981060095869,
+        "brier": 0.636182589588042,
+        "counts": {
+          "FULL_WIN": 570,
+          "HALF_WIN": 116,
+          "PUSH": 112,
+          "HALF_LOSS": 108,
+          "FULL_LOSS": 644
+        },
+        "non_loss_pct": 51.483870967741936,
+        "flat_roi_pct": -6.237096774193549,
+        "total_pnl_u": -96.675,
+        "clv_pct": 0.26438849179279605,
+        "clv_count": 993
+      },
+      "4": {
+        "predictions": 1550,
+        "bets": 1550,
+        "log_loss": 1.0155922928480698,
+        "brier": 0.63618837679425,
+        "counts": {
+          "FULL_WIN": 571,
+          "HALF_WIN": 116,
+          "PUSH": 112,
+          "HALF_LOSS": 108,
+          "FULL_LOSS": 643
+        },
+        "non_loss_pct": 51.54838709677419,
+        "flat_roi_pct": -6.113225806451614,
+        "total_pnl_u": -94.75500000000001,
+        "clv_pct": 0.2613005432367587,
+        "clv_count": 993
+      },
+      "6": {
+        "predictions": 1550,
+        "bets": 1550,
+        "log_loss": 1.0154837583953433,
+        "brier": 0.6361263999708893,
+        "counts": {
+          "FULL_WIN": 571,
+          "HALF_WIN": 117,
+          "PUSH": 112,
+          "HALF_LOSS": 107,
+          "FULL_LOSS": 643
+        },
+        "non_loss_pct": 51.61290322580645,
+        "flat_roi_pct": -6.051290322580644,
+        "total_pnl_u": -93.79499999999999,
+        "clv_pct": 0.2613005432367587,
+        "clv_count": 993
+      }
+    },
+    "2020": {
+      "0": {
+        "predictions": 3326,
+        "bets": 3326,
+        "log_loss": 1.025222819292856,
+        "brier": 0.6409272321705508,
+        "counts": {
+          "FULL_WIN": 1333,
+          "HALF_WIN": 212,
+          "PUSH": 255,
+          "HALF_LOSS": 268,
+          "FULL_LOSS": 1258
+        },
+        "non_loss_pct": 54.11906193625977,
+        "flat_roi_pct": -0.46286831028262254,
+        "total_pnl_u": -15.395000000000024,
+        "clv_pct": -0.012119904763284499,
+        "clv_count": 1977
+      },
+      "2": {
+        "predictions": 3326,
+        "bets": 3326,
+        "log_loss": 1.0252128158089968,
+        "brier": 0.6409300676820648,
+        "counts": {
+          "FULL_WIN": 1335,
+          "HALF_WIN": 212,
+          "PUSH": 255,
+          "HALF_LOSS": 268,
+          "FULL_LOSS": 1256
+        },
+        "non_loss_pct": 54.17919422730006,
+        "flat_roi_pct": -0.346512327119664,
+        "total_pnl_u": -11.525000000000025,
+        "clv_pct": -0.020636526455937727,
+        "clv_count": 1977
+      },
+      "4": {
+        "predictions": 3326,
+        "bets": 3326,
+        "log_loss": 1.0251475827526395,
+        "brier": 0.6408943225483731,
+        "counts": {
+          "FULL_WIN": 1335,
+          "HALF_WIN": 212,
+          "PUSH": 255,
+          "HALF_LOSS": 268,
+          "FULL_LOSS": 1256
+        },
+        "non_loss_pct": 54.17919422730006,
+        "flat_roi_pct": -0.346512327119664,
+        "total_pnl_u": -11.525000000000025,
+        "clv_pct": -0.020636526455937727,
+        "clv_count": 1977
+      },
+      "6": {
+        "predictions": 3326,
+        "bets": 3326,
+        "log_loss": 1.025085799859323,
+        "brier": 0.640859773788603,
+        "counts": {
+          "FULL_WIN": 1336,
+          "HALF_WIN": 212,
+          "PUSH": 255,
+          "HALF_LOSS": 268,
+          "FULL_LOSS": 1255
+        },
+        "non_loss_pct": 54.209260372820204,
+        "flat_roi_pct": -0.29088995790739697,
+        "total_pnl_u": -9.675000000000024,
+        "clv_pct": -0.00823521915419393,
+        "clv_count": 1977
+      }
+    },
+    "2021": {
+      "0": {
+        "predictions": 2988,
+        "bets": 2988,
+        "log_loss": 1.0306022100075134,
+        "brier": 0.6445092071190482,
+        "counts": {
+          "FULL_WIN": 1150,
+          "HALF_WIN": 195,
+          "PUSH": 193,
+          "HALF_LOSS": 260,
+          "FULL_LOSS": 1190
+        },
+        "non_loss_pct": 51.47255689424364,
+        "flat_roi_pct": -4.337851405622489,
+        "total_pnl_u": -129.61499999999998,
+        "clv_pct": 0.25101820470499564,
+        "clv_count": 1854
+      },
+      "2": {
+        "predictions": 2988,
+        "bets": 2988,
+        "log_loss": 1.0306260404752643,
+        "brier": 0.6445191061212816,
+        "counts": {
+          "FULL_WIN": 1148,
+          "HALF_WIN": 196,
+          "PUSH": 193,
+          "HALF_LOSS": 259,
+          "FULL_LOSS": 1192
+        },
+        "non_loss_pct": 51.43908969210174,
+        "flat_roi_pct": -4.439089692101739,
+        "total_pnl_u": -132.63999999999996,
+        "clv_pct": 0.24905401386275114,
+        "clv_count": 1854
+      },
+      "4": {
+        "predictions": 2988,
+        "bets": 2988,
+        "log_loss": 1.0307196091348354,
+        "brier": 0.644583995613268,
+        "counts": {
+          "FULL_WIN": 1147,
+          "HALF_WIN": 196,
+          "PUSH": 193,
+          "HALF_LOSS": 259,
+          "FULL_LOSS": 1193
+        },
+        "non_loss_pct": 51.40562248995984,
+        "flat_roi_pct": -4.499999999999999,
+        "total_pnl_u": -134.45999999999998,
+        "clv_pct": 0.24905401386275114,
+        "clv_count": 1854
+      },
+      "6": {
+        "predictions": 2988,
+        "bets": 2988,
+        "log_loss": 1.0309857310440003,
+        "brier": 0.6447774533455537,
+        "counts": {
+          "FULL_WIN": 1145,
+          "HALF_WIN": 196,
+          "PUSH": 193,
+          "HALF_LOSS": 259,
+          "FULL_LOSS": 1195
+        },
+        "non_loss_pct": 51.33868808567604,
+        "flat_roi_pct": -4.6342034805890195,
+        "total_pnl_u": -138.4699999999999,
+        "clv_pct": 0.23944396846013893,
+        "clv_count": 1854
+      }
+    },
+    "2022": {
+      "0": {
+        "predictions": 2990,
+        "bets": 2990,
+        "log_loss": 1.0076293499615383,
+        "brier": 0.6302140488247362,
+        "counts": {
+          "FULL_WIN": 1233,
+          "HALF_WIN": 186,
+          "PUSH": 183,
+          "HALF_LOSS": 227,
+          "FULL_LOSS": 1161
+        },
+        "non_loss_pct": 53.57859531772575,
+        "flat_roi_pct": -0.22675585284281116,
+        "total_pnl_u": -6.7800000000000535,
+        "clv_pct": 0.10700043583171034,
+        "clv_count": 1958
+      },
+      "2": {
+        "predictions": 2990,
+        "bets": 2990,
+        "log_loss": 1.0075984948508965,
+        "brier": 0.630191757240808,
+        "counts": {
+          "FULL_WIN": 1234,
+          "HALF_WIN": 186,
+          "PUSH": 183,
+          "HALF_LOSS": 227,
+          "FULL_LOSS": 1160
+        },
+        "non_loss_pct": 53.61204013377927,
+        "flat_roi_pct": -0.1598662207357877,
+        "total_pnl_u": -4.780000000000053,
+        "clv_pct": 0.10366319074020648,
+        "clv_count": 1958
+      },
+      "4": {
+        "predictions": 2990,
+        "bets": 2990,
+        "log_loss": 1.0076250450428352,
+        "brier": 0.6302143949171377,
+        "counts": {
+          "FULL_WIN": 1233,
+          "HALF_WIN": 186,
+          "PUSH": 183,
+          "HALF_LOSS": 227,
+          "FULL_LOSS": 1161
+        },
+        "non_loss_pct": 53.57859531772575,
+        "flat_roi_pct": -0.22642140468227612,
+        "total_pnl_u": -6.7700000000000555,
+        "clv_pct": 0.10366319074020648,
+        "clv_count": 1958
+      },
+      "6": {
+        "predictions": 2990,
+        "bets": 2990,
+        "log_loss": 1.0075993098988838,
+        "brier": 0.6301938292776579,
+        "counts": {
+          "FULL_WIN": 1233,
+          "HALF_WIN": 186,
+          "PUSH": 183,
+          "HALF_LOSS": 227,
+          "FULL_LOSS": 1161
+        },
+        "non_loss_pct": 53.57859531772575,
+        "flat_roi_pct": -0.22642140468227612,
+        "total_pnl_u": -6.7700000000000555,
+        "clv_pct": 0.10366319074020648,
+        "clv_count": 1958
+      }
+    },
+    "2023": {
+      "0": {
+        "predictions": 2915,
+        "bets": 2915,
+        "log_loss": 1.0250144206909753,
+        "brier": 0.6430854426338526,
+        "counts": {
+          "FULL_WIN": 1126,
+          "HALF_WIN": 198,
+          "PUSH": 171,
+          "HALF_LOSS": 256,
+          "FULL_LOSS": 1164
+        },
+        "non_loss_pct": 51.286449399656945,
+        "flat_roi_pct": -4.377873070325904,
+        "total_pnl_u": -127.61500000000011,
+        "clv_pct": -0.25586466929019824,
+        "clv_count": 1916
+      },
+      "2": {
+        "predictions": 2915,
+        "bets": 2915,
+        "log_loss": 1.024952591020269,
+        "brier": 0.6430473639736355,
+        "counts": {
+          "FULL_WIN": 1126,
+          "HALF_WIN": 198,
+          "PUSH": 171,
+          "HALF_LOSS": 256,
+          "FULL_LOSS": 1164
+        },
+        "non_loss_pct": 51.286449399656945,
+        "flat_roi_pct": -4.37890222984563,
+        "total_pnl_u": -127.64500000000011,
+        "clv_pct": -0.26194218866444446,
+        "clv_count": 1916
+      },
+      "4": {
+        "predictions": 2915,
+        "bets": 2915,
+        "log_loss": 1.025011021575195,
+        "brier": 0.6430926257109295,
+        "counts": {
+          "FULL_WIN": 1124,
+          "HALF_WIN": 198,
+          "PUSH": 171,
+          "HALF_LOSS": 256,
+          "FULL_LOSS": 1166
+        },
+        "non_loss_pct": 51.21783876500858,
+        "flat_roi_pct": -4.506174957118359,
+        "total_pnl_u": -131.35500000000016,
+        "clv_pct": -0.25421229313739707,
+        "clv_count": 1916
+      },
+      "6": {
+        "predictions": 2915,
+        "bets": 2915,
+        "log_loss": 1.0249996794728051,
+        "brier": 0.643076538259915,
+        "counts": {
+          "FULL_WIN": 1124,
+          "HALF_WIN": 198,
+          "PUSH": 171,
+          "HALF_LOSS": 256,
+          "FULL_LOSS": 1166
+        },
+        "non_loss_pct": 51.21783876500858,
+        "flat_roi_pct": -4.50291595197256,
+        "total_pnl_u": -131.26000000000013,
+        "clv_pct": -0.25418923339991306,
+        "clv_count": 1916
+      }
+    },
+    "2024": {
+      "0": {
+        "predictions": 2912,
+        "bets": 2912,
+        "log_loss": 1.0365321551244222,
+        "brier": 0.6492032337937026,
+        "counts": {
+          "FULL_WIN": 1109,
+          "HALF_WIN": 227,
+          "PUSH": 189,
+          "HALF_LOSS": 229,
+          "FULL_LOSS": 1158
+        },
+        "non_loss_pct": 52.369505494505496,
+        "flat_roi_pct": -4.180803571428566,
+        "total_pnl_u": -121.74499999999983,
+        "clv_pct": -0.5202673661530844,
+        "clv_count": 1799
+      },
+      "2": {
+        "predictions": 2912,
+        "bets": 2912,
+        "log_loss": 1.036628835342651,
+        "brier": 0.6492879750333401,
+        "counts": {
+          "FULL_WIN": 1107,
+          "HALF_WIN": 227,
+          "PUSH": 189,
+          "HALF_LOSS": 229,
+          "FULL_LOSS": 1160
+        },
+        "non_loss_pct": 52.300824175824175,
+        "flat_roi_pct": -4.3143887362637265,
+        "total_pnl_u": -125.63499999999974,
+        "clv_pct": -0.5214484380169876,
+        "clv_count": 1799
+      },
+      "4": {
+        "predictions": 2912,
+        "bets": 2912,
+        "log_loss": 1.0368175538021573,
+        "brier": 0.6494364252657341,
+        "counts": {
+          "FULL_WIN": 1107,
+          "HALF_WIN": 226,
+          "PUSH": 189,
+          "HALF_LOSS": 230,
+          "FULL_LOSS": 1160
+        },
+        "non_loss_pct": 52.26648351648352,
+        "flat_roi_pct": -4.347870879120871,
+        "total_pnl_u": -126.60999999999976,
+        "clv_pct": -0.5188782223006134,
+        "clv_count": 1799
+      },
+      "6": {
+        "predictions": 2912,
+        "bets": 2912,
+        "log_loss": 1.036787111631362,
+        "brier": 0.6494257367851658,
+        "counts": {
+          "FULL_WIN": 1107,
+          "HALF_WIN": 226,
+          "PUSH": 189,
+          "HALF_LOSS": 230,
+          "FULL_LOSS": 1160
+        },
+        "non_loss_pct": 52.26648351648352,
+        "flat_roi_pct": -4.344436813186804,
+        "total_pnl_u": -126.50999999999974,
+        "clv_pct": -0.5190509237107058,
+        "clv_count": 1799
+      }
+    }
+  },
+  "steam": {
+    "baseline": {
+      "predictions": 16677,
+      "bets": 16677,
+      "log_loss": 1.0226785906866365,
+      "brier": 0.6407197320567946,
+      "counts": {
+        "FULL_WIN": 6523,
+        "HALF_WIN": 1140,
+        "PUSH": 1091,
+        "HALF_LOSS": 1291,
+        "FULL_LOSS": 6632
+      },
+      "non_loss_pct": 52.49145529771542,
+      "flat_roi_pct": -2.6329075972896683,
+      "total_pnl_u": -439.089999999998,
+      "clv_pct": null,
+      "clv_count": 0
+    },
+    "aligned_only": {
+      "predictions": 16677,
+      "bets": 7537,
+      "log_loss": 1.0226785906866365,
+      "brier": 0.6407197320567946,
+      "counts": {
+        "FULL_WIN": 2967,
+        "HALF_WIN": 493,
+        "PUSH": 487,
+        "HALF_LOSS": 622,
+        "FULL_LOSS": 2968
+      },
+      "non_loss_pct": 52.36831630622264,
+      "flat_roi_pct": -2.7809473265224818,
+      "total_pnl_u": -209.59999999999945,
+      "clv_pct": null,
+      "clv_count": 0
+    },
+    "avoid_reverse": {
+      "predictions": 16677,
+      "bets": 8008,
+      "log_loss": 1.0226785906866365,
+      "brier": 0.6407197320567946,
+      "counts": {
+        "FULL_WIN": 3154,
+        "HALF_WIN": 519,
+        "PUSH": 510,
+        "HALF_LOSS": 661,
+        "FULL_LOSS": 3164
+      },
+      "non_loss_pct": 52.235264735264735,
+      "flat_roi_pct": -2.907342657342652,
+      "total_pnl_u": -232.8199999999996,
+      "clv_pct": null,
+      "clv_count": 0
+    }
+  },
+  "gate": {
+    "rest_confirmation_season": "2024",
+    "rest_selected_pct": 2,
+    "rest_admitted": false,
+    "steam_admitted": false
+  }
+}
