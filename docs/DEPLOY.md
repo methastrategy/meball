@@ -67,6 +67,17 @@ curl -fsS http://127.0.0.1:3000/api/v1/live/ledger
 
 ## 5. Automated Shadow Ledger Sync
 
+Apply [Supabase migration 002](../supabase/migrations/002_meball_v5_clv.sql) to the
+configured Supabase database before deploying v5. Settlement writes with CLV
+require the four new columns. Existing ledger rows remain readable and keep
+missing CLV values as null.
+
+CLV compares the captured decimal price with ESPN's explicitly labeled closing
+quote for the same selection. The market feed at capture may differ from the
+closing feed. Handicap CLV also requires the same signed line. Missing prices,
+changed lines, and old handicap picks without a recorded capture price are
+excluded from CLV averages.
+
 Run the PowerShell operational script against local or production endpoints:
 
 ```powershell

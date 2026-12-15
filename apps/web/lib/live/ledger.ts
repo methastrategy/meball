@@ -19,8 +19,8 @@ export interface PaperLedgerEntry {
   kickoffUtc: string;
   capturedAt: string;
   dataSource: MatchVerdict["quant"]["dataSource"];
-  verdict1x2: MatchVerdict["verdict1x2"];
-  verdictHandicap: MatchVerdict["verdictHandicap"];
+  verdict1x2: MatchVerdict["verdict1x2"] & { capturedOdds?: number | null };
+  verdictHandicap: MatchVerdict["verdictHandicap"] & { capturedOdds?: number | null };
   probs1x2: MatchVerdict["quant"]["probs1x2"];
   marketDevig1x2: MatchVerdict["quant"]["marketDevig1x2"];
   valueEdge: MatchVerdict["quant"]["valueEdge"];
@@ -34,6 +34,20 @@ export interface PaperLedgerEntry {
   positiveEvPnl?: number | null;
   brier1x2: number | null;
   logLoss1x2: number | null;
+  closingOdds1x2?: number | null;
+  closingOddsHdp?: number | null;
+  clv1x2Pct?: number | null;
+  clvHdpPct?: number | null;
+}
+
+interface LedgerLeagueMetrics {
+  leagueCode: string;
+  settled: number;
+  wins1x2: number;
+  losses1x2: number;
+  winRatePct: number | null;
+  flatRoiPct: number | null;
+  avgClv1x2Pct: number | null;
 }
 
 export interface PaperLedgerSummary {
@@ -50,6 +64,9 @@ export interface PaperLedgerSummary {
   positiveEvRoiPct: number | null;
   avgBrier: number | null;
   avgLogLoss: number | null;
+  avgClv1x2Pct: number | null;
+  equityCurve: Array<{ dateBkk: string; cumulativePnl: number; settledCount: number }>;
+  byLeague: LedgerLeagueMetrics[];
   recentEntries: PaperLedgerEntry[];
 }
 
@@ -137,6 +154,29 @@ function toDummyLiveMatchItem(entry: PaperLedgerEntry, live: LiveMatchItem): Liv
   };
 }
 
+function validOdds(value: number | null | undefined): number | null {
+  return typeof value === "number" && Number.isFinite(value) && value > 1 ? value : null;
+}
+
+function oddsFor1x2(quotes: LiveMatchItem["marketOdds"], side: PaperLedgerEntry["verdict1x2"]["side"]) {
+  if (side === "HOME") return validOdds(quotes?.homeOdds);
+  if (side === "DRAW") return validOdds(quotes?.drawOdds);
+  if (side === "AWAY") return validOdds(quotes?.awayOdds);
+  return null;
+}
+
+function oddsForHdp(quotes: LiveMatchItem["marketOdds"], pick: PaperLedgerEntry["verdictHandicap"]) {
+  if (!quotes || quotes.spreadLine === null || pick.status !== "PICK") return null;
+  if (pick.side === "HOME" && pick.line === quotes.spreadLine) return validOdds(quotes.spreadHomeOdds);
+  if (pick.side === "AWAY" && pick.line === -quotes.spreadLine) return validOdds(quotes.spreadAwayOdds);
+  return null;
+}
+
+function closingLineValue(captured: number | null | undefined, closing: number | null): number | null {
+  const price = validOdds(captured);
+  return price !== null && closing !== null ? Number(((price / closing - 1) * 100).toFixed(2)) : null;
+}
+
 export function captureUpcomingPicks(schedule: LiveScheduleResponse): {
   captured: number;
   skippedExisting: number;
@@ -169,8 +209,14 @@ export function captureUpcomingPicks(schedule: LiveScheduleResponse): {
       kickoffUtc: m.kickoffUtc,
       capturedAt: nowIso,
       dataSource: m.verdict.quant.dataSource,
-      verdict1x2: m.verdict.verdict1x2,
-      verdictHandicap: m.verdict.verdictHandicap,
+      verdict1x2: {
+        ...m.verdict.verdict1x2,
+        capturedOdds: oddsFor1x2(m.marketOdds, m.verdict.verdict1x2.side),
+      },
+      verdictHandicap: {
+        ...m.verdict.verdictHandicap,
+        capturedOdds: oddsForHdp(m.marketOdds, m.verdict.verdictHandicap),
+      },
       probs1x2: m.verdict.quant.probs1x2,
       marketDevig1x2: m.verdict.quant.marketDevig1x2,
       valueEdge: m.verdict.quant.valueEdge,
@@ -278,6 +324,11 @@ export function reconcileLedgerWithSchedule(schedule: LiveScheduleResponse): {
       positiveEvPnl = Number((evWon ? entry.valueEdge.decimalOdds - 1.0 : -1.0).toFixed(4));
     }
 
+    const side = entry.verdict1x2.side;
+    const capturedOdds1x2 = entry.verdict1x2.capturedOdds ??
+      (side && side === entry.valueEdge?.bestSide ? entry.valueEdge.decimalOdds : null);
+    const closingOdds1x2 = oddsFor1x2(live.closingOdds, side);
+    const closingOddsHdp = oddsForHdp(live.closingOdds, entry.verdictHandicap);
     entries[i] = {
       ...entry,
       status: "SETTLED",
@@ -290,6 +341,10 @@ export function reconcileLedgerWithSchedule(schedule: LiveScheduleResponse): {
       positiveEvPnl,
       brier1x2,
       logLoss1x2,
+      closingOdds1x2,
+      closingOddsHdp,
+      clv1x2Pct: closingLineValue(capturedOdds1x2, closingOdds1x2),
+      clvHdpPct: closingLineValue(entry.verdictHandicap.capturedOdds, closingOddsHdp),
     };
     settled += 1;
   }
@@ -326,16 +381,44 @@ export function summarizeLedgerEntries(
   let brierCount = 0;
   let llSum = 0;
   let llCount = 0;
+  const days = new Map<string, { pnl: number; settled: number }>();
+  const leagues = new Map<string, {
+    settled: number; wins: number; losses: number;
+    pnl: number; pnlCount: number; clv: number; clvCount: number;
+  }>();
+  let clvSum = 0;
+  let clvCount = 0;
 
   for (const e of entries) {
     if (e.status === "SETTLED") {
+      const day = days.get(e.dateBkk) ?? { pnl: 0, settled: 0 };
+      day.settled += 1;
+      days.set(e.dateBkk, day);
+      const league = leagues.get(e.leagueCode) ??
+        { settled: 0, wins: 0, losses: 0, pnl: 0, pnlCount: 0, clv: 0, clvCount: 0 };
+      league.settled += 1;
+      leagues.set(e.leagueCode, league);
       settledCount += 1;
-      if (e.grade1x2 === "WIN") wins1x2 += 1;
-      else if (e.grade1x2 === "LOSS") losses1x2 += 1;
+      if (e.grade1x2 === "WIN") {
+        wins1x2 += 1;
+        league.wins += 1;
+      } else if (e.grade1x2 === "LOSS") {
+        losses1x2 += 1;
+        league.losses += 1;
+      }
 
-      if (typeof e.flatPnl1x2 === "number") {
+      if (typeof e.flatPnl1x2 === "number" && Number.isFinite(e.flatPnl1x2)) {
         pnlSum += e.flatPnl1x2;
         pnlCount += 1;
+        day.pnl += e.flatPnl1x2;
+        league.pnl += e.flatPnl1x2;
+        league.pnlCount += 1;
+      }
+      if (typeof e.clv1x2Pct === "number" && Number.isFinite(e.clv1x2Pct)) {
+        clvSum += e.clv1x2Pct;
+        clvCount += 1;
+        league.clv += e.clv1x2Pct;
+        league.clvCount += 1;
       }
       if (e.valueEdge?.isPositiveEv) {
         const evPnl =
@@ -371,6 +454,21 @@ export function summarizeLedgerEntries(
   }
 
   const dec1x2 = wins1x2 + losses1x2;
+  let cumulativePnl = 0;
+  const equityCurve = [...days].sort(([a], [b]) => a.localeCompare(b)).map(([dateBkk, day]) => {
+    cumulativePnl += day.pnl;
+    return { dateBkk, cumulativePnl: Number(cumulativePnl.toFixed(4)), settledCount: day.settled };
+  });
+  const byLeague = [...leagues].map(([leagueCode, league]) => ({
+    leagueCode,
+    settled: league.settled,
+    wins1x2: league.wins,
+    losses1x2: league.losses,
+    winRatePct: mean(100 * league.wins, league.wins + league.losses, 1),
+    flatRoiPct: mean(100 * league.pnl, league.pnlCount, 2),
+    avgClv1x2Pct: mean(league.clv, league.clvCount, 2),
+  })).sort((a, b) => b.settled - a.settled || a.leagueCode.localeCompare(b.leagueCode));
+
   return {
     ledgerPath,
     updatedAt: latestActivityIso ?? new Date().toISOString(),
@@ -385,8 +483,15 @@ export function summarizeLedgerEntries(
     positiveEvRoiPct: posEvCount > 0 ? Number(((posEvPnlSum / posEvCount) * 100).toFixed(2)) : null,
     avgBrier: brierCount > 0 ? Number((brierSum / brierCount).toFixed(5)) : null,
     avgLogLoss: llCount > 0 ? Number((llSum / llCount).toFixed(5)) : null,
+    avgClv1x2Pct: mean(clvSum, clvCount, 2),
+    equityCurve: pnlCount ? equityCurve : [],
+    byLeague,
     recentEntries: entries.slice(-30).reverse(),
   };
+}
+
+function mean(sum: number, count: number, decimals: number): number | null {
+  return count > 0 ? Number((sum / count).toFixed(decimals)) : null;
 }
 
 export function getLedgerSummary(): PaperLedgerSummary {

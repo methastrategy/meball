@@ -58,6 +58,10 @@ interface SupabasePaperLedgerRow {
   positive_ev_pnl: number | null;
   brier_1x2: number | null;
   log_loss_1x2: number | null;
+  closing_odds_1x2?: number | null;
+  closing_odds_hdp?: number | null;
+  clv_1x2_pct?: number | null;
+  clv_hdp_pct?: number | null;
 }
 
 function toPaperRow(e: PaperLedgerEntry): SupabasePaperLedgerRow {
@@ -85,6 +89,10 @@ function toPaperRow(e: PaperLedgerEntry): SupabasePaperLedgerRow {
     positive_ev_pnl: e.positiveEvPnl ?? null,
     brier_1x2: e.brier1x2,
     log_loss_1x2: e.logLoss1x2,
+    closing_odds_1x2: e.closingOdds1x2,
+    closing_odds_hdp: e.closingOddsHdp,
+    clv_1x2_pct: e.clv1x2Pct,
+    clv_hdp_pct: e.clvHdpPct,
   };
 }
 
@@ -113,6 +121,10 @@ function fromPaperRow(r: SupabasePaperLedgerRow): PaperLedgerEntry {
     positiveEvPnl: r.positive_ev_pnl,
     brier1x2: r.brier_1x2,
     logLoss1x2: r.log_loss_1x2,
+    closingOdds1x2: r.closing_odds_1x2,
+    closingOddsHdp: r.closing_odds_hdp,
+    clv1x2Pct: r.clv_1x2_pct,
+    clvHdpPct: r.clv_hdp_pct,
   };
 }
 
@@ -123,17 +135,27 @@ export async function fetchSupabaseLedgerEntries(): Promise<PaperLedgerEntry[] |
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 6000);
   try {
-    const res = await fetch(
-      `${cfg.url}/rest/v1/paper_ledger?select=*&order=captured_at.asc&limit=2000`,
-      {
-        headers: buildHeaders(cfg.key),
-        cache: "no-store",
-        signal: controller.signal,
-      }
-    );
-    if (!res.ok) return null;
-    const rows = (await res.json()) as SupabasePaperLedgerRow[];
-    return Array.isArray(rows) ? rows.map(fromPaperRow) : null;
+    const rows: SupabasePaperLedgerRow[] = [];
+    const limit = 2000;
+    while (rows.length < limit) {
+      const offset = rows.length;
+      const query = `select=*&order=captured_at.desc,match_id.desc&limit=${limit - offset}`;
+      const res = await fetch(
+        `${cfg.url}/rest/v1/paper_ledger?${query}${offset ? `&offset=${offset}` : ""}`,
+        {
+          headers: buildHeaders(cfg.key, { Prefer: "count=exact" }),
+          cache: "no-store",
+          signal: controller.signal,
+        }
+      );
+      if (!res.ok) return null;
+      const page = (await res.json()) as SupabasePaperLedgerRow[];
+      if (!Array.isArray(page)) return null;
+      rows.push(...page);
+      const total = Number(res.headers.get("Content-Range")?.split("/")[1]);
+      if (page.length === 0 || !Number.isFinite(total) || rows.length >= total) break;
+    }
+    return rows.map(fromPaperRow).reverse();
   } catch {
     return null;
   } finally {

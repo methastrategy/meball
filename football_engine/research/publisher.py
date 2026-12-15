@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from football_engine.research.admission import ALLOWED_COMPETITIONS
 from football_engine.research.contracts import (
     CanonicalFixture,
     CanonicalTeam,
@@ -430,7 +431,7 @@ def publish_release(
         "dataset_version": dataset_version,
         "release_id": rel_id,
         "season_policy_lock": "DATA_BLOCKED:SEASON_2025_26_FORBIDDEN",
-        "allowed_competitions": ["EPL", "SERIE_A", "BUNDESLIGA", "LA_LIGA", "LIGUE_1", "UCL", "UEL"],
+        "allowed_competitions": sorted(ALLOWED_COMPETITIONS),
         "sources": [src_manifest.model_dump(mode="json")],
         "quarantine_count": len(quarantine),
         "quarantine_records": [q.model_dump(mode="json") for q in quarantine[:100]],

@@ -9,6 +9,7 @@ import {
   fetchTheOddsApiMap,
   normMatchTeam,
   type RawProviderMatch,
+  type OddsEnrichment,
 } from "./providers";
 import { computeSilentVerdict, type MatchVerdict } from "./verdict";
 
@@ -55,6 +56,8 @@ export interface LiveMatchItem {
   awayScore: number | null;
   venue: string | null;
   verdict: MatchVerdict;
+  marketOdds?: OddsEnrichment;
+  closingOdds?: OddsEnrichment;
 }
 
 export interface LiveScheduleResponse {
@@ -208,6 +211,16 @@ async function fetchEspnLeagueEvents(
       const spreadLine = rawSpread && Number.isFinite(Number(rawSpread)) ? Number(rawSpread) : null;
       const spreadHomeOdds = americanToDecimal((ps.home?.open?.odds ?? ps.home?.close?.odds) as string | undefined);
       const spreadAwayOdds = americanToDecimal((ps.away?.open?.odds ?? ps.away?.close?.odds) as string | undefined);
+      const closingSpread = ps.home?.close?.line;
+      const closingOdds: OddsEnrichment = {
+        homeOdds: americanToDecimal(ml.home?.close?.odds as string | undefined),
+        drawOdds: americanToDecimal(ml.draw?.close?.odds as string | undefined),
+        awayOdds: americanToDecimal(ml.away?.close?.odds as string | undefined),
+        spreadLine: closingSpread != null && String(closingSpread).trim() && Number.isFinite(Number(closingSpread))
+          ? Number(closingSpread) : null,
+        spreadHomeOdds: americanToDecimal(ps.home?.close?.odds as string | undefined),
+        spreadAwayOdds: americanToDecimal(ps.away?.close?.odds as string | undefined),
+      };
 
       const venueObj = (comp.venue ?? {}) as Record<string, unknown>;
       items.push({
@@ -236,6 +249,7 @@ async function fetchEspnLeagueEvents(
         spreadLine,
         spreadHomeOdds,
         spreadAwayOdds,
+        closingOdds,
       });
     }
     return items;
@@ -363,18 +377,14 @@ async function fetchLiveScheduleInternal(
     const spreadHomeOdds = oddsMatch?.spreadHomeOdds ?? m.spreadHomeOdds ?? null;
     const spreadAwayOdds = oddsMatch?.spreadAwayOdds ?? m.spreadAwayOdds ?? null;
 
+    const marketOdds = { homeOdds, drawOdds, awayOdds, spreadLine, spreadHomeOdds, spreadAwayOdds };
     const verdict = computeSilentVerdict({
       homeName: m.homeName,
       homeShort: m.homeShort,
       awayName: m.awayName,
       awayShort: m.awayShort,
       leagueCode: m.leagueCode,
-      homeOdds,
-      drawOdds,
-      awayOdds,
-      spreadLine,
-      spreadHomeOdds,
-      spreadAwayOdds,
+      ...marketOdds,
       asOfUtc: m.kickoffUtc,
     });
 
@@ -398,6 +408,8 @@ async function fetchLiveScheduleInternal(
       awayScore: m.awayScore,
       venue: m.venue,
       verdict,
+      marketOdds,
+      closingOdds: m.status === "FINISHED" ? m.closingOdds : undefined,
     };
   });
 

@@ -1,4 +1,4 @@
-"""Public historical data adapter for football-data.co.uk (EPL, Serie A, Bundesliga 2019/20-2024/25)."""
+"""Public historical data adapter for eight domestic leagues, 2019/20-2024/25."""
 
 from __future__ import annotations
 
@@ -22,6 +22,9 @@ FD_UK_LEAGUES: Dict[str, CompetitionCode] = {
     "D1": "BUNDESLIGA",
     "SP1": "LA_LIGA",
     "F1": "LIGUE_1",
+    "E1": "CHAMPIONSHIP",
+    "N1": "EREDIVISIE",
+    "P1": "PRIMEIRA_LIGA",
 }
 
 FD_UK_SEASONS: Dict[str, str] = {
@@ -151,6 +154,8 @@ def fetch_and_prepare_fd_uk(
     odds_rows: List[Dict[str, Any]] = []
 
     downloaded_files: List[str] = []
+    missing_files: List[str] = []
+    available_seasons: set[str] = set()
     skipped_rows = 0
 
     with httpx.Client(
@@ -167,12 +172,17 @@ def fetch_and_prepare_fd_uk(
                     csv_text = cache_file.read_text(encoding="utf-8-sig", errors="replace")
                 else:
                     url = f"{BASE_URL}/{sc}/{lc}.csv"
-                    csv_text = _download_csv_with_retry(
-                        client,
-                        url,
-                        max_attempts=max_attempts,
-                        backoff_seconds=retry_backoff_seconds,
-                    )
+                    try:
+                        csv_text = _download_csv_with_retry(
+                            client,
+                            url,
+                            max_attempts=max_attempts,
+                            backoff_seconds=retry_backoff_seconds,
+                        )
+                    except (httpx.HTTPError, ConnectionResetError):
+                        missing_files.append(cache_file.name)
+                        continue
+                    time.sleep(0.25)
                     cache_file.write_text(csv_text, encoding="utf-8")
                 downloaded_files.append(f"{sc}_{lc}.csv")
 
@@ -198,6 +208,7 @@ def fetch_and_prepare_fd_uk(
                         continue
 
                     match_idx += 1
+                    available_seasons.add(season_label)
                     for tname in (home_name, away_name):
                         tkey = (comp, tname)
                         if tkey not in teams_map:
@@ -296,6 +307,9 @@ def fetch_and_prepare_fd_uk(
             writer.writeheader()
             writer.writerows(rows)
 
+    if not fixtures_rows:
+        raise ValueError(f"No historical fixtures available. Missing CSVs: {', '.join(missing_files)}")
+
     _write_csv(root / "teams.csv", teams_rows, ["team_id", "canonical_name", "competition_code", "provider_id", "source_id", "aliases"])
     _write_csv(
         root / "fixtures.csv",
@@ -322,8 +336,8 @@ def fetch_and_prepare_fd_uk(
         "source_id": source_id,
         "license_name": "Football-Data.co.uk Public Historical Research CSV",
         "license_approved": True,
-        "competitions": sorted({FD_UK_LEAGUES[lc] for lc in leagues}),
-        "seasons": [FD_UK_SEASONS[sc] for sc in seasons],
+        "competitions": sorted({comp for comp, _ in teams_map}),
+        "seasons": [FD_UK_SEASONS[sc] for sc in seasons if FD_UK_SEASONS[sc] in available_seasons],
         "source_hash": hashlib.sha256("|".join(sorted(downloaded_files)).encode("utf-8")).hexdigest()[:16],
     }
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -331,6 +345,7 @@ def fetch_and_prepare_fd_uk(
     return {
         "out_dir": str(root),
         "downloaded_files": len(downloaded_files),
+        "missing_files": missing_files,
         "teams": len(teams_rows),
         "fixtures": len(fixtures_rows),
         "odds_rows": len(odds_rows),

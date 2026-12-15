@@ -27,6 +27,7 @@ export interface RawProviderMatch {
   spreadLine: number | null;
   spreadHomeOdds?: number | null;
   spreadAwayOdds?: number | null;
+  closingOdds?: OddsEnrichment;
 }
 
 export interface OddsEnrichment {

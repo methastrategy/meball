@@ -45,9 +45,9 @@
   --grade-full-loss-bar: #e11d48;
   --grade-full-loss-bg: rgba(225, 29, 72, 0.18);
   --grade-full-loss-border: rgba(225, 29, 72, 0.44);
-  --font-display: "Space Grotesk", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-space-grotesk), var(--font-ibm-thai), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-inter), var(--font-ibm-thai), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-theme="light"] {
