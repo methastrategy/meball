@@ -29,9 +29,9 @@ function formatDayLabel(
   const dt = new Date(Date.UTC(y, m - 1, d));
   const ddmm = `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}`;
 
-  if (ymd === yesterdayDate) return { top: lang === "th" ? "เมื่อวาน" : "Yesterday", bottom: ddmm };
+  if (ymd === yesterdayDate) return { top: lang === "th" ? "เมื่อวาน" : "Yest", bottom: ddmm };
   if (ymd === todayDate) return { top: lang === "th" ? "วันนี้" : "Today", bottom: ddmm };
-  if (ymd === tomorrowDate) return { top: lang === "th" ? "พรุ่งนี้" : "Tomorrow", bottom: ddmm };
+  if (ymd === tomorrowDate) return { top: lang === "th" ? "พรุ่งนี้" : "Tmrw", bottom: ddmm };
 
   const weekday = new Intl.DateTimeFormat(lang === "th" ? "th-TH" : "en-US", {
     weekday: "short",
@@ -127,8 +127,12 @@ export function DateRollerStrip({
         </button>
       </div>
 
-      {/* Date Picker & Quick Reset */}
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 border-t border-[var(--border-hairline)] pt-2 sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0">
+      {/* Date Picker & Quick Reset (hidden on narrow mobile when on today to save vertical height) */}
+      <div
+        className={`shrink-0 flex-wrap items-center justify-end gap-1.5 border-t border-[var(--border-hairline)] pt-2 sm:flex sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0 ${
+          isNotToday ? "flex" : "hidden"
+        }`}
+      >
         <span
           title={
             lang === "th"

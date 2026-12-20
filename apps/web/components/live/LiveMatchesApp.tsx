@@ -224,8 +224,8 @@ export function LiveMatchesApp({
           )}
         </h1>
 
-        {/* Sticky Date & Filter Strip */}
-        <div className="sticky top-[57px] z-20 space-y-2.5 bg-[var(--bg-canvas)] pb-1 pt-0.5">
+        {/* Sticky on Desktop (md+), scrolls naturally on Mobile so matches get full screen height */}
+        <div className="space-y-2 bg-[var(--bg-canvas)] pb-1 pt-0.5 md:sticky md:top-[57px] md:z-20 md:space-y-2.5">
           <DateRollerStrip
             selectedDate={selectedDate}
             todayDate={initialDates.today}
@@ -272,13 +272,14 @@ export function LiveMatchesApp({
                 role="switch"
                 aria-checked={picksOnly}
                 onClick={() => setPicksOnly((prev) => !prev)}
-                className={`touch-target gap-2 rounded-[2px] border px-3 text-xs font-semibold transition-colors duration-150 ${
+                className={`touch-target gap-1.5 rounded-[2px] border px-2.5 text-xs font-semibold transition-colors duration-150 ${
                   picksOnly
                     ? "border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]"
                     : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:border-[var(--border-strong)]"
                 }`}
               >
-                <span>{t("เฉพาะคู่น่าเล่น (HDP/O/U)", "Picks only (HDP/O/U)")}</span>
+                <span className="sm:hidden">{t("น่าเล่น", "Picks")}</span>
+                <span className="hidden sm:inline">{t("เฉพาะคู่น่าเล่น (HDP/O/U)", "Picks only (HDP/O/U)")}</span>
                 <span
                   className={`font-mono-num rounded-[2px] px-1.5 py-0.5 text-[11px] font-bold ${
                     picksOnly
@@ -296,7 +297,7 @@ export function LiveMatchesApp({
                 role="switch"
                 aria-checked={showVerdicts}
                 onClick={() => setShowVerdicts((prev) => !prev)}
-                className={`touch-target gap-2 rounded-[2px] border px-3 text-xs font-semibold transition-colors duration-150 ${
+                className={`touch-target gap-1.5 rounded-[2px] border px-2.5 text-xs font-semibold transition-colors duration-150 ${
                   showVerdicts
                     ? "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                     : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)]"
