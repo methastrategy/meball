@@ -3,7 +3,7 @@
 import { ChevronRight, Database, Lock } from "lucide-react";
 import React, { useMemo, useState } from "react";
 import type { LiveMatchItem } from "@/lib/live/schedule";
-import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
+import type { GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
 import { HandicapStepCard } from "./HandicapStepCard";
@@ -16,30 +16,7 @@ interface PicksSummaryAppProps {
 }
 
 type ViewTab = "UPCOMING" | "PAST" | "ALL";
-type MarketFilter = "ALL" | "1X2" | "HDP";
-
-function render1x2Badge(grade: Grade1x2, lang: "th" | "en") {
-  if (!grade) return null;
-  if (grade === "WIN") {
-    return (
-      <span className="rounded border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--grade-full-win)]">
-        {lang === "th" ? "ชนะ" : "Win"}
-      </span>
-    );
-  }
-  if (grade === "LOSS") {
-    return (
-      <span className="rounded border border-[var(--grade-full-loss-border)] bg-[var(--grade-full-loss-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--grade-full-loss)]">
-        {lang === "th" ? "แพ้" : "Loss"}
-      </span>
-    );
-  }
-  return (
-    <span className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
-      {lang === "th" ? "รอผล" : "Pending"}
-    </span>
-  );
-}
+type MarketFilter = "ALL" | "HDP" | "OU";
 
 function renderHdpBadge(grade: GradeHdp, lang: "th" | "en") {
   if (!grade) return null;
@@ -118,8 +95,8 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
     return initialData.picks.filter((p) => {
       if (viewTab === "UPCOMING" && p.bucket !== "UPCOMING_OR_TODAY") return false;
       if (viewTab === "PAST" && p.bucket !== "PAST_SETTLED") return false;
-      if (marketFilter === "1X2" && p.verdict.verdict1x2.status !== "PICK") return false;
       if (marketFilter === "HDP" && p.verdict.verdictHandicap.status !== "PICK") return false;
+      if (marketFilter === "OU" && p.verdict.verdictOverUnder?.status !== "PICK") return false;
       if (leagueFilter !== "ALL" && p.leagueCode !== leagueFilter) return false;
       return true;
     });
@@ -135,11 +112,14 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
     return Array.from(map.entries());
   }, [filteredPicks]);
 
-  const s1 = initialData.stats1x2;
   const sh = initialData.statsHandicap;
-
-  const s1Total = Math.max(1, s1.settled);
   const shTotal = Math.max(1, sh.settled);
+  const ouPicksCount = initialData.picks.filter(
+    (p) => p.verdict.verdictOverUnder?.status === "PICK"
+  ).length;
+  const hdpPicksCount = initialData.picks.filter(
+    (p) => p.verdict.verdictHandicap.status === "PICK"
+  ).length;
 
   return (
     <AppShell activeTab="picks">
@@ -167,38 +147,11 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
           </div>
         </div>
 
-        {/* 3 Clean Summary Cards with Visual Ratio Bars */}
+        {/* 3 Clean Summary Cards (Handicap + O/U 2.5 Only — 1X2 Removed) */}
         <section className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
             <p className="text-xs font-medium text-[var(--ink-muted)]">
-              {t("ผลงาน 1X2 ย้อนหลัง", "1X2 Track Record")}
-            </p>
-            <p className="font-mono-num mt-1.5 text-2xl font-bold text-[var(--accent-pick)]">
-              {s1.winRatePct !== null ? `${s1.winRatePct}%` : "—"}
-            </p>
-            <p className="font-mono-num mt-1 text-xs text-[var(--ink-secondary)]">
-              {t(`เข้าเป้า ${s1.wins} · พลาด ${s1.losses}`, `Win ${s1.wins} · Loss ${s1.losses}`)}
-            </p>
-            {s1.settled > 0 ? (
-              <div
-                aria-hidden="true"
-                className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]"
-              >
-                <div
-                  className="bg-[var(--accent-win)]"
-                  style={{ width: `${(s1.wins / s1Total) * 100}%` }}
-                />
-                <div
-                  className="bg-[var(--accent-loss)]"
-                  style={{ width: `${(s1.losses / s1Total) * 100}%` }}
-                />
-              </div>
-            ) : null}
-          </div>
-
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
-            <p className="text-xs font-medium text-[var(--ink-muted)]">
-              {t("ผลงาน ต่อ/รอง ย้อนหลัง", "Handicap Track Record")}
+              {t("ผลงาน ต่อ/รอง ย้อนหลัง (HDP)", "Handicap Track Record")}
             </p>
             <p className="font-mono-num mt-1.5 text-2xl font-bold text-[var(--accent-hdp)]">
               {sh.winRatePct !== null ? `${sh.winRatePct}%` : "—"}
@@ -262,6 +215,18 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                 />
               </div>
             ) : null}
+          </div>
+
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+            <p className="text-xs font-medium text-[var(--ink-muted)]">
+              {t("ทรรศนะแยกตลาด (7 วัน)", "Picks by Market (7-Day)")}
+            </p>
+            <p className="font-mono-num mt-1.5 text-2xl font-bold text-[var(--accent-pick)]">
+              {hdpPicksCount} / {ouPicksCount}
+            </p>
+            <p className="font-mono-num mt-1 text-xs text-[var(--ink-secondary)]">
+              {t(`ต่อ/รอง ${hdpPicksCount} คู่ · สูง/ต่ำ 2.5 ${ouPicksCount} คู่`, `HDP ${hdpPicksCount} · O/U 2.5 ${ouPicksCount}`)}
+            </p>
           </div>
 
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
@@ -344,8 +309,8 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Market filter">
               {[
                 { id: "ALL" as const, th: "ทุกตลาด", en: "All" },
-                { id: "1X2" as const, th: "1X2", en: "1X2" },
-                { id: "HDP" as const, th: "ต่อ/รอง", en: "Handicap" },
+                { id: "HDP" as const, th: "ต่อ/รอง (HDP)", en: "Handicap" },
+                { id: "OU" as const, th: "สูง/ต่ำ 2.5", en: "O/U 2.5" },
               ].map((mf) => (
                 <button
                   key={mf.id}
@@ -426,8 +391,8 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                   {items.map((m) => {
                     const isLive = m.status === "LIVE" || m.status === "HALFTIME";
                     const isFin = m.status === "FINISHED";
-                    const v1 = m.verdict.verdict1x2;
                     const vh = m.verdict.verdictHandicap;
+                    const vou = m.verdict.verdictOverUnder;
                     const pickTag = m.verdict.pickTag;
                     const showHighHit = pickTag === "HIGH_HIT" || pickTag === "BOTH";
                     const showValueEv = pickTag === "VALUE_EV" || pickTag === "BOTH";
@@ -508,18 +473,6 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                             </span>
                           ) : null}
 
-                          {v1.status === "PICK" ? (
-                            <div className="flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs">
-                              <span className="font-mono-num text-[10px] font-semibold text-[var(--ink-muted)]">
-                                1X2
-                              </span>
-                              <span className="font-mono-num font-semibold text-[var(--ink-primary)]">
-                                {lang === "th" ? v1.labelTh : v1.labelEn}
-                              </span>
-                              {render1x2Badge(m.grade1x2, lang)}
-                            </div>
-                          ) : null}
-
                           {vh.status === "PICK" ? (
                             <div className="flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs">
                               <span className="font-mono-num text-[10px] font-semibold text-[var(--ink-muted)]">
@@ -529,6 +482,17 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                                 {lang === "th" ? vh.labelTh : vh.labelEn}
                               </span>
                               {renderHdpBadge(m.gradeHandicap, lang)}
+                            </div>
+                          ) : null}
+
+                          {vou?.status === "PICK" ? (
+                            <div className="flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs">
+                              <span className="font-mono-num text-[10px] font-semibold text-[var(--ink-muted)]">
+                                O/U
+                              </span>
+                              <span className="font-mono-num font-semibold text-[var(--accent-pick)]">
+                                {lang === "th" ? vou.labelTh : vou.labelEn}
+                              </span>
                             </div>
                           ) : null}
 

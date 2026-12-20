@@ -83,8 +83,8 @@ export function HandicapStepCard({
     const modeLabel =
       stepMode === "MIXED"
         ? lang === "th"
-          ? "ผสมทุกตลาด"
-          : "Mixed Markets"
+          ? "HDP + สูง/ต่ำ 2.5"
+          : "HDP + O/U 2.5"
         : lang === "th"
           ? "เฉพาะ Handicap"
           : "Handicap Only";
@@ -124,7 +124,7 @@ export function HandicapStepCard({
             </h2>
             <span className="rounded border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-hdp)]">
               {stepMode === "MIXED"
-                ? t("ผสม AH · 1X2 · สูง/ต่ำ", "MIXED MARKETS")
+                ? t("HDP · สูง/ต่ำ 2.5", "HDP + O/U 2.5")
                 : t("เฉพาะราคาต่อ/รอง", "HANDICAP ONLY")}
             </span>
           </div>
@@ -159,7 +159,7 @@ export function HandicapStepCard({
                   : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:text-[var(--ink-primary)]"
               }`}
             >
-              {t("ผสมทุกตลาด (AH · 1X2 · สูง/ต่ำ)", "Mixed (AH · 1X2 · O/U)")}
+              {t("ต่อ/รอง + สูง/ต่ำ (HDP · O/U 2.5)", "HDP + O/U 2.5")}
             </button>
           </div>
         </div>

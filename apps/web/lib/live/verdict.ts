@@ -104,6 +104,7 @@ export interface MatchVerdictQuant {
   valueEdge: ValueEdgeSummary | null;
   handicapQuant?: HandicapQuantSummary | null;
   overUnderQuant?: OverUnderQuantSummary | null;
+  favoriteSide?: "HOME" | "AWAY" | "EVEN" | null;
 }
 
 export interface MatchVerdict {
@@ -531,6 +532,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
         valueEdge: null,
         handicapQuant: null,
         overUnderQuant: null,
+        favoriteSide: null,
       },
     };
   }
@@ -1079,10 +1081,10 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     });
   }
 
-  // Quarter-Kelly Stake Suggestion (strictly from real decimal odds)
+  // Quarter-Kelly Stake Suggestion (strictly HDP & O/U 2.5 from real decimal odds)
   const kellyCandidates: KellySuggestion[] = [];
   const pushKelly = (
-    market: "HDP" | "1X2" | "OU",
+    market: "HDP" | "OU",
     pickLabelTh: string,
     pickLabelEn: string,
     decimalOdds: number | null | undefined,
@@ -1117,33 +1119,6 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       bestAh.evPct
     );
   }
-  if (verdict1x2.status === "PICK" && hasOdds) {
-    const odds1x2 =
-      verdict1x2.side === "HOME"
-        ? input.homeOdds
-        : verdict1x2.side === "AWAY"
-          ? input.awayOdds
-          : verdict1x2.side === "DRAW"
-            ? input.drawOdds
-            : null;
-    const prob1x2 =
-      verdict1x2.side === "HOME" ? pH : verdict1x2.side === "AWAY" ? pA : pD;
-    pushKelly("1X2", verdict1x2.labelTh, verdict1x2.labelEn, odds1x2, prob1x2, null);
-  } else if (valueEdge?.isPositiveEv && valueEdge.bestSide && valueEdge.decimalOdds && valueEdge.modelProb) {
-    const sideLabelTh =
-      valueEdge.bestSide === "HOME"
-        ? `1 ${input.homeShort}`
-        : valueEdge.bestSide === "AWAY"
-          ? `2 ${input.awayShort}`
-          : "X เสมอ";
-    const sideLabelEn =
-      valueEdge.bestSide === "HOME"
-        ? `1 ${input.homeShort}`
-        : valueEdge.bestSide === "AWAY"
-          ? `2 ${input.awayShort}`
-          : "X Draw";
-    pushKelly("1X2", sideLabelTh, sideLabelEn, valueEdge.decimalOdds, valueEdge.modelProb, valueEdge.evPct);
-  }
   if (verdictOverUnder.status === "PICK" && overUnderQuant && overUnderQuant.odds) {
     pushKelly(
       "OU",
@@ -1157,6 +1132,14 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
 
   kellyCandidates.sort((a, b) => b.evPct - a.evPct || b.modelProb - a.modelProb);
   const kellySuggestion = kellyCandidates[0] ?? null;
+
+  const favoriteSide: "HOME" | "AWAY" | "EVEN" | null = hasMarketLine
+    ? baseLine < 0
+      ? "HOME"
+      : baseLine > 0
+        ? "AWAY"
+        : "EVEN"
+    : null;
 
   const isHighHit =
     (verdict1x2.side === "HOME" && pH >= 0.7) ||
@@ -1172,7 +1155,6 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     verdictHandicap,
     verdictOverUnder,
     isRecommended:
-      verdict1x2.status === "PICK" ||
       verdictHandicap.status === "PICK" ||
       verdictOverUnder.status === "PICK",
     pickTag,
@@ -1195,6 +1177,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       valueEdge,
       handicapQuant: bestAh,
       overUnderQuant,
+      favoriteSide,
     },
   };
 }

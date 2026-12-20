@@ -110,62 +110,6 @@ function toHdpStepLeg(m: LiveMatchItem, hq: HandicapQuantSummary): StepLeg | nul
   };
 }
 
-function to1x2StepLeg(m: LiveMatchItem): StepLeg | null {
-  const probs = m.verdict.quant.probs1x2;
-  const mo = m.marketOdds;
-  if (!probs || !mo) return null;
-
-  const candidates: Array<{ side: "HOME" | "AWAY" | "DRAW"; prob: number; odds: number; label: string }> = [];
-  if (typeof mo.homeOdds === "number" && mo.homeOdds > 1.01 && probs.home >= 0.60) {
-    candidates.push({ side: "HOME", prob: probs.home, odds: mo.homeOdds, label: `1 ${m.homeShort}` });
-  }
-  if (typeof mo.awayOdds === "number" && mo.awayOdds > 1.01 && probs.away >= 0.60) {
-    candidates.push({ side: "AWAY", prob: probs.away, odds: mo.awayOdds, label: `2 ${m.awayShort}` });
-  }
-  if (typeof mo.drawOdds === "number" && mo.drawOdds > 1.01 && probs.draw >= 0.36 && probs.draw * mo.drawOdds - 1 >= 0.03) {
-    candidates.push({ side: "DRAW", prob: probs.draw, odds: mo.drawOdds, label: "X Draw" });
-  }
-  if (candidates.length === 0) return null;
-
-  candidates.sort((a, b) => b.prob - a.prob);
-  const best = candidates[0];
-  const evRaw = best.prob * best.odds - 1.0;
-  const evClamped = Math.max(-0.05, Math.min(0.15, evRaw));
-  const stepScore = 0.8 * best.prob + 0.2 * ((evClamped + 0.05) / 0.2);
-  const pct = Number((best.prob * 100).toFixed(1));
-
-  return {
-    matchId: m.id,
-    dateBkk: m.dateBkk,
-    kickoffTimeBkk: m.kickoffTimeBkk,
-    isNextDayKickoff: m.isNextDayKickoff,
-    kickoffUtc: m.kickoffUtc,
-    leagueCode: m.leagueCode,
-    leagueNameTh: m.leagueNameTh,
-    leagueNameEn: m.leagueNameEn,
-    homeName: m.homeName,
-    homeShort: m.homeShort,
-    awayName: m.awayName,
-    awayShort: m.awayShort,
-    market: "1X2",
-    side: best.side,
-    line: 0,
-    pickLabel: best.label,
-    odds: Number(best.odds.toFixed(2)),
-    isEstimatedOdds: false,
-    isMarketLine: true,
-    pFullWinPct: pct,
-    pHalfWinPct: 0,
-    pPushPct: 0,
-    pHalfLossPct: 0,
-    pFullLossPct: Number(((1 - best.prob) * 100).toFixed(1)),
-    nonLossProbPct: pct,
-    effectiveWinProbPct: pct,
-    evPct: Number((evRaw * 100).toFixed(2)),
-    stepScore: Number(stepScore.toFixed(6)),
-  };
-}
-
 function toOuStepLeg(m: LiveMatchItem, ouq: OverUnderQuantSummary): StepLeg | null {
   if (typeof ouq.odds !== "number" || ouq.odds <= 1.01) return null;
   if (ouq.modelProb < 0.58) return null;
@@ -218,9 +162,12 @@ function buildTicket(
       status: "ABSTAIN",
       abstainReasonTh:
         mode === "MIXED"
-          ? `คู่ตลาดผสมที่มีราคาตลาดจริงยังไม่ครบ ${tier} คู่ (มี ${rankedLegs.length}/${tier} คู่) ระบบงดจัดสเต็ปอัตโนมัติ`
+          ? `คู่ HDP + สูง/ต่ำ (O/U 2.5) ที่มีราคาตลาดจริงยังไม่ครบ ${tier} คู่ (มี ${rankedLegs.length}/${tier} คู่) ระบบงดจัดสเต็ปอัตโนมัติ`
           : `คู่แฮนดิแคปที่มีราคาตลาดจริงยังไม่ครบ ${tier} คู่ (มี ${rankedLegs.length}/${tier} คู่) ระบบงดจัดสเต็ปอัตโนมัติ`,
-      abstainReasonEn: `Only ${rankedLegs.length}/${tier} qualified real-odds matches available. Abstained to avoid filler legs or estimated lines.`,
+      abstainReasonEn:
+        mode === "MIXED"
+          ? `Only ${rankedLegs.length}/${tier} qualified real-odds HDP/O/U 2.5 matches available. Abstained to avoid filler legs.`
+          : `Only ${rankedLegs.length}/${tier} qualified real-odds Handicap matches available. Abstained to avoid filler legs or estimated lines.`,
       legs: [],
       combinedMultiplier: null,
       jointSurvivalProbPct: null,
@@ -308,8 +255,6 @@ export function buildDailyHandicapSteps(
     if (!seenMixedIds.has(m.id)) {
       const candidates: StepLeg[] = [];
       if (hdpLeg) candidates.push(hdpLeg);
-      const leg1x2 = to1x2StepLeg(m);
-      if (leg1x2) candidates.push(leg1x2);
       const ouq = m.verdict.quant.overUnderQuant;
       if (ouq) {
         const legOu = toOuStepLeg(m, ouq);

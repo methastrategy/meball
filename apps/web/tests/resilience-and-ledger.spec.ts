@@ -105,7 +105,9 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
         homeOdds: 1.35,
         drawOdds: 5.2,
         awayOdds: 9.0,
-        spreadLine: -1.5,
+        spreadLine: -0.5,
+        spreadHomeOdds: 1.85,
+        spreadAwayOdds: 2.02,
       });
       expect(verdict.isRecommended).toBe(true);
 

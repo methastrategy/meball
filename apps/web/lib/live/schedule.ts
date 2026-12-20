@@ -598,9 +598,7 @@ async function fetchLiveScheduleInternal(
       live: matches.filter((m) => m.status === "LIVE" || m.status === "HALFTIME").length,
       upcoming: matches.filter((m) => m.status === "UPCOMING").length,
       finished: matches.filter((m) => m.status === "FINISHED").length,
-      picks: matches.filter(
-        (m) => m.verdict.isRecommended || m.verdict.quant.valueEdge?.isPositiveEv === true
-      ).length,
+      picks: matches.filter((m) => m.verdict.isRecommended).length,
     },
     matches,
   };

@@ -191,15 +191,39 @@ test.describe("Thai Football Day (08:00 BKK), Strict Real-Odds Gate, & Mixed Ste
     expect(steps.step2.legs.every((l) => !l.isEstimatedOdds && l.odds > 1.01)).toBe(true);
     expect(steps.step3.status).toBe("ABSTAIN");
 
-    // Mixed mode has 3 qualified matches (m1, m2, m3) -> Step 3 READY with unique matchIds
+    // Mixed mode contains ONLY HDP or OU legs (zero 1X2 legs) and max 1 leg per match
     expect(steps.mixedSteps.qualifiedCount).toBe(3);
     expect(steps.mixedSteps.step3.status).toBe("READY");
     expect(steps.mixedSteps.step3.legs).toHaveLength(3);
+    expect(steps.mixedSteps.step3.legs.every((l) => l.market === "HDP" || l.market === "OU")).toBe(true);
     const legIds = new Set(steps.mixedSteps.step3.legs.map((l) => l.matchId));
     expect(legIds.size).toBe(3);
 
-    // Kelly suggestion is populated for m1
+    // favoriteSide matches real market spreadLine
+    expect(m1.verdict.quant.favoriteSide).toBe("HOME");
+    expect(m3.verdict.quant.favoriteSide).toBeNull();
+    const awayFav = makeMatch("m_away_fav", "2026-12-20T18:00:00Z", {
+      homeOdds: 3.4,
+      drawOdds: 3.3,
+      awayOdds: 2.1,
+      spreadLine: 0.5,
+      spreadHomeOdds: 1.9,
+      spreadAwayOdds: 1.95,
+    });
+    expect(awayFav.verdict.quant.favoriteSide).toBe("AWAY");
+    const evenMatch = makeMatch("m_even", "2026-12-20T18:00:00Z", {
+      homeOdds: 2.5,
+      drawOdds: 3.1,
+      awayOdds: 2.6,
+      spreadLine: 0,
+      spreadHomeOdds: 1.92,
+      spreadAwayOdds: 1.92,
+    });
+    expect(evenMatch.verdict.quant.favoriteSide).toBe("EVEN");
+
+    // Kelly suggestion is populated for m1 (HDP or OU only)
     expect(m1.verdict.kellySuggestion).not.toBeNull();
+    expect(["HDP", "OU"]).toContain(m1.verdict.kellySuggestion!.market);
     expect(m1.verdict.kellySuggestion!.decimalOdds).toBeGreaterThan(1.01);
   });
 

@@ -17,8 +17,8 @@ test.describe("meBall v3 Hybrid Split-Pane Workstation", () => {
     // 1. Topbar 3-tab navigation (Matches, Picks, Research)
     await expect(page.locator("header nav[aria-label='Main'] a")).toHaveCount(3);
 
-    // 2. Right-pane Daily Quant Digest visible by default on desktop
-    await expect(page.locator("aside")).toBeVisible();
+    // 2. Top collapsible Step 2/3/4/5 Matrix Banner visible by default on desktop
+    await expect(page.getByTestId("step-matrix-banner")).toBeVisible();
 
     // 3. Zero horizontal overflow
     const overflowX = await page.evaluate(
@@ -48,15 +48,19 @@ test.describe("meBall v3 Hybrid Split-Pane Workstation", () => {
     const nextLang = await html.getAttribute("lang");
     expect(nextLang).not.toBe(initialLang);
 
-    // 7. If at least one match row exists, clicking it opens Match Inspector with 4 tabs
+    // 7. If at least one match row exists, clicking it opens the slide-over Quant Drawer with 4 tabs
     const firstRowBtn = page.locator("[data-match-row] button").nth(1);
     if ((await firstRowBtn.count()) > 0) {
       await firstRowBtn.click();
-      const tablist = page.locator("div[role='tablist']").first();
+      const drawer = page.locator("div[role='dialog']");
+      await expect(drawer).toBeVisible();
+      const tablist = drawer.locator("div[role='tablist']").first();
       await expect(tablist).toBeVisible();
       await expect(tablist.locator("button[role='tab']")).toHaveCount(4);
       // Switch to Matrix tab
       await tablist.locator("button[role='tab']").nth(1).click();
+      await page.keyboard.press("Escape");
+      await expect(drawer).toBeHidden();
     }
 
     // 8. Navigate to /picks and verify cache freshness badge & zero overflow
@@ -100,8 +104,8 @@ test.describe("meBall v3 Hybrid Split-Pane Workstation", () => {
     });
     expect(touchViolations).toEqual([]);
 
-    // 4. If matches exist, clicking a match opens the mobile drawer dialog and Escape closes it
-    const firstRowBtn = page.locator("[data-match-row]").first().locator("button").nth(1);
+    // 4. If matches exist, clicking a visible mobile match row opens the drawer dialog and Escape closes it
+    const firstRowBtn = page.locator("[data-match-row]:visible").first().locator("button").nth(1);
     if ((await firstRowBtn.count()) > 0) {
       await firstRowBtn.click();
       const drawer = page.locator("div[role='dialog']");

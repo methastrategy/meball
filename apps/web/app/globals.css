@@ -20,6 +20,9 @@
   --accent-hdp: #f59e0b;
   --accent-hdp-bg: rgba(245, 158, 11, 0.14);
   --accent-hdp-border: rgba(245, 158, 11, 0.36);
+  --accent-fav: #fbbf24;
+  --steam-up: #10b981;
+  --steam-down: #fb7185;
   --accent-live: #e11d48;
   --accent-live-bg: rgba(225, 29, 72, 0.14);
   --accent-live-border: rgba(225, 29, 72, 0.38);
@@ -66,6 +69,9 @@
   --accent-hdp: #b45309;
   --accent-hdp-bg: rgba(180, 83, 9, 0.1);
   --accent-hdp-border: rgba(180, 83, 9, 0.28);
+  --accent-fav: #b91c1c;
+  --steam-up: #047857;
+  --steam-down: #dc2626;
   --accent-live: #dc2626;
   --accent-live-bg: rgba(220, 38, 38, 0.1);
   --accent-live-border: rgba(220, 38, 38, 0.28);

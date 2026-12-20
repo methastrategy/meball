@@ -321,11 +321,6 @@ export function MatchInspectorPanel({
               <div className="space-y-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    {match.verdict.verdict1x2.status === "PICK" ? (
-                      <span className="font-mono-num rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-2 py-1 text-xs font-semibold text-[var(--accent-pick)]">
-                        {lang === "th" ? match.verdict.verdict1x2.labelTh : match.verdict.verdict1x2.labelEn}
-                      </span>
-                    ) : null}
                     {match.verdict.verdictHandicap.status === "PICK" ? (
                       <span className="font-mono-num rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-1 text-xs font-semibold text-[var(--accent-hdp)]">
                         {lang === "th"
@@ -340,8 +335,7 @@ export function MatchInspectorPanel({
                           : match.verdict.verdictOverUnder.labelEn}
                       </span>
                     ) : null}
-                    {match.verdict.verdict1x2.status !== "PICK" &&
-                    match.verdict.verdictHandicap.status !== "PICK" &&
+                    {match.verdict.verdictHandicap.status !== "PICK" &&
                     match.verdict.verdictOverUnder?.status !== "PICK" ? (
                       <span className="text-xs text-[var(--ink-muted)]">
                         {match.verdict.marketStatus === "AWAITING_ODDS"
@@ -349,8 +343,8 @@ export function MatchInspectorPanel({
                             ? "รอราคาตลาดจริงจาก API"
                             : "Awaiting live market odds"
                           : lang === "th"
-                            ? "ไม่มีคำแนะนำ (ข้าม)"
-                            : "No active pick (Skip)"}
+                            ? "ไม่มีคำแนะนำ HDP / O/U (ข้าม)"
+                            : "No active HDP / O/U pick (Skip)"}
                       </span>
                     ) : null}
                   </div>
@@ -392,33 +386,29 @@ export function MatchInspectorPanel({
                   </span>
                 </div>
 
-                {/* Live Market Odds Strip */}
+                {/* Live Market Odds Strip (HDP & O/U 2.5 Only) */}
                 {match.marketOdds ? (
-                  <div className="font-mono-num grid grid-cols-3 gap-1.5 text-[11px]">
-                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1.5">
-                      <p className="text-[9px] font-semibold uppercase text-[var(--ink-muted)]">1X2</p>
-                      <p className="mt-0.5 truncate font-semibold text-[var(--ink-primary)]">
-                        {match.marketOdds.homeOdds && match.marketOdds.drawOdds && match.marketOdds.awayOdds
-                          ? `${match.marketOdds.homeOdds.toFixed(2)} / ${match.marketOdds.drawOdds.toFixed(2)} / ${match.marketOdds.awayOdds.toFixed(2)}`
-                          : "-"}
-                      </p>
-                    </div>
-                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1.5">
+                  <div className="font-mono-num grid grid-cols-2 gap-1.5 text-[11px]">
+                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5">
                       <p className="text-[9px] font-semibold uppercase text-[var(--ink-muted)]">
                         AH {fmtLine(match.marketOdds.spreadLine)}
                       </p>
                       <p className="mt-0.5 truncate font-semibold text-[var(--ink-primary)]">
                         {match.marketOdds.spreadHomeOdds && match.marketOdds.spreadAwayOdds
                           ? `${match.marketOdds.spreadHomeOdds.toFixed(2)} / ${match.marketOdds.spreadAwayOdds.toFixed(2)}`
-                          : "-"}
+                          : lang === "th"
+                            ? "รอราคาตลาด"
+                            : "Awaiting"}
                       </p>
                     </div>
-                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1.5">
+                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5">
                       <p className="text-[9px] font-semibold uppercase text-[var(--ink-muted)]">O/U 2.5</p>
                       <p className="mt-0.5 truncate font-semibold text-[var(--ink-primary)]">
                         {match.marketOdds.over25Odds && match.marketOdds.under25Odds
                           ? `${match.marketOdds.over25Odds.toFixed(2)} / ${match.marketOdds.under25Odds.toFixed(2)}`
-                          : "-"}
+                          : lang === "th"
+                            ? "รอราคาตลาด"
+                            : "Awaiting"}
                       </p>
                     </div>
                   </div>
@@ -512,60 +502,84 @@ export function MatchInspectorPanel({
                 ) : null}
               </div>
 
-              {/* 1X2 Probability Distribution */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-[var(--ink-secondary)]">
-                  <span>{lang === "th" ? "ความน่าจะเป็น 1X2 (S02 / Dixon-Coles)" : "1X2 Model Distribution"}</span>
-                  {q.marketDevig1x2 ? (
-                    <span className="text-[10px] font-medium text-[var(--ink-muted)]">
-                      {lang === "th" ? "เทียบ Shin Market" : "vs Shin Market"}
+              {/* Asian Handicap 5-Outcome Distribution */}
+              {q.handicapQuant ? (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-[var(--ink-secondary)]">
+                    <span>
+                      {lang === "th"
+                        ? `วิเคราะห์ราคาต่อรอง (${q.handicapQuant.side === "HOME" ? match.homeShort : match.awayShort} ${fmtLine(q.handicapQuant.line)})`
+                        : `Handicap Breakdown (${q.handicapQuant.side === "HOME" ? match.homeShort : match.awayShort} ${fmtLine(q.handicapQuant.line)})`}
                     </span>
-                  ) : null}
-                </div>
-
-                {(
-                  [
-                    {
-                      label: match.homeShort,
-                      model: q.probs1x2.home,
-                      market: q.marketDevig1x2?.home ?? null,
-                      barClass: "bg-[var(--accent-pick)]",
-                    },
-                    {
-                      label: lang === "th" ? "เสมอ" : "Draw",
-                      model: q.probs1x2.draw,
-                      market: q.marketDevig1x2?.draw ?? null,
-                      barClass: "bg-[var(--ink-muted)]",
-                    },
-                    {
-                      label: match.awayShort,
-                      model: q.probs1x2.away,
-                      market: q.marketDevig1x2?.away ?? null,
-                      barClass: "bg-[var(--accent-hdp)]",
-                    },
-                  ] as const
-                ).map((row) => (
-                  <div key={row.label} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[var(--ink-primary)]">{row.label}</span>
-                      <div className="font-mono-num flex items-center gap-2">
-                        <span className="font-bold text-[var(--ink-primary)]">{fmtPct(row.model)}</span>
-                        {row.market !== null ? (
-                          <span className="text-[11px] text-[var(--ink-muted)]">
-                            (Mkt {fmtPct(row.market)})
-                          </span>
-                        ) : null}
-                      </div>
+                    <span className="font-mono-num text-[11px] font-bold text-[var(--grade-full-win)]">
+                      {lang === "th"
+                        ? `ไม่เสียเต็ม ${Math.round(q.handicapQuant.nonLossProb * 100)}%`
+                        : `Safe ${Math.round(q.handicapQuant.nonLossProb * 100)}%`}
+                    </span>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]"
+                  >
+                    <div className="bg-[var(--grade-full-win-bar)]" style={{ width: `${q.handicapQuant.pFullWin * 100}%` }} />
+                    <div className="bg-[var(--grade-half-win-bar)]" style={{ width: `${q.handicapQuant.pHalfWin * 100}%` }} />
+                    <div className="bg-[var(--grade-push-bar)]" style={{ width: `${q.handicapQuant.pPush * 100}%` }} />
+                    <div className="bg-[var(--grade-half-loss-bar)]" style={{ width: `${q.handicapQuant.pHalfLoss * 100}%` }} />
+                    <div className="bg-[var(--grade-full-loss-bar)]" style={{ width: `${q.handicapQuant.pFullLoss * 100}%` }} />
+                  </div>
+                  <div className="font-mono-num grid grid-cols-5 gap-1 text-center text-[10px]">
+                    <div>
+                      <span className="block text-[var(--grade-full-win)]">{lang === "th" ? "เต็ม" : "FW"}</span>
+                      <span className="font-bold text-[var(--ink-primary)]">{fmtPct(q.handicapQuant.pFullWin)}</span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
-                      <div
-                        className={`h-full rounded-full ${row.barClass}`}
-                        style={{ width: `${Math.min(100, Math.max(2, row.model * 100))}%` }}
-                      />
+                    <div>
+                      <span className="block text-[var(--grade-half-win)]">{lang === "th" ? "ครึ่ง" : "HW"}</span>
+                      <span className="font-bold text-[var(--ink-primary)]">{fmtPct(q.handicapQuant.pHalfWin)}</span>
+                    </div>
+                    <div>
+                      <span className="block text-[var(--grade-push)]">{lang === "th" ? "เจ๊า" : "P"}</span>
+                      <span className="font-bold text-[var(--ink-primary)]">{fmtPct(q.handicapQuant.pPush)}</span>
+                    </div>
+                    <div>
+                      <span className="block text-[var(--grade-half-loss)]">{lang === "th" ? "เสีย½" : "HL"}</span>
+                      <span className="font-bold text-[var(--ink-primary)]">{fmtPct(q.handicapQuant.pHalfLoss)}</span>
+                    </div>
+                    <div>
+                      <span className="block text-[var(--grade-full-loss)]">{lang === "th" ? "เสีย" : "FL"}</span>
+                      <span className="font-bold text-[var(--ink-primary)]">{fmtPct(q.handicapQuant.pFullLoss)}</span>
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ) : null}
+
+              {/* Over / Under 2.5 Distribution */}
+              {q.over25Prob !== null ? (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-bold text-[var(--ink-secondary)]">
+                    <span>{lang === "th" ? "ความน่าจะเป็น สูง / ต่ำ 2.5" : "Over / Under 2.5 Distribution"}</span>
+                    {q.overUnderQuant?.odds ? (
+                      <span className="font-mono-num text-[10px] text-[var(--ink-muted)]">
+                        {q.overUnderQuant.side === "OVER_2_5" ? "Over" : "Under"} @{q.overUnderQuant.odds.toFixed(2)}
+                        {q.overUnderQuant.evPct !== null ? ` · EV ${q.overUnderQuant.evPct >= 0 ? "+" : ""}${q.overUnderQuant.evPct}%` : ""}
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="font-mono-num flex items-center justify-between text-[11px]">
+                    <span className="font-semibold text-[var(--accent-pick)]">
+                      {lang === "th" ? "สูง 2.5" : "Over 2.5"} {fmtPct(q.over25Prob)}
+                    </span>
+                    <span className="font-semibold text-[var(--ink-secondary)]">
+                      {lang === "th" ? "ต่ำ 2.5" : "Under 2.5"} {fmtPct(1 - q.over25Prob)}
+                    </span>
+                  </div>
+                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                    <div
+                      className="bg-[var(--accent-pick)]"
+                      style={{ width: `${Math.min(100, Math.max(2, q.over25Prob * 100))}%` }}
+                    />
+                  </div>
+                </div>
+              ) : null}
 
               {/* Quant Key Metrics Grid */}
               <div className="grid grid-cols-2 gap-2">

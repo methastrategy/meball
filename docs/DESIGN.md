@@ -1,7 +1,7 @@
-# meBall v3 — Design System (`DESIGN.md`)
+# meBall v8 — Design System (`DESIGN.md`)
 
-> **Locked Direction:** Direction A — *Precision Swiss Quant Slate* (`/medesign` Operate Mode)
-> **Updated:** meBall v3 Hybrid Split-Pane Football Quant Workstation
+> **Locked Direction:** Direction A — *Modern Matchday Terminal* (`/medesign-skill` Operate Mode)
+> **Updated:** meBall v8 Full-Width 6-Column Handicap & O/U 2.5 Matchday Terminal
 
 ---
 
@@ -41,11 +41,13 @@
 
 ---
 
-## 4. Hybrid Split-Pane Layout & Responsive Rules
-- **Topbar:** Compact `56px` (`h-14`) sticky header (`max-w-[1360px]`), 3-tab navigation (`Matches`, `Picks`, `Research`), `Ctrl+K` quick-search trigger, Live counter pill, Theme toggle, and `TH/EN` toggle.
-- **Sticky Date & Filter Strip:** `sticky top-[57px] z-20` with drag-scroll `DateRollerStrip`, search input, `Picks only` switch, inline `Verdicts` toggle switch, and status/league chips.
-- **Desktop Split-Pane (`lg+`):** `grid-cols-[minmax(0,1.35fr)_minmax(400px,460px)]` — left high-density match feed (`52px` 2-line stacked rows + collapsible league accordions showing `live/total` + `picks`) and right sticky `MatchInspectorPanel` (`Quant`, `Matrix`, `Stats`, `Lineups`) or default `DailyQuantDigest`.
-- **Mobile (`< lg`):** Single-column feed + bottom 3-tab navigation (`>= 56px` + safe area) + slide-over Match Inspector drawer (`role="dialog"`).
+## 4. Modern Matchday Terminal Layout & Responsive Rules
+- **Topbar:** Compact `56px` (`h-14`) sticky header (`max-w-[1360px]`), 3-tab navigation (`Matches`, `Picks`, `Stats`), `Ctrl+K` quick-search trigger, Live counter pill, Theme toggle, and `TH/EN` toggle.
+- **Sticky Date & Filter Strip:** `sticky top-[57px] z-20` with `DateRollerStrip` (`08:00 BKK` cutoff), search input, `Picks only (HDP / O/U)` switch, status pills, and league chips.
+- **Top Collapsible Step Matrix (`/`):** Compact horizontal matrix table (`Step 2 / 3 / 4 / 5` active rows stacked above recent settled tickets) with `HDP Only` vs `HDP + O/U 2.5` toggle; every leg opens the Quant Drawer.
+- **Full-Width 6-Column Matchday Table (`/`):** `เวลา/+1 | เจ้าบ้าน | ผล | ทีมเยือน | ราคาบอล & ไหล ▲▼ | ทรรศนะ (HDP / O/U)` grouped by collapsible league header bars. Favorite team (`ทีมต่อ`) highlighted with `--accent-fav`; numeric quarter-lines (`-0.25, -0.5, -0.75, -1.0, 0`) + Decimal odds + inline steam arrows.
+- **Slide-Over Quant Drawer:** Clicking any match row or Step leg opens a right-hand slide-over drawer (`460px` desktop / bottom sheet mobile, `role="dialog"`, Escape-to-close) containing Decision Rationale, AH 5-Outcome bar, O/U 2.5 edge, Quarter-Kelly calculator, Score Matrix, Stats, and Lineups.
+- **Mobile (`< md`):** Stacked responsive match rows inside `min-w-0` + `overflow-x-auto` table wrappers + bottom 3-tab navigation (`>= 56px` + safe area).
 - **Touch Targets:** Minimum `44×44px` (`.touch-target`) on all interactive controls.
 - **Motion:** `cubic-bezier(0.22, 1, 0.36, 1)` (`150–200ms`), GPU-only properties, zero `transition-all`, full `prefers-reduced-motion: reduce` support.
 
