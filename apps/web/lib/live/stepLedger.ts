@@ -21,7 +21,7 @@ export interface StepLedgerLeg extends StepLeg {
 export interface StepLedgerTicket {
   stepKey: string;
   dateBkk: string;
-  tier: 3 | 4 | 5;
+  tier: 2 | 3 | 4 | 5;
   status: "READY" | "ABSTAIN";
   combinedMultiplier: number | null;
   jointSurvivalProbPct: number | null;
@@ -33,7 +33,7 @@ export interface StepLedgerTicket {
 }
 
 export interface StepTierStats {
-  tier: 3 | 4 | 5;
+  tier: 2 | 3 | 4 | 5;
   played: number;
   abstained: number;
   settled: number;
@@ -50,6 +50,7 @@ export interface StepLedgerSummary {
   settledTickets: number;
   pendingTickets: number;
   byTier: {
+    "2": StepTierStats;
     "3": StepTierStats;
     "4": StepTierStats;
     "5": StepTierStats;
@@ -119,6 +120,22 @@ export function gradeStepLegOutcome(
   homeScore: number,
   awayScore: number
 ): { grade: Exclude<GradeHdp, "PENDING" | null>; legMultiplier: number } {
+  if (leg.market === "1X2") {
+    let win = false;
+    if (leg.side === "HOME") win = homeScore > awayScore;
+    else if (leg.side === "AWAY") win = awayScore > homeScore;
+    else if (leg.side === "DRAW") win = homeScore === awayScore;
+    else if (leg.side === "1X") win = homeScore >= awayScore;
+    else if (leg.side === "X2") win = awayScore >= homeScore;
+    return { grade: win ? "FULL_WIN" : "FULL_LOSS", legMultiplier: win ? leg.odds : 0.0 };
+  }
+
+  if (leg.market === "OU") {
+    const total = homeScore + awayScore;
+    const win = leg.side === "OVER_2_5" ? total >= 3 : total <= 2;
+    return { grade: win ? "FULL_WIN" : "FULL_LOSS", legMultiplier: win ? leg.odds : 0.0 };
+  }
+
   const diff = (leg.side === "HOME" ? homeScore - awayScore : awayScore - homeScore) + leg.line;
   if (diff > 0.25 + 1e-9) {
     return { grade: "FULL_WIN", legMultiplier: leg.odds };
@@ -180,7 +197,12 @@ export function captureDailySteps(dailySteps: DailyHandicapStepsResponse): { cap
   tickets.forEach((t, i) => idxByKey.set(t.stepKey, i));
 
   let captured = 0;
-  const tiers: HandicapStepTicket[] = [dailySteps.step3, dailySteps.step4, dailySteps.step5];
+  const tiers: HandicapStepTicket[] = [
+    dailySteps.step2,
+    dailySteps.step3,
+    dailySteps.step4,
+    dailySteps.step5,
+  ];
 
   for (const t of tiers) {
     const next = toStepLedgerTicket(dailySteps.dateBkk, t);
@@ -274,7 +296,7 @@ export function reconcileStepTicketsWithSchedule(schedule: LiveScheduleResponse)
   return { settled: settledTickets };
 }
 
-function buildTierStats(tier: 3 | 4 | 5, tickets: StepLedgerTicket[]): StepTierStats {
+function buildTierStats(tier: 2 | 3 | 4 | 5, tickets: StepLedgerTicket[]): StepTierStats {
   const tierTickets = tickets.filter((t) => t.tier === tier);
   const abstained = tierTickets.filter((t) => t.status === "ABSTAIN").length;
   const playedTickets = tierTickets.filter((t) => t.status === "READY");
@@ -319,6 +341,7 @@ export function summarizeStepTickets(tickets: StepLedgerTicket[]): StepLedgerSum
     settledTickets,
     pendingTickets,
     byTier: {
+      "2": buildTierStats(2, tickets),
       "3": buildTierStats(3, tickets),
       "4": buildTierStats(4, tickets),
       "5": buildTierStats(5, tickets),

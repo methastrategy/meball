@@ -25,12 +25,19 @@ export interface LiveLeagueConfig {
 export const LIVE_LEAGUES: LiveLeagueConfig[] = [
   { slug: "eng.1", code: "EPL", nameEn: "Premier League", nameTh: "พรีเมียร์ลีก" },
   { slug: "eng.2", code: "E1", nameEn: "EFL Championship", nameTh: "แชมเปียนชิพ อังกฤษ" },
+  { slug: "eng.fa", code: "FA_CUP", nameEn: "FA Cup", nameTh: "เอฟเอ คัพ" },
+  { slug: "eng.league_cup", code: "EFL_CUP", nameEn: "EFL Cup", nameTh: "คาราบาว คัพ" },
   { slug: "esp.1", code: "LA_LIGA", nameEn: "La Liga", nameTh: "ลาลีกา" },
+  { slug: "esp.copa_del_rey", code: "COPA_DEL_REY", nameEn: "Copa del Rey", nameTh: "โกปา เดล เรย์" },
   { slug: "ita.1", code: "SERIE_A", nameEn: "Serie A", nameTh: "เซเรีย อา" },
   { slug: "ger.1", code: "BUNDESLIGA", nameEn: "Bundesliga", nameTh: "บุนเดสลีกา" },
   { slug: "fra.1", code: "LIGUE_1", nameEn: "Ligue 1", nameTh: "ลีกเอิง" },
   { slug: "ned.1", code: "N1", nameEn: "Eredivisie", nameTh: "เอเรดิวิซี ฮอลแลนด์" },
   { slug: "por.1", code: "P1", nameEn: "Primeira Liga", nameTh: "ปรีไมรา ลีกา โปรตุเกส" },
+  { slug: "tha.1", code: "THAI_L1", nameEn: "Thai League 1", nameTh: "ไทยลีก 1" },
+  { slug: "jpn.1", code: "J1", nameEn: "J1 League", nameTh: "เจลีก 1" },
+  { slug: "kor.1", code: "K1", nameEn: "K League 1", nameTh: "เคลีก 1" },
+  { slug: "usa.1", code: "MLS", nameEn: "MLS", nameTh: "เมเจอร์ลีก ซอคเกอร์" },
   { slug: "uefa.champions", code: "UCL", nameEn: "Champions League", nameTh: "แชมเปียนส์ลีก" },
   { slug: "uefa.europa", code: "UEL", nameEn: "Europa League", nameTh: "ยูโรปาลีก" },
   { slug: "uefa.europa.conf", code: "UECL", nameEn: "Conference League", nameTh: "ยูโรปา คอนเฟอเรนซ์ ลีก" },
@@ -50,6 +57,7 @@ export interface LiveMatchItem {
   kickoffUtc: string;
   kickoffTimeBkk: string;
   dateBkk: string;
+  isNextDayKickoff?: boolean;
   status: LiveMatchStatus;
   minuteDisplay: string;
   homeScore: number | null;
@@ -78,8 +86,11 @@ export interface LiveScheduleResponse {
   matches: LiveMatchItem[];
 }
 
-export function getBangkokDateString(offsetDays = 0): string {
-  const now = new Date(Date.now() + offsetDays * 86_400_000);
+export const THAI_FOOTBALL_DAY_CUTOFF_HOUR = 8;
+
+export function getBangkokDateString(offsetDays = 0, nowMs = Date.now()): string {
+  const shiftedMs = nowMs - THAI_FOOTBALL_DAY_CUTOFF_HOUR * 3_600_000 + offsetDays * 86_400_000;
+  const now = new Date(shiftedMs);
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Bangkok",
     year: "numeric",
@@ -92,24 +103,33 @@ export function getBangkokDateString(offsetDays = 0): string {
   return `${y}-${m}-${d}`;
 }
 
-function toBangkokDateAndTime(isoUtc: string): { dateBkk: string; timeBkk: string } {
+export function toBangkokFootballDateAndTime(isoUtc: string): {
+  dateBkk: string;
+  timeBkk: string;
+  isNextCalendarDay: boolean;
+} {
   const dt = new Date(isoUtc);
   if (Number.isNaN(dt.getTime())) {
-    return { dateBkk: "", timeBkk: "--:--" };
+    return { dateBkk: "", timeBkk: "--:--", isNextCalendarDay: false };
   }
-  const dateBkk = new Intl.DateTimeFormat("en-CA", {
+  const calDateBkk = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Bangkok",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
   }).format(dt);
-  const timeBkk = new Intl.DateTimeFormat("en-GB", {
+  const timeParts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Bangkok",
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
-  }).format(dt);
-  return { dateBkk, timeBkk };
+    hourCycle: "h23",
+  }).formatToParts(dt);
+  const hh = timeParts.find((p) => p.type === "hour")?.value ?? "00";
+  const mm = timeParts.find((p) => p.type === "minute")?.value ?? "00";
+  const hourNum = Number(hh);
+  const isNextCalendarDay = Number.isFinite(hourNum) && hourNum < THAI_FOOTBALL_DAY_CUTOFF_HOUR;
+  const dateBkk = isNextCalendarDay ? shiftYmdIso(calDateBkk, -1) : calDateBkk;
+  return { dateBkk, timeBkk: `${hh}:${mm}`, isNextCalendarDay };
 }
 
 function shiftYmdIso(ymd: string, offsetDays: number): string {
@@ -182,7 +202,7 @@ async function fetchEspnLeagueEvents(
     for (const ev of data.events ?? []) {
       const id = String(ev.id ?? "");
       const isoUtc = String(ev.date ?? "");
-      const { dateBkk, timeBkk } = toBangkokDateAndTime(isoUtc);
+      const { dateBkk, timeBkk, isNextCalendarDay } = toBangkokFootballDateAndTime(isoUtc);
       const comps = (ev.competitions as Array<Record<string, unknown>> | undefined) ?? [];
       const comp = comps[0];
       if (!comp) continue;
@@ -208,6 +228,7 @@ async function fetchEspnLeagueEvents(
       const o0 = oddsArr[0] as Record<string, unknown> | undefined;
       const ml = (o0?.moneyline ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
       const ps = (o0?.pointSpread ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
+      const tot = (o0?.total ?? {}) as Record<string, Record<string, Record<string, unknown>>>;
 
       const homeOdds = americanToDecimal(ml.home?.open?.odds as string | undefined);
       const drawOdds = americanToDecimal(ml.draw?.open?.odds as string | undefined);
@@ -216,8 +237,22 @@ async function fetchEspnLeagueEvents(
       const spreadLine = rawSpread && Number.isFinite(Number(rawSpread)) ? Number(rawSpread) : null;
       const spreadHomeOdds = americanToDecimal(ps.home?.open?.odds as string | undefined);
       const spreadAwayOdds = americanToDecimal(ps.away?.open?.odds as string | undefined);
+      const rawOverUnder = o0?.overUnder;
+      const totalLine =
+        rawOverUnder !== undefined && rawOverUnder !== null && Number.isFinite(Number(rawOverUnder))
+          ? Number(rawOverUnder)
+          : null;
+      const over25Odds =
+        totalLine === 2.5 ? americanToDecimal(tot.over?.open?.odds as string | undefined) : null;
+      const under25Odds =
+        totalLine === 2.5 ? americanToDecimal(tot.under?.open?.odds as string | undefined) : null;
       const marketSnapshot = (phase: "current" | "close"): OddsEnrichment => {
         const line = ps.home?.[phase]?.line;
+        const totLineRaw = tot.over?.[phase]?.line ?? o0?.overUnder;
+        const totLine =
+          totLineRaw !== undefined && totLineRaw !== null && Number.isFinite(Number(totLineRaw))
+            ? Number(totLineRaw)
+            : null;
         return {
           homeOdds: americanToDecimal(ml.home?.[phase]?.odds as string | undefined),
           drawOdds: americanToDecimal(ml.draw?.[phase]?.odds as string | undefined),
@@ -226,6 +261,9 @@ async function fetchEspnLeagueEvents(
             ? Number(line) : null,
           spreadHomeOdds: americanToDecimal(ps.home?.[phase]?.odds as string | undefined),
           spreadAwayOdds: americanToDecimal(ps.away?.[phase]?.odds as string | undefined),
+          totalLine: totLine,
+          over25Odds: totLine === 2.5 ? americanToDecimal(tot.over?.[phase]?.odds as string | undefined) : null,
+          under25Odds: totLine === 2.5 ? americanToDecimal(tot.under?.[phase]?.odds as string | undefined) : null,
         };
       };
       const closingOdds = marketSnapshot("close");
@@ -237,6 +275,9 @@ async function fetchEspnLeagueEvents(
         spreadLine: currentOdds.spreadLine ?? closingOdds.spreadLine,
         spreadHomeOdds: currentOdds.spreadLine !== null ? currentOdds.spreadHomeOdds : closingOdds.spreadHomeOdds,
         spreadAwayOdds: currentOdds.spreadLine !== null ? currentOdds.spreadAwayOdds : closingOdds.spreadAwayOdds,
+        totalLine: currentOdds.totalLine ?? closingOdds.totalLine,
+        over25Odds: currentOdds.totalLine === 2.5 ? currentOdds.over25Odds : closingOdds.over25Odds,
+        under25Odds: currentOdds.totalLine === 2.5 ? currentOdds.under25Odds : closingOdds.under25Odds,
       };
       const diagnosticQuote = status === "FINISHED" ? closingOdds : refreshOdds;
       const steamHdpPct = spreadLine !== null && diagnosticQuote.spreadLine === spreadLine &&
@@ -260,6 +301,7 @@ async function fetchEspnLeagueEvents(
         kickoffUtc: isoUtc,
         dateBkk,
         timeBkk,
+        isNextDayKickoff: isNextCalendarDay,
         status,
         minuteDisplay: minuteDisplay || timeBkk,
         homeScore: Number.isFinite(homeScore) ? homeScore : null,
@@ -271,6 +313,9 @@ async function fetchEspnLeagueEvents(
         spreadLine,
         spreadHomeOdds,
         spreadAwayOdds,
+        totalLine,
+        over25Odds,
+        under25Odds,
         closingOdds,
         refreshOdds,
         steamHdpPct,
@@ -335,25 +380,34 @@ export function deriveRestDays(
   match: Pick<LiveMatchItem, "homeName" | "awayName" | "kickoffUtc" | "dateBkk">,
   history: LiveScheduleResponse[],
 ): LiveMatchItem["restDays"] {
-  const cutoff = Math.min(Date.now(), Date.parse(match.kickoffUtc));
-  const latest = new Map<string, string>();
+  const matchKo = Date.parse(match.kickoffUtc);
+  const cutoff = Number.isFinite(matchKo) ? Math.min(Date.now(), matchKo) : Date.now();
+  const latest = new Map<string, { kickoffUtc: string; dateBkk: string }>();
   for (const schedule of history) {
     if (!(Date.parse(schedule.updatedAt) <= cutoff)) continue;
     for (const prior of schedule.matches) {
+      const priorKo = Date.parse(prior.kickoffUtc);
       if (prior.status !== "FINISHED" || prior.dateBkk >= match.dateBkk ||
-          !(Date.parse(prior.kickoffUtc) < cutoff)) continue;
+          !(priorKo < cutoff)) continue;
       for (const name of [prior.homeName, prior.awayName]) {
         const team = normMatchTeam(name);
-        if (prior.dateBkk > (latest.get(team) ?? "")) latest.set(team, prior.dateBkk);
+        const prev = latest.get(team);
+        if (!prev || priorKo > Date.parse(prev.kickoffUtc)) {
+          latest.set(team, { kickoffUtc: prior.kickoffUtc, dateBkk: prior.dateBkk });
+        }
       }
     }
   }
   const home = latest.get(normMatchTeam(match.homeName));
   const away = latest.get(normMatchTeam(match.awayName));
   if (!home || !away) return undefined;
-  const days = (prior: string) => Math.max(2, Math.min(14,
-    (Date.parse(match.dateBkk) - Date.parse(prior)) / 86_400_000
-  ));
+  const days = (prior: { kickoffUtc: string; dateBkk: string }) => {
+    const priorKo = Date.parse(prior.kickoffUtc);
+    const diffDays = Number.isFinite(matchKo) && Number.isFinite(priorKo)
+      ? Math.round((matchKo - priorKo) / 86_400_000)
+      : Math.round((Date.parse(match.dateBkk) - Date.parse(prior.dateBkk)) / 86_400_000);
+    return Math.max(2, Math.min(14, diffDays));
+  };
   return { home: days(home), away: days(away) };
 }
 
@@ -366,6 +420,7 @@ async function fetchLiveScheduleInternal(
   const prevCompact = shiftYmdCompact(validDate, -1);
   const curCompact = shiftYmdCompact(validDate, 0);
   const prevIso = shiftYmdIso(validDate, -1);
+  const nextIso = shiftYmdIso(validDate, 1);
 
   // Fetch ESPN (always free) + optional Football-Data.org & API-Football in parallel
   const espnQueries = LIVE_LEAGUES.flatMap((lg) => [
@@ -373,11 +428,13 @@ async function fetchLiveScheduleInternal(
     fetchEspnLeagueEvents(lg, prevCompact),
   ]);
 
-  const [espnSettled, fdMatches, afMatches] = await Promise.all([
+  const [espnSettled, fdMatches, afTodayMatches, afNextMatches] = await Promise.all([
     Promise.allSettled(espnQueries),
-    fetchFootballDataOrgMatches(prevIso, validDate),
+    fetchFootballDataOrgMatches(prevIso, nextIso),
     fetchApiFootballMatches(validDate),
+    fetchApiFootballMatches(nextIso),
   ]);
+  const afMatches = [...afTodayMatches, ...afNextMatches];
 
   const mergedByKey = new Map<string, RawProviderMatch>();
   const ingestRaw = (rawList: RawProviderMatch[]) => {
@@ -400,6 +457,9 @@ async function fetchLiveScheduleInternal(
         if (existing.spreadLine === null && m.spreadLine !== null) existing.spreadLine = m.spreadLine;
         if (!existing.spreadHomeOdds && m.spreadHomeOdds) existing.spreadHomeOdds = m.spreadHomeOdds;
         if (!existing.spreadAwayOdds && m.spreadAwayOdds) existing.spreadAwayOdds = m.spreadAwayOdds;
+        if (existing.totalLine === undefined || existing.totalLine === null) existing.totalLine = m.totalLine;
+        if (!existing.over25Odds && m.over25Odds) existing.over25Odds = m.over25Odds;
+        if (!existing.under25Odds && m.under25Odds) existing.under25Odds = m.under25Odds;
       }
     }
   };
@@ -431,8 +491,31 @@ async function fetchLiveScheduleInternal(
     const sameSpread = spreadLine === m.spreadLine;
     const spreadHomeOdds = oddsMatch?.spreadHomeOdds ?? (sameSpread ? m.spreadHomeOdds ?? null : null);
     const spreadAwayOdds = oddsMatch?.spreadAwayOdds ?? (sameSpread ? m.spreadAwayOdds ?? null : null);
+    const totalLine = oddsMatch?.totalLine ?? m.totalLine ?? null;
+    const over25Odds =
+      oddsMatch?.totalLine === 2.5
+        ? oddsMatch.over25Odds ?? null
+        : totalLine === 2.5
+          ? m.over25Odds ?? null
+          : null;
+    const under25Odds =
+      oddsMatch?.totalLine === 2.5
+        ? oddsMatch.under25Odds ?? null
+        : totalLine === 2.5
+          ? m.under25Odds ?? null
+          : null;
 
-    const marketOdds = { homeOdds, drawOdds, awayOdds, spreadLine, spreadHomeOdds, spreadAwayOdds };
+    const marketOdds = {
+      homeOdds,
+      drawOdds,
+      awayOdds,
+      spreadLine,
+      spreadHomeOdds,
+      spreadAwayOdds,
+      totalLine,
+      over25Odds,
+      under25Odds,
+    };
     // The odds cache can hold the same bookmaker snapshot for several hours.
     // Use a quoted provider timestamp before treating it as a new observation.
     const refreshOdds = m.refreshOdds ?? marketOdds;
@@ -450,7 +533,14 @@ async function fetchLiveScheduleInternal(
         spreadAwayOdds: oddsMatch.spreadAwayOdds,
         observedHdpAt: oddsMatch.observedHdpAt,
       }),
+      ...(oddsMatch?.observedOuAt && oddsMatch.totalLine === 2.5 && {
+        totalLine: oddsMatch.totalLine,
+        over25Odds: oddsMatch.over25Odds,
+        under25Odds: oddsMatch.under25Odds,
+        observedOuAt: oddsMatch.observedOuAt,
+      }),
     };
+    const restDays = deriveRestDays(m, recentResults);
     const verdict = computeSilentVerdict({
       homeName: m.homeName,
       homeShort: m.homeShort,
@@ -458,6 +548,8 @@ async function fetchLiveScheduleInternal(
       awayShort: m.awayShort,
       leagueCode: m.leagueCode,
       ...marketOdds,
+      restDays,
+      steamHomeHdpPct: m.steamHdpPct,
       asOfUtc: new Date(Math.min(Date.now(), Date.parse(m.kickoffUtc))).toISOString(),
     });
 
@@ -475,6 +567,7 @@ async function fetchLiveScheduleInternal(
       kickoffUtc: m.kickoffUtc,
       kickoffTimeBkk: m.timeBkk,
       dateBkk: m.dateBkk,
+      isNextDayKickoff: m.isNextDayKickoff,
       status: m.status,
       minuteDisplay: m.minuteDisplay,
       homeScore: m.homeScore,
@@ -484,7 +577,7 @@ async function fetchLiveScheduleInternal(
       marketOdds,
       closingOdds: m.status === "FINISHED" ? m.closingOdds : undefined,
       refreshOdds: m.status === "UPCOMING" ? currentQuote : undefined,
-      restDays: deriveRestDays(m, recentResults),
+      restDays,
       steamHomeHdpPct: m.steamHdpPct,
     };
   });

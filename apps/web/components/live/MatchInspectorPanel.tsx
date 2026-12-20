@@ -49,7 +49,20 @@ export function MatchInspectorPanel({
   const [detail, setDetail] = useState<LiveMatchDetailPayload | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
+  const [bankroll, setBankroll] = useState<number>(1000);
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("meball.bankroll");
+      if (saved) {
+        const parsed = Number(saved);
+        if (Number.isFinite(parsed) && parsed > 0) setBankroll(parsed);
+      }
+    } catch {
+      // ignore storage failure
+    }
+  }, []);
 
   const loadDetail = useCallback(async () => {
     abortRef.current?.abort();
@@ -205,6 +218,9 @@ export function MatchInspectorPanel({
             ) : (
               <p className="font-mono-num text-lg font-bold text-[var(--ink-primary)]">
                 {match.kickoffTimeBkk}
+                {match.isNextDayKickoff ? (
+                  <span className="ml-1 text-xs font-bold text-[var(--accent-hdp)]">+1</span>
+                ) : null}
               </p>
             )}
             <span
@@ -317,10 +333,24 @@ export function MatchInspectorPanel({
                           : match.verdict.verdictHandicap.labelEn}
                       </span>
                     ) : null}
+                    {match.verdict.verdictOverUnder?.status === "PICK" ? (
+                      <span className="font-mono-num rounded-md border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] px-2 py-1 text-xs font-semibold text-[var(--grade-full-win)]">
+                        {lang === "th"
+                          ? match.verdict.verdictOverUnder.labelTh
+                          : match.verdict.verdictOverUnder.labelEn}
+                      </span>
+                    ) : null}
                     {match.verdict.verdict1x2.status !== "PICK" &&
-                    match.verdict.verdictHandicap.status !== "PICK" ? (
+                    match.verdict.verdictHandicap.status !== "PICK" &&
+                    match.verdict.verdictOverUnder?.status !== "PICK" ? (
                       <span className="text-xs text-[var(--ink-muted)]">
-                        {lang === "th" ? "ไม่มีคำแนะนำ" : "No active pick"}
+                        {match.verdict.marketStatus === "AWAITING_ODDS"
+                          ? lang === "th"
+                            ? "รอราคาตลาดจริงจาก API"
+                            : "Awaiting live market odds"
+                          : lang === "th"
+                            ? "ไม่มีคำแนะนำ (ข้าม)"
+                            : "No active pick (Skip)"}
                       </span>
                     ) : null}
                   </div>
@@ -346,6 +376,137 @@ export function MatchInspectorPanel({
                       >
                         {lang === "th" ? "คุ้มค่าราคา · +EV Value" : "+EV VALUE"}
                       </span>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Betting Decision & Kelly Stake Card */}
+              <div className="space-y-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold text-[var(--ink-primary)]">
+                    {lang === "th" ? "สรุปเหตุผล & แนะนำเดินเงิน" : "Decision Rationale & Stake"}
+                  </p>
+                  <span className="font-mono-num text-[10px] font-semibold text-[var(--ink-muted)]">
+                    Decimal Odds
+                  </span>
+                </div>
+
+                {/* Live Market Odds Strip */}
+                {match.marketOdds ? (
+                  <div className="font-mono-num grid grid-cols-3 gap-1.5 text-[11px]">
+                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1.5">
+                      <p className="text-[9px] font-semibold uppercase text-[var(--ink-muted)]">1X2</p>
+                      <p className="mt-0.5 truncate font-semibold text-[var(--ink-primary)]">
+                        {match.marketOdds.homeOdds && match.marketOdds.drawOdds && match.marketOdds.awayOdds
+                          ? `${match.marketOdds.homeOdds.toFixed(2)} / ${match.marketOdds.drawOdds.toFixed(2)} / ${match.marketOdds.awayOdds.toFixed(2)}`
+                          : "-"}
+                      </p>
+                    </div>
+                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1.5">
+                      <p className="text-[9px] font-semibold uppercase text-[var(--ink-muted)]">
+                        AH {fmtLine(match.marketOdds.spreadLine)}
+                      </p>
+                      <p className="mt-0.5 truncate font-semibold text-[var(--ink-primary)]">
+                        {match.marketOdds.spreadHomeOdds && match.marketOdds.spreadAwayOdds
+                          ? `${match.marketOdds.spreadHomeOdds.toFixed(2)} / ${match.marketOdds.spreadAwayOdds.toFixed(2)}`
+                          : "-"}
+                      </p>
+                    </div>
+                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1.5">
+                      <p className="text-[9px] font-semibold uppercase text-[var(--ink-muted)]">O/U 2.5</p>
+                      <p className="mt-0.5 truncate font-semibold text-[var(--ink-primary)]">
+                        {match.marketOdds.over25Odds && match.marketOdds.under25Odds
+                          ? `${match.marketOdds.over25Odds.toFixed(2)} / ${match.marketOdds.under25Odds.toFixed(2)}`
+                          : "-"}
+                      </p>
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* Decision Reasons */}
+                {match.verdict.decisionReasons && match.verdict.decisionReasons.length > 0 ? (
+                  <ul className="space-y-1 text-[11px]">
+                    {match.verdict.decisionReasons.map((r) => (
+                      <li
+                        key={r.code}
+                        className={`flex items-start gap-1.5 ${
+                          r.tone === "WARNING"
+                            ? "text-[var(--accent-hdp)]"
+                            : r.tone === "POSITIVE"
+                              ? "text-[var(--grade-full-win)]"
+                              : "text-[var(--ink-secondary)]"
+                        }`}
+                      >
+                        <span className="mt-0.5">•</span>
+                        <span>{lang === "th" ? r.labelTh : r.labelEn}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {/* Quarter-Kelly Stake Helper */}
+                {match.verdict.kellySuggestion ? (
+                  <div className="rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] p-2.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="font-bold text-[var(--accent-pick)]">
+                          {lang === "th" ? "แนะนำ:" : "Play:"}{" "}
+                          {lang === "th"
+                            ? match.verdict.kellySuggestion.pickLabelTh
+                            : match.verdict.kellySuggestion.pickLabelEn}{" "}
+                          <span className="font-mono-num">
+                            @{match.verdict.kellySuggestion.decimalOdds.toFixed(2)}
+                          </span>
+                        </p>
+                        <p className="font-mono-num mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+                          {lang === "th"
+                            ? `Quarter-Kelly ${match.verdict.kellySuggestion.quarterKellyPct}% · แนะนำ ${match.verdict.kellySuggestion.suggestedUnits}u`
+                            : `Quarter-Kelly ${match.verdict.kellySuggestion.quarterKellyPct}% · ${match.verdict.kellySuggestion.suggestedUnits}u`}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <label
+                          htmlFor="meball-bankroll-input"
+                          className="text-[10px] font-semibold text-[var(--ink-muted)]"
+                        >
+                          {lang === "th" ? "ทุน:" : "Bank:"}
+                        </label>
+                        <input
+                          id="meball-bankroll-input"
+                          type="number"
+                          min={100}
+                          step={100}
+                          value={bankroll}
+                          onChange={(e) => {
+                            const v = Math.max(0, Number(e.target.value) || 0);
+                            setBankroll(v);
+                            try {
+                              window.localStorage.setItem("meball.bankroll", String(v));
+                            } catch {
+                              // ignore
+                            }
+                          }}
+                          className="font-mono-num h-8 w-20 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 text-right text-xs font-semibold text-[var(--ink-primary)] focus:border-[var(--accent-pick)] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                    {bankroll > 0 ? (
+                      <p className="font-mono-num mt-1.5 border-t border-[var(--accent-pick-border)] pt-1.5 text-[11px] font-semibold text-[var(--ink-primary)]">
+                        {(() => {
+                          const pct =
+                            match.verdict.kellySuggestion!.quarterKellyPct > 0
+                              ? match.verdict.kellySuggestion!.quarterKellyPct
+                              : 1.0;
+                          const stake = Math.round((bankroll * pct) / 100);
+                          const profit = Math.round(
+                            stake * (match.verdict.kellySuggestion!.decimalOdds - 1)
+                          );
+                          return lang === "th"
+                            ? `ยอดแทงแนะนำ ~${stake.toLocaleString()} (${pct}%) · กำไรสุทธิหากเข้า +${profit.toLocaleString()}`
+                            : `Suggested stake ~${stake.toLocaleString()} (${pct}%) · Est. profit +${profit.toLocaleString()}`;
+                        })()}
+                      </p>
                     ) : null}
                   </div>
                 ) : null}

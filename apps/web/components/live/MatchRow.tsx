@@ -27,11 +27,39 @@ export function MatchRow({
   const isFin = m.status === "FINISHED";
   const v1x2 = m.verdict.verdict1x2;
   const vHdp = m.verdict.verdictHandicap;
+  const vOu = m.verdict.verdictOverUnder;
   const pickTag = m.verdict.pickTag;
   const showHighHit = pickTag === "HIGH_HIT" || pickTag === "BOTH";
   const showValueEv = pickTag === "VALUE_EV" || pickTag === "BOTH";
   const evPct = m.verdict.quant.valueEdge?.evPct;
-  const hasAnyPick = v1x2.status === "PICK" || vHdp.status === "PICK" || showValueEv;
+  const hasAnyPick =
+    v1x2.status === "PICK" ||
+    vHdp.status === "PICK" ||
+    vOu?.status === "PICK" ||
+    showValueEv;
+  const awaitingOdds =
+    m.status === "UPCOMING" && m.verdict.marketStatus === "AWAITING_ODDS" && !hasAnyPick;
+
+  const mo = m.marketOdds;
+  const hasSpreadOdds =
+    typeof mo?.spreadLine === "number" &&
+    typeof mo?.spreadHomeOdds === "number" &&
+    mo.spreadHomeOdds > 1.01 &&
+    typeof mo?.spreadAwayOdds === "number" &&
+    mo.spreadAwayOdds > 1.01;
+  const has1x2Odds =
+    typeof mo?.homeOdds === "number" &&
+    mo.homeOdds > 1.01 &&
+    typeof mo?.drawOdds === "number" &&
+    mo.drawOdds > 1.01 &&
+    typeof mo?.awayOdds === "number" &&
+    mo.awayOdds > 1.01;
+  const spreadTxt =
+    typeof mo?.spreadLine === "number"
+      ? mo.spreadLine > 0
+        ? `+${mo.spreadLine}`
+        : `${mo.spreadLine}`
+      : null;
 
   const homeWon = isFin && m.homeScore !== null && m.awayScore !== null && m.homeScore > m.awayScore;
   const awayWon = isFin && m.homeScore !== null && m.awayScore !== null && m.awayScore > m.homeScore;
@@ -99,7 +127,12 @@ export function MatchRow({
                 PPD
               </span>
             ) : (
-              <span className="font-semibold text-[var(--ink-secondary)]">{m.kickoffTimeBkk}</span>
+              <span className="inline-flex flex-col items-center font-semibold leading-tight text-[var(--ink-secondary)]">
+                <span>{m.kickoffTimeBkk}</span>
+                {m.isNextDayKickoff ? (
+                  <span className="text-[9px] font-bold text-[var(--accent-hdp)]">+1</span>
+                ) : null}
+              </span>
             )}
           </div>
 
@@ -166,8 +199,24 @@ export function MatchRow({
         </button>
       </div>
 
-      {/* Right: Optional Inline Verdicts (Compact 1X2 / HDP / +EV — nothing shown when skipped) */}
+      {/* Right: Market Odds + Optional Inline Verdicts */}
       <div className="flex flex-wrap items-center gap-1.5 pl-11 sm:shrink-0 sm:justify-end sm:pl-0">
+        {hasSpreadOdds && spreadTxt ? (
+          <span
+            title={lang === "th" ? "ราคาต่อรอง & ค่าน้ำ Decimal" : "Market Handicap & Decimal Odds"}
+            className="font-mono-num hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ink-muted)] md:inline-flex"
+          >
+            AH {spreadTxt} ({mo!.spreadHomeOdds!.toFixed(2)}/{mo!.spreadAwayOdds!.toFixed(2)})
+          </span>
+        ) : has1x2Odds ? (
+          <span
+            title={lang === "th" ? "ราคา 1X2 Decimal" : "1X2 Decimal Odds"}
+            className="font-mono-num hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ink-muted)] md:inline-flex"
+          >
+            {mo!.homeOdds!.toFixed(2)}/{mo!.drawOdds!.toFixed(2)}/{mo!.awayOdds!.toFixed(2)}
+          </span>
+        ) : null}
+
         {showVerdicts && hasAnyPick ? (
           <>
             {v1x2.status === "PICK" ? (
@@ -180,6 +229,11 @@ export function MatchRow({
                 {lang === "th" ? vHdp.labelTh : vHdp.labelEn}
               </span>
             ) : null}
+            {vOu?.status === "PICK" ? (
+              <span className="font-mono-num inline-flex items-center rounded-md border border-[var(--grade-full-win-border)] bg-[var(--grade-full-win-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--grade-full-win)]">
+                {lang === "th" ? vOu.labelTh : vOu.labelEn}
+              </span>
+            ) : null}
             {showValueEv ? (
               <span
                 data-badge="value-ev"
@@ -189,6 +243,10 @@ export function MatchRow({
               </span>
             ) : null}
           </>
+        ) : showVerdicts && awaitingOdds ? (
+          <span className="inline-flex items-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-muted)]">
+            {lang === "th" ? "รอราคาตลาด" : "Awaiting odds"}
+          </span>
         ) : null}
 
         <ChevronRight

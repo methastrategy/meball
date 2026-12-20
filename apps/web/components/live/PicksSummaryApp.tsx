@@ -2,6 +2,7 @@
 
 import { ChevronRight, Database, Lock } from "lucide-react";
 import React, { useMemo, useState } from "react";
+import type { LiveMatchItem } from "@/lib/live/schedule";
 import type { Grade1x2, GradeHdp, GradedPickItem, PicksSummaryResponse } from "@/lib/live/picks";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
@@ -88,7 +89,7 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
   const [viewTab, setViewTab] = useState<ViewTab>("ALL");
   const [marketFilter, setMarketFilter] = useState<MarketFilter>("ALL");
   const [leagueFilter, setLeagueFilter] = useState<string>("ALL");
-  const [selectedPick, setSelectedPick] = useState<GradedPickItem | null>(null);
+  const [selectedPick, setSelectedPick] = useState<LiveMatchItem | null>(null);
 
   const updatedBkk = useMemo(() => {
     try {
@@ -285,7 +286,9 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
           dailySteps={initialData.dailySteps}
           stepHistory={initialData.stepHistory}
           onInspectMatchId={(matchId) => {
-            const found = initialData.picks.find((p) => p.id === matchId);
+            const found =
+              initialData.picks.find((p) => p.id === matchId) ??
+              initialData.stepMatches?.[matchId];
             if (found) setSelectedPick(found);
           }}
         />
@@ -443,7 +446,12 @@ export function PicksSummaryApp({ initialData }: PicksSummaryAppProps) {
                               {lang === "th" ? m.leagueNameTh : m.leagueNameEn}
                             </span>
                             <span>·</span>
-                            <span className="font-mono-num">{m.kickoffTimeBkk}</span>
+                            <span className="font-mono-num">
+                              {m.kickoffTimeBkk}
+                              {m.isNextDayKickoff ? (
+                                <span className="ml-0.5 font-bold text-[var(--accent-hdp)]">+1</span>
+                              ) : null}
+                            </span>
                             {isLive ? (
                               <span className="font-mono-num rounded bg-[var(--accent-live-bg)] px-1.5 py-0.5 font-bold text-[var(--accent-live)]">
                                 {m.minuteDisplay}

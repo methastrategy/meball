@@ -52,7 +52,9 @@ async function handleCronSync(req: NextRequest) {
       totalCaptured += capture.captured;
       totalSkipped += capture.skippedExisting;
       supabaseSynced = supabaseSynced || capture.supabaseSynced;
-      upcomingPool.push(...res.value.matches.filter((match) => match.status === "UPCOMING"));
+      if (offsets[i] === 0) {
+        upcomingPool.push(...res.value.matches.filter((match) => match.status === "UPCOMING"));
+      }
     }
     const closing = await refreshClosingOddsForPendingAsync(res.value);
     closingRefreshed += closing.closingRefreshed;

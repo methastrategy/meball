@@ -3,7 +3,7 @@ import type { PaperLedgerEntry } from "./ledger";
 export interface StepLedgerRecord {
   stepKey: string;
   dateBkk: string;
-  tier: 3 | 4 | 5;
+  tier: 2 | 3 | 4 | 5;
   status: "READY" | "ABSTAIN";
   combinedMultiplier: number | null;
   jointSurvivalProbPct: number | null;
@@ -373,7 +373,7 @@ export async function upsertSupabaseOddsCache(
 interface SupabaseStepRow {
   step_key: string;
   date_bkk: string;
-  tier: 3 | 4 | 5;
+  tier: 2 | 3 | 4 | 5;
   status: "READY" | "ABSTAIN";
   combined_multiplier: number | null;
   joint_survival_prob_pct: number | null;
@@ -430,14 +430,14 @@ export async function upsertSupabaseStepTickets(
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
-  try {
-    const res = await fetch(`${cfg.url}/rest/v1/step_ledger?on_conflict=step_key`, {
+  const postRows = async (subset: StepLedgerRecord[]) =>
+    fetch(`${cfg.url}/rest/v1/step_ledger?on_conflict=step_key`, {
       method: "POST",
       headers: buildHeaders(cfg.key, {
         Prefer: "resolution=merge-duplicates,return=minimal",
       }),
       body: JSON.stringify(
-        records.map((r) => ({
+        subset.map((r) => ({
           step_key: r.stepKey,
           date_bkk: r.dateBkk,
           tier: r.tier,
@@ -453,7 +453,18 @@ export async function upsertSupabaseStepTickets(
       ),
       signal: controller.signal,
     });
-    return res.ok;
+
+  try {
+    const res = await postRows(records);
+    if (res.ok) return true;
+    if (res.status === 400) {
+      const legacy = records.filter((r) => r.tier !== 2);
+      if (legacy.length > 0 && legacy.length < records.length) {
+        const retry = await postRows(legacy);
+        return retry.ok;
+      }
+    }
+    return false;
   } catch {
     return false;
   } finally {

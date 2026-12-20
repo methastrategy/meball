@@ -550,8 +550,12 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
 
   test("11-league expansion includes E1, N1, P1, UECL and 5-hour odds quota cache prevents duplicate fetches", async () => {
     const codes = new Set(LIVE_LEAGUES.map((l) => l.code));
-    expect(LIVE_LEAGUES.length).toBe(11);
-    for (const c of ["EPL", "E1", "LA_LIGA", "SERIE_A", "BUNDESLIGA", "LIGUE_1", "N1", "P1", "UCL", "UEL", "UECL"]) {
+    expect(LIVE_LEAGUES.length).toBe(18);
+    for (const c of [
+      "EPL", "E1", "FA_CUP", "EFL_CUP", "LA_LIGA", "COPA_DEL_REY",
+      "SERIE_A", "BUNDESLIGA", "LIGUE_1", "N1", "P1",
+      "THAI_L1", "J1", "K1", "MLS", "UCL", "UEL", "UECL",
+    ]) {
       expect(codes.has(c)).toBe(true);
     }
 
@@ -657,7 +661,7 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
 
       const daily = buildDailyHandicapSteps(sampleLegs, "2026-12-16");
       expect(daily.step3.status).toBe("READY");
-      expect(captureDailySteps(daily).captured).toBe(3);
+      expect(captureDailySteps(daily).captured).toBe(4);
 
       // Verify 5-color leg grading helper directly
       const testLeg = daily.step3.legs[0];
@@ -679,9 +683,10 @@ test.describe("Resilience, Quota-Cache & Paper-Trading Shadow Ledger", () => {
           awayScore: 0,
         })),
       };
-      expect(reconcileStepTicketsWithSchedule(finishedSchedule).settled).toBe(1);
+      expect(reconcileStepTicketsWithSchedule(finishedSchedule).settled).toBe(2);
       const stepSummary = getStepLedgerSummary();
-      expect(stepSummary.settledTickets).toBe(1);
+      expect(stepSummary.settledTickets).toBe(2);
+      expect(stepSummary.byTier["2"].survived).toBe(1);
       expect(stepSummary.byTier["3"].survived).toBe(1);
       expect(stepSummary.byTier["3"].flatRoiPct).toBeGreaterThan(0);
     } finally {

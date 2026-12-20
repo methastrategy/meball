@@ -64,22 +64,34 @@ export function HandicapStepCard({
   onInspectMatchId,
 }: HandicapStepCardProps) {
   const { lang, t } = useAppPreferences();
-  const [activeTier, setActiveTier] = useState<3 | 4 | 5>(3);
+  const [stepMode, setStepMode] = useState<"HANDICAP" | "MIXED">("HANDICAP");
+  const [activeTier, setActiveTier] = useState<2 | 3 | 4 | 5>(3);
   const [copied, setCopied] = useState(false);
 
+  const activeSuite = stepMode === "MIXED" ? dailySteps.mixedSteps : dailySteps;
   const ticket: HandicapStepTicket =
-    activeTier === 3
-      ? dailySteps.step3
-      : activeTier === 4
-        ? dailySteps.step4
-        : dailySteps.step5;
+    activeTier === 2
+      ? activeSuite.step2
+      : activeTier === 3
+        ? activeSuite.step3
+        : activeTier === 4
+          ? activeSuite.step4
+          : activeSuite.step5;
 
   function handleCopyTicket() {
     if (ticket.status !== "READY" || ticket.legs.length === 0) return;
+    const modeLabel =
+      stepMode === "MIXED"
+        ? lang === "th"
+          ? "ผสมทุกตลาด"
+          : "Mixed Markets"
+        : lang === "th"
+          ? "เฉพาะ Handicap"
+          : "Handicap Only";
     const header =
       lang === "th"
-        ? `meBall สเต็ป ${ticket.tier} (เฉพาะ Handicap · ${dailySteps.dateBkk})`
-        : `meBall Step ${ticket.tier} (Handicap Only · ${dailySteps.dateBkk})`;
+        ? `meBall สเต็ป ${ticket.tier} (${modeLabel} · ${dailySteps.dateBkk})`
+        : `meBall Step ${ticket.tier} (${modeLabel} · ${dailySteps.dateBkk})`;
     const lines = ticket.legs.map(
       (leg, idx) =>
         `${idx + 1}. ${leg.homeName} vs ${leg.awayName} -> ${leg.pickLabel} (@${leg.odds.toFixed(2)} | ไม่แพ้เต็ม ${leg.nonLossProbPct}%)`
@@ -108,26 +120,57 @@ export function HandicapStepCard({
           <div className="flex flex-wrap items-center gap-2">
             <Layers className="h-4 w-4 shrink-0 text-[var(--accent-hdp)]" />
             <h2 className="font-display text-sm font-bold text-[var(--ink-primary)] sm:text-base">
-              {t("จัดสเต็ปแฮนดิแคปวันนี้ (Step 3 / 4 / 5)", "Daily Handicap Step Builder (3 / 4 / 5)")}
+              {t("จัดสเต็ปวันนี้ (Step 2 / 3 / 4 / 5)", "Daily Step Builder (2 / 3 / 4 / 5)")}
             </h2>
             <span className="rounded border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-hdp)]">
-              {t("เฉพาะราคาต่อ/รอง", "HANDICAP ONLY")}
+              {stepMode === "MIXED"
+                ? t("ผสม AH · 1X2 · สูง/ต่ำ", "MIXED MARKETS")
+                : t("เฉพาะราคาต่อ/รอง", "HANDICAP ONLY")}
             </span>
           </div>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
             {t(
-              "คัดเฉพาะคู่ที่ยังไม่เตะด้วยสูตร Step-Survival (ลดความเสี่ยงเสียเต็มจากสเต็ปแตก)",
-              "Ranks upcoming fixtures by Step-Survival score to minimize full-loss accumulator bust risk."
+              "คัดเฉพาะคู่ที่มีราคาตลาดจริงและยังไม่เตะ ด้วยสูตร Step-Survival (ลดความเสี่ยงสเต็ปแตก)",
+              "Ranks upcoming real-odds fixtures by Step-Survival score to minimize accumulator bust risk."
             )}
           </p>
+
+          {/* Market Mode Switch */}
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label={t("โหมดตลาดสเต็ป", "Step market mode")}>
+            <button
+              type="button"
+              aria-pressed={stepMode === "HANDICAP"}
+              onClick={() => setStepMode("HANDICAP")}
+              className={`touch-target rounded-lg px-3 text-xs font-semibold transition-colors duration-150 ${
+                stepMode === "HANDICAP"
+                  ? "border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
+                  : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:text-[var(--ink-primary)]"
+              }`}
+            >
+              {t("เฉพาะต่อ/รอง (HDP)", "Handicap Only")}
+            </button>
+            <button
+              type="button"
+              aria-pressed={stepMode === "MIXED"}
+              onClick={() => setStepMode("MIXED")}
+              className={`touch-target rounded-lg px-3 text-xs font-semibold transition-colors duration-150 ${
+                stepMode === "MIXED"
+                  ? "border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] text-[var(--accent-pick)]"
+                  : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:text-[var(--ink-primary)]"
+              }`}
+            >
+              {t("ผสมทุกตลาด (AH · 1X2 · สูง/ต่ำ)", "Mixed (AH · 1X2 · O/U)")}
+            </button>
+          </div>
         </div>
 
-        {/* 3 / 4 / 5 Tier Tabs */}
+        {/* 2 / 3 / 4 / 5 Tier Tabs */}
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Step tiers">
           {([
-            { tier: 3 as const, ticket: dailySteps.step3, th: "สเต็ป 3", en: "Step 3" },
-            { tier: 4 as const, ticket: dailySteps.step4, th: "สเต็ป 4", en: "Step 4" },
-            { tier: 5 as const, ticket: dailySteps.step5, th: "สเต็ป 5", en: "Step 5" },
+            { tier: 2 as const, ticket: activeSuite.step2, th: "สเต็ป 2", en: "Step 2" },
+            { tier: 3 as const, ticket: activeSuite.step3, th: "สเต็ป 3", en: "Step 3" },
+            { tier: 4 as const, ticket: activeSuite.step4, th: "สเต็ป 4", en: "Step 4" },
+            { tier: 5 as const, ticket: activeSuite.step5, th: "สเต็ป 5", en: "Step 5" },
           ]).map((item) => {
             const selected = activeTier === item.tier;
             return (
@@ -180,7 +223,7 @@ export function HandicapStepCard({
             {t("คู่ผ่านเกณฑ์วันนี้", "Qualified Pool")}
           </p>
           <p className="font-mono-num mt-1 text-base font-bold text-[var(--ink-primary)] sm:text-lg">
-            {dailySteps.qualifiedCount}{" "}
+            {activeSuite.qualifiedCount}{" "}
             <span className="text-xs font-normal text-[var(--ink-muted)]">{t("คู่", "legs")}</span>
           </p>
         </div>
@@ -217,12 +260,18 @@ export function HandicapStepCard({
                     <span className="font-mono-num font-bold text-[var(--accent-hdp)]">
                       #{idx + 1}
                     </span>
+                    <span className="font-mono-num rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--ink-secondary)]">
+                      {leg.market ?? "HDP"}
+                    </span>
                     <span className="font-semibold text-[var(--accent-pick)]">
                       {lang === "th" ? leg.leagueNameTh : leg.leagueNameEn}
                     </span>
                     <span>·</span>
                     <span className="font-mono-num">
                       {leg.dateBkk} {leg.kickoffTimeBkk}
+                      {leg.isNextDayKickoff ? (
+                        <span className="ml-0.5 font-bold text-[var(--accent-hdp)]">+1</span>
+                      ) : null}
                     </span>
                   </div>
                   <p className="mt-0.5 truncate text-xs font-semibold text-[var(--ink-primary)] sm:text-sm">
@@ -253,7 +302,6 @@ export function HandicapStepCard({
                   </span>
                   <span className="font-mono-num rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
                     @{leg.odds.toFixed(2)}
-                    {leg.isEstimatedOdds ? "*" : ""}
                   </span>
                 </div>
               </button>
@@ -263,8 +311,8 @@ export function HandicapStepCard({
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
             <span>
               {t(
-                "* ราคาคูณ 1.90 โดยประมาณเมื่อ API ยังไม่ส่งราคาน้ำแฮนดิแคปจริง",
-                "* 1.90 estimated fair odds shown when live spread price is unavailable."
+                "คัดเฉพาะคู่ที่มีราคาตลาดจริงเท่านั้น (งดใช้ราคาสมมติ)",
+                "Strict real market odds only (no estimated lines or odds)."
               )}
             </span>
             <button
@@ -293,7 +341,7 @@ export function HandicapStepCard({
             <div className="flex items-center gap-2">
               <History className="h-4 w-4 text-[var(--accent-hdp)]" />
               <h3 className="font-display text-xs font-bold text-[var(--ink-primary)] sm:text-sm">
-                {t("ประวัติผลงานสเต็ป 3 / 4 / 5 ย้อนหลัง", "Step 3 / 4 / 5 Track Record")}
+                {t("ประวัติผลงานสเต็ป 2 / 3 / 4 / 5 ย้อนหลัง", "Step 2 / 3 / 4 / 5 Track Record")}
               </h3>
             </div>
             <span className="font-mono-num text-[11px] text-[var(--ink-muted)]">
@@ -305,8 +353,13 @@ export function HandicapStepCard({
           </div>
 
           {/* Per-Tier Survival & ROI Summary */}
-          <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {([stepHistory.byTier["3"], stepHistory.byTier["4"], stepHistory.byTier["5"]]).map(
+          <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {([
+              stepHistory.byTier["2"],
+              stepHistory.byTier["3"],
+              stepHistory.byTier["4"],
+              stepHistory.byTier["5"],
+            ]).map(
               (tierStat) => (
                 <div
                   key={tierStat.tier}

@@ -26,6 +26,42 @@ export interface SimpleVerdictHandicap {
   labelEn: string;
 }
 
+export interface SimpleVerdictOverUnder {
+  status: VerdictStatus;
+  side?: "OVER_2_5" | "UNDER_2_5";
+  labelTh: string;
+  labelEn: string;
+}
+
+export interface OverUnderQuantSummary {
+  line: 2.5;
+  side: "OVER_2_5" | "UNDER_2_5";
+  odds: number | null;
+  modelProb: number;
+  marketProb: number | null;
+  evPct: number | null;
+}
+
+export interface DecisionReason {
+  code: string;
+  labelTh: string;
+  labelEn: string;
+  tone: "POSITIVE" | "NEUTRAL" | "WARNING";
+}
+
+export interface KellySuggestion {
+  market: "HDP" | "1X2" | "OU";
+  pickLabelTh: string;
+  pickLabelEn: string;
+  decimalOdds: number;
+  modelProb: number;
+  evPct: number;
+  quarterKellyPct: number;
+  suggestedUnits: number;
+}
+
+export type MarketStatus = "FULL_MARKET" | "PARTIAL_MARKET" | "AWAITING_ODDS";
+
 export interface ValueEdgeSummary {
   bestSide: "HOME" | "DRAW" | "AWAY" | null;
   modelProb: number | null;
@@ -67,13 +103,18 @@ export interface MatchVerdictQuant {
   scoreMatrix6x6: number[][] | null;
   valueEdge: ValueEdgeSummary | null;
   handicapQuant?: HandicapQuantSummary | null;
+  overUnderQuant?: OverUnderQuantSummary | null;
 }
 
 export interface MatchVerdict {
   verdict1x2: SimpleVerdict1x2;
   verdictHandicap: SimpleVerdictHandicap;
+  verdictOverUnder?: SimpleVerdictOverUnder;
   isRecommended: boolean;
   pickTag: PickTag;
+  marketStatus?: MarketStatus;
+  decisionReasons?: DecisionReason[];
+  kellySuggestion?: KellySuggestion | null;
   quant: MatchVerdictQuant;
 }
 
@@ -104,6 +145,11 @@ export interface VerdictInput {
   spreadLine?: number | null;
   spreadHomeOdds?: number | null;
   spreadAwayOdds?: number | null;
+  totalLine?: number | null;
+  over25Odds?: number | null;
+  under25Odds?: number | null;
+  restDays?: { home: number; away: number };
+  steamHomeHdpPct?: number;
   asOfUtc?: string | null;
 }
 
@@ -111,11 +157,18 @@ export const LEAGUE_RHO_DEFAULTS: Record<string, number> = {
   SERIE_A: -0.07,
   EPL: -0.05,
   E1: -0.055,
+  FA_CUP: -0.055,
+  EFL_CUP: -0.055,
   BUNDESLIGA: -0.04,
   LA_LIGA: -0.055,
+  COPA_DEL_REY: -0.055,
   LIGUE_1: -0.06,
   N1: -0.05,
   P1: -0.055,
+  THAI_L1: -0.05,
+  J1: -0.045,
+  K1: -0.05,
+  MLS: -0.04,
   UCL: -0.055,
   UEL: -0.055,
   UECL: -0.055,
@@ -448,9 +501,20 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
   if (!hasOdds && !hasElo) {
     return {
       verdict1x2: { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" },
-      verdictHandicap: { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" },
+      verdictHandicap: { status: "SKIP", labelTh: "รอราคาตลาด", labelEn: "Awaiting Odds" },
+      verdictOverUnder: { status: "SKIP", labelTh: "รอราคาตลาด", labelEn: "Awaiting Odds" },
       isRecommended: false,
       pickTag: null,
+      marketStatus: "AWAITING_ODDS",
+      decisionReasons: [
+        {
+          code: "ABSTAIN_NO_DATA",
+          labelTh: "ยังไม่มีทั้งค่าพลัง Elo และราคาตลาดจาก API (งดออกทรรศนะ)",
+          labelEn: "Neither Elo priors nor market odds available (Abstained)",
+          tone: "WARNING",
+        },
+      ],
+      kellySuggestion: null,
       quant: {
         dataSource: "ABSTAIN",
         calibrated: false,
@@ -465,6 +529,8 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
         fairAhiLine: null,
         scoreMatrix6x6: null,
         valueEdge: null,
+        handicapQuant: null,
+        overUnderQuant: null,
       },
     };
   }
@@ -866,39 +932,31 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
     };
   }
 
-  let bestAh: HandicapQuantSummary;
-  if (hasMarketLine) {
+  let bestAh: HandicapQuantSummary | null = null;
+  if (hasMarketLine && hasSpreadOdds) {
     const hCand = evaluateAhSide(
       "HOME",
       baseLine,
       input.spreadHomeOdds ?? null,
-      hasSpreadOdds ? mktAhHome : null
+      mktAhHome
     );
     const aCand = evaluateAhSide(
       "AWAY",
       -baseLine,
       input.spreadAwayOdds ?? null,
-      hasSpreadOdds ? mktAhAway : null
+      mktAhAway
     );
     bestAh = hCand.stepScore >= aCand.stepScore ? hCand : aCand;
-  } else {
-    // Evaluate protective quarter-lines around fairAhiLine when market spread is absent
-    const candidateBaseLines = Array.from(
-      new Set([baseLine, Math.round((baseLine - 0.25) * 4) / 4, Math.round((baseLine + 0.25) * 4) / 4])
-    );
-    const cands: HandicapQuantSummary[] = [];
-    for (const ln of candidateBaseLines) {
-      cands.push(evaluateAhSide("HOME", ln, null, null));
-      cands.push(evaluateAhSide("AWAY", -ln, null, null));
-    }
-    cands.sort((a, b) => b.stepScore - a.stepScore);
-    bestAh = cands[0];
   }
 
-  let verdictHandicap: SimpleVerdictHandicap = { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" };
+  let verdictHandicap: SimpleVerdictHandicap =
+    hasMarketLine && hasSpreadOdds
+      ? { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" }
+      : { status: "SKIP", labelTh: "รอราคาตลาด", labelEn: "Awaiting Odds" };
   if (
-    bestAh.effectiveWinProb >= 0.54 ||
-    (bestAh.nonLossProb >= 0.64 && bestAh.effectiveWinProb >= 0.52)
+    bestAh &&
+    (bestAh.effectiveWinProb >= 0.54 ||
+      (bestAh.nonLossProb >= 0.64 && bestAh.effectiveWinProb >= 0.52))
   ) {
     const teamShort = bestAh.side === "HOME" ? input.homeShort : input.awayShort;
     const lineTxt = formatLine(bestAh.line);
@@ -910,6 +968,195 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       labelEn: `${teamShort} ${lineTxt}`,
     };
   }
+
+  // Over/Under 2.5 Verdict (strictly requires real O/U 2.5 market odds)
+  const hasOuOdds =
+    typeof input.over25Odds === "number" &&
+    input.over25Odds > 1.01 &&
+    typeof input.under25Odds === "number" &&
+    input.under25Odds > 1.01;
+  let overUnderQuant: OverUnderQuantSummary | null = null;
+  let verdictOverUnder: SimpleVerdictOverUnder = hasOuOdds
+    ? { status: "SKIP", labelTh: "ไม่น่าเล่น", labelEn: "Skip" }
+    : { status: "SKIP", labelTh: "รอราคาตลาด", labelEn: "Awaiting Odds" };
+
+  if (hasOuOdds && input.over25Odds && input.under25Odds) {
+    const pOver = Math.min(1, Math.max(0, over25Prob));
+    const pUnder = 1.0 - pOver;
+    const io = 1.0 / input.over25Odds;
+    const iu = 1.0 / input.under25Odds;
+    const mktOver = io / (io + iu);
+    const mktUnder = iu / (io + iu);
+    const evOver = round2((pOver * input.over25Odds - 1.0) * 100);
+    const evUnder = round2((pUnder * input.under25Odds - 1.0) * 100);
+    const pickOver = evOver >= evUnder;
+    overUnderQuant = {
+      line: 2.5,
+      side: pickOver ? "OVER_2_5" : "UNDER_2_5",
+      odds: round2(pickOver ? input.over25Odds : input.under25Odds),
+      modelProb: round6(pickOver ? pOver : pUnder),
+      marketProb: round6(pickOver ? mktOver : mktUnder),
+      evPct: pickOver ? evOver : evUnder,
+    };
+    const isOuQualified =
+      (overUnderQuant.modelProb >= 0.60 && (overUnderQuant.evPct ?? -100) >= 0) ||
+      ((overUnderQuant.evPct ?? -100) >= 3.0 && overUnderQuant.modelProb >= 0.52);
+    if (isOuQualified) {
+      verdictOverUnder = {
+        status: "PICK",
+        side: overUnderQuant.side,
+        labelTh: overUnderQuant.side === "OVER_2_5" ? "สูง 2.5" : "ต่ำ 2.5",
+        labelEn: overUnderQuant.side === "OVER_2_5" ? "Over 2.5" : "Under 2.5",
+      };
+    }
+  }
+
+  const marketStatus: MarketStatus =
+    hasOdds && hasSpreadOdds && hasOuOdds
+      ? "FULL_MARKET"
+      : hasOdds || hasSpreadOdds || hasOuOdds
+        ? "PARTIAL_MARKET"
+        : "AWAITING_ODDS";
+
+  const decisionReasons: DecisionReason[] = [];
+  if (!hasSpreadOdds) {
+    decisionReasons.push({
+      code: "NO_HDP_ODDS",
+      labelTh: "ยังไม่มีราคาต่อรองจริงจากตลาด (งดออกทรรศนะ HDP และงดจัดสเต็ป)",
+      labelEn: "No live Handicap market odds (HDP & Step skipped)",
+      tone: "WARNING",
+    });
+  }
+  if (hasElo && hElo !== null && aElo !== null && Math.abs(hElo - aElo) >= 75) {
+    const fav = hElo > aElo ? input.homeShort : input.awayShort;
+    const diff = Math.round(Math.abs(hElo - aElo));
+    decisionReasons.push({
+      code: "ELO_GAP",
+      labelTh: `ค่าพลัง Elo ของ ${fav} เหนือกว่า +${diff} แต้ม`,
+      labelEn: `${fav} holds +${diff} Elo advantage`,
+      tone: "POSITIVE",
+    });
+  }
+  if (valueEdge?.isPositiveEv && valueEdge.evPct !== null && valueEdge.modelProb !== null && valueEdge.marketProb !== null) {
+    decisionReasons.push({
+      code: "POSITIVE_EV",
+      labelTh: `ราคาตลาดจ่ายคุ้มค่า +EV ${valueEdge.evPct.toFixed(1)}% (โมเดล ${(valueEdge.modelProb * 100).toFixed(1)}% vs ตลาด ${(valueEdge.marketProb * 100).toFixed(1)}%)`,
+      labelEn: `+EV ${valueEdge.evPct.toFixed(1)}% edge (Model ${(valueEdge.modelProb * 100).toFixed(1)}% vs Market ${(valueEdge.marketProb * 100).toFixed(1)}%)`,
+      tone: "POSITIVE",
+    });
+  }
+  const totalLam = lamH + lamA;
+  if (totalLam >= 2.85) {
+    decisionReasons.push({
+      code: "HIGH_XG",
+      labelTh: `คาดการณ์ประตูรวมสูง (${totalLam.toFixed(2)} ประตู · โอกาสสูง 2.5 ${(over25Prob * 100).toFixed(0)}%)`,
+      labelEn: `High expected goals (${totalLam.toFixed(2)} · Over 2.5 ${(over25Prob * 100).toFixed(0)}%)`,
+      tone: "NEUTRAL",
+    });
+  } else if (totalLam <= 2.15) {
+    decisionReasons.push({
+      code: "LOW_XG",
+      labelTh: `แนวโน้มเกมรัดกุม (${totalLam.toFixed(2)} ประตู · โอกาสต่ำ 2.5 ${((1 - over25Prob) * 100).toFixed(0)}%)`,
+      labelEn: `Tight scoring profile (${totalLam.toFixed(2)} · Under 2.5 ${((1 - over25Prob) * 100).toFixed(0)}%)`,
+      tone: "NEUTRAL",
+    });
+  }
+  if (input.restDays && Math.abs(input.restDays.home - input.restDays.away) >= 2) {
+    const fresher = input.restDays.home > input.restDays.away ? input.homeShort : input.awayShort;
+    decisionReasons.push({
+      code: "REST_ADVANTAGE",
+      labelTh: `${fresher} ได้พักมากกว่า (${input.restDays.home} vs ${input.restDays.away} วัน)`,
+      labelEn: `${fresher} has rest advantage (${input.restDays.home} vs ${input.restDays.away} days)`,
+      tone: "POSITIVE",
+    });
+  }
+  if (typeof input.steamHomeHdpPct === "number" && Math.abs(input.steamHomeHdpPct) >= 2.0) {
+    decisionReasons.push({
+      code: "MARKET_STEAM",
+      labelTh: `ราคาต่อรองไหล ${input.steamHomeHdpPct > 0 ? "+" : ""}${input.steamHomeHdpPct.toFixed(1)}% เทียบราคาเปิด`,
+      labelEn: `Handicap steam ${input.steamHomeHdpPct > 0 ? "+" : ""}${input.steamHomeHdpPct.toFixed(1)}pp vs open`,
+      tone: "NEUTRAL",
+    });
+  }
+
+  // Quarter-Kelly Stake Suggestion (strictly from real decimal odds)
+  const kellyCandidates: KellySuggestion[] = [];
+  const pushKelly = (
+    market: "HDP" | "1X2" | "OU",
+    pickLabelTh: string,
+    pickLabelEn: string,
+    decimalOdds: number | null | undefined,
+    modelProb: number,
+    evPct: number | null
+  ) => {
+    if (typeof decimalOdds !== "number" || decimalOdds <= 1.01) return;
+    const ev = evPct ?? round2((modelProb * decimalOdds - 1.0) * 100);
+    const rawKelly = Math.max(0, (ev / 100) / (decimalOdds - 1.0));
+    const quarterKellyPct = Math.min(5.0, round2(rawKelly * 0.25 * 100));
+    const suggestedUnits =
+      quarterKellyPct > 0 ? Math.max(0.5, Math.min(5.0, round2(quarterKellyPct))) : 0.5;
+    kellyCandidates.push({
+      market,
+      pickLabelTh,
+      pickLabelEn,
+      decimalOdds: round2(decimalOdds),
+      modelProb: round6(modelProb),
+      evPct: ev,
+      quarterKellyPct,
+      suggestedUnits,
+    });
+  };
+
+  if (verdictHandicap.status === "PICK" && bestAh && bestAh.odds) {
+    pushKelly(
+      "HDP",
+      verdictHandicap.labelTh,
+      verdictHandicap.labelEn,
+      bestAh.odds,
+      bestAh.effectiveWinProb,
+      bestAh.evPct
+    );
+  }
+  if (verdict1x2.status === "PICK" && hasOdds) {
+    const odds1x2 =
+      verdict1x2.side === "HOME"
+        ? input.homeOdds
+        : verdict1x2.side === "AWAY"
+          ? input.awayOdds
+          : verdict1x2.side === "DRAW"
+            ? input.drawOdds
+            : null;
+    const prob1x2 =
+      verdict1x2.side === "HOME" ? pH : verdict1x2.side === "AWAY" ? pA : pD;
+    pushKelly("1X2", verdict1x2.labelTh, verdict1x2.labelEn, odds1x2, prob1x2, null);
+  } else if (valueEdge?.isPositiveEv && valueEdge.bestSide && valueEdge.decimalOdds && valueEdge.modelProb) {
+    const sideLabelTh =
+      valueEdge.bestSide === "HOME"
+        ? `1 ${input.homeShort}`
+        : valueEdge.bestSide === "AWAY"
+          ? `2 ${input.awayShort}`
+          : "X เสมอ";
+    const sideLabelEn =
+      valueEdge.bestSide === "HOME"
+        ? `1 ${input.homeShort}`
+        : valueEdge.bestSide === "AWAY"
+          ? `2 ${input.awayShort}`
+          : "X Draw";
+    pushKelly("1X2", sideLabelTh, sideLabelEn, valueEdge.decimalOdds, valueEdge.modelProb, valueEdge.evPct);
+  }
+  if (verdictOverUnder.status === "PICK" && overUnderQuant && overUnderQuant.odds) {
+    pushKelly(
+      "OU",
+      verdictOverUnder.labelTh,
+      verdictOverUnder.labelEn,
+      overUnderQuant.odds,
+      overUnderQuant.modelProb,
+      overUnderQuant.evPct
+    );
+  }
+
+  kellyCandidates.sort((a, b) => b.evPct - a.evPct || b.modelProb - a.modelProb);
+  const kellySuggestion = kellyCandidates[0] ?? null;
 
   const isHighHit =
     (verdict1x2.side === "HOME" && pH >= 0.7) ||
@@ -923,8 +1170,15 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
   return {
     verdict1x2,
     verdictHandicap,
-    isRecommended: verdict1x2.status === "PICK" || verdictHandicap.status === "PICK",
+    verdictOverUnder,
+    isRecommended:
+      verdict1x2.status === "PICK" ||
+      verdictHandicap.status === "PICK" ||
+      verdictOverUnder.status === "PICK",
     pickTag,
+    marketStatus,
+    decisionReasons,
+    kellySuggestion,
     quant: {
       dataSource,
       calibrated,
@@ -940,6 +1194,7 @@ export function computeSilentVerdict(input: VerdictInput): MatchVerdict {
       scoreMatrix6x6,
       valueEdge,
       handicapQuant: bestAh,
+      overUnderQuant,
     },
   };
 }

@@ -7,9 +7,9 @@ import {
 import { getBangkokDateString, getLiveScheduleForDate, type LiveMatchItem } from "./schedule";
 import { buildDailyHandicapSteps, type DailyHandicapStepsResponse } from "./stepBuilder";
 import {
-  captureDailySteps,
+  captureDailyStepsAsync,
   getStepLedgerSummaryAsync,
-  reconcileStepTicketsWithSchedule,
+  reconcileStepTicketsWithScheduleAsync,
   type StepLedgerSummary,
 } from "./stepLedger";
 
@@ -51,6 +51,7 @@ export interface PicksSummaryResponse {
   };
   dailySteps: DailyHandicapStepsResponse;
   stepHistory: StepLedgerSummary;
+  stepMatches: Record<string, LiveMatchItem>;
   picks: GradedPickItem[];
 }
 
@@ -90,12 +91,19 @@ function formatLeagueMeta(leagueCode: string): { en: string; th: string } {
   const map: Record<string, { en: string; th: string }> = {
     EPL: { en: "Premier League", th: "พรีเมียร์ลีก" },
     E1: { en: "EFL Championship", th: "แชมเปียนชิพ อังกฤษ" },
+    FA_CUP: { en: "FA Cup", th: "เอฟเอ คัพ" },
+    EFL_CUP: { en: "EFL Cup", th: "คาราบาว คัพ" },
     LA_LIGA: { en: "La Liga", th: "ลาลีกา" },
+    COPA_DEL_REY: { en: "Copa del Rey", th: "โกปา เดล เรย์" },
     BUNDESLIGA: { en: "Bundesliga", th: "บุนเดสลีกา" },
     SERIE_A: { en: "Serie A", th: "เซเรีย อา" },
     LIGUE_1: { en: "Ligue 1", th: "ลีกเอิง" },
     N1: { en: "Eredivisie", th: "เอเรดิวิซี ฮอลแลนด์" },
     P1: { en: "Primeira Liga", th: "ปรีไมรา ลีกา โปรตุเกส" },
+    THAI_L1: { en: "Thai League 1", th: "ไทยลีก 1" },
+    J1: { en: "J1 League", th: "เจลีก 1" },
+    K1: { en: "K League 1", th: "เคลีก 1" },
+    MLS: { en: "MLS", th: "เมเจอร์ลีก ซอคเกอร์" },
     UCL: { en: "Champions League", th: "แชมเปียนส์ลีก" },
     UEL: { en: "Europa League", th: "ยูโรปาลีก" },
     UECL: { en: "Conference League", th: "ยูโรปา คอนเฟอเรนซ์ ลีก" },
@@ -310,27 +318,48 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
   const nonPushHdp = fw + hw + hl + fl;
   const settledHdp = nonPushHdp + push;
 
-  // Build Daily Handicap Step 3/4/5 from today's + next-day upcoming fixtures
-  const tomorrowDate = getBangkokDateString(1);
+  // Build Daily Steps (2/3/4/5 + Mixed) strictly from todayDate's Thai-matchday (08:00-07:59 BKK) upcoming fixtures
   const upcomingPool: LiveMatchItem[] = [];
+  const matchById = new Map<string, LiveMatchItem>();
   for (const res of settled) {
     if (res.status !== "fulfilled") continue;
-    if (res.value.date !== todayDate && res.value.date !== tomorrowDate) continue;
+    for (const m of res.value.matches) {
+      if (!matchById.has(m.id)) matchById.set(m.id, m);
+    }
+    if (res.value.date !== todayDate) continue;
     for (const m of res.value.matches) {
       if (m.status === "UPCOMING") upcomingPool.push(m);
     }
   }
   const dailySteps = buildDailyHandicapSteps(upcomingPool, todayDate);
 
+  const stepMatches: Record<string, LiveMatchItem> = {};
+  const allTickets = [
+    dailySteps.step2,
+    dailySteps.step3,
+    dailySteps.step4,
+    dailySteps.step5,
+    dailySteps.mixedSteps.step2,
+    dailySteps.mixedSteps.step3,
+    dailySteps.mixedSteps.step4,
+    dailySteps.mixedSteps.step5,
+  ];
+  for (const t of allTickets) {
+    for (const leg of t.legs) {
+      const found = matchById.get(leg.matchId);
+      if (found) stepMatches[leg.matchId] = found;
+    }
+  }
+
   try {
-    captureDailySteps(dailySteps);
+    await captureDailyStepsAsync(dailySteps);
     for (const res of settled) {
       if (res.status === "fulfilled") {
-        reconcileStepTicketsWithSchedule(res.value);
+        await reconcileStepTicketsWithScheduleAsync(res.value);
       }
     }
   } catch {
-    // Never block /picks rendering if step ledger disk write is unavailable
+    // Never block /picks rendering if step ledger disk/DB write is unavailable
   }
   const stepHistory = await getStepLedgerSummaryAsync();
 
@@ -361,6 +390,7 @@ export async function getPicksSummary(): Promise<PicksSummaryResponse> {
     },
     dailySteps,
     stepHistory,
+    stepMatches,
     picks,
   };
 }

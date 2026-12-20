@@ -21,7 +21,7 @@ function resolveCacheDir(): string {
 
 function getCacheFilePath(dateBkk: string): string | null {
   if (!DATE_REGEX.test(dateBkk)) return null;
-  return path.join(resolveCacheDir(), `schedule-${dateBkk}.json`);
+  return path.join(resolveCacheDir(), `schedule-v2-${dateBkk}.json`);
 }
 
 export function isEligibleSettledSchedule(

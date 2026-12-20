@@ -128,7 +128,17 @@ export function DateRollerStrip({
       </div>
 
       {/* Date Picker & Quick Reset */}
-      <div className="flex shrink-0 items-center justify-end gap-1.5 border-t border-[var(--border-hairline)] pt-2 sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0">
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 border-t border-[var(--border-hairline)] pt-2 sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0">
+        <span
+          title={
+            lang === "th"
+              ? "วันฟุตบอลไทยนับ 08:00 น. ถึง 07:59 น. ของวันถัดไป"
+              : "Thai football day runs 08:00 to 07:59 BKK next day"
+          }
+          className="font-mono-num hidden rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 text-[10px] font-medium text-[var(--ink-muted)] md:inline-block"
+        >
+          {lang === "th" ? "ตัดรอบ 08:00 น." : "08:00 BKK"}
+        </span>
         {isNotToday ? (
           <button
             type="button"
