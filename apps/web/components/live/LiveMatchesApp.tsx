@@ -1,13 +1,14 @@
 "use client";
 
 import { RefreshCw, Search, Star, X } from "lucide-react";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LiveMatchItem, LiveScheduleResponse } from "@/lib/live/schedule";
 import type { DailyHandicapStepsResponse } from "@/lib/live/stepBuilder";
 import type { StepLedgerSummary } from "@/lib/live/stepLedger";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppShell } from "./AppShell";
 import { DateRollerStrip } from "./DateRollerStrip";
+import { LoadingOverlay } from "./LoadingOverlay";
 import { MatchdayTable } from "./MatchdayTable";
 import { MatchInspectorPanel } from "./MatchInspectorPanel";
 import { QuickSearchModal } from "./QuickSearchModal";
@@ -60,25 +61,40 @@ export function LiveMatchesApp({
   const [collapsedLeagues, setCollapsedLeagues] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const dateCacheRef = useRef<Map<string, LiveScheduleResponse>>(
+    new Map([[initialData.date, initialData]])
+  );
 
-  const fetchDate = useCallback(async (targetDate: string, force = false) => {
+  const fetchDate = useCallback(async (targetDate: string, force = false, silent = false) => {
     setSelectedDate(targetDate);
-    setLoading(true);
     setErrorMsg(null);
+
+    if (!force && !silent) {
+      const cached = dateCacheRef.current.get(targetDate);
+      if (cached) {
+        setData(cached);
+        setLoading(false);
+        return;
+      }
+    }
+
+    if (!silent) setLoading(true);
     try {
       const qs = new URLSearchParams({ date: targetDate });
       if (force) qs.set("force", "1");
       const res = await fetch(`/api/v1/live/matches?${qs.toString()}`);
       const json = await res.json();
       if (!res.ok || json.error) {
-        setErrorMsg(json.error?.message ?? "Unable to load matches");
+        if (!silent) setErrorMsg(json.error?.message ?? "Unable to load matches");
       } else {
-        setData(json as LiveScheduleResponse);
+        const payload = json as LiveScheduleResponse;
+        dateCacheRef.current.set(targetDate, payload);
+        setData(payload);
       }
     } catch {
-      setErrorMsg("Network error");
+      if (!silent) setErrorMsg("Network error");
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
@@ -99,7 +115,7 @@ export function LiveMatchesApp({
     if (selectedDate !== initialDates.today) return;
     if (data.counts.live === 0 && data.counts.upcoming === 0) return;
     const timer = setInterval(() => {
-      void fetchDate(selectedDate);
+      void fetchDate(selectedDate, true, true);
     }, 60_000);
     return () => clearInterval(timer);
   }, [selectedDate, initialDates.today, data.counts.live, data.counts.upcoming, fetchDate]);
@@ -529,6 +545,14 @@ export function LiveMatchesApp({
         lang={lang}
         onClose={() => setQuickSearchOpen(false)}
         onSelectMatch={handleSelectMatch}
+      />
+
+      {/* Centered Loading Spinner Overlay for uncached date switches & force refresh */}
+      <LoadingOverlay
+        visible={loading}
+        lang={lang}
+        labelTh="กำลังโหลดตารางบอล..."
+        labelEn="Loading fixtures..."
       />
     </AppShell>
   );

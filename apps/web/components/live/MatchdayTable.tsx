@@ -171,7 +171,7 @@ function renderVerdictBadges(m: LiveMatchItem, lang: "th" | "en", showVerdicts: 
   );
 }
 
-export function MatchdayTable({
+export const MatchdayTable = React.memo(function MatchdayTable({
   groups,
   lang,
   isPinned,
@@ -522,4 +522,4 @@ export function MatchdayTable({
       })}
     </div>
   );
-}
+});

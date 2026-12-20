@@ -2,8 +2,10 @@
 
 import { BarChart3, CalendarDays, Moon, Search, Sun, Trophy } from "lucide-react";
 import Link from "next/link";
-import React from "react";
+import { usePathname } from "next/navigation";
+import React, { useEffect, useState } from "react";
 import { useAppPreferences } from "./AppPreferencesProvider";
+import { LoadingOverlay } from "./LoadingOverlay";
 
 interface AppShellProps {
   activeTab: "matches" | "picks" | "research";
@@ -21,6 +23,30 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const { lang, toggleLang, t, theme, toggleTheme } = useAppPreferences();
+  const pathname = usePathname();
+  const [isNavigating, setIsNavigating] = useState(false);
+
+  useEffect(() => {
+    setIsNavigating(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onPageShow = () => setIsNavigating(false);
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
+  useEffect(() => {
+    if (!isNavigating) return;
+    const timer = setTimeout(() => setIsNavigating(false), 8000);
+    return () => clearTimeout(timer);
+  }, [isNavigating]);
+
+  const handleNavClick = (targetHref: string) => {
+    if (pathname !== targetHref) {
+      setIsNavigating(true);
+    }
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-[background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
@@ -30,6 +56,8 @@ export function AppShell({
           {/* Left: Brand */}
           <Link
             href="/"
+            prefetch={true}
+            onClick={() => handleNavClick("/")}
             className="touch-target flex items-center gap-2.5 rounded-[2px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
           >
             <span className="font-mono-num flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] text-xs font-bold text-[var(--accent-pick)]">
@@ -52,6 +80,8 @@ export function AppShell({
           >
             <Link
               href="/"
+              prefetch={true}
+              onClick={() => handleNavClick("/")}
               aria-current={activeTab === "matches" ? "page" : undefined}
               className={`inline-flex min-h-[36px] items-center rounded-[2px] px-3.5 text-xs font-semibold transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                 activeTab === "matches"
@@ -63,6 +93,8 @@ export function AppShell({
             </Link>
             <Link
               href="/picks"
+              prefetch={true}
+              onClick={() => handleNavClick("/picks")}
               aria-current={activeTab === "picks" ? "page" : undefined}
               className={`inline-flex min-h-[36px] items-center rounded-[2px] px-3.5 text-xs font-semibold transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                 activeTab === "picks"
@@ -74,6 +106,8 @@ export function AppShell({
             </Link>
             <Link
               href="/performance"
+              prefetch={true}
+              onClick={() => handleNavClick("/performance")}
               aria-current={activeTab === "research" ? "page" : undefined}
               className={`inline-flex min-h-[36px] items-center rounded-[2px] px-3.5 text-xs font-semibold transition-[background-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                 activeTab === "research"
@@ -165,13 +199,15 @@ export function AppShell({
       >
         <Link
           href="/"
+          prefetch={true}
+          onClick={() => handleNavClick("/")}
           aria-current={activeTab === "matches" ? "page" : undefined}
           className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
             activeTab === "matches" ? "text-[var(--accent-pick)]" : "text-[var(--ink-muted)]"
           }`}
         >
           {activeTab === "matches" ? (
-            <span className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-[var(--accent-pick)]" />
+            <span className="absolute inset-x-6 top-0 h-0.5 bg-[var(--accent-pick)]" />
           ) : null}
           <CalendarDays className="h-4 w-4" />
           <span>{t("ตารางบอล", "Matches")}</span>
@@ -179,13 +215,15 @@ export function AppShell({
 
         <Link
           href="/picks"
+          prefetch={true}
+          onClick={() => handleNavClick("/picks")}
           aria-current={activeTab === "picks" ? "page" : undefined}
           className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
             activeTab === "picks" ? "text-[var(--accent-pick)]" : "text-[var(--ink-muted)]"
           }`}
         >
           {activeTab === "picks" ? (
-            <span className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-[var(--accent-pick)]" />
+            <span className="absolute inset-x-6 top-0 h-0.5 bg-[var(--accent-pick)]" />
           ) : null}
           <Trophy className="h-4 w-4" />
           <span>{t("สรุปทรรศนะ", "Picks")}</span>
@@ -193,18 +231,27 @@ export function AppShell({
 
         <Link
           href="/performance"
+          prefetch={true}
+          onClick={() => handleNavClick("/performance")}
           aria-current={activeTab === "research" ? "page" : undefined}
           className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
             activeTab === "research" ? "text-[var(--accent-pick)]" : "text-[var(--ink-muted)]"
           }`}
         >
           {activeTab === "research" ? (
-            <span className="absolute inset-x-6 top-0 h-0.5 rounded-full bg-[var(--accent-pick)]" />
+            <span className="absolute inset-x-6 top-0 h-0.5 bg-[var(--accent-pick)]" />
           ) : null}
           <BarChart3 className="h-4 w-4" />
           <span>{t("สถิติระบบ", "Stats")}</span>
         </Link>
       </nav>
+
+      <LoadingOverlay
+        visible={isNavigating}
+        lang={lang}
+        labelTh="กำลังเปลี่ยนหน้า..."
+        labelEn="Loading page..."
+      />
     </div>
   );
 }
