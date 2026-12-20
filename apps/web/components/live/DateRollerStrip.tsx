@@ -63,19 +63,19 @@ export function DateRollerStrip({
   return (
     <section
       aria-label={lang === "th" ? "แถบเลือกวัน" : "Date navigation"}
-      className="flex flex-col gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 sm:flex-row sm:items-center"
+      className="flex flex-col gap-2 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 sm:flex-row sm:items-center"
     >
-      <div className="flex min-w-0 flex-1 items-center gap-1.5">
+      <div className="flex min-w-0 flex-1 items-center gap-1">
         <button
           type="button"
           aria-label={lang === "th" ? "ย้อนกลับ 1 วัน" : "Previous day"}
           onClick={() => onSelectDate(shiftYmd(selectedDate, -1))}
-          className="touch-target shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[background-color,color,transform] duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+          className="touch-target shrink-0 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[background-color,color,transform] duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
 
-        <div className="grid min-w-0 flex-1 grid-cols-5 gap-1.5" role="group" aria-label={lang === "th" ? "เลือกวันด่วน" : "Quick day tabs"}>
+        <div className="grid min-w-0 flex-1 grid-cols-5 gap-1" role="group" aria-label={lang === "th" ? "เลือกวันด่วน" : "Quick day tabs"}>
           {dates.map((ymd) => {
             const { top, bottom } = formatDayLabel(
               ymd,
@@ -94,9 +94,9 @@ export function DateRollerStrip({
                 aria-pressed={isSelected}
                 aria-label={top}
                 onClick={() => onSelectDate(ymd)}
-                className={`touch-target flex min-w-0 flex-col items-center justify-center rounded-lg px-1.5 py-1.5 transition-[background-color,border-color,color,transform] duration-150 [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
+                className={`touch-target flex min-w-0 flex-col items-center justify-center rounded-[2px] px-1.5 py-1.5 transition-[background-color,border-color,color,transform] duration-150 [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)] ${
                   isSelected
-                    ? "border border-[var(--accent-pick)] bg-[var(--accent-pick)] text-white shadow-sm [&:hover]:opacity-95"
+                    ? "border border-[var(--accent-pick)] bg-[var(--accent-pick)] text-white [&:hover]:opacity-95"
                     : isToday
                       ? "border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] text-[var(--accent-pick)] [&:hover]:bg-[var(--bg-elevated)]"
                       : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:bg-[var(--bg-elevated)] [&:hover]:text-[var(--ink-primary)]"
@@ -121,7 +121,7 @@ export function DateRollerStrip({
           type="button"
           aria-label={lang === "th" ? "ถัดไป 1 วัน" : "Next day"}
           onClick={() => onSelectDate(shiftYmd(selectedDate, 1))}
-          className="touch-target shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[background-color,color,transform] duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+          className="touch-target shrink-0 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-[background-color,color,transform] duration-150 [&:hover]:bg-[var(--bg-elevated)] [&:hover]:text-[var(--ink-primary)] [&:active]:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -135,7 +135,7 @@ export function DateRollerStrip({
               ? "วันฟุตบอลไทยนับ 08:00 น. ถึง 07:59 น. ของวันถัดไป"
               : "Thai football day runs 08:00 to 07:59 BKK next day"
           }
-          className="font-mono-num hidden rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 text-[10px] font-medium text-[var(--ink-muted)] md:inline-block"
+          className="font-mono-num hidden rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 text-[10px] font-medium text-[var(--ink-muted)] md:inline-block"
         >
           {lang === "th" ? "ตัดรอบ 08:00 น." : "08:00 BKK"}
         </span>
@@ -143,7 +143,7 @@ export function DateRollerStrip({
           <button
             type="button"
             onClick={() => onSelectDate(todayDate)}
-            className="touch-target gap-1.5 rounded-lg border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-2.5 text-xs font-semibold text-[var(--accent-pick)] transition-[background-color,opacity,transform] duration-150 [&:hover]:opacity-95 [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+            className="touch-target gap-1.5 rounded-[2px] border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-2.5 text-xs font-semibold text-[var(--accent-pick)] transition-[background-color,opacity,transform] duration-150 [&:hover]:opacity-95 [&:active]:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>{lang === "th" ? "กลับวันนี้" : "Today"}</span>
@@ -157,7 +157,7 @@ export function DateRollerStrip({
           onChange={(e) => {
             if (e.target.value) onSelectDate(e.target.value);
           }}
-          className="font-mono-num min-h-[44px] rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)] transition-colors duration-150 focus:border-[var(--accent-pick)] focus:outline-none"
+          className="font-mono-num min-h-[44px] rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)] transition-colors duration-150 focus:border-[var(--accent-pick)] focus:outline-none"
         />
       </div>
     </section>

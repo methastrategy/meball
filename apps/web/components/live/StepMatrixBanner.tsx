@@ -54,7 +54,7 @@ export function StepMatrixBanner({
     <section
       data-testid="step-matrix-banner"
       aria-label={lang === "th" ? "โพยสเต็ปวันนี้ (Step 2 / 3 / 4 / 5)" : "Daily Step Matrix (2 / 3 / 4 / 5)"}
-      className="min-w-0 overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+      className="min-w-0 overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
     >
       {/* Banner Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-3 py-2 sm:px-4">
@@ -81,7 +81,7 @@ export function StepMatrixBanner({
               type="button"
               aria-pressed={mode === "HANDICAP"}
               onClick={() => setMode("HANDICAP")}
-              className={`touch-target rounded-lg px-2.5 text-[11px] font-semibold transition-colors duration-150 ${
+              className={`touch-target rounded-[2px] px-2.5 text-[11px] font-semibold transition-colors duration-150 ${
                 mode === "HANDICAP"
                   ? "bg-[var(--accent-hdp)] text-[#0b0d11]"
                   : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:text-[var(--ink-primary)]"
@@ -93,7 +93,7 @@ export function StepMatrixBanner({
               type="button"
               aria-pressed={mode === "MIXED"}
               onClick={() => setMode("MIXED")}
-              className={`touch-target rounded-lg px-2.5 text-[11px] font-semibold transition-colors duration-150 ${
+              className={`touch-target rounded-[2px] px-2.5 text-[11px] font-semibold transition-colors duration-150 ${
                 mode === "MIXED"
                   ? "bg-[var(--accent-pick)] text-white"
                   : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:text-[var(--ink-primary)]"
@@ -105,7 +105,7 @@ export function StepMatrixBanner({
 
           <Link
             href="/picks"
-            className="touch-target gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)]"
+            className="touch-target gap-1 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[11px] font-semibold text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--border-strong)] [&:hover]:text-[var(--ink-primary)]"
           >
             <span>{lang === "th" ? "ประวัติทั้งหมด" : "Full History"}</span>
             <ExternalLink className="h-3 w-3" />
@@ -124,7 +124,7 @@ export function StepMatrixBanner({
                   : "Expand step matrix"
             }
             onClick={() => setExpanded((prev) => !prev)}
-            className="touch-target rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:text-[var(--ink-primary)]"
+            className="touch-target rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:text-[var(--ink-primary)]"
           >
             <ChevronDown
               className={`h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -180,7 +180,7 @@ export function StepMatrixBanner({
                             <button
                               type="button"
                               onClick={() => onInspectMatchId(leg.matchId)}
-                              className="flex min-h-[44px] w-full flex-col justify-center rounded-md px-2 py-1 text-left transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+                              className="flex min-h-[44px] w-full flex-col justify-center rounded-[2px] px-2 py-1 text-left transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
                             >
                               <span className="truncate text-[11px] font-semibold text-[var(--ink-primary)]">
                                 {leg.pickLabel}

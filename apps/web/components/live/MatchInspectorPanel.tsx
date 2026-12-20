@@ -156,8 +156,8 @@ export function MatchInspectorPanel({
   return (
     <section
       aria-label={lang === "th" ? "แผงวิเคราะห์คู่บอล" : "Match Quant Inspector"}
-      className={`flex flex-col overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] ${
-        isDrawer ? "max-h-[85vh]" : "max-h-[calc(100vh-88px)]"
+      className={`flex flex-col overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)] ${
+        isDrawer ? "max-h-[85vh] md:h-full md:max-h-full" : "max-h-[calc(100vh-88px)]"
       }`}
     >
       {/* Header */}

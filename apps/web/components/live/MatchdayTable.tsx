@@ -35,28 +35,28 @@ function renderKickoffCell(m: LiveMatchItem) {
   const isFin = m.status === "FINISHED";
   if (isLive) {
     return (
-      <span className="font-mono-num inline-flex items-center gap-1 rounded bg-[var(--accent-live-bg)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--accent-live)]">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent-live)]" />
+      <span className="font-mono-num inline-flex items-center gap-1 whitespace-nowrap rounded-[2px] border border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--accent-live)]">
+        <span className="h-1.5 w-1.5 shrink-0 animate-pulse bg-[var(--accent-live)]" />
         {m.minuteDisplay}
       </span>
     );
   }
   if (isFin) {
     return (
-      <span className="font-mono-num rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+      <span className="font-mono-num whitespace-nowrap rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)]">
         FT
       </span>
     );
   }
   if (m.status === "POSTPONED") {
     return (
-      <span className="font-mono-num rounded bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--accent-hdp)]">
+      <span className="font-mono-num whitespace-nowrap rounded-[2px] border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--accent-hdp)]">
         PPD
       </span>
     );
   }
   return (
-    <span className="font-mono-num inline-flex items-baseline gap-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
+    <span className="font-mono-num inline-flex items-baseline gap-0.5 whitespace-nowrap text-xs font-semibold text-[var(--ink-secondary)]">
       <span>{m.kickoffTimeBkk}</span>
       {m.isNextDayKickoff ? (
         <span className="text-[9px] font-bold text-[var(--accent-hdp)]">+1</span>
@@ -84,16 +84,16 @@ function renderOddsCell(m: LiveMatchItem, lang: "th" | "en") {
 
   if (!hasSpreadOdds && !hasOuOdds) {
     return (
-      <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+      <span className="whitespace-nowrap text-[11px] font-medium text-[var(--ink-muted)]">
         {lang === "th" ? "รอราคาตลาด" : "Awaiting odds"}
       </span>
     );
   }
 
   return (
-    <div className="font-mono-num flex flex-col items-center gap-0.5 leading-tight">
+    <div className="font-mono-num flex flex-col items-center gap-0.5 whitespace-nowrap leading-tight">
       {hasSpreadOdds ? (
-        <div className="flex flex-wrap items-center justify-center gap-1 text-[11px]">
+        <div className="flex items-center justify-center gap-1 text-[11px]">
           <span className="font-bold text-[var(--ink-primary)]">
             {fmtLine(mo!.spreadLine!)}
           </span>
@@ -115,7 +115,7 @@ function renderOddsCell(m: LiveMatchItem, lang: "th" | "en") {
       ) : null}
       {hasOuOdds ? (
         <span className="text-[10px] text-[var(--ink-muted)]">
-          O/U 2.5 · {mo!.over25Odds!.toFixed(2)}/{mo!.under25Odds!.toFixed(2)}
+          O/U {mo!.over25Odds!.toFixed(2)}/{mo!.under25Odds!.toFixed(2)}
         </span>
       ) : null}
     </div>
@@ -133,9 +133,9 @@ function renderVerdictBadges(m: LiveMatchItem, lang: "th" | "en", showVerdicts: 
 
   if (hasHdpPick || hasOuPick) {
     return (
-      <div className="flex flex-wrap items-center justify-end gap-1.5">
+      <div className="flex flex-wrap items-center justify-end gap-1">
         {hasHdpPick ? (
-          <span className="font-mono-num inline-flex items-center gap-1 rounded-md border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-hdp)]">
+          <span className="font-mono-num inline-flex items-center gap-1 whitespace-nowrap rounded-[2px] border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--accent-hdp)]">
             <span>{lang === "th" ? vHdp.labelTh : vHdp.labelEn}</span>
             {hq ? (
               <span className="text-[10px] opacity-85">
@@ -145,7 +145,7 @@ function renderVerdictBadges(m: LiveMatchItem, lang: "th" | "en", showVerdicts: 
           </span>
         ) : null}
         {hasOuPick ? (
-          <span className="font-mono-num inline-flex items-center gap-1 rounded-md border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-pick)]">
+          <span className="font-mono-num inline-flex items-center gap-1 whitespace-nowrap rounded-[2px] border border-[var(--accent-pick-border)] bg-[var(--accent-pick-bg)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--accent-pick)]">
             <span>{lang === "th" ? vOu!.labelTh : vOu!.labelEn}</span>
             {ouq ? (
               <span className="text-[10px] opacity-85">
@@ -159,7 +159,7 @@ function renderVerdictBadges(m: LiveMatchItem, lang: "th" | "en", showVerdicts: 
   }
 
   return (
-    <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+    <span className="whitespace-nowrap text-[11px] font-medium text-[var(--ink-muted)]">
       {m.verdict.marketStatus === "AWAITING_ODDS"
         ? lang === "th"
           ? "รอราคาตลาด"
@@ -183,30 +183,30 @@ export function MatchdayTable({
   showVerdicts = true,
 }: MatchdayTableProps) {
   return (
-    <div className="min-w-0 space-y-3">
+    <div className="min-w-0 space-y-2.5">
       {groups.map((group) => {
         const isCollapsed = Boolean(collapsedLeagues[group.code]);
         return (
           <section
             key={group.code}
-            className="min-w-0 overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+            className="min-w-0 overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
           >
             {/* League Header Bar */}
             <button
               type="button"
               aria-expanded={!isCollapsed}
               onClick={() => onToggleLeague(group.code)}
-              className="flex min-h-[44px] w-full items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-3.5 py-2 text-left transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+              className="flex min-h-[44px] w-full items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-muted)] px-3 py-2 text-left transition-colors duration-150 [&:hover]:bg-[var(--bg-elevated)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
             >
               <div className="flex min-w-0 items-center gap-2">
-                <span className="font-mono-num shrink-0 rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
+                <span className="font-mono-num shrink-0 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--ink-muted)]">
                   {group.code}
                 </span>
                 <h2 className="truncate text-xs font-bold uppercase tracking-wider text-[var(--ink-primary)]">
                   {group.leagueName}
                 </h2>
                 {group.picksCount > 0 ? (
-                  <span className="font-mono-num shrink-0 rounded bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-hdp)]">
+                  <span className="font-mono-num shrink-0 rounded-[2px] border border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent-hdp)]">
                     {group.picksCount} {lang === "th" ? "น่าเล่น" : "picks"}
                   </span>
                 ) : null}
@@ -233,28 +233,36 @@ export function MatchdayTable({
 
             {!isCollapsed ? (
               <>
-                {/* Desktop / Tablet 6-Column Tabular Matchday Sheet */}
+                {/* Desktop / Tablet Fixed-Grid 6-Column Matchday Table */}
                 <div className="hidden min-w-0 overflow-x-auto md:block">
-                  <table className="w-full min-w-[760px] border-collapse text-sm">
+                  <table className="w-full min-w-[780px] table-fixed border-collapse text-sm">
+                    <colgroup>
+                      <col className="w-[132px]" />
+                      <col />
+                      <col className="w-[82px]" />
+                      <col />
+                      <col className="w-[196px]" />
+                      <col className="w-[192px]" />
+                    </colgroup>
                     <thead>
                       <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                        <th scope="col" className="w-[82px] px-3 py-2 text-center">
+                        <th scope="col" className="whitespace-nowrap px-3 py-2 text-left">
                           {lang === "th" ? "เวลา" : "Time"}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-right">
+                        <th scope="col" className="whitespace-nowrap px-3 py-2 text-right">
                           {lang === "th" ? "เจ้าบ้าน" : "Home"}
                         </th>
-                        <th scope="col" className="w-[74px] px-2 py-2 text-center">
+                        <th scope="col" className="whitespace-nowrap px-2 py-2 text-center">
                           {lang === "th" ? "ผล" : "Score"}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-left">
+                        <th scope="col" className="whitespace-nowrap px-3 py-2 text-left">
                           {lang === "th" ? "ทีมเยือน" : "Away"}
                         </th>
-                        <th scope="col" className="w-[186px] px-2 py-2 text-center">
+                        <th scope="col" className="whitespace-nowrap px-2 py-2 text-center">
                           {lang === "th" ? "ราคาบอล & ไหล" : "HDP / O/U Odds"}
                         </th>
-                        <th scope="col" className="w-[230px] px-3 py-2 text-right">
-                          {lang === "th" ? "ทรรศนะ (HDP / O/U)" : "Verdict (HDP / O/U)"}
+                        <th scope="col" className="whitespace-nowrap px-3 py-2 text-right">
+                          {lang === "th" ? "ทรรศนะ HDP/O/U" : "Verdict HDP/O/U"}
                         </th>
                       </tr>
                     </thead>
@@ -281,8 +289,8 @@ export function MatchdayTable({
                                 : "[&:hover]:bg-[var(--bg-elevated)]"
                             }`}
                           >
-                            <td className="px-2 py-2 text-center align-middle">
-                              <div className="flex items-center justify-center gap-0.5">
+                            <td className="px-1.5 py-1.5 align-middle">
+                              <div className="flex items-center justify-start gap-0.5">
                                 <button
                                   type="button"
                                   aria-pressed={pinned}
@@ -299,7 +307,7 @@ export function MatchdayTable({
                                     e.stopPropagation();
                                     onTogglePin(m.id);
                                   }}
-                                  className={`touch-target -ml-1 rounded-lg transition-colors duration-150 ${
+                                  className={`touch-target shrink-0 rounded-[2px] transition-colors duration-150 ${
                                     pinned
                                       ? "text-[var(--accent-hdp)]"
                                       : "text-[var(--ink-muted)] opacity-60 [&:hover]:text-[var(--ink-primary)] [&:hover]:opacity-100"
@@ -318,15 +326,15 @@ export function MatchdayTable({
                                       ? `เปิดแผงวิเคราะห์ ${m.homeName} พบ ${m.awayName}`
                                       : `Inspect ${m.homeName} vs ${m.awayName}`
                                   }
-                                  className="inline-flex min-h-[44px] items-center justify-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
+                                  className="inline-flex min-h-[44px] flex-1 items-center justify-start px-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-pick)]"
                                 >
                                   {renderKickoffCell(m)}
                                 </button>
                               </div>
                             </td>
 
-                            <td className="px-3 py-2 text-right align-middle">
-                              <div className="flex items-center justify-end gap-2">
+                            <td className="px-3 py-1.5 text-right align-middle">
+                              <div className="flex min-w-0 items-center justify-end gap-2">
                                 <span
                                   className={`truncate text-sm font-semibold ${
                                     favHome
@@ -348,13 +356,13 @@ export function MatchdayTable({
                               </div>
                             </td>
 
-                            <td className="font-mono-num px-2 py-2 text-center align-middle">
+                            <td className="font-mono-num px-2 py-1.5 text-center align-middle">
                               {hasScore ? (
                                 <span
-                                  className={`inline-block rounded px-2 py-0.5 text-sm font-bold ${
+                                  className={`inline-block rounded-[2px] border px-2 py-0.5 text-sm font-bold ${
                                     isLive
-                                      ? "bg-[var(--accent-live-bg)] text-[var(--accent-live)]"
-                                      : "bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+                                      ? "border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] text-[var(--accent-live)]"
+                                      : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                                   }`}
                                 >
                                   {m.homeScore} - {m.awayScore}
@@ -366,8 +374,8 @@ export function MatchdayTable({
                               )}
                             </td>
 
-                            <td className="px-3 py-2 text-left align-middle">
-                              <div className="flex items-center justify-start gap-2">
+                            <td className="px-3 py-1.5 text-left align-middle">
+                              <div className="flex min-w-0 items-center justify-start gap-2">
                                 {m.awayLogo ? (
                                   // eslint-disable-next-line @next/next/no-img-element
                                   <img
@@ -389,11 +397,11 @@ export function MatchdayTable({
                               </div>
                             </td>
 
-                            <td className="px-2 py-2 text-center align-middle">
+                            <td className="px-2 py-1.5 text-center align-middle">
                               {renderOddsCell(m, lang)}
                             </td>
 
-                            <td className="px-3 py-2 text-right align-middle">
+                            <td className="px-3 py-1.5 text-right align-middle">
                               {renderVerdictBadges(m, lang, showVerdicts)}
                             </td>
                           </tr>
@@ -436,7 +444,7 @@ export function MatchdayTable({
                                   : `Pin ${m.homeName} vs ${m.awayName}`
                             }
                             onClick={() => onTogglePin(m.id)}
-                            className={`touch-target shrink-0 rounded-lg ${
+                            className={`touch-target shrink-0 rounded-[2px] ${
                               pinned ? "text-[var(--accent-hdp)]" : "text-[var(--ink-muted)]"
                             }`}
                           >
@@ -453,7 +461,7 @@ export function MatchdayTable({
                             }
                             className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 text-left"
                           >
-                            <div className="w-12 shrink-0 text-center">{renderKickoffCell(m)}</div>
+                            <div className="w-16 shrink-0 text-left">{renderKickoffCell(m)}</div>
                             <div className="min-w-0 flex-1 space-y-0.5">
                               <div className="flex items-center justify-between gap-2">
                                 <span

@@ -115,7 +115,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature 3px live crimson left edge bar */
+/* Signature 3px live crimson left edge bar (safe for both flex rows and <tr>) */
 .live-edge-bar {
   position: relative;
 }
@@ -127,6 +127,13 @@ body {
   bottom: 0;
   width: 3px;
   background-color: var(--accent-live);
+}
+tr.live-edge-bar::before {
+  content: none;
+  display: none;
+}
+tr.live-edge-bar > td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent-live);
 }
 
 /* Bilingual Thai typography rules */

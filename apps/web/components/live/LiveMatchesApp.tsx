@@ -224,7 +224,7 @@ export function LiveMatchesApp({
 
           <section
             aria-label={t("แถบค้นหาและตัวกรอง", "Search and filters")}
-            className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5"
+            className="space-y-2 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2"
           >
             {/* Row 1: Search + Picks-Only Switch + Verdicts Switch + Refresh */}
             <div className="flex flex-wrap items-center gap-2">
@@ -236,7 +236,7 @@ export function LiveMatchesApp({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   aria-label={t("ค้นหาทีมหรือลีก", "Search team or league")}
                   placeholder={t("กรองทีม หรือ ลีก...", "Filter team or league...")}
-                  className="h-11 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pl-9 pr-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-pick)] focus:outline-none"
+                  className="h-11 w-full rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pl-9 pr-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-pick)] focus:outline-none"
                 />
                 {searchQuery ? (
                   <button
@@ -256,7 +256,7 @@ export function LiveMatchesApp({
                 role="switch"
                 aria-checked={picksOnly}
                 onClick={() => setPicksOnly((prev) => !prev)}
-                className={`touch-target gap-2 rounded-lg border px-3 text-xs font-semibold transition-colors duration-150 ${
+                className={`touch-target gap-2 rounded-[2px] border px-3 text-xs font-semibold transition-colors duration-150 ${
                   picksOnly
                     ? "border-[var(--accent-hdp-border)] bg-[var(--accent-hdp-bg)] text-[var(--accent-hdp)]"
                     : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] [&:hover]:border-[var(--border-strong)]"
@@ -264,7 +264,7 @@ export function LiveMatchesApp({
               >
                 <span>{t("เฉพาะคู่น่าเล่น (HDP/O/U)", "Picks only (HDP/O/U)")}</span>
                 <span
-                  className={`font-mono-num rounded px-1.5 py-0.5 text-[11px] font-bold ${
+                  className={`font-mono-num rounded-[2px] px-1.5 py-0.5 text-[11px] font-bold ${
                     picksOnly
                       ? "bg-[var(--accent-hdp)] text-[#0b0d11]"
                       : "bg-[var(--bg-elevated)] text-[var(--ink-muted)]"
@@ -280,7 +280,7 @@ export function LiveMatchesApp({
                 role="switch"
                 aria-checked={showVerdicts}
                 onClick={() => setShowVerdicts((prev) => !prev)}
-                className={`touch-target gap-2 rounded-lg border px-3 text-xs font-semibold transition-colors duration-150 ${
+                className={`touch-target gap-2 rounded-[2px] border px-3 text-xs font-semibold transition-colors duration-150 ${
                   showVerdicts
                     ? "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                     : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)]"
@@ -289,12 +289,12 @@ export function LiveMatchesApp({
                 <span>{t("ทรรศนะ", "Verdicts")}</span>
                 <span
                   aria-hidden="true"
-                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors duration-150 ${
+                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-[2px] transition-colors duration-150 ${
                     showVerdicts ? "bg-[var(--accent-pick)]" : "bg-[var(--border-strong)]"
                   }`}
                 >
                   <span
-                    className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform duration-150 ${
+                    className={`inline-block h-3 w-3 transform rounded-[1px] bg-white transition-transform duration-150 ${
                       showVerdicts ? "translate-x-3.5" : "translate-x-0.5"
                     }`}
                   />
@@ -308,7 +308,7 @@ export function LiveMatchesApp({
                   onClick={() => void fetchDate(selectedDate, true)}
                   disabled={loading}
                   aria-label={t("รีเฟรชข้อมูล", "Refresh matches")}
-                  className="touch-target rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--accent-pick-border)] [&:hover]:text-[var(--accent-pick)] disabled:opacity-50"
+                  className="touch-target rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] transition-colors duration-150 [&:hover]:border-[var(--accent-pick-border)] [&:hover]:text-[var(--accent-pick)] disabled:opacity-50"
                 >
                   <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
                 </button>
@@ -345,7 +345,7 @@ export function LiveMatchesApp({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setStatusFilter(pill.id)}
-                      className={`touch-target shrink-0 rounded-full px-3 text-xs font-semibold transition-colors duration-150 ${
+                      className={`touch-target shrink-0 rounded-[2px] px-3 text-xs font-semibold transition-colors duration-150 ${
                         active
                           ? "bg-[var(--ink-primary)] text-[var(--bg-canvas)]"
                           : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] [&:hover]:text-[var(--ink-primary)]"
@@ -365,7 +365,7 @@ export function LiveMatchesApp({
                       type="button"
                       aria-pressed={leagueFilter === "ALL"}
                       onClick={() => setLeagueFilter("ALL")}
-                      className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-colors duration-150 ${
+                      className={`touch-target shrink-0 rounded-[2px] px-3 text-xs font-medium transition-colors duration-150 ${
                         leagueFilter === "ALL"
                           ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                           : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] [&:hover]:text-[var(--ink-primary)]"
@@ -381,7 +381,7 @@ export function LiveMatchesApp({
                           type="button"
                           aria-pressed={active}
                           onClick={() => setLeagueFilter(lg.code)}
-                          className={`touch-target shrink-0 rounded-lg px-3 text-xs font-medium transition-colors duration-150 ${
+                          className={`touch-target shrink-0 rounded-[2px] px-3 text-xs font-medium transition-colors duration-150 ${
                             active
                               ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                               : "border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] [&:hover]:text-[var(--ink-primary)]"
@@ -452,23 +452,23 @@ export function LiveMatchesApp({
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-24 animate-pulse rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                className="h-24 animate-pulse rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
               />
             ))}
           </div>
         ) : errorMsg ? (
-          <div className="rounded-xl border border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] p-6 text-center">
+          <div className="rounded-none border border-[var(--accent-live-border)] bg-[var(--accent-live-bg)] p-6 text-center">
             <p className="text-sm font-medium text-[var(--accent-live)]">{errorMsg}</p>
             <button
               type="button"
               onClick={() => void fetchDate(selectedDate, true)}
-              className="touch-target mt-3 rounded-lg border border-[var(--accent-live-border)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--ink-primary)]"
+              className="touch-target mt-3 rounded-[2px] border border-[var(--accent-live-border)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--ink-primary)]"
             >
               {t("ลองใหม่", "Retry")}
             </button>
           </div>
         ) : groupedByLeague.length === 0 ? (
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
+          <div className="rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center">
             <p className="text-sm font-medium text-[var(--ink-secondary)]">
               {hasActiveFilters
                 ? t("ไม่พบคู่บอลที่ตรงกับตัวกรองหรือคำค้นหา", "No matches match your current filters.")
@@ -478,7 +478,7 @@ export function LiveMatchesApp({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="touch-target mt-3 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 text-xs font-semibold text-[var(--ink-primary)]"
+                className="touch-target mt-3 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 text-xs font-semibold text-[var(--ink-primary)]"
               >
                 {t("ล้างตัวกรองทั้งหมด", "Reset all filters")}
               </button>
